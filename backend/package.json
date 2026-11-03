@@ -14,7 +14,9 @@
     "prisma:seed": "prisma db seed",
     "prisma:seed:courses": "tsx prisma/seedCourses.ts",
     "prisma:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test:integration": "tsx tests/integration.test.ts",
+    "verify:gemini": "tsx scripts/verifyGemini.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
