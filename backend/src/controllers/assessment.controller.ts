@@ -1,4 +1,5 @@
 import { Response } from 'express';
+import type { AssessmentAttempt } from '@prisma/client';
 import { prisma } from '../prisma';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import {
@@ -13,6 +14,8 @@ import {
   keywordFallbackScore,
 } from '../services/assessment.service';
 import { evaluateShortAnswer } from '../services/llm.service';
+import { mapWithConcurrency } from '../services/aiReliability';
+import { logEvent } from '../utils/logger';
 import { blendMastery, classifyStatus } from '../services/mastery.service';
 import { regeneratePath } from '../services/learningPath.service';
 
@@ -188,105 +191,44 @@ export async function submitAssessment(req: AuthenticatedRequest, res: Response)
 
   const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
   if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
-  if (attempt.status !== 'in_progress') return res.status(409).json({ error: 'This assessment attempt has already been completed.' });
+  if (attempt.status !== 'in_progress') return res.status(409).json({ error: 'This assessment attempt is already being submitted or has been completed.', requestId: req.id });
   if (!Array.isArray(answers)) return res.status(400).json({ error: 'answers array is required.' });
 
   const topic = await prisma.topic.findUnique({ where: { id: attempt.topicId } });
-  const questionRows = await prisma.practiceQuestion.findMany({ where: { id: { in: attempt.questionIds as string[] } } });
-  const dbById = new Map(questionRows.map((q) => [q.id, q])); // for SHORT_ANSWER/PROBLEM_SOLVING rubric only - unaffected by shuffle
-  const servedById = new Map(
-    (attempt.servedQuestions as { id: string; questionType: string; correctAnswer?: string; maxScore: number; subtopic: string | null }[]).map((q) => [q.id, q]),
-  );
-  const answerByQ = new Map(answers.map((a) => [a.questionId, a]));
 
-  let earnedTotal = 0;
-  let possibleTotal = 0;
-  const perQuestionResults: Record<string, unknown> = {};
-  const breakdownEntries: { subtopic: string | null; earned: number; possible: number }[] = [];
-
-  for (const questionId of attempt.questionIds as string[]) {
-    const served = servedById.get(questionId);
-    const q = dbById.get(questionId);
-    if (!served || !q) continue;
-    const submitted = answerByQ.get(questionId);
-    const maxScore = served.maxScore;
-    possibleTotal += maxScore;
-
-    if (served.questionType === 'MCQ') {
-      // Grade against the FROZEN, already-shuffled correctAnswer letter
-      // that was actually served for this attempt (see servedQuestions in
-      // startAssessment) - never the live PracticeQuestion row, whose
-      // letter labeling only matches the ORIGINAL, unshuffled order.
-      const isCorrect = (submitted?.selectedAnswer || '').trim().toUpperCase() === (served.correctAnswer || '').trim().toUpperCase();
-      const earned = isCorrect ? maxScore : 0;
-      earnedTotal += earned;
-      perQuestionResults[questionId] = { questionType: served.questionType, selectedAnswer: submitted?.selectedAnswer || null, isCorrect, earned, maxScore };
-      breakdownEntries.push({ subtopic: served.subtopic, earned, possible: maxScore });
-      continue;
-    }
-
-    // SHORT_ANSWER / PROBLEM_SOLVING - reuse the existing Groq/xAI
-    // integration for evaluation (Section 7); an AI failure degrades to an
-    // honest keyword-match fallback rather than breaking the assessment.
-    const answerText = submitted?.answerText || '';
-    const expectedConcepts = ((q.expectedConcepts as string[]) || []);
-    let earned = 0;
-    let feedback = '';
-    let source: 'llm' | 'fallback' = 'fallback';
-
-    if (answerText.trim()) {
-      const evalResult = await evaluateShortAnswer({ question: q.question, studentAnswer: answerText, expectedConcepts, maxScore });
-      if (evalResult.success) {
-        earned = evalResult.earnedScore;
-        feedback = evalResult.feedback;
-        source = 'llm';
-      } else {
-        const fallback = keywordFallbackScore(answerText, expectedConcepts, maxScore);
-        earned = fallback.earned;
-        feedback = 'AI evaluation was temporarily unavailable, so this was scored by keyword match against the expected concepts.';
-      }
-    }
-
-    earnedTotal += earned;
-    perQuestionResults[questionId] = { questionType: q.questionType, answerText, earned, maxScore, feedback, source };
-    breakdownEntries.push({ subtopic: q.subtopic, earned, possible: maxScore });
+  // Atomic claim (fixes the check-then-act race): exactly ONE request may grade this
+  // attempt. A double-click, retry or second tab loses here with 409 instead of grading
+  // twice, blending mastery twice and regenerating the path twice. Grading can take
+  // a while (AI-graded short answers), so the status check above alone is not enough.
+  const claim = await prisma.assessmentAttempt.updateMany({
+    where: { id: attempt.id, userId: req.user.userId, status: 'in_progress' },
+    data: { status: 'grading' },
+  });
+  if (claim.count !== 1) {
+    return res.status(409).json({ error: 'This assessment attempt is already being submitted or has been completed.', requestId: req.id });
   }
 
-  const percentage = possibleTotal > 0 ? Math.round((earnedTotal / possibleTotal) * 1000) / 10 : 0;
-  const subtopicBreakdown = computeSubtopicBreakdown(breakdownEntries);
-  const weakSubtopics = identifyWeakSubtopics(subtopicBreakdown);
+  let outcome: Awaited<ReturnType<typeof gradeAndFinalize>>;
+  try {
+    outcome = await gradeAndFinalize(attempt, answers, req.user.userId, req.id);
+  } catch (err) {
+    // Nothing was finalised (the writes are one transaction): hand the claim back so the student can resubmit.
+    await prisma.assessmentAttempt.updateMany({ where: { id: attempt.id, status: 'grading' }, data: { status: 'in_progress' } }).catch(() => undefined);
+    logEvent('error', 'assessment.submit_failed', { requestId: req.id, attemptId: attempt.id, errorMessage: err instanceof Error ? err.message : String(err) });
+    throw err;
+  }
+  const { earnedTotal, possibleTotal, perQuestionResults, percentage, subtopicBreakdown, weakSubtopics, previousMastery, blended, masteryChanged } = outcome;
 
-  await prisma.assessmentAttempt.update({
-    where: { id: attempt.id },
-    data: {
-      status: 'completed',
-      completedAt: new Date(),
-      score: earnedTotal,
-      maxScore: possibleTotal,
-      percentage,
-      answers: perQuestionResults as never,
-      subtopicBreakdown: subtopicBreakdown as never,
-    },
-  });
-
-  // Connect the real result to the existing topic-mastery + adaptive
-  // learning path pipeline (Section 14) - reuses the exact same
-  // blendMastery/classifyStatus/regeneratePath functions submitPractice
-  // already uses, rather than inventing a parallel mastery mechanism.
-  const existingMastery = await prisma.topicMastery.findUnique({
-    where: { userId_topicId: { userId: req.user.userId, topicId: attempt.topicId } },
-  });
-  const previousMastery = existingMastery?.masteryPercentage ?? null;
-  const blended = blendMastery(previousMastery, percentage);
-  const masteryChanged = previousMastery === null || blended !== previousMastery;
-
-  await prisma.topicMastery.upsert({
-    where: { userId_topicId: { userId: req.user.userId, topicId: attempt.topicId } },
-    update: { previousPercentage: previousMastery, masteryPercentage: blended, status: classifyStatus(blended), attempts: { increment: 1 } },
-    create: { userId: req.user.userId, courseId: attempt.courseId, topicId: attempt.topicId, masteryPercentage: blended, status: classifyStatus(blended), attempts: 1 },
-  });
-
-  const regen = masteryChanged ? await regeneratePath(req.user.userId, attempt.courseId) : null;
+  // The result is already saved; a path-regeneration hiccup must not turn a completed
+  // assessment into a failed request (the student could never resubmit it).
+  let regen: Awaited<ReturnType<typeof regeneratePath>> | null = null;
+  if (masteryChanged) {
+    try {
+      regen = await regeneratePath(req.user.userId, attempt.courseId);
+    } catch (err) {
+      logEvent('error', 'assessment.path_regen_failed', { requestId: req.id, attemptId: attempt.id, errorMessage: err instanceof Error ? err.message : String(err) });
+    }
+  }
 
   const difficulty = attempt.difficulty as AssessDifficulty;
   const threshold = passThresholdFor(difficulty);
@@ -311,4 +253,134 @@ export async function submitAssessment(req: AuthenticatedRequest, res: Response)
     topicMastery: { previous: previousMastery, current: blended, status: classifyStatus(blended) },
     learningPath: regen && regen.status === 'ok' ? regen.path : null,
   });
+}
+
+// --- submit helper -----------------------------------------------------------
+
+// Short-answer/problem-solving questions are graded by the AI with small bounded
+// parallelism (they were graded one-by-one before, up to 20s each) under an overall
+// deadline; once it passes, remaining answers use the existing keyword fallback.
+// The scoring rules, rubric, clamping and fallback are unchanged.
+const MAX_PARALLEL_GRADING = 3;
+const GRADING_DEADLINE_MS = 60000;
+
+async function gradeAndFinalize(attempt: AssessmentAttempt, answers: SubmittedAnswer[], userId: string, requestId?: string) {
+  const questionRows = await prisma.practiceQuestion.findMany({ where: { id: { in: attempt.questionIds as string[] } } });
+  const dbById = new Map(questionRows.map((q) => [q.id, q])); // for SHORT_ANSWER/PROBLEM_SOLVING rubric only - unaffected by shuffle
+  const servedById = new Map(
+    (attempt.servedQuestions as { id: string; questionType: string; correctAnswer?: string; maxScore: number; subtopic: string | null }[]).map((q) => [q.id, q]),
+  );
+  const answerByQ = new Map(answers.map((a) => [a.questionId, a]));
+
+  const slots: { questionId: string; served: NonNullable<ReturnType<typeof servedById.get>>; q: NonNullable<ReturnType<typeof dbById.get>> }[] = [];
+  for (const questionId of attempt.questionIds as string[]) {
+    const served = servedById.get(questionId);
+    const q = dbById.get(questionId);
+    if (!served || !q) continue;
+    slots.push({ questionId, served, q });
+  }
+
+  const deadlineAt = Date.now() + GRADING_DEADLINE_MS;
+  const graded = await mapWithConcurrency(slots, MAX_PARALLEL_GRADING, async ({ questionId, served, q }) => {
+    const submitted = answerByQ.get(questionId);
+    const maxScore = served.maxScore;
+
+    if (served.questionType === 'MCQ') {
+      // Grade against the FROZEN, already-shuffled correctAnswer letter
+      // that was actually served for this attempt (see servedQuestions in
+      // startAssessment) - never the live PracticeQuestion row, whose
+      // letter labeling only matches the ORIGINAL, unshuffled order.
+      const isCorrect = (submitted?.selectedAnswer || '').trim().toUpperCase() === (served.correctAnswer || '').trim().toUpperCase();
+      const earned = isCorrect ? maxScore : 0;
+      return {
+        maxScore,
+        earned,
+        subtopic: served.subtopic,
+        result: { questionType: served.questionType, selectedAnswer: submitted?.selectedAnswer || null, isCorrect, earned, maxScore } as unknown,
+      };
+    }
+
+    // SHORT_ANSWER / PROBLEM_SOLVING - reuse the existing Groq/xAI
+    // integration for evaluation (Section 7); an AI failure degrades to an
+    // honest keyword-match fallback rather than breaking the assessment.
+    const answerText = submitted?.answerText || '';
+    const expectedConcepts = ((q.expectedConcepts as string[]) || []);
+    let earned = 0;
+    let feedback = '';
+    let source: 'llm' | 'fallback' = 'fallback';
+
+    if (answerText.trim()) {
+      const evalResult = Date.now() < deadlineAt
+        ? await evaluateShortAnswer({ question: q.question, studentAnswer: answerText, expectedConcepts, maxScore }, { requestId })
+        : null;
+      if (evalResult && evalResult.success) {
+        earned = evalResult.earnedScore;
+        feedback = evalResult.feedback;
+        source = 'llm';
+      } else {
+        const fallback = keywordFallbackScore(answerText, expectedConcepts, maxScore);
+        earned = fallback.earned;
+        feedback = 'AI evaluation was temporarily unavailable, so this was scored by keyword match against the expected concepts.';
+      }
+    }
+    return {
+      maxScore,
+      earned,
+      subtopic: q.subtopic,
+      result: { questionType: q.questionType, answerText, earned, maxScore, feedback, source } as unknown,
+    };
+  });
+
+  let earnedTotal = 0;
+  let possibleTotal = 0;
+  const perQuestionResults: Record<string, unknown> = {};
+  const breakdownEntries: { subtopic: string | null; earned: number; possible: number }[] = [];
+  slots.forEach((slot, i) => {
+    const g = graded[i];
+    possibleTotal += g.maxScore;
+    earnedTotal += g.earned;
+    perQuestionResults[slot.questionId] = g.result;
+    breakdownEntries.push({ subtopic: g.subtopic, earned: g.earned, possible: g.maxScore });
+  });
+
+  const percentage = possibleTotal > 0 ? Math.round((earnedTotal / possibleTotal) * 1000) / 10 : 0;
+  const subtopicBreakdown = computeSubtopicBreakdown(breakdownEntries);
+  const weakSubtopics = identifyWeakSubtopics(subtopicBreakdown);
+
+  // The attempt result and the mastery update succeed or fail TOGETHER (one
+  // transaction), and the attempt can only be finalised from the 'grading' state
+  // this request claimed - so a result can never be written twice.
+  // Connects the real result to the existing topic-mastery + adaptive learning
+  // path pipeline (Section 14) - same blendMastery/classifyStatus functions as submitPractice.
+  const mastery = await prisma.$transaction(async (tx) => {
+    const done = await tx.assessmentAttempt.updateMany({
+      where: { id: attempt.id, status: 'grading' },
+      data: {
+        status: 'completed',
+        completedAt: new Date(),
+        score: earnedTotal,
+        maxScore: possibleTotal,
+        percentage,
+        answers: perQuestionResults as never,
+        subtopicBreakdown: subtopicBreakdown as never,
+      },
+    });
+    if (done.count !== 1) throw new Error('Assessment attempt was not in the grading state when finalising.');
+
+    const existingMastery = await tx.topicMastery.findUnique({
+      where: { userId_topicId: { userId, topicId: attempt.topicId } },
+    });
+    const previousMastery = existingMastery?.masteryPercentage ?? null;
+    const blended = blendMastery(previousMastery, percentage);
+    const masteryChanged = previousMastery === null || blended !== previousMastery;
+
+    await tx.topicMastery.upsert({
+      where: { userId_topicId: { userId, topicId: attempt.topicId } },
+      update: { previousPercentage: previousMastery, masteryPercentage: blended, status: classifyStatus(blended), attempts: { increment: 1 } },
+      create: { userId, courseId: attempt.courseId, topicId: attempt.topicId, masteryPercentage: blended, status: classifyStatus(blended), attempts: 1 },
+    });
+    return { previousMastery, blended, masteryChanged };
+  }, { timeout: 15000 });
+
+  return { earnedTotal, possibleTotal, perQuestionResults, percentage, subtopicBreakdown, weakSubtopics, ...mastery };
 }

@@ -5,6 +5,7 @@ import * as llm from '../services/llm.service';
 import { getActivitySummary } from '../services/activity.service';
 import { searchBooksForTopic } from '../services/openLibrary.service';
 import { wantsBangla } from '../utils/textCompleteness';
+import { advisorGate, getAdvisorReport } from '../services/advisor.service';
 
 const MAX_CHAT_MESSAGE_LENGTH = 2000;
 
@@ -354,4 +355,34 @@ export async function analyzeProgressEndpoint(req: AuthenticatedRequest, res: Re
   });
 
   return res.json({ ...toClient(result, req.id), data: { topics: touchedTopics, activityThisWeekMinutes: Math.round(activityWeek.totalSeconds / 60) } });
+}
+
+// POST /api/ai/advisor  { courseId, refresh? }  - Gemini "AI Learning Advisor" (read-only advice).
+// Disabled until verified (see advisor.service.ts). It can never change mastery, scores,
+// unlocks or the learning path - it only reads progress and returns advice.
+export async function advisorEndpoint(req: AuthenticatedRequest, res: Response) {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  const { courseId, refresh } = req.body as { courseId?: string; refresh?: boolean };
+  if (!courseId || typeof courseId !== 'string') return res.status(400).json({ error: 'courseId is required.' });
+
+  const outcome = await getAdvisorReport({ userId: req.user.userId, courseId, refresh: refresh === true, requestId: req.id });
+  switch (outcome.kind) {
+    case 'disabled':
+      return res.json({ success: false, enabled: false, code: 'ADVISOR_DISABLED', message: 'The AI Learning Advisor is not available yet.', requestId: req.id });
+    case 'not_found':
+      return res.status(404).json({ error: 'Course not found', requestId: req.id });
+    case 'insufficient_data':
+      return res.json({ success: true, enabled: true, report: null, message: 'Complete a few activities first so the advisor has real progress to analyse.', requestId: req.id });
+    case 'rate_capped':
+      return res.status(429).json({ success: false, enabled: true, code: 'ADVISOR_RATE_LIMITED', message: `You can generate up to ${outcome.limit} new advisor reports per hour. Please try again later.`, requestId: req.id });
+    case 'unavailable':
+      return res.status(503).json({ success: false, enabled: true, code: 'ADVISOR_UNAVAILABLE', message: 'The AI Learning Advisor is temporarily unavailable. Your progress and learning path are not affected - please try again in a little while.', requestId: req.id });
+    case 'ok':
+      return res.json({ success: true, enabled: true, provider: outcome.provider, fallback: outcome.fallback, notice: outcome.notice, report: outcome.report, cached: outcome.cached, generatedAt: outcome.generatedAt, interactionId: outcome.interactionId, requestId: req.id });
+  }
+}
+
+// GET /api/ai/advisor/status - lets the UI know whether to show the advisor at all (no secrets).
+export async function advisorStatusEndpoint(_req: AuthenticatedRequest, res: Response) {
+  return res.json({ enabled: advisorGate().ready });
 }

@@ -58,35 +58,44 @@ export async function regeneratePath(userId: string, courseId: string): Promise<
   );
   const weakTopics = rankWeakTopics(shaped);
 
-  // Supersede whatever path is active now, regardless of outcome.
-  await prisma.learningPath.updateMany({
+  // Supersede whatever path is active now, regardless of outcome. Held as a lazy
+  // Prisma operation so that, when a new path is created, "supersede old" and
+  // "create new" commit together in ONE transaction (two concurrent regenerations
+  // can no longer leave two 'active' paths behind).
+  const supersedeActive = prisma.learningPath.updateMany({
     where: { userId, courseId, status: 'active' },
     data: { status: 'superseded' },
   });
 
-  if (weakTopics.length === 0) return { status: 'all_mastered' };
+  if (weakTopics.length === 0) {
+    await supersedeActive;
+    return { status: 'all_mastered' };
+  }
 
   const prereqMap = await getPrerequisiteMap(courseId);
   const pathItems = generateLearningPath(prereqMap, weakTopics, allMastery);
   const topicByName = new Map(masteryRows.map((m) => [m.topic.name, m.topic]));
 
-  await prisma.learningPath.create({
-    data: {
-      userId,
-      courseId,
-      status: 'active',
-      items: {
-        create: pathItems
-          .filter((item) => topicByName.has(item.topic))
-          .map((item) => ({
-            topicId: topicByName.get(item.topic)!.id,
-            sequenceOrder: item.sequenceOrder,
-            isRevision: item.isRevision,
-            estimatedMinutes: item.estimatedMinutes,
-          })),
+  await prisma.$transaction([
+    supersedeActive,
+    prisma.learningPath.create({
+      data: {
+        userId,
+        courseId,
+        status: 'active',
+        items: {
+          create: pathItems
+            .filter((item) => topicByName.has(item.topic))
+            .map((item) => ({
+              topicId: topicByName.get(item.topic)!.id,
+              sequenceOrder: item.sequenceOrder,
+              isRevision: item.isRevision,
+              estimatedMinutes: item.estimatedMinutes,
+            })),
+        },
       },
-    },
-  });
+    }),
+  ]);
 
   return { status: 'ok', path: await loadActivePath(userId, courseId) };
 }
