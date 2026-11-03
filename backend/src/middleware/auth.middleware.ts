@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { verifyToken, JwtPayload } from '../utils/auth.utils';
+import { logEvent } from '../utils/logger';
 
 export interface AuthenticatedRequest extends Request {
   user?: JwtPayload;
@@ -20,14 +21,15 @@ export function requireAuth(req: AuthenticatedRequest, res: Response, next: Next
   }
 }
 
-export function errorHandler(err: Error, _req: Request, res: Response, _next: NextFunction) {
-  console.error(err);
+export function errorHandler(err: Error, req: Request, res: Response, _next: NextFunction) {
+  // Structured, secret-redacted log with the request id (full stack stays server-side).
+  logEvent('error', 'http.unhandled', { requestId: req.id, method: req.method, path: req.path, errorName: err.name, errorMessage: err.message, stack: (err.stack || '').split('\n').slice(0, 4).join(' | ') });
   if (err.message === 'Not allowed by CORS') {
     return res.status(403).json({ error: 'Origin not allowed.' });
   }
   // Never leak stack traces or internal messages to clients in production
   // (Section 25/26). Full detail stays in the server log above.
-  const body: { error: string; detail?: string } = { error: 'Internal server error' };
+  const body: { error: string; requestId?: string; detail?: string } = { error: 'Internal server error', requestId: req.id };
   if (process.env.NODE_ENV !== 'production') body.detail = err.message;
   res.status(500).json(body);
 }

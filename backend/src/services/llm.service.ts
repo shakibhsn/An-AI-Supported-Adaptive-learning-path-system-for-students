@@ -15,6 +15,9 @@
  */
 
 import Anthropic from '@anthropic-ai/sdk';
+import { AiCallError, CircuitBreaker, ConcurrencyGate, RetryPolicy, classifyHttpStatus, clientCodeFor, parseRetryAfter, withRetry } from './aiReliability';
+import { logEvent } from '../utils/logger';
+import { trimToCompleteSection, wantsBangla } from '../utils/textCompleteness';
 
 type Provider = 'xai' | 'anthropic';
 
@@ -44,96 +47,181 @@ function getAnthropic(): Anthropic {
 
 // --- unified call ----------------------------------------------------------
 
+/** What the call is for. Each task has its own output budget, timeout and retry policy. */
+export type LlmTask = 'chat' | 'personalize' | 'analyze' | 'short_answer_eval' | 'advisor_fallback';
+
+export interface LlmTurn {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
 interface LlmRequest {
+  task: LlmTask;
   system: string;
   user: string;
+  /** Earlier turns of THIS student's conversation (already trimmed by the caller). */
+  history?: LlmTurn[];
   maxTokens: number;
   /** Ask the provider to return strict JSON (used by personalize()). */
   jsonMode?: boolean;
+  /** Correlation id for logs only - never sent to the provider. */
+  requestId?: string;
 }
 
-// Phase 5: every provider call now has a hard client-side timeout. Without
-// this, a hung Groq/xAI/Anthropic connection could leave a request pending
-// indefinitely instead of degrading to the existing fallback path - the
-// explicit "the application must remain usable when the LLM is unavailable"
-// requirement extends to "slow", not just "erroring".
-const LLM_TIMEOUT_MS = 20000;
+export interface LlmResponse {
+  text: string;
+  /** True when the provider stopped because it hit the output-token limit. */
+  truncated: boolean;
+  finishReason: string | null;
+  attempts: number;
+  latencyMs: number;
+}
+
+/** Optional per-call context (kept out of the input objects because those are serialised into the prompt). */
+export interface LlmCallOptions {
+  requestId?: string;
+}
+
+// Phase 5 timeout rationale retained: every call is time-bounded so a hung
+// connection degrades to the existing fallback instead of hanging forever.
+// Stabilization: the timer now covers the response BODY too, and each task
+// gets a bounded retry policy (transient 429/500/502/503/504/network/timeout
+// only) with exponential backoff + full jitter inside a total deadline.
+const TASK_CONFIG: Record<LlmTask, { attemptTimeoutMs: number; policy: RetryPolicy }> = {
+  chat: { attemptTimeoutMs: 25000, policy: { maxRetries: 2, baseDelayMs: 500, maxDelayMs: 4000, deadlineMs: 40000 } },
+  personalize: { attemptTimeoutMs: 30000, policy: { maxRetries: 2, baseDelayMs: 500, maxDelayMs: 4000, deadlineMs: 45000 } },
+  analyze: { attemptTimeoutMs: 25000, policy: { maxRetries: 2, baseDelayMs: 500, maxDelayMs: 4000, deadlineMs: 40000 } },
+  short_answer_eval: { attemptTimeoutMs: 25000, policy: { maxRetries: 1, baseDelayMs: 500, maxDelayMs: 3000, deadlineMs: 35000 } },
+  advisor_fallback: { attemptTimeoutMs: 30000, policy: { maxRetries: 1, baseDelayMs: 500, maxDelayMs: 3000, deadlineMs: 40000 } },
+};
 
 /**
- * Makes one non-streaming completion call to the configured provider and
- * returns the assistant's text. Throws on any transport/auth/shape/timeout
- * error - callers are responsible for the graceful fallback (see
- * personalize/chat/analyzeProgress/evaluateShortAnswer).
+ * Output-token budgets INCLUDE the reasoning tokens gpt-oss spends first
+ * (measured 47-153 per reply). English chat measured up to ~1,300 total;
+ * Bangla measured ~1.6x tokens per character, so it gets a larger budget only
+ * when the student actually writes/asks for Bangla.
  */
-async function callLlm(req: LlmRequest): Promise<string> {
-  const timeoutPromise = new Promise<never>((_, reject) => {
-    setTimeout(() => reject(new Error(`LLM call timed out after ${LLM_TIMEOUT_MS}ms`)), LLM_TIMEOUT_MS);
-  });
-  const callPromise = getProvider() === 'anthropic' ? callAnthropic(req) : callXai(req);
-  return Promise.race([callPromise, timeoutPromise]);
+export const TOKEN_BUDGETS = { chatEnglish: 1400, chatBangla: 2000, personalize: 2000, analyze: 600, shortAnswerEval: 600, advisorFallback: 2500 } as const;
+export function chatTokenBudget(message: string): number {
+  return wantsBangla(message) ? TOKEN_BUDGETS.chatBangla : TOKEN_BUDGETS.chatEnglish;
 }
 
-async function callXai(req: LlmRequest): Promise<string> {
+// Bounded concurrency + circuit breaker for the Groq/xAI path (tunable by env, safe defaults).
+const groqGate = new ConcurrencyGate(
+  Number(process.env.GROQ_MAX_CONCURRENT) || 6,
+  Number(process.env.GROQ_MAX_QUEUE) || 20,
+  Number(process.env.GROQ_QUEUE_WAIT_MS) || 10000,
+);
+const groqBreaker = new CircuitBreaker(Number(process.env.GROQ_BREAKER_FAILURES) || 5, Number(process.env.GROQ_BREAKER_COOLDOWN_MS) || 30000);
+const HEALTH_FAILURES = new Set(['timeout', 'unavailable', 'server_error', 'network']);
+
+/**
+ * Makes one non-streaming completion call to the configured provider.
+ * Throws AiCallError on any transport/auth/shape/timeout error - callers own
+ * the graceful fallback (see personalize/chat/analyzeProgress/evaluateShortAnswer).
+ * It NEVER switches provider on failure.
+ */
+export async function callLlm(req: LlmRequest): Promise<LlmResponse> {
+  return getProvider() === 'anthropic' ? callAnthropic(req) : callXai(req);
+}
+
+async function callXai(req: LlmRequest): Promise<LlmResponse> {
   const apiKey = process.env.XAI_API_KEY;
   if (!apiKey) {
-    throw new Error('XAI_API_KEY is not set. Get one at https://console.x.ai and add it to .env.');
+    throw new AiCallError('not_configured', 'XAI_API_KEY is not set.');
   }
+  const cfg = TASK_CONFIG[req.task];
+  const started = Date.now();
+  let attempts = 0;
 
-  const controller = new AbortController();
-  const abortTimer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
-  let res: Response;
   try {
-    res = await fetch(`${XAI_BASE_URL}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: XAI_MODEL,
-        messages: [
-          { role: 'system', content: req.system },
-          { role: 'user', content: req.user },
-        ],
-        max_tokens: req.maxTokens,
-        temperature: 0.4,
-        ...(req.jsonMode ? { response_format: { type: 'json_object' } } : {}),
-      }),
-      signal: controller.signal,
+    const response = await groqGate.run(async () => {
+      groqBreaker.guard();
+      return withRetry(async (attempt, remainingMs) => {
+        attempts = attempt + 1;
+        const timeoutMs = Math.min(cfg.attemptTimeoutMs, Math.max(1000, remainingMs));
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          let res: Response;
+          try {
+            res = await fetch(`${XAI_BASE_URL}/chat/completions`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+              body: JSON.stringify({
+                model: XAI_MODEL,
+                messages: [{ role: 'system', content: req.system }, ...(req.history ?? []), { role: 'user', content: req.user }],
+                max_tokens: req.maxTokens,
+                temperature: 0.4,
+                ...(req.jsonMode ? { response_format: { type: 'json_object' } } : {}),
+              }),
+              signal: controller.signal,
+            });
+          } catch (err) {
+            if (controller.signal.aborted) throw new AiCallError('timeout', `Groq request timed out after ${timeoutMs}ms`);
+            throw new AiCallError('network', `Groq network error: ${err instanceof Error ? err.message : String(err)}`);
+          }
+
+          if (!res.ok) {
+            const detail = await res.text().catch(() => '');
+            throw classifyHttpStatus('Groq', res.status, detail, parseRetryAfter(res.headers.get('retry-after')));
+          }
+
+          let data: { choices?: { message?: { content?: string }; finish_reason?: string }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } };
+          try {
+            data = (await res.json()) as typeof data;
+          } catch (err) {
+            if (controller.signal.aborted) throw new AiCallError('timeout', `Groq response timed out after ${timeoutMs}ms`);
+            throw new AiCallError('bad_response', 'Groq response was not valid JSON');
+          }
+          const text = data.choices?.[0]?.message?.content;
+          const finishReason = data.choices?.[0]?.finish_reason ?? null;
+          if (!text || !text.trim()) throw new AiCallError('bad_response', `Groq response contained no message content (finish=${finishReason})`);
+          logEvent('info', 'ai.call', { requestId: req.requestId, task: req.task, provider: 'groq', model: XAI_MODEL, attempts: attempt + 1, latencyMs: Date.now() - started, finishReason, inputTokens: data.usage?.prompt_tokens, outputTokens: data.usage?.completion_tokens });
+          return { text, truncated: finishReason === 'length', finishReason, attempts: attempt + 1, latencyMs: Date.now() - started } as LlmResponse;
+        } finally {
+          clearTimeout(timer);
+        }
+      }, cfg.policy, {
+        onRetry: ({ attempt, delayMs, error }) => logEvent('warn', 'ai.retry', { requestId: req.requestId, task: req.task, provider: 'groq', attempt: attempt + 1, delayMs, kind: error.kind, status: error.status }),
+      });
     });
-  } finally {
-    clearTimeout(abortTimer);
+    groqBreaker.recordSuccess();
+    return response;
+  } catch (err) {
+    if (err instanceof AiCallError) {
+      // Only genuine provider-health failures count toward opening the breaker;
+      // any other outcome means the provider answered, so it clears a half-open probe.
+      if (HEALTH_FAILURES.has(err.kind)) groqBreaker.recordFailure();
+      else if (err.kind !== 'busy' && err.kind !== 'circuit_open') groqBreaker.recordSuccess();
+      logEvent('warn', 'ai.call_failed', { requestId: req.requestId, task: req.task, provider: 'groq', model: XAI_MODEL, kind: err.kind, status: err.status, attempts, latencyMs: Date.now() - started });
+    }
+    throw err;
   }
-
-  if (!res.ok) {
-    const detail = await res.text().catch(() => '');
-    // Surfaced distinctly so a caller/log can tell "we got rate-limited" apart
-    // from other failures, without changing the fallback behavior itself.
-    const kind = res.status === 429 ? 'rate limited' : `error ${res.status}`;
-    throw new Error(`xAI API ${kind}: ${detail.slice(0, 300)}`);
-  }
-
-  const data = (await res.json()) as {
-    choices?: { message?: { content?: string } }[];
-  };
-  const text = data.choices?.[0]?.message?.content;
-  if (!text) throw new Error('xAI response contained no message content');
-  return text;
 }
 
-async function callAnthropic(req: LlmRequest): Promise<string> {
+async function callAnthropic(req: LlmRequest): Promise<LlmResponse> {
+  const started = Date.now();
   const anthropic = getAnthropic();
-  const response = await anthropic.messages.create({
+  const timeoutMs = TASK_CONFIG[req.task].attemptTimeoutMs;
+  const call = anthropic.messages.create({
     model: ANTHROPIC_MODEL,
     max_tokens: req.maxTokens,
     system: req.system,
-    messages: [{ role: 'user', content: req.user }],
+    messages: [...(req.history ?? []), { role: 'user' as const, content: req.user }],
   });
+  const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new AiCallError('timeout', `Anthropic request timed out after ${timeoutMs}ms`)), timeoutMs));
+  const response = await Promise.race([call, timeout]);
   const textBlock = response.content.find((b) => b.type === 'text');
   if (!textBlock || textBlock.type !== 'text') {
-    throw new Error('Anthropic response contained no text block');
+    throw new AiCallError('bad_response', 'Anthropic response contained no text block');
   }
-  return textBlock.text;
+  return { text: textBlock.text, truncated: response.stop_reason === 'max_tokens', finishReason: response.stop_reason ?? null, attempts: 1, latencyMs: Date.now() - started };
+}
+
+/** Turns any thrown value into a safe machine kind for fallbacks/logs. */
+function errorKindOf(err: unknown): AiCallError['kind'] {
+  return err instanceof AiCallError ? err.kind : 'bad_response';
 }
 
 // --- prompts --------------------------------------------------------------
@@ -246,20 +334,28 @@ export interface PersonalizeResult {
   success: boolean;
   source: 'llm' | 'fallback';
   data: unknown;
+  /** Internal detail for logs/DB only - controllers must not send this to clients. */
   error?: string;
+  /** Student-safe failure code, present when source is 'fallback'. */
+  errorCode?: ReturnType<typeof clientCodeFor>;
 }
 
-export async function personalize(input: PersonalizeInput): Promise<PersonalizeResult> {
+export async function personalize(input: PersonalizeInput, opts: LlmCallOptions = {}): Promise<PersonalizeResult> {
   try {
-    const text = await callLlm({
+    const res = await callLlm({
+      task: 'personalize',
       system: PERSONALIZE_SYSTEM_PROMPT,
       user: JSON.stringify(input, null, 2),
-      maxTokens: 1500,
+      maxTokens: TOKEN_BUDGETS.personalize,
       jsonMode: true,
+      requestId: opts.requestId,
     });
-    const data = extractJson(text);
+    // A JSON plan cut off by the token limit cannot be trusted - treat it as a failure, not a half plan.
+    if (res.truncated) throw new AiCallError('truncated_json', 'Personalized plan was cut off by the output limit');
+    const data = extractJson(res.text);
     return { success: true, source: 'llm', data };
   } catch (err) {
+    logEvent('warn', 'ai.fallback', { requestId: opts.requestId, task: 'personalize', kind: errorKindOf(err) });
     // The core adaptive path must keep working even if the LLM is down -
     // this is an explicit requirement (Section 20). We degrade to a
     // clearly-labeled fallback rather than crashing or hiding the failure.
@@ -267,6 +363,7 @@ export async function personalize(input: PersonalizeInput): Promise<PersonalizeR
       success: false,
       source: 'fallback',
       error: err instanceof Error ? err.message : String(err),
+      errorCode: clientCodeFor(errorKindOf(err)),
       data: {
         summary: 'AI personalization is temporarily unavailable. Here is your learning path in the order the Adaptive Engine determined.',
         todaysPlan: input.learningPath.slice(0, 3).map((topic) => ({ activity: `Study: ${topic}`, minutes: Math.round(input.studyTimeMinutes / 3) })),
@@ -312,16 +409,36 @@ export interface ChatInput {
   completedActivitiesSummary?: string;
   /** e.g. "Position 3 of 8 in your learning path" - server-derived from the real path order. */
   pathPosition?: string;
+  /** Set to 'bangla' when the student is conversing in Bangla (picks the larger token budget); falls back to judging `message`. */
+  languageSample?: string;
+  /** Earlier turns of THIS student's own conversation on this topic (server-loaded, trimmed). Sent as chat messages, not as prompt text. */
+  history?: LlmTurn[];
 }
 
 export interface ChatResult {
   success: boolean;
   source: 'llm' | 'fallback';
   reply: string;
+  /** True when the reply hit the token limit; `reply` is then cut back to its last complete section. */
+  truncated?: boolean;
+  /** True only when more explanation is genuinely available (the reply was cut short). */
+  canContinue?: boolean;
+  /** Internal detail for logs/DB only - controllers must not send this to clients. */
   error?: string;
+  /** Student-safe failure code, present when source is 'fallback'. */
+  errorCode?: ReturnType<typeof clientCodeFor>;
 }
 
-export async function chat(input: ChatInput): Promise<ChatResult> {
+// Appended to the existing chat prompt (the original wording is preserved verbatim above).
+// Sized to be answerable inside the token budget, plus Bangla/misconception/uncertainty guidance.
+export const CHAT_STYLE_ADDENDUM = `Response style rules:
+- Keep the reply focused: one main idea, one worked example, roughly 250 words (shorter for simple questions). Put the most important explanation first and always finish every section you start. A complete shorter answer is better than a long one that gets cut off.
+- If the student asks for Bangla (or writes in Bangla), explain in Bangla but keep technical terms (e.g. node, pointer, stack, recursion, array) in English.
+- For processes and algorithms, explain step by step. Use plain language first, then the technical term.
+- If the student's question shows a misconception, gently correct it first.
+- If you are unsure about something, or it was not provided to you, say so plainly instead of guessing.`;
+
+export async function chat(input: ChatInput, opts: LlmCallOptions = {}): Promise<ChatResult> {
   try {
     // Structured as the four labeled sections the system prompt refers to:
     // STUDENT LEARNING CONTEXT + CURRENT TOPIC CONTEXT + AVAILABLE RESOURCE
@@ -361,18 +478,37 @@ export async function chat(input: ChatInput): Promise<ChatResult> {
       `Student's message: ${input.message}`,
     ].join('\n');
 
-    const system = input.style && CHAT_STYLE_INSTRUCTIONS[input.style]
+    const baseSystem = input.style && CHAT_STYLE_INSTRUCTIONS[input.style]
       ? `${CHAT_SYSTEM_PROMPT}\n\n${CHAT_STYLE_INSTRUCTIONS[input.style]}`
       : CHAT_SYSTEM_PROMPT;
+    const system = `${baseSystem}\n\n${CHAT_STYLE_ADDENDUM}`;
 
-    const reply = await callLlm({ system, user, maxTokens: 700 });
-    if (!reply.trim()) throw new Error('LLM response was empty');
-    return { success: true, source: 'llm', reply };
+    // Bangla uses ~1.6x the tokens per character, so it gets the larger budget -
+    // decided from the student's own message, not applied to everyone.
+    const res = await callLlm({
+      task: 'chat',
+      system,
+      user,
+      history: input.history,
+      maxTokens: chatTokenBudget(input.languageSample ?? input.message),
+      requestId: opts.requestId,
+    });
+
+    if (res.truncated) {
+      // Never hand over a mid-sentence reply: cut back to the last complete
+      // section and let the student decide whether to continue.
+      const { text } = trimToCompleteSection(res.text);
+      logEvent('warn', 'ai.truncated', { requestId: opts.requestId, task: 'chat', finishReason: res.finishReason });
+      return { success: true, source: 'llm', reply: text, truncated: true, canContinue: true };
+    }
+    return { success: true, source: 'llm', reply: res.text, truncated: false, canContinue: false };
   } catch (err) {
+    logEvent('warn', 'ai.fallback', { requestId: opts.requestId, task: 'chat', kind: errorKindOf(err) });
     return {
       success: false,
       source: 'fallback',
       error: err instanceof Error ? err.message : String(err),
+      errorCode: clientCodeFor(errorKindOf(err)),
       reply: "Sorry, the AI assistant is temporarily unavailable right now. Please try again in a moment.",
     };
   }
@@ -401,7 +537,9 @@ export interface ProgressAnalysisResult {
   success: boolean;
   source: 'llm' | 'fallback';
   analysis: string;
+  /** Internal detail for logs/DB only - controllers must not send this to clients. */
   error?: string;
+  errorCode?: ReturnType<typeof clientCodeFor>;
 }
 
 export interface ShortAnswerEvalInput {
@@ -418,17 +556,22 @@ export interface ShortAnswerEvalResult {
   matchedConcepts: string[];
   feedback: string;
   error?: string;
+  errorCode?: ReturnType<typeof clientCodeFor>;
 }
 
-export async function evaluateShortAnswer(input: ShortAnswerEvalInput): Promise<ShortAnswerEvalResult> {
+export async function evaluateShortAnswer(input: ShortAnswerEvalInput, opts: LlmCallOptions = {}): Promise<ShortAnswerEvalResult> {
   try {
-    const text = await callLlm({
+    const res = await callLlm({
+      task: 'short_answer_eval',
       system: SHORT_ANSWER_EVAL_SYSTEM_PROMPT,
       user: JSON.stringify(input, null, 2),
-      maxTokens: 300,
+      maxTokens: TOKEN_BUDGETS.shortAnswerEval, // was 300 - too tight once the model's reasoning tokens are counted
       jsonMode: true,
+      requestId: opts.requestId,
     });
-    const data = extractJson(text) as { earnedScore?: number; matchedConcepts?: string[]; feedback?: string };
+    // A graded-JSON cut off mid-object must never be used as a score: report failure so the existing keyword fallback applies.
+    if (res.truncated) throw new AiCallError('truncated_json', 'Grading response was cut off by the output limit');
+    const data = extractJson(res.text) as { earnedScore?: number; matchedConcepts?: string[]; feedback?: string };
     const earnedScore = Math.max(0, Math.min(input.maxScore, Number(data.earnedScore) || 0));
     return {
       success: true,
@@ -441,6 +584,7 @@ export async function evaluateShortAnswer(input: ShortAnswerEvalInput): Promise<
     // Section 7: an AI failure must never break the assessment - the
     // controller falls back to keywordFallbackScore() (assessment.service.ts)
     // when success is false, so this branch just reports the failure honestly.
+    logEvent('warn', 'ai.fallback', { requestId: opts.requestId, task: 'short_answer_eval', kind: errorKindOf(err) });
     return {
       success: false,
       source: 'fallback',
@@ -448,26 +592,32 @@ export async function evaluateShortAnswer(input: ShortAnswerEvalInput): Promise<
       matchedConcepts: [],
       feedback: '',
       error: err instanceof Error ? err.message : String(err),
+      errorCode: clientCodeFor(errorKindOf(err)),
     };
   }
 }
 
-export async function analyzeProgress(input: ProgressAnalysisInput): Promise<ProgressAnalysisResult> {
+export async function analyzeProgress(input: ProgressAnalysisInput, opts: LlmCallOptions = {}): Promise<ProgressAnalysisResult> {
   try {
-    const analysis = await callLlm({
+    const res = await callLlm({
+      task: 'analyze',
       system: PROGRESS_ANALYSIS_SYSTEM_PROMPT,
       user: JSON.stringify(input, null, 2),
-      maxTokens: 500,
+      maxTokens: TOKEN_BUDGETS.analyze,
+      requestId: opts.requestId,
     });
-    if (!analysis.trim()) throw new Error('LLM response was empty');
+    // 3-5 sentence plain text: if it was cut off, keep only the complete sentences.
+    const analysis = res.truncated ? trimToCompleteSection(res.text).text : res.text;
     return { success: true, source: 'llm', analysis };
   } catch (err) {
+    logEvent('warn', 'ai.fallback', { requestId: opts.requestId, task: 'analyze', kind: errorKindOf(err) });
     const strongest = [...input.topics].filter((t) => t.masteryPercentage !== null).sort((a, b) => (b.masteryPercentage ?? 0) - (a.masteryPercentage ?? 0))[0];
     const weakest = [...input.topics].filter((t) => t.masteryPercentage !== null).sort((a, b) => (a.masteryPercentage ?? 0) - (b.masteryPercentage ?? 0))[0];
     return {
       success: false,
       source: 'fallback',
       error: err instanceof Error ? err.message : String(err),
+      errorCode: clientCodeFor(errorKindOf(err)),
       analysis: [
         'AI progress analysis is temporarily unavailable, so here is a plain summary of your stored data.',
         strongest ? `Your strongest topic is ${strongest.topic} at ${strongest.masteryPercentage}% mastery.` : null,

@@ -4,14 +4,72 @@ import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import * as llm from '../services/llm.service';
 import { getActivitySummary } from '../services/activity.service';
 import { searchBooksForTopic } from '../services/openLibrary.service';
+import { wantsBangla } from '../utils/textCompleteness';
 
 const MAX_CHAT_MESSAGE_LENGTH = 2000;
+
+// Conversation context (only THIS student's own rows, same course + topic, recent):
+// at most a few turns and a character budget (~1,500 tokens) so history cannot crowd out the answer.
+const HISTORY_MAX_TURNS = 4;
+const HISTORY_WINDOW_MS = 30 * 60 * 1000;
+const HISTORY_REPLY_CHARS = 600;
+const HISTORY_TOTAL_CHARS = 4000;
+const HISTORY_TYPES = ['chat', 'chat_partial', 'chat_continued'];
+const CONTINUE_USER_MARKER = '[continue]';
+const CONTINUE_PROMPT = 'Please continue your previous answer from exactly where it stopped. Do not repeat anything you already said. Finish the remaining parts, completing each section.';
+
+/** Removes internal detail (raw provider text) from an AI result before it is sent to the browser. */
+function toClient<T extends { error?: string }>(result: T, requestId?: string): Omit<T, 'error'> & { requestId?: string } {
+  const { error: _internal, ...safe } = result;
+  return { ...safe, requestId };
+}
+
+async function loadHistory(userId: string, courseId: string, topicId: string | null, excludeId?: string): Promise<llm.LlmTurn[]> {
+  const rows = await prisma.aIInteraction.findMany({
+    where: {
+      userId, // never another student's conversation
+      courseId,
+      topicId,
+      interactionType: { in: HISTORY_TYPES },
+      createdAt: { gte: new Date(Date.now() - HISTORY_WINDOW_MS) },
+      ...(excludeId ? { id: { not: excludeId } } : {}),
+    },
+    orderBy: { createdAt: 'desc' },
+    take: HISTORY_MAX_TURNS,
+    select: { userMessage: true, aiResponse: true },
+  });
+  const turns: llm.LlmTurn[] = [];
+  let budget = HISTORY_TOTAL_CHARS;
+  for (const r of rows) { // newest first; stop when the budget is spent
+    const reply = r.aiResponse.slice(0, HISTORY_REPLY_CHARS);
+    const cost = r.userMessage.length + reply.length;
+    if (cost > budget) break;
+    budget -= cost;
+    turns.unshift({ role: 'user', content: r.userMessage }, { role: 'assistant', content: reply });
+  }
+  return turns;
+}
+
+function validatePersonalizeInput(weakTopics: unknown, learningPath: unknown): string | null {
+  if (weakTopics !== undefined) {
+    if (!Array.isArray(weakTopics) || weakTopics.length > 30) return 'weakTopics must be an array of at most 30 items.';
+    for (const w of weakTopics as { name?: unknown; mastery?: unknown }[]) {
+      if (typeof w?.name !== 'string' || w.name.length > 100 || typeof w.mastery !== 'number') return 'each weakTopics item needs a name (string) and mastery (number).';
+    }
+  }
+  if (learningPath !== undefined) {
+    if (!Array.isArray(learningPath) || learningPath.length > 30 || learningPath.some((t) => typeof t !== 'string' || t.length > 100)) return 'learningPath must be an array of at most 30 topic names.';
+  }
+  return null;
+}
 
 export async function personalize(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   const { courseId, weakTopics, learningPath, studyTimeMinutes, learningPreference, goal } = req.body;
 
   if (!courseId || typeof courseId !== 'string') return res.status(400).json({ error: 'courseId is required.' });
+  const inputProblem = validatePersonalizeInput(weakTopics, learningPath);
+  if (inputProblem) return res.status(400).json({ error: inputProblem });
 
   const course = await prisma.course.findUnique({ where: { id: courseId } });
   if (!course) return res.status(404).json({ error: 'Course not found' });
@@ -50,7 +108,7 @@ export async function personalize(req: AuthenticatedRequest, res: Response) {
     learningPreference: learningPreference ?? 'Video + Practice',
     goal: goal ?? `Understand ${course.code} fundamentals`,
     availableMaterials,
-  });
+  }, { requestId: req.id });
 
   await prisma.aIInteraction.create({
     data: {
@@ -62,14 +120,15 @@ export async function personalize(req: AuthenticatedRequest, res: Response) {
     },
   });
 
-  return res.json(result);
+  return res.json(toClient(result, req.id));
 }
 
 export async function chatEndpoint(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
-  const { courseId, topic, mastery, learningPath, message, style } = req.body as {
-    courseId?: string; topic?: string; mastery?: number; learningPath?: string[]; message?: string; style?: llm.ChatStyle;
+  const { courseId, topic, mastery, learningPath, message, style, continueInteractionId } = req.body as {
+    courseId?: string; topic?: string; mastery?: number; learningPath?: string[]; message?: string; style?: llm.ChatStyle; continueInteractionId?: string;
   };
+  const isContinue = typeof continueInteractionId === 'string' && continueInteractionId.length > 0;
 
   // Phase 5: basic input validation - the AI must remain usable/predictable
   // for empty and excessively long input, and must not silently proceed
@@ -77,10 +136,11 @@ export async function chatEndpoint(req: AuthenticatedRequest, res: Response) {
   // produced a confusing downstream error instead of a clear 400).
   if (!courseId || typeof courseId !== 'string') return res.status(400).json({ error: 'courseId is required.' });
   if (!topic || typeof topic !== 'string') return res.status(400).json({ error: 'topic is required.' });
-  if (!message || typeof message !== 'string' || message.trim().length === 0) {
+  if (!isContinue && (!message || typeof message !== 'string' || message.trim().length === 0)) {
     return res.status(400).json({ error: 'message is required.' });
   }
-  if (message.length > MAX_CHAT_MESSAGE_LENGTH) {
+  if (message !== undefined && typeof message !== 'string') return res.status(400).json({ error: 'message must be a string.' });
+  if (message && message.length > MAX_CHAT_MESSAGE_LENGTH) {
     return res.status(400).json({ error: `message is too long (max ${MAX_CHAT_MESSAGE_LENGTH} characters).` });
   }
 
@@ -152,36 +212,82 @@ export async function chatEndpoint(req: AuthenticatedRequest, res: Response) {
   ]);
   const completedActivitiesSummary = `${completedMaterialCount} material${completedMaterialCount === 1 ? '' : 's'} completed in this course; ${Math.round(courseActivity.totalSeconds / 60)} minutes of activity logged this week.`;
 
+  // --- Conversation context + the optional student-controlled "Continue" ---
+  const userId = req.user.userId;
+  let history: llm.LlmTurn[] = [];
+  let effectiveMessage = message as string;
+  let continuedFrom: { id: string; userMessage: string; aiResponse: string } | null = null;
+
+  if (isContinue) {
+    // Atomic claim: only the OWNER's still-partial reply can be continued, and only
+    // one request at a time can win it - a double-click or retry gets 409, never a
+    // second paid continuation.
+    const claim = await prisma.aIInteraction.updateMany({
+      where: { id: continueInteractionId, userId, courseId, interactionType: 'chat_partial' },
+      data: { interactionType: 'chat_continuing' },
+    });
+    if (claim.count !== 1) {
+      return res.status(409).json({ error: 'There is nothing to continue (it was already continued or is no longer available).', requestId: req.id });
+    }
+    const original = await prisma.aIInteraction.findUnique({ where: { id: continueInteractionId }, select: { id: true, userMessage: true, aiResponse: true } });
+    continuedFrom = original;
+    history = [
+      ...(await loadHistory(userId, courseId, topicRow?.id ?? null, continueInteractionId)),
+      { role: 'user', content: original!.userMessage },
+      { role: 'assistant', content: original!.aiResponse.slice(0, 3000) },
+    ];
+    effectiveMessage = CONTINUE_PROMPT;
+  } else {
+    history = await loadHistory(userId, courseId, topicRow?.id ?? null);
+  }
+
+  // Token budget follows the student's language (Bangla needs ~1.6x), judged from this
+  // message plus the student's recent messages - not from our English continue prompt.
+  const languageSample = [message ?? '', continuedFrom?.userMessage ?? '', ...history.filter((t) => t.role === 'user').slice(-2).map((t) => t.content)].join(' ');
+
   const result = await llm.chat({
     course: course.code,
     topic,
     mastery: realMastery,
     learningPath: realLearningPath,
-    message,
+    message: effectiveMessage,
+    languageSample: wantsBangla(languageSample) ? 'bangla' : undefined,
     style,
     recentPerformance,
     weakAreas,
     availableResources,
     completedActivitiesSummary,
     pathPosition,
-  });
+    history,
+  }, { requestId: req.id });
 
-  await prisma.aIInteraction.create({
-    data: {
-      userId: req.user.userId,
-      courseId,
-      topicId: topicRow?.id,
-      interactionType: 'chat',
-      userMessage: message,
-      aiResponse: result.reply,
-    },
-  });
+  let interactionId: string | undefined;
+  if (continuedFrom && !result.success) {
+    // The continuation failed: hand the claim back so the student can press Continue again.
+    await prisma.aIInteraction.updateMany({ where: { id: continuedFrom.id, userId, interactionType: 'chat_continuing' }, data: { interactionType: 'chat_partial' } });
+  } else {
+    const row = await prisma.aIInteraction.create({
+      data: {
+        userId,
+        courseId,
+        topicId: topicRow?.id,
+        // 'chat_partial' marks a reply that was cut short and can still be continued.
+        interactionType: result.canContinue ? 'chat_partial' : 'chat',
+        userMessage: continuedFrom ? CONTINUE_USER_MARKER : (message as string),
+        aiResponse: result.reply,
+      },
+    });
+    interactionId = row.id;
+    if (continuedFrom) {
+      await prisma.aIInteraction.updateMany({ where: { id: continuedFrom.id, userId, interactionType: 'chat_continuing' }, data: { interactionType: 'chat_continued' } });
+    }
+  }
 
   await prisma.learningActivity.create({
-    data: { userId: req.user.userId, courseId, topicId: topicRow?.id, activityType: 'AI_INTERACTION', source: 'in_app', endedAt: new Date(), durationSeconds: 0 },
+    data: { userId, courseId, topicId: topicRow?.id, activityType: 'AI_INTERACTION', source: 'in_app', endedAt: new Date(), durationSeconds: 0 },
   }).catch(() => undefined);
 
-  return res.json(result);
+  return res.json({ ...toClient(result, req.id), interactionId });
 }
 
 // POST /api/ai/analyze-progress  { courseId }  (Sections 8/14 - "Analyze My Progress")
@@ -235,7 +341,7 @@ export async function analyzeProgressEndpoint(req: AuthenticatedRequest, res: Re
     course: course.code,
     topics: touchedTopics,
     activityThisWeekMinutes: Math.round(activityWeek.totalSeconds / 60),
-  });
+  }, { requestId: req.id });
 
   await prisma.aIInteraction.create({
     data: {
@@ -247,5 +353,5 @@ export async function analyzeProgressEndpoint(req: AuthenticatedRequest, res: Re
     },
   });
 
-  return res.json({ ...result, data: { topics: touchedTopics, activityThisWeekMinutes: Math.round(activityWeek.totalSeconds / 60) } });
+  return res.json({ ...toClient(result, req.id), data: { topics: touchedTopics, activityThisWeekMinutes: Math.round(activityWeek.totalSeconds / 60) } });
 }
