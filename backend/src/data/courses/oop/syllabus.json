@@ -1,0 +1,472 @@
+{
+  "syllabusId": "uiu-cse-fall-2026",
+  "institution": "United International University - Department of CSE",
+  "term": "Fall 2026",
+  "sources": {
+    "primary": "Official weekly Lecture Outline in the course syllabus PDF supplied by the project owner",
+    "secondary": "The \"Course Contents (approved by UGC)\" paragraph and Course Outcomes in the same PDF"
+  },
+  "verification": {
+    "instructorConfirmed": false,
+    "status": "PENDING_VERIFICATION",
+    "note": "Built only from the supplied PDFs. No instructor approval is claimed. Anything the PDF does not state is listed under pendingVerification and is never treated as CORE."
+  },
+  "tiers": {
+    "CORE": "Named in the weekly outline. Visible, included in adaptive paths and course averages.",
+    "OPTIONAL": "Found only in the UGC contents paragraph or CO text. Hidden by default; data preserved so it can be enabled after verification.",
+    "EXTENSION": "Project content found in neither. Hidden by default (Hashing is the one deliberate exception: visible, but outside paths and averages).",
+    "UNVERIFIED": "Status cannot be confirmed from the PDF. Never treated as CORE."
+  },
+  "course": {
+    "platformCode": "OOP",
+    "officialCode": "CSE 1115",
+    "officialTitle": "Object Oriented Programming (Java)",
+    "term": "Fall 2026"
+  },
+  "examSplit": "Midterm assesses CO1; final assesses CO1 and CO2. CO2 content is Weeks 17-23.",
+  "topics": [
+    {
+      "name": "Java Basics",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 10,
+      "unit": "Weeks 2-3",
+      "weeks": [
+        2,
+        3
+      ],
+      "evidence": [
+        "Wk2: Java basics (Why Java, Application Class, Main method, identifier, data type, operator), From C to Java",
+        "Wk3: Java Basics (control statement, array), Scope of variable, ref variable, pass by value/reference, garbage collection"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Application class and main method",
+        "Identifiers, data types, operators",
+        "Control statements and arrays",
+        "Scope of a variable",
+        "Reference variables, pass by value/reference",
+        "Garbage collection"
+      ]
+    },
+    {
+      "name": "Classes and Objects",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 20,
+      "unit": "Weeks 4-5",
+      "weeks": [
+        4,
+        5
+      ],
+      "evidence": [
+        "Wk4/5: Class and Object (Constructor, Initialization block, this keyword, default value, member of class, create object and access member)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Members of a class",
+        "Creating an object and accessing members",
+        "this keyword",
+        "Initialization block",
+        "Default values"
+      ],
+      "note": "Owner decision: separate from Constructors."
+    },
+    {
+      "name": "Constructors",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 25,
+      "unit": "Weeks 4-5",
+      "weeks": [
+        4,
+        5
+      ],
+      "evidence": [
+        "Wk4/5: Class and Object (Constructor, ...)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "Access Modifiers",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 30,
+      "unit": "Week 6",
+      "weeks": [
+        6
+      ],
+      "evidence": [
+        "Wk6: Package, access modifier"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Packages"
+      ],
+      "pendingVerification": [
+        "Existing subtopics \"Scope Rules\" and \"Best Practices\" are not stated"
+      ]
+    },
+    {
+      "name": "Encapsulation",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 40,
+      "unit": "Week 7",
+      "weeks": [
+        7
+      ],
+      "evidence": [
+        "Wk7: OOP Feature: Encapsulation (getter/setter)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "Overloading",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 50,
+      "unit": "Week 7",
+      "weeks": [
+        7
+      ],
+      "evidence": [
+        "Wk7: Method overloading (constructor overloading)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "outlineWording": "Method overloading (constructor overloading)"
+    },
+    {
+      "name": "Inheritance",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 60,
+      "unit": "Weeks 8-9",
+      "weeks": [
+        8,
+        9
+      ],
+      "evidence": [
+        "Wk8: Inheritance, this and super keyword, Object Class",
+        "Wk9: Method Overriding, override equals() and toString() method"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Object class",
+        "Overriding equals() and toString()"
+      ]
+    },
+    {
+      "name": "Static Members",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 70,
+      "unit": "Week 10",
+      "weeks": [
+        10
+      ],
+      "evidence": [
+        "Wk10: Static & Final keyword"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "outlineWording": "Static & Final keyword",
+      "needsSubtopics": [
+        "final keyword"
+      ]
+    },
+    {
+      "name": "Polymorphism",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 80,
+      "unit": "Week 11",
+      "weeks": [
+        11
+      ],
+      "evidence": [
+        "Wk11: SubClass Polymorphism, Benefit of Polymorphism"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "pendingVerification": [
+        "Existing subtopic \"Compile-time Polymorphism\" is not stated"
+      ]
+    },
+    {
+      "name": "Abstract Classes",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 90,
+      "unit": "Week 13",
+      "weeks": [
+        13
+      ],
+      "evidence": [
+        "Wk13: Abstraction, Abstract Class, abstract method"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "outlineWording": "Abstraction, Abstract Class, abstract method"
+    },
+    {
+      "name": "Interfaces",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 100,
+      "unit": "Week 14",
+      "weeks": [
+        14
+      ],
+      "evidence": [
+        "Wk14: Interface- variables, methods, abstract class vs. interface"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "pendingVerification": [
+        "Existing subtopic \"Default Methods\" is not stated"
+      ]
+    },
+    {
+      "name": "Exception Handling",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 110,
+      "unit": "Weeks 15-16",
+      "weeks": [
+        15,
+        16
+      ],
+      "evidence": [
+        "Wk15: Exception - try/catch/finally, nested try/catch, throw vs. throws, method stack",
+        "Wk16: Checked/unchecked exception. User Defined Exception"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "GUI Basics",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 120,
+      "unit": "Week 17",
+      "weeks": [
+        17
+      ],
+      "evidence": [
+        "Wk17: GUI Basic - Components, Container, Layout (CO2)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Components",
+        "Containers",
+        "Layouts"
+      ]
+    },
+    {
+      "name": "Event Handling",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 130,
+      "unit": "Week 18",
+      "weeks": [
+        18
+      ],
+      "evidence": [
+        "Wk18: GUI Event Handling- source, listener, event object. Steps to handle event. Handle multiple events (CO2)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Source, listener, event object",
+        "Steps to handle an event",
+        "Handling multiple events"
+      ]
+    },
+    {
+      "name": "File I/O",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 140,
+      "unit": "Weeks 19-20",
+      "weeks": [
+        19,
+        20
+      ],
+      "evidence": [
+        "Wk19: IO- Streams, Buffering, File read (CO2)",
+        "Wk20: File write"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Streams",
+        "Buffering",
+        "Reading from a file",
+        "Writing to a file"
+      ]
+    },
+    {
+      "name": "Collections",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 150,
+      "unit": "Weeks 21-22",
+      "weeks": [
+        21,
+        22
+      ],
+      "evidence": [
+        "Wk21: Collections- framework, ArrayList (CO2)",
+        "Wk22: Comparable, Comparator, ArrayList sorting"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Collections framework",
+        "ArrayList of objects",
+        "Comparable and Comparator",
+        "Sorting an ArrayList"
+      ]
+    },
+    {
+      "name": "Threads",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 160,
+      "unit": "Week 23",
+      "weeks": [
+        23
+      ],
+      "evidence": [
+        "Wk23: Thread (CO2)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Creating thread objects",
+        "Parallel tasks"
+      ]
+    }
+  ],
+  "optionalFromUgc": [
+    {
+      "name": "Java applets",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Graphics and Java2D",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Multimedia",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "JDBC",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Servlets",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "RMI",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Networking",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Java beans",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    }
+  ],
+  "pendingVerification": [
+    "Lecture rows for Weeks 4 and 5 are identical in the PDF"
+  ]
+}

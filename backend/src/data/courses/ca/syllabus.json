@@ -1,0 +1,372 @@
+{
+  "syllabusId": "uiu-cse-fall-2026",
+  "institution": "United International University - Department of CSE",
+  "term": "Fall 2026",
+  "sources": {
+    "primary": "Official weekly Lecture Outline in the course syllabus PDF supplied by the project owner",
+    "secondary": "The \"Course Contents (approved by UGC)\" paragraph and Course Outcomes in the same PDF"
+  },
+  "verification": {
+    "instructorConfirmed": false,
+    "status": "PENDING_VERIFICATION",
+    "note": "Built only from the supplied PDFs. No instructor approval is claimed. Anything the PDF does not state is listed under pendingVerification and is never treated as CORE."
+  },
+  "tiers": {
+    "CORE": "Named in the weekly outline. Visible, included in adaptive paths and course averages.",
+    "OPTIONAL": "Found only in the UGC contents paragraph or CO text. Hidden by default; data preserved so it can be enabled after verification.",
+    "EXTENSION": "Project content found in neither. Hidden by default (Hashing is the one deliberate exception: visible, but outside paths and averages).",
+    "UNVERIFIED": "Status cannot be confirmed from the PDF. Never treated as CORE."
+  },
+  "course": {
+    "platformCode": "CA",
+    "officialCode": "CSE 3313",
+    "officialTitle": "Computer Architecture (MIPS)",
+    "term": "Fall 2026"
+  },
+  "examSplit": "Midterm row lists CO1, CO2; final CO3, CO4.",
+  "topics": [
+    {
+      "name": "Computer Organization Fundamentals",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 10,
+      "unit": "Weeks 1-2",
+      "weeks": [
+        1,
+        2
+      ],
+      "evidence": [
+        "Wk1: Introduction to Computer Architecture",
+        "Wk2: Components of Computer, Performance of Processor"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "pendingVerification": [
+        "Existing subtopic \"Von Neumann Architecture\" appears only in the UGC paragraph (Von Neumann SISD organization)"
+      ]
+    },
+    {
+      "name": "Performance and Parallelism",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 15,
+      "unit": "Weeks 2-3",
+      "weeks": [
+        2,
+        3
+      ],
+      "evidence": [
+        "Wk2: Performance of Processor",
+        "Wk3: Power Wall, Multiprocessor, Pitfalls, Amdahl's Law"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "pendingVerification": [
+        "Existing subtopic \"Flynn's Taxonomy\" / parallel machine classes appear only in the UGC paragraph"
+      ]
+    },
+    {
+      "name": "Instruction Set Architecture",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 20,
+      "unit": "Weeks 4-8",
+      "weeks": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "evidence": [
+        "Wk4: Introduction to ISA, Operations of Computer, Operands of Computer",
+        "Wk5: Signed & Unsigned number, Representing Instructions",
+        "Wk6: Logical Operations, Branching Instructions",
+        "Wk7: Procedures",
+        "Wk8: Translating a Program, Fallacies and pitfalls"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "MIPS instruction set",
+        "Procedures",
+        "Translating a program"
+      ],
+      "pendingVerification": [
+        "Existing subtopics \"RISC vs CISC\" (UGC only) and \"Addressing Modes\" (not stated) need review"
+      ]
+    },
+    {
+      "name": "Number Systems and Data Representation",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 25,
+      "unit": "Weeks 5 and 13",
+      "weeks": [
+        5,
+        13
+      ],
+      "evidence": [
+        "Wk5: Signed & Unsigned number",
+        "Wk13: Floating Point"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "pendingVerification": [
+        "Existing subtopic \"Base Conversion\" is not stated"
+      ]
+    },
+    {
+      "name": "Computer Arithmetic",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 30,
+      "unit": "Weeks 9-11 and 13",
+      "weeks": [
+        9,
+        10,
+        11,
+        13
+      ],
+      "evidence": [
+        "Wk9: Arithmetic of Computer, Addition & Subtraction",
+        "Wk10: Multiplication Algorithm, Optimized Multiplication Algorithm",
+        "Wk11: Division Algorithm & Modified Division Algorithm",
+        "Wk13: Floating Point, Floating Point Addition"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Addition and subtraction",
+        "Multiplication and optimized multiplication",
+        "Division and modified division",
+        "Floating point and floating-point addition"
+      ]
+    },
+    {
+      "name": "CPU Organization",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 40,
+      "unit": "Weeks 14-15",
+      "weeks": [
+        14,
+        15
+      ],
+      "evidence": [
+        "Wk14: Logic Design Convention, Building a Datapath",
+        "Wk15: Simple Non-Pipelined Implementation of MIPS Datapath"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "pendingVerification": [
+        "Existing subtopic \"Control Unit\" (hardwired/microprogrammed) appears only in the UGC paragraph"
+      ]
+    },
+    {
+      "name": "Pipelining",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 50,
+      "unit": "Weeks 16-19",
+      "weeks": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "evidence": [
+        "Wk16: Pipelining Overview",
+        "Wk17: Pipeline Hazards",
+        "Wk18: Pipelined Datapath & Control",
+        "Wk19: Forwarding vs Stalling, Branch Prediction"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "Memory Hierarchy",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 60,
+      "unit": "Week 20",
+      "weeks": [
+        20
+      ],
+      "evidence": [
+        "Wk20: Introduction to Memory Hierarchy, Basics of Cache"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "Cache Memory",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 65,
+      "unit": "Weeks 20-21",
+      "weeks": [
+        20,
+        21
+      ],
+      "evidence": [
+        "Wk20: Basics of Cache",
+        "Wk21: Cache Miss, Cache performance"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "pendingVerification": [
+        "Existing subtopics \"Cache Replacement Policies\" and \"Write Policies\" are not stated at weekly level"
+      ]
+    },
+    {
+      "name": "Virtual Memory",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 70,
+      "unit": "Weeks 22-23",
+      "weeks": [
+        22,
+        23
+      ],
+      "evidence": [
+        "Wk22: Virtual Memory",
+        "Wk23: Page Faults, Address Translation"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Virtual memory",
+        "Page faults",
+        "Address translation"
+      ]
+    },
+    {
+      "name": "I/O Organization",
+      "status": "existing",
+      "tier": "OPTIONAL",
+      "isActive": false,
+      "sortOrder": 910,
+      "unit": "Optional (UGC only)",
+      "weeks": [],
+      "evidence": [
+        "UGC Course Contents: \"I/O systems, channels, interrupts, DMA\". Not in the weekly outline."
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": false,
+        "includeInCourseAverage": false
+      }
+    },
+    {
+      "name": "Digital Logic and Boolean Concepts",
+      "status": "existing",
+      "tier": "EXTENSION",
+      "isActive": false,
+      "sortOrder": 920,
+      "unit": "Extension",
+      "weeks": [],
+      "evidence": [
+        "Not in the weekly outline or UGC paragraph; Wk14 names only \"Logic Design Convention\"."
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": false,
+        "includeInCourseAverage": false
+      },
+      "pendingVerification": [
+        "The titles of the prerequisites CSE 225 and CSE 226 are not in the PDF, so whether they cover digital logic cannot be confirmed"
+      ]
+    }
+  ],
+  "optionalFromUgc": [
+    {
+      "name": "Control unit: hardwired and microprogrammed",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Interleaved memory system",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents and CO4 text"
+    },
+    {
+      "name": "Channels",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Interrupts and DMA",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "RISC and CISC machines",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Von Neumann SISD organization",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Parallel machines, array/associative/multi/systolic processors, data flow computers, interconnection networks",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "High level language concept of computer architecture",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    }
+  ],
+  "pendingVerification": [
+    "CO4 is worded \"interleaved memory\" but is mapped to Weeks 20-23 (cache, virtual memory); interleaved memory has no weekly entry",
+    "The midterm row lists CO1, CO2 but floating point (Week 13, CO2) is taught after the midterm"
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "syllabusId": "uiu-cse-fall-2026",
+  "institution": "United International University - Department of CSE",
+  "term": "Fall 2026",
+  "sources": {
+    "primary": "Official weekly Lecture Outline in the course syllabus PDF supplied by the project owner",
+    "secondary": "The \"Course Contents (approved by UGC)\" paragraph and Course Outcomes in the same PDF"
+  },
+  "verification": {
+    "instructorConfirmed": false,
+    "status": "PENDING_VERIFICATION",
+    "note": "Built only from the supplied PDFs. No instructor approval is claimed. Anything the PDF does not state is listed under pendingVerification and is never treated as CORE."
+  },
+  "tiers": {
+    "CORE": "Named in the weekly outline. Visible, included in adaptive paths and course averages.",
+    "OPTIONAL": "Found only in the UGC contents paragraph or CO text. Hidden by default; data preserved so it can be enabled after verification.",
+    "EXTENSION": "Project content found in neither. Hidden by default (Hashing is the one deliberate exception: visible, but outside paths and averages).",
+    "UNVERIFIED": "Status cannot be confirmed from the PDF. Never treated as CORE."
+  },
+  "course": {
+    "platformCode": "DBMS",
+    "officialCode": "CSE 3521",
+    "officialTitle": "Database Management Systems",
+    "term": "Fall 2026"
+  },
+  "examSplit": "Midterm: CO1, CO2; final: CO3, CO4.",
+  "topics": [
+    {
+      "name": "Database Fundamentals",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 10,
+      "unit": "Weeks 1 and 5",
+      "weeks": [
+        1,
+        5
+      ],
+      "evidence": [
+        "Wk1: Introduction to database, relational database, necessity of database management systems. Different data models and administration of database.",
+        "Wk5: Introduction to schema models, definition and manipulation language"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Schema models",
+        "Data definition and manipulation languages"
+      ]
+    },
+    {
+      "name": "Relational Algebra",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 20,
+      "unit": "Weeks 2-3",
+      "weeks": [
+        2,
+        3
+      ],
+      "evidence": [
+        "Wk2: Relational Algebra: Basic Operations",
+        "Wk3: Relational Algebra: complex Operations"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "Security and Integrity",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 30,
+      "unit": "Week 4",
+      "weeks": [
+        4
+      ],
+      "evidence": [
+        "Wk4: Relational Database: security and integrity management (Sec 4.3, 4.4)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Integrity management",
+        "Security"
+      ]
+    },
+    {
+      "name": "Relational Model",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 40,
+      "unit": "Week 6",
+      "weeks": [
+        6
+      ],
+      "evidence": [
+        "Wk6: Relational Database: constraints, attributes, manipulations."
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "SQL",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 50,
+      "unit": "Weeks 7-9",
+      "weeks": [
+        7,
+        8,
+        9
+      ],
+      "evidence": [
+        "Wk7: Relational Database: simple query details",
+        "Wk8: Relational Database: complex query details",
+        "Wk9: Relational Database: View concepts"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Views",
+        "Data definition and manipulation statements"
+      ]
+    },
+    {
+      "name": "ER Model",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 60,
+      "unit": "Weeks 10-11",
+      "weeks": [
+        10,
+        11
+      ],
+      "evidence": [
+        "Wk10: Entity relationship data model: attributes and constraints.",
+        "Wk11: Entity relationship data model: case study to design database."
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Database design case study"
+      ],
+      "pendingVerification": [
+        "Existing subtopic \"Generalization & Specialization\" is not stated"
+      ]
+    },
+    {
+      "name": "Functional Dependencies",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 70,
+      "unit": "Week 13",
+      "weeks": [
+        13
+      ],
+      "evidence": [
+        "Wk13: Database theories: functional dependencies, impact of functional dependencies."
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "Normalization",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 80,
+      "unit": "Weeks 14-16",
+      "weeks": [
+        14,
+        15,
+        16
+      ],
+      "evidence": [
+        "Wk14: anomaly problems, normalization, different normal forms",
+        "Wk15: application of functional dependencies to normalize the database into different normal forms",
+        "Wk16: Application of Normalization in designing database on real life problems"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "Indexing",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 90,
+      "unit": "Weeks 17-19",
+      "weeks": [
+        17,
+        18,
+        19
+      ],
+      "evidence": [
+        "Wk17: Indexing and Hashing: introduction, importance, types, applications",
+        "Wk18: Indexing: B+ tree structure, manipulation of B+ tree structure",
+        "Wk19: Hashing: Dynamic hash structure and its manipulation"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Hashing (static and dynamic)"
+      ],
+      "pendingVerification": [
+        "Existing subtopic \"Multilevel Index\" is not stated"
+      ]
+    },
+    {
+      "name": "Transactions",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 100,
+      "unit": "Weeks 20-22",
+      "weeks": [
+        20,
+        21,
+        22
+      ],
+      "evidence": [
+        "Wk20: Transaction: definition, characteristics, importance, states",
+        "Wk21: Transaction: consistency and serializability",
+        "Wk22: Transaction: atomicity and back up system."
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Atomicity and backup"
+      ]
+    },
+    {
+      "name": "File Storage and RAID",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 110,
+      "unit": "Weeks 22-23",
+      "weeks": [
+        22,
+        23
+      ],
+      "evidence": [
+        "Wk22: RAID: different levels (Sec 12.5)",
+        "Wk23: File storage management (Sec 12.1)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "RAID levels",
+        "File storage management"
+      ]
+    },
+    {
+      "name": "Concurrency Control",
+      "status": "existing",
+      "tier": "EXTENSION",
+      "isActive": false,
+      "sortOrder": 910,
+      "unit": "Extension",
+      "weeks": [],
+      "evidence": [
+        "Weekly outline has only \"Transaction: consistency and serializability\" (Wk21). Locking, two-phase locking and timestamp ordering are not named."
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": false,
+        "includeInCourseAverage": false
+      },
+      "pendingVerification": [
+        "Existing subtopics \"Locking Protocols\", \"Two-Phase Locking\", \"Deadlock Handling\", \"Timestamp Ordering\" are not in the outline"
+      ]
+    }
+  ],
+  "optionalFromUgc": [
+    {
+      "name": "Data dictionary/directory systems",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Survey of some existing database management systems",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Some applications using commercial languages",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "File organization and retrieval",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents (partly Wk23 file storage management)"
+    }
+  ],
+  "pendingVerification": [
+    "Section numbers in the outline were not cross-checked against the textbook"
+  ]
+}

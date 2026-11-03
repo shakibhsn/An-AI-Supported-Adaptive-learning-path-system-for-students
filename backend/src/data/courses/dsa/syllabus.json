@@ -1,0 +1,409 @@
+{
+  "syllabusId": "uiu-cse-fall-2026",
+  "institution": "United International University - Department of CSE",
+  "term": "Fall 2026",
+  "sources": {
+    "primary": "Official weekly Lecture Outline in the course syllabus PDF supplied by the project owner",
+    "secondary": "The \"Course Contents (approved by UGC)\" paragraph and Course Outcomes in the same PDF"
+  },
+  "verification": {
+    "instructorConfirmed": false,
+    "status": "PENDING_VERIFICATION",
+    "note": "Built only from the supplied PDFs. No instructor approval is claimed. Anything the PDF does not state is listed under pendingVerification and is never treated as CORE."
+  },
+  "tiers": {
+    "CORE": "Named in the weekly outline. Visible, included in adaptive paths and course averages.",
+    "OPTIONAL": "Found only in the UGC contents paragraph or CO text. Hidden by default; data preserved so it can be enabled after verification.",
+    "EXTENSION": "Project content found in neither. Hidden by default (Hashing is the one deliberate exception: visible, but outside paths and averages).",
+    "UNVERIFIED": "Status cannot be confirmed from the PDF. Never treated as CORE."
+  },
+  "course": {
+    "platformCode": "DSA",
+    "officialCode": "CSE 2215",
+    "officialTitle": "Data Structure and Algorithms I",
+    "term": "Fall 2026"
+  },
+  "examSplit": "Midterm covers weeks 1-11; final covers weeks 13-23 (per the outline).",
+  "topics": [
+    {
+      "name": "Algorithm Analysis",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 10,
+      "unit": "Weeks 1-4",
+      "weeks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "evidence": [
+        "Wk1: Introduction to Data Structures and Algorithms, Getting Started with Insertion Sort",
+        "Wk2: Complexity Analysis: Single Loop, Nested Loop",
+        "Wk3: Complexity Analysis: Insertion Sort (Best, Worst, Average cases)",
+        "Wk4: Growth of functions (Big-O, Ω, Θ)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Single and nested loop analysis",
+        "Best, worst and average case",
+        "Big-O, Omega and Theta notation",
+        "Insertion sort (introduction)"
+      ]
+    },
+    {
+      "name": "Arrays",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 20,
+      "unit": "Week 5",
+      "weeks": [
+        5
+      ],
+      "evidence": [
+        "Wk5: Arrays: Memory Mapping, 1D Array, 2D Array (Row-major, Column-Major)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Memory mapping",
+        "1-D arrays",
+        "2-D arrays (row-major, column-major)"
+      ],
+      "pendingVerification": [
+        "Existing subtopics \"Insertion\" and \"Deletion\" are not stated in the outline"
+      ]
+    },
+    {
+      "name": "Recursion",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 30,
+      "unit": "Week 6",
+      "weeks": [
+        6
+      ],
+      "evidence": [
+        "Wk6: Introduction to Recursion"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      }
+    },
+    {
+      "name": "Searching",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 40,
+      "unit": "Week 7",
+      "weeks": [
+        7
+      ],
+      "evidence": [
+        "Wk7: Arrays: Linear and Binary Search (Best, Worst, Average cases)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Linear search",
+        "Binary search",
+        "Best, worst and average cases"
+      ],
+      "note": "Owner decision: searching is a separate topic although the outline heads it \"Arrays:\"."
+    },
+    {
+      "name": "Sorting",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 45,
+      "unit": "Weeks 1-3 and 8",
+      "weeks": [
+        1,
+        2,
+        3,
+        8
+      ],
+      "evidence": [
+        "Wk8: Arrays: Selection Sort, Linear Time Sort (Counting Sort)",
+        "Wk1/Wk3: insertion sort introduced and analysed"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "primaryWeek": 8,
+      "subtopicsFromOutline": [
+        "Insertion sort",
+        "Selection sort",
+        "Counting sort (linear-time sort)"
+      ],
+      "note": "Owner decision: sorting is a separate topic. Heap sort (Wk23) belongs to Heaps and Priority Queues. Merge sort and quick sort are UGC-only for this course."
+    },
+    {
+      "name": "Linked Lists",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 50,
+      "unit": "Weeks 9-11",
+      "weeks": [
+        9,
+        10,
+        11
+      ],
+      "evidence": [
+        "Wk9: Linked List: Singly (Creation, Display, Insertion)",
+        "Wk10: Singly (Deletion), Doubly (Creation, Insertion)",
+        "Wk11: Doubly (Deletion), Circular (Creation, Display, Insertion, Deletion)"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Doubly linked lists",
+        "Circular linked lists"
+      ],
+      "pendingVerification": [
+        "Existing subtopic \"Searching\" is not stated in the outline"
+      ]
+    },
+    {
+      "name": "Stacks",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 60,
+      "unit": "Weeks 13 and 15",
+      "weeks": [
+        13,
+        15
+      ],
+      "evidence": [
+        "Wk13: Stack: Implementation using Arrays and Linked Lists",
+        "Wk15: Stack: Application, Tower of Hanoi, Infix to Postfix, Postfix Expression Evaluation"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Tower of Hanoi",
+        "Infix to postfix conversion",
+        "Postfix expression evaluation"
+      ]
+    },
+    {
+      "name": "Queues",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 70,
+      "unit": "Week 14",
+      "weeks": [
+        14
+      ],
+      "evidence": [
+        "Wk14: Queue: Implementation using Arrays and Linked Lists"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "pendingVerification": [
+        "Existing subtopic \"Circular Queues\" is not stated (the outline names circular linked lists, not circular queues)"
+      ]
+    },
+    {
+      "name": "Graphs",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 80,
+      "unit": "Weeks 16-18",
+      "weeks": [
+        16,
+        17,
+        18
+      ],
+      "evidence": [
+        "Wk16: Introduction to Graphs, Properties of Graphs, Graph Representations: Adjacency Matrix and Adjacency List",
+        "Wk17: Graph Traversals: BFS and DFS using Adjacency Matrix and Adjacency Lists",
+        "Wk18: Applications of Graphs, Directed Acyclic Graph, Topological Sort"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "needsSubtopics": [
+        "Graph properties",
+        "Directed acyclic graphs",
+        "Topological sort",
+        "Graph applications"
+      ],
+      "pendingVerification": [
+        "Existing subtopic \"Shortest Path\" is DSA II content (CSE 2217), not in this outline",
+        "Existing subtopic \"Connectivity\" is not stated"
+      ],
+      "orderNote": "Weekly order verified: Graphs (Wk16-18) come BEFORE Trees (Wk19-20). The outline states no dependency either way."
+    },
+    {
+      "name": "Trees",
+      "status": "existing",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 90,
+      "unit": "Weeks 19-20",
+      "weeks": [
+        19,
+        20
+      ],
+      "evidence": [
+        "Wk19: Introduction to Trees, Properties of Trees",
+        "Wk20: Tree Traversal Algorithms, Tree Applications"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "pendingVerification": [
+        "Existing subtopic \"Height and Balance\": balance/AVL is not in the outline"
+      ]
+    },
+    {
+      "name": "Binary Search Trees",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 100,
+      "unit": "Week 21",
+      "weeks": [
+        21
+      ],
+      "evidence": [
+        "Wk21: Binary Search Tree: Creation, Insertion, Deletion, Properties"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Creation",
+        "Insertion",
+        "Deletion",
+        "Properties"
+      ]
+    },
+    {
+      "name": "Heaps and Priority Queues",
+      "status": "planned",
+      "tier": "CORE",
+      "isActive": true,
+      "sortOrder": 110,
+      "unit": "Weeks 22-23",
+      "weeks": [
+        22,
+        23
+      ],
+      "evidence": [
+        "Wk22: Heap and Priority Queue: Introduction",
+        "Wk23: Heap Sort and Applications of Priority Queue"
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": true,
+        "includeInCourseAverage": true
+      },
+      "subtopicsFromOutline": [
+        "Heap",
+        "Priority queue",
+        "Heap sort",
+        "Applications of priority queues"
+      ]
+    },
+    {
+      "name": "Hashing",
+      "status": "existing",
+      "tier": "EXTENSION",
+      "isActive": true,
+      "visibleExtension": true,
+      "sortOrder": 900,
+      "unit": "Extension (taught in DSA II, CSE 2217, Weeks 19-20)",
+      "weeks": [],
+      "evidence": [
+        "Not in the DSA I weekly outline or its UGC contents paragraph. The supplied DSA II outline teaches hash tables in Weeks 19-20."
+      ],
+      "pathRules": {
+        "includeInAdaptivePaths": false,
+        "includeInCourseAverage": false
+      },
+      "note": "Owner decision: keep visible as an extension; exclude from official adaptive paths and course averages; delete nothing."
+    }
+  ],
+  "optionalFromUgc": [
+    {
+      "name": "Abstract data types",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Internal data representation",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Correctness proofs and techniques for analysis of algorithms",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Master Theorem",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents (taught in DSA II, not DSA I weekly outline)"
+    },
+    {
+      "name": "Merge sort",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Quick sort",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    },
+    {
+      "name": "Data structures for set operations",
+      "tier": "OPTIONAL",
+      "planned": false,
+      "isActive": false,
+      "evidence": "UGC Course Contents"
+    }
+  ],
+  "pendingVerification": [
+    "The DSA I exam table lists CO4 although only CO1-CO3 are defined in the PDF"
+  ]
+}
