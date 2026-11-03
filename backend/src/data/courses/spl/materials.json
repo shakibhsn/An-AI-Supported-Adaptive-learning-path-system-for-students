@@ -55,12 +55,14 @@
   ],
   "Dereferencing": [
     {
-      "title": "Dereference, Reference, & Dereference again",
+      "title": "Dereference Pointer in C",
       "description": "The * and & operators and what dereferencing actually does.",
       "type": "ARTICLE",
-      "url": "https://www.geeksforgeeks.org/difference-between-dereference-and-reference-operator-in-c/",
+      "url": "https://www.geeksforgeeks.org/cpp/dereference-pointer-in-c/",
       "provider": "GeeksforGeeks",
-      "difficulty": "BEGINNER"
+      "difficulty": "BEGINNER",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "HTTP 200, page title \"Dereference Pointer in C - GeeksforGeeks\""
     },
     {
       "title": "Neso Academy - C Programming (Pointers & dereferencing)",

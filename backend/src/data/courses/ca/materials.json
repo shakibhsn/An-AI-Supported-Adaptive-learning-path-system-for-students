@@ -17,20 +17,24 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Neso Academy - Computer Organization and Architecture",
-      "description": "Full-course playlist covering fundamentals, buses, and the instruction cycle.",
-      "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "title": "Neso Academy - Introduction to Computer Organization and Architecture (COA)",
+      "description": "Opening lecture of Neso Academy's COA course.",
+      "type": "VIDEO",
+      "url": "https://www.youtube.com/watch?v=Ol8D69VKX2k",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "BEGINNER"
+      "difficulty": "BEGINNER",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Introduction to Computer Organization and Architecture (COA)\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Computer Organization and Architecture",
-      "description": "GATE-focused playlist covering basic computer organization concepts.",
+      "title": "Gate Smashers - Computer Organization and Architecture (full course playlist)",
+      "description": "Full course playlist - open the lecture for Computer Organization Fundamentals.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "BEGINNER"
+      "difficulty": "BEGINNER",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Computer Organization and Architecture (Complete Playlist)\" by Gate Smashers"
     }
   ],
   "Number Systems and Data Representation": [
@@ -119,12 +123,14 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Gate Smashers - CPU Organization and Control Unit Design",
-      "description": "Playlist covering hardwired vs. microprogrammed control and register organization.",
+      "title": "Gate Smashers - Computer Organization and Architecture (full course playlist)",
+      "description": "Full course playlist - open the lecture for CPU Organization.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Computer Organization and Architecture (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Computer Organization and Architecture Quiz",
@@ -148,9 +154,11 @@
       "title": "RISC vs CISC",
       "description": "Comparison of instruction set design philosophies, instruction counts, and execution cycles.",
       "type": "ARTICLE",
-      "url": "https://www.geeksforgeeks.org/difference-between-risc-and-cisc/",
+      "url": "https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-risc-and-cisc/",
       "provider": "GeeksforGeeks",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "HTTP 200, page title \"RISC vs CISC - GeeksforGeeks\""
     },
     {
       "title": "Neso Academy - Instruction Set Architecture",
@@ -187,12 +195,14 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Gate Smashers - Memory Organization",
-      "description": "Playlist covering primary/secondary memory and memory hierarchy performance.",
+      "title": "Gate Smashers - Computer Organization and Architecture (full course playlist)",
+      "description": "Full course playlist - open the lecture for Memory Hierarchy.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Computer Organization and Architecture (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Computer Organization and Architecture Quiz",
@@ -221,12 +231,14 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Gate Smashers - Cache Memory Mapping Techniques",
-      "description": "Playlist covering direct, associative, and set-associative cache mapping with solved problems.",
+      "title": "Gate Smashers - Computer Organization and Architecture (full course playlist)",
+      "description": "Full course playlist - open the lecture for Cache Memory.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Computer Organization and Architecture (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Computer Organization and Architecture Quiz",
@@ -263,12 +275,14 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Gate Smashers - I/O Organization and DMA",
-      "description": "Playlist covering I/O techniques, interrupt-driven I/O, and DMA modes.",
+      "title": "Gate Smashers - Computer Organization and Architecture (full course playlist)",
+      "description": "Full course playlist - open the lecture for I/O Organization.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Computer Organization and Architecture (Complete Playlist)\" by Gate Smashers"
     }
   ],
   "Pipelining": [
@@ -289,12 +303,14 @@
       "difficulty": "ADVANCED"
     },
     {
-      "title": "Gate Smashers - Pipelining and Hazards",
-      "description": "Playlist covering pipeline stages, hazards, and branch prediction with solved GATE problems.",
+      "title": "Gate Smashers - Computer Organization and Architecture (full course playlist)",
+      "description": "Full course playlist - open the lecture for Pipelining.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Computer Organization and Architecture (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Computer Organization and Architecture Quiz",
@@ -323,12 +339,14 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Gate Smashers - Amdahl's Law and Flynn's Taxonomy",
-      "description": "Playlist covering performance metrics, Amdahl's Law speedup calculations, and Flynn's classification.",
+      "title": "Gate Smashers - Computer Organization and Architecture (full course playlist)",
+      "description": "Full course playlist - open the lecture for Performance and Parallelism.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Computer Organization and Architecture (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Computer Organization and Architecture Quiz",

@@ -17,13 +17,15 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Neso Academy - DBMS Playlist",
-      "description": "Neso Academy's full DBMS lecture series, starting with database fundamentals and architecture.",
-      "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "title": "Neso Academy - Introduction to Database Management Systems",
+      "description": "Opening lecture of Neso Academy's DBMS course.",
+      "type": "VIDEO",
+      "url": "https://www.youtube.com/watch?v=6Iu45VZGQDk",
       "provider": "YouTube (Neso Academy)",
       "difficulty": "BEGINNER",
-      "durationMinutes": 45
+      "durationMinutes": 45,
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Introduction to Database Management Systems\" by Neso Academy"
     },
     {
       "title": "Practice: DBMS Quiz Hub",
@@ -52,13 +54,15 @@
       "difficulty": "INTERMEDIATE"
     },
     {
-      "title": "Gate Smashers - DBMS Playlist",
-      "description": "Gate Smashers' DBMS series, including dedicated ER model and ER diagram lectures.",
+      "title": "Gate Smashers - DBMS (full course playlist)",
+      "description": "Full course playlist - open the lecture for ER Model.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
       "provider": "YouTube (Gate Smashers)",
       "difficulty": "BEGINNER",
-      "durationMinutes": 40
+      "durationMinutes": 40,
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"DBMS (Database Management system) Complete Playlist\" by Gate Smashers"
     },
     {
       "title": "Practice: DBMS Quiz Hub",
@@ -148,13 +152,15 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Gate Smashers - DBMS Playlist",
-      "description": "Gate Smashers' relational algebra lectures, including joins and the division operator.",
+      "title": "Gate Smashers - DBMS (full course playlist)",
+      "description": "Full course playlist - open the lecture for Relational Algebra.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
       "provider": "YouTube (Gate Smashers)",
       "difficulty": "INTERMEDIATE",
-      "durationMinutes": 45
+      "durationMinutes": 45,
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"DBMS (Database Management system) Complete Playlist\" by Gate Smashers"
     },
     {
       "title": "Practice: DBMS Quiz Hub",
@@ -210,13 +216,15 @@
       "difficulty": "INTERMEDIATE"
     },
     {
-      "title": "Gate Smashers - DBMS Playlist",
-      "description": "Gate Smashers' normalization series covering 1NF, 2NF, 3NF, and BCNF with solved examples.",
+      "title": "Gate Smashers - DBMS (full course playlist)",
+      "description": "Full course playlist - open the lecture for Normalization.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
       "provider": "YouTube (Gate Smashers)",
       "difficulty": "INTERMEDIATE",
-      "durationMinutes": 60
+      "durationMinutes": 60,
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"DBMS (Database Management system) Complete Playlist\" by Gate Smashers"
     },
     {
       "title": "Practice: DBMS Quiz Hub",
@@ -280,13 +288,15 @@
       "difficulty": "INTERMEDIATE"
     },
     {
-      "title": "Gate Smashers - DBMS Playlist",
-      "description": "Gate Smashers' concurrency control series, including 2PL and deadlock handling.",
+      "title": "Gate Smashers - DBMS (full course playlist)",
+      "description": "Full course playlist - open the lecture for Concurrency Control.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
       "provider": "YouTube (Gate Smashers)",
       "difficulty": "INTERMEDIATE",
-      "durationMinutes": 55
+      "durationMinutes": 55,
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"DBMS (Database Management system) Complete Playlist\" by Gate Smashers"
     },
     {
       "title": "Practice: DBMS Quiz Hub",

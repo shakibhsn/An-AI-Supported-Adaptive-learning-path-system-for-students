@@ -18,12 +18,14 @@
       "durationMinutes": 40
     },
     {
-      "title": "Programiz - Array Data Structure",
-      "description": "Concise beginner tutorial with C/C++/Java/Python examples.",
+      "title": "Programiz - C Arrays",
+      "description": "Arrays in C: declaration, indexing, 1-D and multi-dimensional arrays.",
       "type": "ARTICLE",
-      "url": "https://www.programiz.com/dsa/array",
+      "url": "https://www.programiz.com/c-programming/c-arrays",
       "provider": "Programiz",
-      "difficulty": "BEGINNER"
+      "difficulty": "BEGINNER",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "HTTP 200, page title \"C Arrays (With Examples)\""
     },
     {
       "title": "Practice: Array problems",

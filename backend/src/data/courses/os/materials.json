@@ -9,20 +9,24 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Neso Academy - Operating System playlist",
-      "description": "Full lecture series covering OS basics, system calls, kernel structure, and dual-mode operation.",
+      "title": "Neso Academy - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for OS Fundamentals.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "BEGINNER"
+      "difficulty": "BEGINNER",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Operating System playlists",
-      "description": "OS structure, system calls, and dual-mode operation explained with diagrams.",
+      "title": "Gate Smashers - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for OS Fundamentals.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "BEGINNER"
+      "difficulty": "BEGINNER",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Operating Systems quiz questions",
@@ -43,20 +47,24 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Neso Academy - Operating System playlist (Processes)",
-      "description": "Lectures on process states, context switching, and process creation (fork/exec).",
+      "title": "Neso Academy - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Processes.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "BEGINNER"
+      "difficulty": "BEGINNER",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Operating System playlists",
-      "description": "Process states, context switching, and process creation explained with diagrams.",
+      "title": "Gate Smashers - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Processes.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "BEGINNER"
+      "difficulty": "BEGINNER",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Operating Systems quiz questions",
@@ -77,20 +85,24 @@
       "difficulty": "BEGINNER"
     },
     {
-      "title": "Neso Academy - Operating System playlist (Threads)",
-      "description": "Lectures on threads, multithreading benefits, and user-level vs kernel-level threads.",
+      "title": "Neso Academy - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Threads.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "BEGINNER"
+      "difficulty": "BEGINNER",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Operating System playlists",
-      "description": "Threading models (many-to-one, one-to-one, many-to-many) explained with diagrams.",
+      "title": "Gate Smashers - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Threads.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Operating Systems quiz questions",
@@ -111,20 +123,24 @@
       "difficulty": "INTERMEDIATE"
     },
     {
-      "title": "Neso Academy - Operating System playlist (CPU Scheduling)",
-      "description": "Worked examples of FCFS, SJF, SRTF, Round Robin, and priority scheduling with Gantt charts.",
+      "title": "Neso Academy - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for CPU Scheduling.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Operating System playlists",
-      "description": "Scheduling algorithm numericals (turnaround time, waiting time) solved step by step.",
+      "title": "Gate Smashers - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for CPU Scheduling.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Operating Systems quiz questions",
@@ -145,20 +161,24 @@
       "difficulty": "INTERMEDIATE"
     },
     {
-      "title": "Neso Academy - Operating System playlist (Synchronization)",
-      "description": "Mutex locks, semaphores, Peterson's solution, and the producer-consumer problem.",
+      "title": "Neso Academy - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Synchronization.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Operating System playlists",
-      "description": "Critical-section problem, mutex locks, and semaphore concepts explained with examples.",
+      "title": "Gate Smashers - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Synchronization.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Operating Systems quiz questions",
@@ -179,20 +199,24 @@
       "difficulty": "INTERMEDIATE"
     },
     {
-      "title": "Neso Academy - Operating System playlist (Deadlocks)",
-      "description": "Deadlock conditions, the Banker's Algorithm, and resource-allocation graphs explained with examples.",
+      "title": "Neso Academy - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Deadlocks.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Operating System playlists",
-      "description": "Banker's Algorithm safe-sequence numericals solved step by step.",
+      "title": "Gate Smashers - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Deadlocks.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Operating Systems quiz questions",
@@ -213,20 +237,24 @@
       "difficulty": "INTERMEDIATE"
     },
     {
-      "title": "Neso Academy - Operating System playlist (Memory Management)",
-      "description": "Paging, segmentation, and address translation explained with worked numericals.",
+      "title": "Neso Academy - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Memory Management.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Operating System playlists",
-      "description": "Contiguous memory allocation, paging, and segmentation explained with numericals.",
+      "title": "Gate Smashers - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Memory Management.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Operating Systems quiz questions",
@@ -247,20 +275,24 @@
       "difficulty": "INTERMEDIATE"
     },
     {
-      "title": "Neso Academy - Operating System playlist (Virtual Memory)",
-      "description": "Page replacement algorithms (FIFO, LRU, Optimal), Belady's anomaly, and thrashing explained with traces.",
+      "title": "Neso Academy - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Virtual Memory.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "ADVANCED"
+      "difficulty": "ADVANCED",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Operating System playlists",
-      "description": "Page replacement algorithm numericals (FIFO/LRU/Optimal page-fault counting) solved step by step.",
+      "title": "Gate Smashers - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for Virtual Memory.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Operating Systems quiz questions",
@@ -281,20 +313,24 @@
       "difficulty": "INTERMEDIATE"
     },
     {
-      "title": "Neso Academy - Operating System playlist (File Systems)",
-      "description": "File allocation methods, inodes, and free-space management explained with diagrams.",
+      "title": "Neso Academy - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for File Systems.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@nesoacademy/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
       "provider": "YouTube (Neso Academy)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System\" by Neso Academy"
     },
     {
-      "title": "Gate Smashers - Operating System playlists",
-      "description": "File allocation methods and directory structures compared with worked examples.",
+      "title": "Gate Smashers - Operating System (full course playlist)",
+      "description": "Full course playlist - open the lecture for File Systems.",
       "type": "PLAYLIST",
-      "url": "https://www.youtube.com/@GateSmashers/playlists",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
       "provider": "YouTube (Gate Smashers)",
-      "difficulty": "INTERMEDIATE"
+      "difficulty": "INTERMEDIATE",
+      "verifiedOn": "2026-11-04",
+      "verifiedAs": "oEmbed: \"Operating System (Complete Playlist)\" by Gate Smashers"
     },
     {
       "title": "Practice: Operating Systems quiz questions",
