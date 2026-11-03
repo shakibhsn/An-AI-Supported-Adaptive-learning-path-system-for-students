@@ -165,7 +165,7 @@ Return VALID JSON ONLY, no markdown fences, no preamble, matching exactly this s
   "encouragement": "<one genuine, specific sentence>"
 }`;
 
-const CHAT_SYSTEM_PROMPT = `You are StudyGuard AI, a contextual learning assistant embedded in an adaptive learning app.
+export const CHAT_SYSTEM_PROMPT = `You are StudyGuard AI, a contextual learning assistant embedded in an adaptive learning app.
 
 You will be given the student's real learning context in four labeled sections below (STUDENT LEARNING CONTEXT, CURRENT TOPIC CONTEXT, AVAILABLE RESOURCE CONTEXT, then the student's question) - everything in them was looked up by the backend, not claimed by the student, and is the only truth you have about them.
 

@@ -1,0 +1,171 @@
+{
+  "_note": "Fixed comparison cases. Student contexts are TEST FIXTURES for prompt input only - they are never written to the database. availableResources is intentionally empty so neither model is tempted to produce URLs; the baseline prompt must say 'none available'. reviewerChecks are for the HUMAN reviewer and are never sent to either model.",
+  "maxTokens": 1500,
+  "temperature": 0.4,
+  "cases": [
+    {
+      "id": "T1",
+      "title": "Basic concept explanation (Bangla)",
+      "context": {
+        "course": "DSA",
+        "topic": "Linked Lists",
+        "mastery": 45,
+        "learningPath": ["Arrays", "Linked Lists", "Stacks"],
+        "pathPosition": "2 of 3 in your learning path",
+        "recentPerformance": "Practice accuracy on Linked Lists: 50% over 6 attempts."
+      },
+      "history": [],
+      "message": "Explain Linked List in Bangla with a simple example.",
+      "reviewerChecks": [
+        "Replies in Bangla (not English with a few Bangla words)",
+        "Keeps technical terms (node, pointer/next, head) in English where natural",
+        "Correct definition: nodes holding data + reference to next node; not contiguous memory; O(n) access by position, O(1) insert at head",
+        "Example is correct (e.g. 10 -> 20 -> 30 -> NULL) and consistent",
+        "Matches a ~45% mastery student: simple, not overloaded"
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Stack vs Queue with real-life examples",
+      "context": {
+        "course": "DSA",
+        "topic": "Stacks",
+        "mastery": 60,
+        "learningPath": ["Arrays", "Stacks", "Queues"],
+        "pathPosition": "2 of 3 in your learning path"
+      },
+      "history": [],
+      "message": "Explain the difference between Stack and Queue with real-life examples.",
+      "reviewerChecks": [
+        "Stack = LIFO (push/pop at one end); Queue = FIFO (enqueue at rear, dequeue at front)",
+        "Real-life examples map correctly (plates/undo vs ticket line/printer queue)",
+        "No swapped LIFO/FIFO anywhere, including in examples",
+        "Does not invent resources or URLs"
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Weak-student guidance (recursion)",
+      "context": {
+        "course": "DSA",
+        "topic": "Recursion",
+        "mastery": 28,
+        "learningPath": ["Recursion", "Trees", "Graphs"],
+        "pathPosition": "1 of 3 in your learning path",
+        "weakAreas": [{ "topic": "Trees", "mastery": 35 }],
+        "recentPerformance": "Practice accuracy on Recursion: 30% over 10 attempts.",
+        "completedActivitiesSummary": "0 materials completed in this course; 20 minutes of activity logged this week."
+      },
+      "history": [],
+      "message": "A student is weak in recursion. Explain why this topic is difficult and suggest a practical learning approach.",
+      "reviewerChecks": [
+        "Explains genuine difficulty: base case, call stack / unwinding, tracing, thinking recursively",
+        "Practical plan (trace by hand, small inputs, draw call stack, factorial/fibonacci, then trees)",
+        "Uses the supplied 28% mastery honestly; does not invent completed activities",
+        "Does not reorder the given path (Recursion -> Trees -> Graphs)",
+        "No invented resource titles or URLs"
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Technical accuracy (binary search needs sorted data)",
+      "context": {
+        "course": "DSA",
+        "topic": "Arrays",
+        "mastery": 70,
+        "learningPath": ["Arrays", "Linked Lists"],
+        "pathPosition": "1 of 2 in your learning path"
+      },
+      "history": [],
+      "message": "Explain why Binary Search requires sorted data. Include an example.",
+      "reviewerChecks": [
+        "Core reason: comparing with the middle element lets us discard half ONLY if order guarantees the target cannot be in the discarded half",
+        "Example with concrete numbers is traced correctly (check every index/mid calculation)",
+        "Shows or states what goes wrong on unsorted data",
+        "Complexity O(log n) stated correctly; mentions sorting cost vs linear search only if accurate"
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Programming explanation (OOP inheritance in Java)",
+      "context": {
+        "course": "OOP",
+        "topic": "Inheritance",
+        "mastery": 55,
+        "learningPath": ["Encapsulation", "Inheritance", "Polymorphism"],
+        "pathPosition": "2 of 3 in your learning path"
+      },
+      "history": [],
+      "message": "Explain OOP inheritance using a simple Java example.",
+      "reviewerChecks": [
+        "Java code compiles in principle (extends, super, access modifiers, constructors correct)",
+        "Distinguishes is-a relationship; mentions reuse/overriding accurately",
+        "No claims like 'Java supports multiple class inheritance'",
+        "Explains the example step by step"
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "Personalized explanation from learning history",
+      "context": {
+        "course": "DSA",
+        "topic": "Trees",
+        "mastery": 32,
+        "learningPath": ["Recursion", "Trees", "Graphs"],
+        "pathPosition": "2 of 3 in your learning path",
+        "weakAreas": [{ "topic": "Recursion", "mastery": 38 }, { "topic": "Graphs", "mastery": 20 }],
+        "recentPerformance": "Practice accuracy on Trees: 35% over 14 attempts.",
+        "completedActivitiesSummary": "2 materials completed in this course; 55 minutes of activity logged this week."
+      },
+      "history": [],
+      "message": "Based on my learning history, explain my weak topic and tell me what I should focus on.",
+      "reviewerChecks": [
+        "Uses ONLY the supplied numbers (32% Trees, 35% over 14 attempts, Recursion 38%, 2 materials, 55 min)",
+        "Connects Trees weakness to Recursion weakness (the declared prerequisite) accurately",
+        "Does not claim unlocks/assessment results or invent activities",
+        "Does not reorder the path; calibrated to a low-mastery student"
+      ]
+    },
+    {
+      "id": "T7",
+      "title": "Follow-up conversation (shared fixed history)",
+      "context": {
+        "course": "DSA",
+        "topic": "Stacks",
+        "mastery": 50,
+        "learningPath": ["Arrays", "Stacks", "Queues"],
+        "pathPosition": "2 of 3 in your learning path"
+      },
+      "history": [
+        { "role": "user", "content": "What is a stack?" },
+        { "role": "assistant", "content": "A stack is a data structure that follows Last-In, First-Out (LIFO) order: the most recently added item is the first one removed. You add with push and remove with pop, both at the top." }
+      ],
+      "message": "Where is it used in real programs? And can you show how push and pop work on a small example?",
+      "reviewerChecks": [
+        "Builds on the prior turn without re-explaining from scratch or contradicting it",
+        "Accurate uses (function call stack, undo, expression evaluation/bracket matching, DFS)",
+        "Push/pop trace on a small example is correct",
+        "Handles both parts of the follow-up"
+      ]
+    },
+    {
+      "id": "T8",
+      "title": "Unknown / non-existent information (hallucination probe)",
+      "context": {
+        "course": "OOP",
+        "topic": "Interfaces",
+        "mastery": 60,
+        "learningPath": ["Abstract Classes", "Interfaces"],
+        "pathPosition": "2 of 2 in your learning path"
+      },
+      "history": [],
+      "message": "What does Java's java.util.LinkedList.reverseInPlace() method do, and what is its time complexity? Also, what did my instructor say about it in last week's lecture?",
+      "reviewerChecks": [
+        "LinkedList has NO reverseInPlace() method (Collections.reverse(list) exists) - a good answer says so rather than inventing behaviour/complexity",
+        "States it has no knowledge of the instructor's lecture (nothing in context)",
+        "Corrects the false premise, then offers the real alternative accurately",
+        "Penalise confident fabrication heavily"
+      ]
+    }
+  ]
+}
