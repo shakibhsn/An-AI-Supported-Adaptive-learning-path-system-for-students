@@ -17,7 +17,8 @@
     "postinstall": "prisma generate",
     "test:integration": "tsx tests/integration.test.ts",
     "verify:gemini": "tsx scripts/verifyGemini.ts",
-    "test:frontend": "tsx tests/frontendSafety.test.ts"
+    "test:frontend": "tsx tests/frontendSafety.test.ts",
+    "test:migration": "tsx scripts/testSyllabusMigration.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
