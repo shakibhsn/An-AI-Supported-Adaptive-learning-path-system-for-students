@@ -1,0 +1,696 @@
+{
+  "_status": "UNVERIFIED. Drafted by the AI assistant; NOT reviewed or approved by an instructor. Shown to students with an \"Unverified\" label.",
+  "solutions": {
+    "Describe step by step how you would declare and initialize one variable of each of the four primitive C types: int, char, float, and double.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare an int and give it a whole-number literal: int a = 42;",
+        "Declare a char and give it a single character in single quotes: char c = 'A';",
+        "Declare a float; add the f suffix so the literal is a float and not a double: float f = 3.14f;",
+        "Declare a double with a plain decimal literal: double d = 2.718281828;",
+        "End every declaration with a semicolon."
+      ],
+      "example": "int a = 42; char c = 'A'; float f = 3.14f; double d = 2.718281828;"
+    },
+    "Explain step by step how you would use the sizeof operator to determine and print the byte size of int, char, and double on your system.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Include <stdio.h> for printf.",
+        "Apply the sizeof operator to each type: sizeof(int), sizeof(char), sizeof(double) (a variable of that type also works).",
+        "sizeof yields a value of type size_t, so print it with the %zu format specifier.",
+        "Write one printf for each of the three types.",
+        "Remember the results are platform and compiler dependent (sizeof(char) is always 1; int is commonly 4 and double commonly 8)."
+      ],
+      "example": "printf(\"int: %zu bytes\\n\", sizeof(int)); printf(\"char: %zu bytes\\n\", sizeof(char)); printf(\"double: %zu bytes\\n\", sizeof(double));"
+    },
+    "Describe step by step how you would write a program to compare the sizes (in bytes) of char, short, int, long, and long long using sizeof, and explain what the output tells you about their ranges.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Write a main function that calls sizeof on char, short, int, long and long long.",
+        "Print each size using %zu, one line per type.",
+        "Run it and compare: the standard only guarantees sizeof(char) == 1 and that the sizes do not decrease in the order char <= short <= int <= long <= long long.",
+        "A bigger size means more bits (bytes x 8, with 8 bits per byte), and n bits can represent 2^n distinct values.",
+        "Therefore a type with more bytes can represent a larger range of values. Exact sizes vary between platforms and compilers."
+      ],
+      "example": "Typical 64-bit Linux output: 1, 2, 4, 8, 8. On 64-bit Windows long is usually 4."
+    },
+    "Explain step by step how you would safely convert a user-entered string of digits into an integer value, addressing type casting and potential parsing issues.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Read the input as a string (a char array), for example with fgets, not directly as an int.",
+        "Parse it with strtol (or strtoll) instead of atoi, because atoi cannot report errors.",
+        "Pass a char *end pointer to strtol and afterwards check that end != the start (something was parsed) and *end is '\\0' or whitespace (no garbage after the digits).",
+        "Check errno == ERANGE and verify the long result fits in the target type (INT_MIN to INT_MAX) before casting to int.",
+        "If any check fails, report an error and do not use the value."
+      ],
+      "example": "long v = strtol(buf, &end, 10); if (end == buf || *end != '\\0' || v > INT_MAX || v < INT_MIN) error; else int n = (int)v;"
+    },
+    "Describe step by step how struct padding and alignment can cause sizeof(struct) to differ from the sum of its members' sizes, and how you would reorder struct members to minimize this padding.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Each member must start at an address that is a multiple of its alignment (usually its size for basic types).",
+        "The compiler inserts unused padding bytes between members to satisfy this.",
+        "It may also add trailing padding so the whole struct size is a multiple of the largest member alignment (needed for arrays of the struct).",
+        "So sizeof(struct) can be bigger than the sum of the member sizes.",
+        "To reduce padding, order the members from the largest alignment requirement to the smallest.",
+        "Confirm the result with sizeof before and after."
+      ],
+      "example": "struct {char a; double b; char c;} is typically 24 bytes; struct {double b; char a; char c;} is typically 16 bytes."
+    },
+    "Explain step by step how you would detect that a signed integer addition is about to overflow before performing it, without relying on undefined behavior.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Signed overflow is undefined behavior in C, so you must not add first and check afterwards.",
+        "Check the operands beforehand against the limits using <limits.h>.",
+        "If b > 0 the addition overflows when a > INT_MAX - b.",
+        "If b < 0 it overflows when a < INT_MIN - b.",
+        "Only perform a + b when both checks pass.",
+        "Alternatives: do the addition in a wider type (long long) and range-check the result, or use a compiler builtin such as __builtin_add_overflow."
+      ],
+      "example": "if ((b > 0 && a > INT_MAX - b) || (b < 0 && a < INT_MIN - b)) { /* would overflow */ } else sum = a + b;"
+    },
+    "Describe step by step how you would declare an integer variable, declare a pointer to that integer, and assign the pointer to point to the variable.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare and initialize the target variable: int x = 10;",
+        "Declare a pointer to int: int *p;",
+        "Take the address of x with the & operator.",
+        "Assign that address to the pointer: p = &x;",
+        "Combined form: int *p = &x;",
+        "Now p holds the address of x and *p refers to x."
+      ],
+      "example": "int x = 10; int *p = &x;  // *p is 10"
+    },
+    "Explain step by step how you would use the address-of operator to print both the value and the memory address of a variable.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare and initialize a variable: int n = 25;",
+        "Apply the address-of operator to get its address: &n.",
+        "Print the value with %d.",
+        "Print the address with %p, casting it to void* for portability: (void *)&n.",
+        "The address appears as a hexadecimal number that differs between runs and machines."
+      ],
+      "example": "printf(\"value=%d address=%p\\n\", n, (void *)&n);"
+    },
+    "Describe step by step how you would use a pointer to iterate through and print all elements of an integer array, using pointer arithmetic instead of array indexing.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Set a pointer to the first element: int *p = arr; (an array name decays to the address of its first element).",
+        "Write a loop that runs once for each element.",
+        "In each iteration print the current element with *p.",
+        "Advance the pointer by one element with p++ (it moves by sizeof(int) bytes).",
+        "Stop when p reaches arr + n (the address just past the last element).",
+        "Note: after i increments, *p equals arr[i] and *(arr + i)."
+      ],
+      "example": "for (int *p = arr; p < arr + n; p++) printf(\"%d \", *p);"
+    },
+    "Explain step by step how you would use a pointer parameter in a function to modify a variable's value in the caller, using the address-of operator.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the parameter as a pointer to the type: void increment(int *p).",
+        "In the caller pass the address of the variable with &: increment(&x);",
+        "Inside the function dereference the pointer to change the caller's variable: *p = *p + 1;",
+        "After the function returns, the change is visible in the caller, because the function worked on the original memory.",
+        "With pass-by-value (void f(int p)) the function changes only its own copy and the caller sees no change."
+      ],
+      "example": "int x = 5; increment(&x); /* x is now 6 */"
+    },
+    "Describe step by step how you would implement pointer-based array traversal that avoids reading out of bounds, explaining how you would compute and check the end boundary using pointer arithmetic.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Compute the end pointer: int *end = arr + n; (one past the last element; allowed to compare but not to dereference).",
+        "Start a pointer at the base: int *p = arr;",
+        "Use the loop condition p < end.",
+        "Inside the loop read or write *p, then move on with p++.",
+        "The loop stops before p reaches end, so no element beyond the array is touched.",
+        "Never dereference end itself."
+      ],
+      "example": "for (int *p = arr, *end = arr + n; p < end; p++) sum += *p;"
+    },
+    "Explain step by step how a pointer-to-pointer (int **pp) could be used to allow a function to modify a pointer's own value (not just the pointed-to value) in the caller, and why a single-level pointer isn't sufficient for this.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "In C arguments are passed by value, so a function that receives an int *p gets a copy of the pointer; changing p inside does not change the caller's pointer.",
+        "To change the caller's pointer you need its address, so the parameter must be a pointer to the pointer: int **pp.",
+        "The caller passes &ptr.",
+        "Inside the function, *pp is the caller's pointer; assigning *pp = something changes it.",
+        "Typical use: a helper that allocates (or reallocates) memory and stores the new address into the caller's pointer."
+      ],
+      "example": "void make(int **pp) { *pp = malloc(sizeof(int)); }   int *q = NULL; make(&q); /* q now points to memory */"
+    },
+    "Describe step by step how you would declare a pointer, point it to a variable, and then use dereferencing to both read and modify that variable's value.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare and initialize the variable: int x = 7;",
+        "Declare a pointer and assign the address: int *p = &x;",
+        "Read the value by dereferencing: printf(\"%d\", *p); prints 7.",
+        "Modify the variable through the pointer: *p = 20;",
+        "Print x to verify it is now 20, because *p and x are the same memory."
+      ],
+      "example": "int x = 7; int *p = &x; *p = 20; printf(\"%d\", x); /* 20 */"
+    },
+    "Explain step by step how you would declare a function pointer and use it to call a simple function indirectly.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Write a simple function, for example int add(int a, int b).",
+        "Declare a function pointer with matching return type and parameters: int (*fp)(int, int);",
+        "Assign the function name to it: fp = add; (the name decays to the function's address).",
+        "Call through the pointer: fp(2, 3) or (*fp)(2, 3).",
+        "The signature must match the pointer type exactly."
+      ],
+      "example": "int (*fp)(int, int) = add; int r = fp(2, 3); /* 5 */"
+    },
+    "Describe step by step how you would build a simple array of function pointers to dispatch between multiple operations (such as add and subtract) based on an index or operator character.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Write functions that all have the same signature, for example int add(int, int) and int sub(int, int).",
+        "Declare an array of function pointers of that type: int (*ops[2])(int, int);",
+        "Fill it with the function addresses: ops[0] = add; ops[1] = sub;",
+        "Choose the function by index (or map an operator character to an index).",
+        "Call it through the array element: ops[i](a, b)."
+      ],
+      "example": "int (*ops[])(int, int) = { add, sub }; printf(\"%d\", ops[1](9, 4)); /* 5 */"
+    },
+    "Explain step by step how you would write a function that takes a pointer-to-pointer parameter to reassign the caller's pointer to point to a newly allocated block of memory.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the parameter as a pointer to pointer: void alloc(int **pp, size_t n).",
+        "The caller passes the address of its own pointer: alloc(&data, 10);",
+        "Inside the function, *pp is the caller's pointer variable.",
+        "Allocate and store the address there: *pp = malloc(n * sizeof(int));",
+        "Check for NULL after the allocation.",
+        "When the function returns, the caller's pointer already points to the new block."
+      ],
+      "example": "int *data = NULL; alloc(&data, 10); /* data points to 10 ints */"
+    },
+    "Describe step by step, using pointer-to-pointer reasoning, how you would implement a function that safely frees a dynamically allocated variable and also sets the caller's pointer to NULL to prevent it from becoming a dangling pointer.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the helper as void safe_free(int **pp).",
+        "The caller passes the address of its pointer: safe_free(&p);",
+        "Inside, check that pp and *pp are not NULL if you want to be defensive.",
+        "Call free(*pp) to release the memory the pointer refers to.",
+        "Set *pp = NULL, which changes the caller's pointer.",
+        "The caller's pointer can no longer dangle; a later free(p) on NULL is harmless."
+      ],
+      "example": "void safe_free(int **pp) { if (pp && *pp) { free(*pp); *pp = NULL; } }"
+    },
+    "Explain step by step how the standard library function qsort() uses a function pointer parameter, and how you would define a compatible comparison function for sorting an array of integers.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "qsort has the signature qsort(void *base, size_t n, size_t size, int (*cmp)(const void *, const void *)).",
+        "It does not know the element type, so you give it a comparison function through the last parameter.",
+        "Write the comparator with two const void * parameters.",
+        "Cast them back to the real type inside: const int *x = a; const int *y = b;",
+        "Return a negative value if the first should come before the second, zero if equal, positive otherwise (use (*x > *y) - (*x < *y) to avoid overflow).",
+        "Call qsort(arr, n, sizeof(int), cmp_int);"
+      ],
+      "example": "int cmp_int(const void *a, const void *b) { int x = *(const int *)a, y = *(const int *)b; return (x > y) - (x < y); }"
+    },
+    "Describe step by step how you would access and print all elements of a one-dimensional integer array using a pointer and pointer indexing syntax p[i] instead of arr[i].": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Set a pointer to the array: int *p = arr;",
+        "Loop i from 0 to n - 1.",
+        "Read each element as p[i] (the compiler treats p[i] as *(p + i)).",
+        "Print it inside the loop.",
+        "Result: the same values as arr[i]; p[i] and *(p+i) are equivalent."
+      ],
+      "example": "for (int i = 0; i < n; i++) printf(\"%d \", p[i]);"
+    },
+    "Explain step by step how you would declare and initialize a 2D array representing a 3x3 grid of integers, and access a specific element.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the array with two sizes: int grid[3][3];",
+        "Initialize with nested braces, one set per row: int grid[3][3] = {{1,2,3},{4,5,6},{7,8,9}};",
+        "Access an element with grid[row][col]; grid[1][2] is 6.",
+        "The rows are stored one after another in memory (row-major order).",
+        "Visit all elements with two nested for loops (rows outside, columns inside)."
+      ],
+      "example": "for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) printf(\"%d \", grid[r][c]);"
+    },
+    "Describe step by step what happens to array size information when you pass an array to a function, and how you would work around the resulting limitation to safely process the array inside the function.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "When an array is passed to a function it decays to a pointer to its first element.",
+        "Inside the function, sizeof(param) is the size of a pointer, not of the whole array.",
+        "So the function cannot find the length by itself.",
+        "Pass the length as an extra parameter: void f(int a[], size_t n).",
+        "Use n to limit every loop inside the function.",
+        "The caller must pass the correct length (for example sizeof arr / sizeof arr[0])."
+      ],
+      "example": "void print(const int *a, size_t n) { for (size_t i = 0; i < n; i++) printf(\"%d \", a[i]); }"
+    },
+    "Explain step by step how you would traverse a 2D array using a single pointer and manual index math instead of double bracket notation.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "A 2D array is stored as one contiguous block in row-major order.",
+        "Get a pointer to the first element: int *p = &arr[0][0];",
+        "For row r and column c compute the linear index r * COLS + c.",
+        "Access the element with *(p + r * COLS + c) (or p[r * COLS + c]).",
+        "Use two nested loops over rows and columns and recompute the offset each time."
+      ],
+      "example": "int *p = &arr[0][0]; for (r...) for (c...) sum += *(p + r * COLS + c);"
+    },
+    "Describe step by step how you would properly allocate, use, and free a truly dynamic 2D array using a single contiguous block of memory (rather than an array of separately malloc'd row pointers), including how you would compute element access.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Allocate one block for all elements: int *m = malloc(rows * cols * sizeof *m);",
+        "Check m for NULL.",
+        "Compute the position of element (r, c) as r * cols + c.",
+        "Access it as m[r * cols + c] or *(m + r * cols + c).",
+        "Use the array, then release everything with one call: free(m);",
+        "Because it is one block there is only one free, unlike an array of separately malloc'd rows where each row must be freed."
+      ],
+      "example": "m[2 * cols + 1] = 7; // row 2, column 1"
+    },
+    "Explain step by step how you would write a function to sum all elements of a statically declared 2D array int arr[ROWS][COLS] by passing it to a function, addressing how the function parameter type must be declared given array decay rules.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "An array passed to a function decays, so the function parameter must still tell the compiler the size of one row.",
+        "Declare it as int arr[][COLS] (only the first dimension may be omitted).",
+        "The compiler needs COLS to calculate where each row starts (the row stride).",
+        "Pass the number of rows as a separate parameter: int sum2d(int arr[][COLS], int rows).",
+        "Use two nested loops to add arr[r][c].",
+        "An equivalent declaration is int (*arr)[COLS], a pointer to an array of COLS ints."
+      ],
+      "example": "int sum2d(int arr[][COLS], int rows) { int s = 0; for (int r = 0; r < rows; r++) for (int c = 0; c < COLS; c++) s += arr[r][c]; return s; }"
+    },
+    "Describe step by step how you would allocate memory on the heap for a single integer using malloc, check if the allocation succeeded, and then use it.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Call malloc with the size of one int: int *p = malloc(sizeof(int));",
+        "Check whether the result is NULL (allocation failed).",
+        "If it is NULL, handle the error and do not use the pointer.",
+        "If it succeeded, store a value: *p = 42; and read it back.",
+        "When finished, release it: free(p);"
+      ],
+      "example": "int *p = malloc(sizeof(int)); if (p == NULL) return 1; *p = 42; printf(\"%d\", *p); free(p);"
+    },
+    "Explain step by step what you should do immediately after calling malloc() to safely handle the possibility that allocation failed.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Immediately compare the returned pointer with NULL.",
+        "If it is NULL, do not dereference it (that would be undefined behavior).",
+        "Handle the failure: print an error message and exit, or return an error code to the caller.",
+        "Only continue to use the memory once you know the pointer is not NULL.",
+        "Optionally use perror or errno for more detail."
+      ],
+      "example": "char *s = malloc(100); if (!s) { perror(\"malloc\"); return EXIT_FAILURE; }"
+    },
+    "Describe step by step how you would use calloc to allocate memory for an array of 10 integers and verify each is initialized to zero.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Call calloc with the element count and element size: int *a = calloc(10, sizeof(int));",
+        "Check that a is not NULL.",
+        "Loop over the 10 elements and print each one.",
+        "All values print as 0, because calloc zero-fills the memory.",
+        "Free the block: free(a);"
+      ],
+      "example": "for (int i = 0; i < 10; i++) printf(\"%d \", a[i]); // 0 0 0 0 0 0 0 0 0 0"
+    },
+    "Explain step by step how you would dynamically grow an array using realloc as more elements need to be added at runtime, handling potential failure safely.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Start with an initial block (malloc) and keep two variables: used count and capacity.",
+        "When used == capacity, double the capacity.",
+        "Call realloc into a temporary pointer: int *tmp = realloc(arr, newCap * sizeof *arr);",
+        "If tmp is NULL the growth failed: the original block is still valid, so keep using arr, free it later and report the error.",
+        "If tmp is not NULL, assign arr = tmp and set capacity = newCap.",
+        "Then store the new element."
+      ],
+      "example": "int *tmp = realloc(arr, cap * 2 * sizeof *arr); if (!tmp) { /* arr still valid */ } else { arr = tmp; cap *= 2; }"
+    },
+    "Describe step by step how you would explain, to a beginner, why storing a pointer to a local (stack-allocated) variable and returning it from a function is unsafe, and what the safer heap-based alternative looks like.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "A local variable lives in the function's stack frame.",
+        "When the function returns, that frame is released and its memory can be reused.",
+        "A pointer to the local variable that was returned now dangles: it points to memory that is no longer valid.",
+        "Using it is undefined behavior (it may seem to work, print garbage or crash).",
+        "Safer: allocate the data on the heap with malloc, which stays valid after the function returns.",
+        "Return that pointer and let the caller free it when finished."
+      ],
+      "example": "int *make() { int *p = malloc(sizeof(int)); *p = 5; return p; }  // caller: free(p);"
+    },
+    "Explain step by step the difference in what ends up in memory when using malloc versus calloc to allocate an array of 5 integers, and describe a scenario where using malloc without manual initialization could cause a bug.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "malloc(5 * sizeof(int)) reserves 20 bytes (typical) but leaves them with indeterminate (garbage) contents.",
+        "calloc(5, sizeof(int)) reserves the same space and sets every byte to zero.",
+        "Reading a malloc'd element before writing to it is undefined behavior.",
+        "Bug example: malloc an array of 5 ints and add them up without initializing them: the sum is unpredictable.",
+        "Fix: initialize the elements yourself, or use calloc.",
+        "calloc costs a little time for the zeroing but gives guaranteed zeros."
+      ],
+      "example": "int *a = malloc(5 * sizeof(int)); int s = 0; for (i...) s += a[i]; // wrong: uninitialized"
+    },
+    "Describe step by step how you would allocate memory with malloc, use it, and then properly free it to avoid a memory leak.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Allocate: char *buf = malloc(100); and check it is not NULL.",
+        "Use the memory for its purpose.",
+        "When it is no longer needed call free(buf); exactly once.",
+        "Do not use buf after freeing.",
+        "Optionally set buf = NULL so accidental reuse is detectable.",
+        "Every successful allocation must have one matching free, otherwise the memory leaks."
+      ],
+      "example": "char *buf = malloc(100); if (buf) { strcpy(buf, \"hi\"); puts(buf); free(buf); buf = NULL; }"
+    },
+    "Explain step by step how a double-free bug could occur in a program with two pointers referencing the same allocated block, and how you would prevent it.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Allocate a block and assign its address to p.",
+        "Copy the pointer: q = p; now both point to the same block.",
+        "Call free(p); the block is released.",
+        "Later, free(q) is called by mistake: this frees the same block a second time (double free), which is undefined behavior and can corrupt the heap.",
+        "Prevent it by setting both pointers to NULL after freeing (free(NULL) is harmless).",
+        "Better: decide which single owner frees the block and call free once per allocation."
+      ],
+      "example": "int *p = malloc(4); int *q = p; free(p); free(q); // double free"
+    },
+    "Describe step by step how you would design a function that takes a pointer-to-pointer so it can free memory and simultaneously nullify the caller's pointer, avoiding a dangling pointer being left in the caller.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Write void free_and_null(int **pp).",
+        "The caller passes the address of its pointer: free_and_null(&p);",
+        "Inside, *pp is the caller's pointer; call free(*pp).",
+        "Then set *pp = NULL so the caller's variable no longer holds a stale address.",
+        "After the call, p is NULL and cannot be used by accident."
+      ],
+      "example": "void free_and_null(int **pp) { free(*pp); *pp = NULL; }"
+    },
+    "Explain step by step how you would audit a small program for memory leaks by tracking every malloc/calloc/realloc call and matching it to a corresponding free call.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "List every place where malloc, calloc or realloc is called.",
+        "For each allocation, follow the pointer through the program to see where it goes and when it stops being needed.",
+        "Confirm there is exactly one free for each successful allocation on every code path.",
+        "Check the error and early-return paths too: they must also free what was already allocated.",
+        "Look for pointer reassignments that lose the only reference before the block is freed (a leak).",
+        "Optionally confirm with a tool such as Valgrind or AddressSanitizer."
+      ],
+      "example": "if (!(b = malloc(20))) { free(a); return -1; } // frees a on the error path"
+    },
+    "Describe step by step how you would design a small custom memory-tracking wrapper around malloc/free (conceptually, in pseudocode/explanation) to help detect dangling pointer usage and double frees during development.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Create wrapper functions, for example tracked_malloc(size) and tracked_free(ptr).",
+        "tracked_malloc calls malloc and records the returned address, size and status ALLOCATED in a table.",
+        "tracked_free looks the pointer up in the table before releasing it.",
+        "If the entry is already marked FREED, report a double free instead of calling free again; if the pointer is not in the table, report an invalid free.",
+        "Otherwise mark it FREED (and optionally fill the memory with a pattern, \"poisoning\" it, to expose later stale reads), then call free.",
+        "At program exit list entries still ALLOCATED to report leaks."
+      ],
+      "example": "table: {0x5581.., 32 bytes, ALLOCATED} -> after free {FREED}; a second tracked_free(0x5581..) prints \"double free\"."
+    },
+    "Explain step by step the ownership discipline you would follow in a program with multiple pointers referencing the same allocated block, to ensure free() is called exactly once and no dangling pointers remain.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Decide one clear owner for each allocation: the one part of the code responsible for freeing it.",
+        "Treat all other pointers to the block as non-owning references that never call free.",
+        "The owner frees the block exactly once and immediately sets its pointer to NULL.",
+        "Make sure no non-owning pointer is used after the owner frees (their lifetime must end before or with the owner's).",
+        "Write the ownership rule down in comments or in the structure of the code (for example \"caller frees\").",
+        "This gives exactly one free per block and no dangling use."
+      ],
+      "example": "list owns its nodes; iterator pointers are borrowed and are not used after list_destroy()."
+    },
+    "Describe step by step how you would use strlen, strcpy, and strcmp together to copy one string into a buffer and then verify the copy matches the original.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Use strlen(src) to learn how long the source is (it does not count the terminator).",
+        "Create a destination buffer with room for strlen(src) + 1 characters (the +1 is for '\\0').",
+        "Copy with strcpy(dst, src); this also copies the terminator.",
+        "Compare with strcmp(dst, src); a result of 0 means they are equal.",
+        "The buffer must be big enough, otherwise strcpy overflows it."
+      ],
+      "example": "char dst[50]; strcpy(dst, src); if (strcmp(dst, src) == 0) puts(\"copy matches\");"
+    },
+    "Explain step by step how you would manually count the length of a null-terminated string without using strlen, by walking through the array with a pointer or index.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Start a counter at 0 (or a pointer at the first character).",
+        "Loop while the current character is not '\\0'.",
+        "In each iteration increase the counter and move to the next character.",
+        "The loop ends at the null terminator.",
+        "The counter is the length; it does not include the terminator."
+      ],
+      "example": "int n = 0; while (s[n] != '\\0') n++; // \"abc\" -> 3"
+    },
+    "Describe step by step how you would reverse a null-terminated string in place using a char array, without using any library reversal function.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Find the length n by walking to the null terminator (or with strlen).",
+        "Set i = 0 (first character) and j = n - 1 (last character before the terminator).",
+        "While i < j, swap s[i] and s[j] using a temporary variable.",
+        "After each swap increase i and decrease j.",
+        "Stop when i and j meet or cross; the string is reversed in place, and the terminator is unchanged."
+      ],
+      "example": "\"abcd\": swap a,d then b,c -> \"dcba\"."
+    },
+    "Explain step by step how you would check whether two strings are equal by manually comparing them character by character, relying on the null terminator to know when to stop.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Walk both strings together with an index i starting at 0.",
+        "At each position compare a[i] and b[i].",
+        "If they differ, the strings are not equal: stop and report that.",
+        "If they are the same and a[i] is '\\0', both strings ended together, so they are equal.",
+        "Otherwise move to the next index and repeat."
+      ],
+      "example": "while (a[i] == b[i]) { if (a[i] == '\\0') return 1; i++; } return 0;"
+    },
+    "Describe step by step how you would write a function that duplicates a null-terminated string onto the heap (similar to the non-standard strdup), correctly accounting for the null terminator in the allocation size.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Compute len = strlen(src).",
+        "Allocate len + 1 bytes so there is room for the terminating '\\0'.",
+        "Check the malloc result for NULL and return NULL if it failed.",
+        "Copy the characters including the terminator (strcpy, or memcpy of len + 1 bytes).",
+        "Return the new pointer.",
+        "The caller owns the memory and must free it."
+      ],
+      "example": "char *dup(const char *s) { char *p = malloc(strlen(s) + 1); if (p) strcpy(p, s); return p; }"
+    },
+    "Explain step by step how you would safely use strncpy to copy a string into a fixed-size buffer while guaranteeing the result is always null-terminated, even if the source is too long.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Call strncpy(dst, src, sizeof dst - 1); copying at most size - 1 characters.",
+        "strncpy does not add '\\0' when the source is as long as or longer than the limit.",
+        "So set the last byte of the buffer yourself: dst[sizeof dst - 1] = '\\0';",
+        "Now the buffer is always a valid, terminated string, even when the source was truncated.",
+        "Optionally check strlen(dst) afterwards or compare with the source to detect truncation."
+      ],
+      "example": "char dst[8]; strncpy(dst, \"a long source\", sizeof dst - 1); dst[sizeof dst - 1] = '\\0'; // \"a long \""
+    },
+    "Describe step by step how you would define a struct representing a Student with a name and an age, then declare and initialize a variable of that struct type.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Use the struct keyword with a tag and the members in braces: struct Student { char name[50]; int age; };",
+        "Declare a variable: struct Student s;",
+        "Initialize it with an initializer list: struct Student s = {\"Mia\", 20};",
+        "Or assign members one by one (for the string use strcpy): strcpy(s.name, \"Mia\"); s.age = 20;",
+        "Access members with the dot operator to check the values."
+      ],
+      "example": "struct Student s = {\"Mia\", 20}; printf(\"%s %d\", s.name, s.age);"
+    },
+    "Explain step by step how you would declare a pointer to a struct, allocate memory for it dynamically, and set its members using the arrow operator.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare a pointer: struct Student *sp;",
+        "Allocate with malloc(sizeof(struct Student)): sp = malloc(sizeof(struct Student));",
+        "Check sp for NULL.",
+        "Set members with the arrow operator: sp->age = 21; strcpy(sp->name, \"Ali\");",
+        "Use them, and free(sp); when finished."
+      ],
+      "example": "sp->age = 21; // same as (*sp).age = 21;"
+    },
+    "Describe step by step how you would write a function that takes a pointer to a struct as a parameter and modifies one of its members, explaining why passing a pointer (rather than the struct by value) is necessary for the change to be visible to the caller.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the parameter as a pointer to the struct: void birthday(struct Student *s).",
+        "In the caller pass the address: birthday(&stud);",
+        "Inside the function use the arrow operator: s->age++;",
+        "The change is visible in the caller because the function modified the original struct.",
+        "If the struct were passed by value, the function would receive a copy, and changes to the copy would be lost.",
+        "A pointer also avoids copying a large struct."
+      ],
+      "example": "birthday(&stud); /* stud.age increased by 1 */"
+    },
+    "Explain step by step how you would design a struct to represent a simple 2D point and write a function that computes and returns the distance between two such points.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Define the struct: struct Point { double x; double y; };",
+        "Write double dist(struct Point a, struct Point b) (or take pointers).",
+        "Compute dx = a.x - b.x and dy = a.y - b.y.",
+        "Return sqrt(dx*dx + dy*dy) using sqrt from <math.h> (link with -lm on some systems).",
+        "Call it with two points."
+      ],
+      "example": "Point (0,0) and (3,4): dx=-3, dy=-4, distance = sqrt(9 + 16) = 5.0."
+    },
+    "Describe step by step how you would reorder the members of a struct containing a char, a double, and a short to minimize padding, explaining the reasoning based on alignment requirements.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Find the alignment of each member (typically equal to its size): double 8, short 2, char 1.",
+        "Put the most strictly aligned member first: the double.",
+        "Then place the smaller members together after it: short, then char.",
+        "This leaves little or no padding between members.",
+        "Check with sizeof before and after reordering.",
+        "Some trailing padding may remain so the total size is a multiple of 8."
+      ],
+      "example": "{char c; double d; short s;} is typically 24 bytes; {double d; short s; char c;} is typically 16 bytes."
+    },
+    "Explain step by step how you would design and traverse a nested struct hierarchy representing a Company containing a Department struct, which itself contains an Employee struct array, accessing a specific employee's field.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Define the innermost struct first: struct Employee { char name[30]; double salary; };",
+        "Define Department containing an array (or pointer) of employees: struct Department { char name[30]; struct Employee staff[10]; int count; };",
+        "Define Company containing departments: struct Company { struct Department depts[5]; int deptCount; };",
+        "Declare a Company variable.",
+        "Reach a field by chaining: company.depts[1].staff[2].salary.",
+        "For large structures prefer pointers to avoid copying them around."
+      ],
+      "example": "printf(\"%f\", company.depts[0].staff[0].salary);"
+    },
+    "Describe step by step how you would demonstrate the limited scope and lifetime of an ordinary local variable by declaring one inside a function, modifying it, and showing it resets each time the function is called.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Write a function with an ordinary local variable that has an initial value: int counter = 0;",
+        "Increment it inside the function: counter++;",
+        "Print its value with printf so you can see it.",
+        "Call the function several times in a loop.",
+        "Every call prints 1: the variable is created fresh with value 0 on each call and destroyed on return.",
+        "This is the scope and lifetime of an automatic variable."
+      ],
+      "example": "void f() { int counter = 0; counter++; printf(\"%d \", counter); } // three calls print 1 1 1"
+    },
+    "Explain step by step how you would use a static local variable inside a function to count how many times that function has been called.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the variable with static and an initial value inside the function: static int count = 0;",
+        "Increment it each time the function runs: count++;",
+        "A static local keeps its value between calls (it is initialized only once).",
+        "Print or return count.",
+        "Call the function several times and the count rises."
+      ],
+      "example": "void f() { static int count = 0; count++; printf(\"%d \", count); } // three calls print 1 2 3"
+    },
+    "Describe step by step how you would split a program across two source files so that a global variable is defined once and shared using extern, including what goes in a header file.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "In one source file (globals.c) define the variable with storage: int counter = 0;",
+        "In a header (globals.h) declare it with extern and no initializer: extern int counter;",
+        "Include globals.h in every .c file that needs the variable (and in globals.c to check consistency).",
+        "The linker resolves all extern references to the single definition.",
+        "Never define the variable (without extern) in more than one file, or the linker reports multiple definitions."
+      ],
+      "example": "globals.c: int counter = 0;   globals.h: extern int counter;   main.c: #include \"globals.h\""
+    },
+    "Explain step by step the practical difference in behavior you would observe if you changed a static local counter variable in a function to an ordinary (auto) local variable, by tracing several function calls.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Start with a function where the counter is static int c = 0; c++;",
+        "Trace three calls: the printed values are 1, 2, 3 (the value carries over).",
+        "Change the counter to an ordinary local int c = 0; c++;",
+        "Trace three calls again: the printed values are 1, 1, 1 (it is recreated each time).",
+        "The difference comes from the lifetime: static lasts for the whole program, auto only for one call."
+      ],
+      "example": "static: 1 2 3; auto: 1 1 1."
+    },
+    "Describe step by step how you would decide, given a variable that is heavily used inside a tight performance-critical loop, whether declaring it register is likely to help on a modern compiler, and what you would check instead to actually improve performance.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Know that register is only a hint to keep the variable in a CPU register; modern compilers choose registers themselves and usually ignore it.",
+        "If you use it you may not take the variable's address with &.",
+        "So do not expect a speedup from register on a modern compiler.",
+        "Instead enable optimization (for example -O2) and look at the generated assembly or profile the program.",
+        "Consider algorithmic improvements, which usually matter much more.",
+        "Decide by measuring before and after, not by assumption."
+      ],
+      "example": "Compile with -O2, run a profiler (gprof/perf) and compare timings with and without the change."
+    },
+    "Explain step by step how you would refactor a multi-file C program that currently has a global variable duplicated (separately defined) in two different .c files by mistake, into a correct single-definition-with-extern design.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Find the variable defined (with storage) in two .c files; the linker reports \"multiple definition\".",
+        "Keep one definition in a single .c file: int total = 0;",
+        "In the other file(s) or a shared header replace the definition by a declaration: extern int total; (no initializer).",
+        "Include the shared header wherever the variable is used.",
+        "Make sure the type is exactly the same in every extern declaration.",
+        "Recompile and link; the multiple-definition and unresolved-symbol errors disappear."
+      ],
+      "example": "a.c: int total = 0;   b.c: (removed int total;)   common.h: extern int total;"
+    },
+    "Describe step by step what happens on the call stack when function A calls function B, which then returns back to A.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "A's stack frame already exists, holding A's local variables and state.",
+        "When A calls B, a new frame for B is pushed on top of A's frame.",
+        "B's frame holds B's parameters, local variables and the return address into A.",
+        "When B finishes, its frame is popped from the stack.",
+        "Execution resumes in A at the saved return address, and A's frame is exactly as it was."
+      ],
+      "example": "Stack: [A] -> [A, B] -> [A]."
+    },
+    "Explain step by step, using a simple example like calculating factorial, how recursive function calls build up frames on the call stack and how they are removed as calls return.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Take long fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }",
+        "Call fact(3): a frame for n = 3 is pushed; it must wait for fact(2).",
+        "fact(2) pushes a frame and waits for fact(1).",
+        "fact(1) is the base case: it returns 1 and its frame is popped.",
+        "fact(2) resumes, computes 2 * 1 = 2, returns, and its frame is popped.",
+        "fact(3) computes 3 * 2 = 6, returns, and the stack is back to the caller."
+      ],
+      "example": "Stack depth grows 1, 2, 3 and then shrinks 3, 2, 1; result 6."
+    },
+    "Describe step by step how you would trace the sequence of stack frame creation and destruction for three chained function calls: main() calls f1(), f1() calls f2(), and f2() calls f3(), which then all return.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "main()'s frame is created when the program starts and stays until the end.",
+        "main calls f1(): f1's frame is pushed on top of main's.",
+        "f1 calls f2(): f2's frame is pushed on top of f1's.",
+        "f2 calls f3(): f3's frame is pushed; this is the deepest point.",
+        "When f3 returns, its frame is popped; then f2's, then f1's (last in, first out).",
+        "Control finally returns to main."
+      ],
+      "example": "Stack: [main] -> [main,f1] -> [main,f1,f2] -> [main,f1,f2,f3] -> ... -> [main]."
+    },
+    "Explain step by step how you would estimate whether a given recursive function is at risk of stack overflow for a particular input size, considering stack frame size and recursion depth.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Estimate the size of one frame: the local variables and parameters plus overhead (return address, saved registers), for example 48 bytes.",
+        "Work out the maximum recursion depth for the input (for linear recursion on n the depth is about n).",
+        "Multiply frame size by depth to estimate total stack use.",
+        "Compare with the stack limit of the environment (often about 1-8 MB by default; check with ulimit -s on Linux).",
+        "If the estimate is close to or above the limit, the function is at risk of stack overflow.",
+        "In that case switch to an iterative version (or reduce depth)."
+      ],
+      "example": "48 bytes x 1,000,000 deep = 48 MB, far above an 8 MB stack: overflow. 48 bytes x 10,000 = 480 KB: fine."
+    },
+    "Describe step by step how you would convert a simple recursive function (such as computing factorial or summing an array) into an equivalent iterative version to avoid the risk of stack overflow on large inputs.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Identify the base case and the recursive step: fact(n) = n * fact(n - 1), base case n <= 1 returns 1.",
+        "Create variables to hold the state the recursion carried: a result initialized to the base value and a loop variable.",
+        "Replace the recursive call by a loop that updates the result in place.",
+        "Accumulate the answer in a local variable (result *= i) instead of leaving partial results on the call stack.",
+        "The loop condition is derived from the base case (stop when you reach it).",
+        "Check that the iterative function returns the same results."
+      ],
+      "example": "long fact(int n) { long r = 1; for (int i = 2; i <= n; i++) r *= i; return r; }"
+    },
+    "Explain step by step, using stack frame reasoning, why a function that takes a very large struct by value repeatedly inside a recursive call chain can exhaust stack space faster than an equivalent version that passes a pointer to the struct instead.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "If a function takes a struct by value, the whole struct is copied into the new stack frame at each call.",
+        "In a recursive chain the frames pile up, so the copies are multiplied by the recursion depth.",
+        "For a 4 KB struct and depth 1,000, that is about 4 MB of stack just for the copies.",
+        "If the function takes a pointer (struct Big *p), each frame stores only an address (about 8 bytes), whatever the struct size.",
+        "So the frames are much smaller and the recursion can go much deeper before overflowing.",
+        "Passing a pointer (const if the function must not change it) is the safer choice for large data in recursion."
+      ],
+      "example": "by value: 4096 B x depth 1000 = about 4 MB; by pointer: 8 B x depth 1000 = about 8 KB."
+    }
+  }
+}

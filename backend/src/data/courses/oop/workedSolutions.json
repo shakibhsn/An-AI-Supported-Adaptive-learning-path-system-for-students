@@ -1,0 +1,703 @@
+{
+  "_status": "UNVERIFIED. Drafted by the AI assistant; NOT reviewed or approved by an instructor. Shown to students with an \"Unverified\" label.",
+  "solutions": {
+    "Describe, step by step, how you would design a BankAccount class so that its balance field cannot be modified directly from outside the class, but can still be read and safely changed.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the field as private: private double balance; so code outside the class cannot assign to it.",
+        "Give the class a public getBalance() method that only returns the value, so outside code can read it.",
+        "Provide public deposit(amount) and withdraw(amount) methods instead of a setBalance method, so every change goes through rules you control.",
+        "Validate inside those methods: deposit and withdraw amounts must be positive, and a withdrawal must not exceed the balance.",
+        "Reject invalid changes (throw an exception or return false) and leave the balance unchanged."
+      ],
+      "example": "account.balance = -500 does not compile from outside; account.withdraw(-500) is rejected by validation."
+    },
+    "Explain step by step how you would add a getter and a setter for a private age field in a Person class, including basic validation in the setter.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the field private: private int age;",
+        "Add a public getter: public int getAge() { return age; }",
+        "Add a public setter: public void setAge(int age) that receives the proposed value.",
+        "In the setter, check the value first (for example age >= 0, and optionally age <= 150) and reject it with an exception if it is invalid.",
+        "Only if the check passes, assign this.age = age."
+      ],
+      "example": "p.setAge(-3) is rejected; p.setAge(20) stores 20 and p.getAge() returns 20."
+    },
+    "Describe step by step how you would refactor a class that currently has all public fields into a properly encapsulated class, while preserving existing external behavior.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "List the public fields and find which ones outside code actually reads or writes.",
+        "Change every field to private.",
+        "Add a getter for each field that outside code needs to read, keeping the same meaning as before.",
+        "Add a setter (with validation) only for fields that outside code genuinely needs to change.",
+        "Update all outside code that used obj.field to call the getter or setter.",
+        "Run the existing tests (or write them first) to confirm behavior is unchanged."
+      ],
+      "example": "obj.name = \"Ann\" becomes obj.setName(\"Ann\"); print(obj.name) becomes print(obj.getName())."
+    },
+    "Explain, step by step, how encapsulation would help you swap out a class's internal data structure (for example from an array to a list) without affecting the rest of the application.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Keep the data structure private inside the class (private int[] items;), so no outside code touches it.",
+        "Expose behavior only through public methods such as add(x), get(i), size(); these signatures are the class's interface.",
+        "To switch from an array to a list, change the private field and rewrite only the bodies of those methods.",
+        "Because callers only depend on the method signatures, none of the client code needs to change or be recompiled against new details.",
+        "Test the class in isolation (add, get, size, edge cases) after the change."
+      ],
+      "example": "Before: items is an int[] with a count. After: items is an ArrayList<Integer>. Callers still call add(5) and size()."
+    },
+    "Describe step by step how you would design getter and setter methods for a private email field so that the class's invariant (email must always be valid) is never violated, even through the setter.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Keep the field private: private String email;",
+        "The getter simply returns email (no changes to state).",
+        "Write a private isValid(String e) check (not null, contains exactly one @, has text before and after it, and a dot in the domain, or a regular expression).",
+        "In setEmail(String e): call isValid(e); if it fails, throw IllegalArgumentException and do not change the field.",
+        "Only after validation passes, assign this.email = e.",
+        "Use the same validation in the constructor, so an object can never start in an invalid state."
+      ],
+      "example": "setEmail(\"not-an-email\") throws; setEmail(\"sam@uni.edu\") succeeds. The invariant \"email is always valid\" holds at every moment."
+    },
+    "Explain step by step how you would identify and fix a data hiding violation in an existing class where a getter exposes a private ArrayList directly to callers.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Find the getter that returns the private ArrayList itself (return items;).",
+        "Confirm the problem: a caller can do obj.getItems().add(...) or clear(), changing the object's internal state without its knowledge.",
+        "Change the getter to return a safe view: Collections.unmodifiableList(items) or a copy new ArrayList<>(items).",
+        "Add proper methods for the changes callers really need (addItem, removeItem) that modify the real list inside the class and enforce rules.",
+        "Check the existing callers: those that only read keep working; those that modified the list must switch to the new methods.",
+        "Add tests proving that changing the returned list no longer changes the object's internal list."
+      ],
+      "example": "obj.getItems().clear() now throws UnsupportedOperationException (view) or clears only a copy, so the object's own list is safe."
+    },
+    "Describe step by step how you would decide which access modifier (public, private, or protected) to use for each member of a new Employee class.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Write down every field and method of Employee.",
+        "Fields that hold internal state (salary, id) become private.",
+        "Methods that outside code must call (getName, calculatePay) become public.",
+        "Members that subclasses (for example Manager) need to use or override, but unrelated classes should not, become protected.",
+        "Start with the most restrictive choice and loosen it only when a real need appears.",
+        "Write a short note explaining each choice for future maintainers."
+      ],
+      "example": "private double salary; public String getName(); protected void computeBonus();"
+    },
+    "Explain step by step how default (package-private) access could be used to let classes within the same module cooperate while hiding details from outside code.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Put the classes that must cooperate in the same package.",
+        "For members they share, write no access modifier (default / package-private).",
+        "Classes in the same package can use those members directly, without making them public.",
+        "Classes in other packages cannot see them, so the internal details stay hidden.",
+        "The classes meant for outside users are still public and expose their public methods."
+      ],
+      "example": "package bank; class Ledger { void record(...) } is usable by other classes in package bank but not by code in package app."
+    },
+    "Describe step by step how you would determine the correct access modifier for a method that a subclass needs to override, but that unrelated external classes should not call directly.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "The subclass must be able to override it, so private is ruled out (private members are not inherited).",
+        "Unrelated external classes must not call it, so public is ruled out.",
+        "protected fits: visible to subclasses (even in other packages) and to the same package, but not to unrelated outside code.",
+        "Check by writing a subclass in another package that overrides the method: it compiles and works.",
+        "Document that the method is an extension point for subclasses."
+      ],
+      "example": "protected double bonus() { ... } in Employee; Manager (another package) overrides it."
+    },
+    "Explain step by step how following the most restrictive access best practice would change the design of a class that was originally written with all public fields and methods.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Review how each member is really used.",
+        "Make all fields private.",
+        "Make helper methods used only inside the class private.",
+        "Keep public only the methods that form the intended external interface.",
+        "Use protected for members that subclasses need.",
+        "Recompile and re-run tests; fix any external caller that depended on a member that is now hidden by using the proper public method."
+      ],
+      "example": "Before: public int count; public void recalc(). After: private int count; private void recalc(); public int getCount()."
+    },
+    "Describe step by step how you would refactor a base class so that subclasses can override and extend a piece of internal behavior safely, without exposing that behavior to unrelated external classes.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Find the internal step that subclasses should be able to customize, currently private.",
+        "Change it from private to protected so subclasses can override it.",
+        "Keep the public methods of the base class calling this method internally (a template of the workflow).",
+        "Make sure unrelated external classes still cannot call it directly (it is not public).",
+        "Document that it is intended for subclass extension.",
+        "Write a subclass that overrides it and test that the public method now uses the subclass behavior."
+      ],
+      "example": "public void process() { validate(); }  protected void validate() { ... }  A subclass overrides validate() and process() picks it up."
+    },
+    "Explain step by step how you would design the access modifiers for a small library consisting of one public API class and several internal helper classes, so that internal implementation details remain hidden from library users.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Put the API class and the helper classes together in one package.",
+        "Declare the API class public.",
+        "Declare the helper classes with no modifier (package-private) so code outside the package cannot see them.",
+        "Give helper members the narrowest access they need (private where possible).",
+        "Make only the API class's needed methods public.",
+        "Verify from code in another package that only the API class can be used and the helpers cannot be referenced."
+      ],
+      "example": "public class Parser { ... } class Tokenizer { ... } (no modifier) in the same package."
+    },
+    "Describe step by step how you would design a single-inheritance class hierarchy for Vehicle, Car, and Truck, where Car and Truck share common behavior.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Find what Car and Truck have in common (wheels, speed, start(), stop()).",
+        "Create the base class Vehicle holding those shared fields and methods.",
+        "Declare class Car extends Vehicle and class Truck extends Vehicle.",
+        "Leave the shared behavior in Vehicle so it is written once.",
+        "Add what is specific to each: Car gets numberOfDoors, Truck gets loadCapacity.",
+        "Each subclass has exactly one direct parent, which is single inheritance."
+      ],
+      "example": "class Vehicle { void start() {...} }  class Car extends Vehicle { int doors; }  class Truck extends Vehicle { double capacity; }"
+    },
+    "Explain step by step how a Dog class's constructor would use super() to properly initialize fields inherited from an Animal base class.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Animal has a constructor that sets its own fields, for example Animal(String name).",
+        "In Dog's constructor, the first statement is super(name); which runs Animal's constructor.",
+        "Animal's constructor initializes the inherited fields.",
+        "After super(...) returns, Dog's constructor sets Dog-specific fields (for example breed).",
+        "This order guarantees the inherited part of the object is valid before the Dog part runs."
+      ],
+      "example": "Dog(String name, String breed) { super(name); this.breed = breed; }"
+    },
+    "Describe step by step how you would override a toString-style display method in a subclass so that it reuses the parent class's formatted output and adds extra subclass-specific information.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare in the subclass a method with exactly the same name, parameters and compatible return type as the parent method (use @Override to have the compiler check it).",
+        "Inside it, call super.toString() to obtain the parent's formatted text.",
+        "Add the subclass's own fields to that text.",
+        "Return the combined string.",
+        "Check the signature matches; otherwise it would be an overload, not an override, and the parent version would still be used."
+      ],
+      "example": "Student: public String toString() { return super.toString() + \", gpa=\" + gpa; }"
+    },
+    "Explain step by step how you would design a three-level class hierarchy (e.g., Shape -> Polygon -> Rectangle) so that common behavior is reused and each level adds appropriate specialization.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Put the most general behavior in Shape (for example getName(), a color field).",
+        "Create Polygon extends Shape and add what all polygons share (number of sides, perimeter by adding side lengths).",
+        "Create Rectangle extends Polygon and add what is specific to rectangles (width, height, area = width * height).",
+        "Each class extends exactly one parent.",
+        "Keep shared code at the highest level where it is true for all subclasses, so it is not repeated in lower levels.",
+        "Rectangle objects then use behavior from all three levels."
+      ],
+      "example": "Rectangle r: r.getName() (Shape), r.getSideCount() (Polygon), r.area() (Rectangle)."
+    },
+    "Describe step by step how you would use super() calls across a three-level hierarchy (GrandParent -> Parent -> Child) to make sure every level's fields are correctly initialized when a Child object is constructed.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Each class's constructor starts with a super(...) call (written explicitly or inserted by the compiler).",
+        "new Child(...) starts Child's constructor, whose first action is super(...), calling Parent.",
+        "Parent's constructor immediately calls super(...), calling GrandParent.",
+        "GrandParent's constructor runs first to completion and sets GrandParent's fields.",
+        "Control returns to Parent's constructor, which sets Parent's fields.",
+        "Control returns to Child's constructor, which sets Child's fields. All levels are initialized from the top down."
+      ],
+      "example": "Output order of print statements in the three constructors: GrandParent, Parent, Child."
+    },
+    "Explain step by step how you would identify that a class hierarchy has been designed incorrectly because a subclass cannot honor the behavioral contract of its parent (e.g., overriding a method to throw an error instead of performing the expected behavior), and how you would redesign it.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Notice the symptom: a subclass overrides a method only to throw an error or do nothing (for example Penguin.fly() throws UnsupportedOperationException).",
+        "Conclude it breaks substitutability: code written for the parent type (Bird b; b.fly()) now fails for this subclass.",
+        "Identify that the method does not belong on all subclasses.",
+        "Redesign: move the method down to only the subclasses that really support it, or put it in a separate interface (Flyer) that only capable classes implement.",
+        "Keep in the parent only behavior that every child can honor.",
+        "Verify that every subclass can be used wherever the parent is expected without surprises."
+      ],
+      "example": "Bird (eat) -> FlyingBird implements Flyer (fly) and Penguin extends Bird (no fly)."
+    },
+    "Describe step by step how you would use method overloading (compile-time polymorphism) to create an area() method that works for both circles (radius) and rectangles (width, height) using separate parameter lists.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Write several methods with the same name area but different parameter lists.",
+        "area(double radius) returns Math.PI * radius * radius for a circle.",
+        "area(double width, double height) returns width * height for a rectangle.",
+        "At each call the compiler picks the version that matches the arguments given.",
+        "The choice is made at compile time (compile-time polymorphism)."
+      ],
+      "example": "area(2.0) uses the circle version; area(3.0, 4.0) uses the rectangle version and gives 12.0."
+    },
+    "Explain step by step how runtime polymorphism would let a program call draw() on a list of different Shape objects (Circle, Square, Triangle) and have each draw correctly.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Make Shape a type with a draw() method (abstract class or interface).",
+        "Circle, Square and Triangle each override draw() with their own drawing code.",
+        "Store the objects in a List<Shape>.",
+        "Loop through the list and call shape.draw() on each element.",
+        "At runtime the JVM runs the draw() of each object's actual class.",
+        "No instanceof checks are needed; each object draws itself correctly."
+      ],
+      "example": "for (Shape s : shapes) s.draw(); prints \"circle\", \"square\", \"triangle\" for the respective objects."
+    },
+    "Describe step by step how dynamic dispatch works internally (conceptually) when a program calls an overridden method through a superclass reference, from the moment the call is made to the moment the correct method body executes.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "At compile time the call a.speak() is checked against the declared type of the reference (Animal): the method must exist there.",
+        "At runtime the JVM looks at the actual object a refers to (for example a Dog).",
+        "It finds the implementation of speak() for that actual class, using the class's method table (virtual dispatch).",
+        "If the class overrides speak(), that version is selected; otherwise the nearest inherited one.",
+        "The selected method body executes, instead of the superclass version."
+      ],
+      "example": "Animal a = new Dog(); a.speak(); runs Dog.speak()."
+    },
+    "Explain step by step how you would design a payment processing system using an interface (Payable) so that new payment methods (credit card, PayPal, etc.) can be added later without modifying the existing processing code.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Define an interface Payable with a method pay(double amount).",
+        "Create classes CreditCardPayment, PayPalPayment and so on, each implementing Payable with its own pay logic.",
+        "Write the processing code against the interface type: process(Payable p, double amount) { p.pay(amount); }",
+        "The processing code never mentions a concrete class.",
+        "To support a new method (for example BankTransfer), just write a new class that implements Payable.",
+        "The existing processing code is not changed at all."
+      ],
+      "example": "process(new PayPalPayment(), 50); process(new BankTransfer(), 50); same process method."
+    },
+    "Describe step by step how you would explain, to another developer, why calling an overridden method through a superclass-typed variable at runtime invokes the subclass version, tracing through compilation and execution.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Start with the code: Animal a = new Dog(); a.makeSound();",
+        "At compile time the compiler checks only that Animal has a makeSound() method; it does not decide which body will run.",
+        "At runtime the actual object is a Dog.",
+        "Dynamic dispatch looks up makeSound() starting at the object's real class (Dog).",
+        "Dog's overriding version is found and executed instead of Animal's.",
+        "Conclusion: the behavior depends on the actual object, not on the type of the variable."
+      ],
+      "example": "If Cat also overrides makeSound(), the same line prints different sounds for different objects."
+    },
+    "Explain step by step how you would redesign a system that currently uses a long if-else chain checking object types (using instanceof-style checks) to decide behavior, converting it into a design that relies on interface-based polymorphism and dynamic dispatch instead.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Find the behavior that varies by type in the if-else chain (for example if (x instanceof Circle) ... else if (x instanceof Square) ...).",
+        "Declare it as an interface method or abstract method (area() on Shape).",
+        "Move each branch's code into the matching class as its implementation of that method.",
+        "Replace the whole chain with a single call shape.area().",
+        "Dynamic dispatch now chooses the right implementation at runtime.",
+        "Delete the type-checking code; adding a new type no longer requires editing the chain."
+      ],
+      "example": "Before: if (s instanceof Circle) {...} else if (s instanceof Square) {...}. After: s.area()."
+    },
+    "Describe step by step how you would design overloaded print() methods to handle printing an int, a String, and a double, based on their distinct method signatures.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare void print(int x) for integers.",
+        "Declare void print(String s) for strings.",
+        "Declare void print(double d) for doubles.",
+        "All three share the name print but have different parameter types, so their signatures differ.",
+        "At each call the compiler selects the overload matching the argument type."
+      ],
+      "example": "print(5) -> int version; print(\"hi\") -> String version; print(2.5) -> double version."
+    },
+    "Explain step by step why attempting to overload two methods that differ only by return type would fail, and how you would fix the design.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Suppose you write int calc(int a) and double calc(int a) in the same class.",
+        "A method signature is the name plus the parameter list; the return type is not part of it.",
+        "Both methods have the identical signature calc(int).",
+        "The compiler cannot tell them apart, so it reports a duplicate method error at compile time.",
+        "Fix: rename one method (calcInt, calcDouble) or change its parameter list so the signatures differ."
+      ],
+      "example": "int calc(int a) and double calc(int a, int b) is legal because the parameter lists differ."
+    },
+    "Describe step by step how you would design a set of overloaded constructors for a Rectangle class that allows creating a square (one side length), a rectangle (width and height), and a rectangle with a named label, minimizing duplicated code.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Choose Rectangle(double width, double height) as the main constructor that assigns the fields.",
+        "Rectangle(double side) calls this(side, side), so a square reuses the main constructor.",
+        "Rectangle(double width, double height, String label) calls this(width, height) and then sets the label.",
+        "Each constructor has a different parameter list, so they are valid overloads.",
+        "The assignment logic exists in one place, so there is little duplicated code."
+      ],
+      "example": "new Rectangle(4) is a 4x4 square; new Rectangle(4, 6, \"door\") is a labeled 4x6 rectangle."
+    },
+    "Explain step by step how you would resolve an ambiguous overloaded method call in a class that has process(int, double) and process(double, int), when a caller writes process(5, 5).": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "The call process(5, 5) has two int arguments.",
+        "process(int, double) needs a widening of the second argument; process(double, int) needs a widening of the first. Each needs exactly one conversion.",
+        "Neither overload is a better match than the other, so the compiler reports the call as ambiguous.",
+        "Fix 1: make the call explicit, for example process(5, 5.0) (picks int, double) or process(5.0, 5).",
+        "Fix 2: rename the methods or change the parameter types so the overloads no longer overlap.",
+        "Recompile and confirm the call now matches one overload only."
+      ],
+      "example": "process(5, 5.0) resolves to process(int, double)."
+    },
+    "Describe step by step how you would design a family of overloaded constructors for an Employee class (name only; name and salary; name, salary, and department) using constructor chaining, ensuring validation happens in exactly one place.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Make Employee(String name, double salary, String department) the master constructor.",
+        "Put all validation there (name not empty, salary not negative, department not null).",
+        "Employee(String name, double salary) calls this(name, salary, \"General\").",
+        "Employee(String name) calls this(name, 0.0, \"General\").",
+        "Each this(...) call is the first statement of its constructor.",
+        "Every way of constructing an Employee passes through the master constructor, so validation runs exactly once and is written once."
+      ],
+      "example": "new Employee(\"Rita\") -> this(\"Rita\", 0.0, \"General\") -> validated in the master constructor."
+    },
+    "Explain step by step how you would diagnose and fix a reported ambiguous method call compiler error for an overloaded method set including process(int, long) and process(long, int), when called as process(5, 5).": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Read the error message: it names the line and says the reference to process is ambiguous.",
+        "List the candidates: process(int, long) and process(long, int).",
+        "For process(5, 5) each candidate needs exactly one widening conversion (one int argument to long).",
+        "Neither is more specific than the other, so the compiler cannot choose.",
+        "Fix by making the call explicit: process(5, 5L) selects (int, long); process(5L, 5) selects (long, int).",
+        "Or redesign the overloads (rename them or use different parameter types) so such symmetric ambiguity cannot occur.",
+        "Recompile to confirm the call is accepted."
+      ],
+      "example": "process(5, 5L) -> process(int, long)."
+    },
+    "Describe step by step how you would design an abstract Shape class with a concrete method describe() and an abstract method calculateArea(), to be extended by Circle and Square.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare abstract class Shape.",
+        "Add a concrete method describe() that prints a description and uses the area: it calls calculateArea().",
+        "Declare abstract double calculateArea(); with no body.",
+        "Circle extends Shape and implements calculateArea() as Math.PI * r * r.",
+        "Square extends Shape and implements calculateArea() as side * side.",
+        "describe() works for both because calculateArea() is resolved polymorphically."
+      ],
+      "example": "new Circle(1).describe() prints the circle's area; new Square(2).describe() prints 4.0. new Shape() does not compile."
+    },
+    "Explain step by step what happens (and why) if a subclass of an abstract class fails to implement one of its abstract methods.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "A subclass inherits every abstract method of its abstract parent.",
+        "If it does not provide a body for one of them, the method is still abstract in that subclass.",
+        "A class with an unimplemented abstract method must itself be declared abstract.",
+        "If you write a non-abstract subclass that misses a method, the compiler reports an error at the class declaration.",
+        "Instantiating such a class is not allowed either.",
+        "Fix: implement all abstract methods, or declare the subclass abstract too."
+      ],
+      "example": "class Triangle extends Shape {} without calculateArea() -> compile error: Triangle is not abstract and does not override calculateArea()."
+    },
+    "Describe step by step how you would decide whether to model a set of related employee types (Manager, Engineer, Intern) using an abstract class versus a plain interface, given that they share some default behavior (like a formatted ID) but each needs its own calculateBonus() logic.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "List what the employee types share: state (an ID) and behavior (formatted ID).",
+        "An abstract class can hold fields, a constructor and implemented methods; an interface (in its basic form) holds only the contract.",
+        "Each type needs its own calculateBonus().",
+        "Declare abstract class Employee with the ID field, a constructor, a concrete getFormattedId(), and abstract double calculateBonus().",
+        "Manager, Engineer and Intern extend Employee and implement calculateBonus().",
+        "Choose the abstract class because shared state and code are needed, not only a contract."
+      ],
+      "example": "abstract class Employee { String id; String getFormattedId() {...} abstract double calculateBonus(); }"
+    },
+    "Explain step by step how you would design an abstract DatabaseConnection class providing a concrete connect()/disconnect() workflow but requiring subclasses to implement an abstract executeQuery() method, and why this fits an abstract class use case.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare abstract class DatabaseConnection with the connection details as fields.",
+        "Implement connect() and disconnect() in the class, because the workflow is the same for every database.",
+        "Declare abstract ResultSet executeQuery(String sql); with no body.",
+        "MySQLConnection and PostgresConnection extend it and implement executeQuery() for their database.",
+        "The shared workflow is written once; each subclass is forced to supply the database-specific part.",
+        "It fits an abstract class because it combines shared state (connection details) with shared code and one required step."
+      ],
+      "example": "conn = new PostgresConnection(...); conn.connect(); conn.executeQuery(\"...\"); conn.disconnect();"
+    },
+    "Describe step by step how you would design a caching system where AbstractCache is an abstract class providing shared eviction-policy scaffolding and state (like a size limit field and constructor), while requiring subclasses to implement an abstract store(key, value) method, and explain why an interface alone would not suffice here.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare abstract class AbstractCache with a size-limit field and a constructor that sets it.",
+        "Implement the shared scaffolding in the class: tracking the current size and the eviction check when the limit is reached.",
+        "Declare abstract void store(Object key, Object value); for the subclass-specific storage logic.",
+        "LRUCache and FIFOCache extend AbstractCache and implement store() with their own policy.",
+        "Explain why not only an interface: an interface cannot hold per-object state such as the size-limit field, and has no constructor.",
+        "The abstract class gives shared state plus an enforced contract."
+      ],
+      "example": "new LRUCache(100) calls AbstractCache(100) to set the limit; store() is LRU-specific."
+    },
+    "Explain step by step how you would refactor a codebase where a base class was made abstract purely to prevent instantiation, but its abstract method has no logical way for most subclasses to meaningfully implement it, into a cleaner design.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Find the abstract method that many subclasses cannot implement in a meaningful way (they just throw or do nothing).",
+        "Recognize that this means the method does not belong on every subclass.",
+        "Move it into a narrower interface implemented only by the subclasses that can really support it.",
+        "Keep the remaining shared behavior in a properly scoped base class (abstract only if some state is really incomplete).",
+        "Remove the empty or throwing implementations from the other subclasses.",
+        "Verify that each subclass now implements only what it can honor, and run the tests."
+      ],
+      "example": "Shape.draw3D() was abstract but only Cube can do it -> a Drawable3D interface implemented by Cube."
+    },
+    "Describe step by step how you would define a Comparable-style interface with a compareTo() method and have two different classes (Money and Distance) each implement it in their own way.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Define the interface Comparable with the method signature int compareTo(Object other); (or generic form).",
+        "Money implements it: compareTo compares the amounts.",
+        "Distance implements it: compareTo compares the lengths.",
+        "Each class provides its own logic for the same contract.",
+        "Both classes can now be treated as the interface type, for example in sorting code."
+      ],
+      "example": "class Money implements Comparable<Money> { public int compareTo(Money o) { return Double.compare(amount, o.amount); } }"
+    },
+    "Explain step by step how a class could implement two separate interfaces, Printable and Serializable, to gain both capabilities without using multiple class inheritance.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the class as: class Report implements Printable, Serializable.",
+        "Write the bodies for every abstract method of Printable (print()) and Serializable (serialize()).",
+        "The class now has both capabilities.",
+        "This is allowed because only interfaces (contracts) are combined; there is no multiple inheritance of class state.",
+        "The class can still extend one parent class if needed."
+      ],
+      "example": "class Report extends Document implements Printable, Serializable { ... }"
+    },
+    "Describe step by step how you would use a default method in an interface to add new shared behavior (e.g., a summarize() method) to an existing interface implemented by many classes, without breaking those existing implementing classes.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Add summarize() to the interface as a default method with a working body.",
+        "Existing implementing classes automatically inherit that body; they are not required to change.",
+        "Because they are not forced to implement summarize(), the existing code still compiles.",
+        "A class that needs its own behavior can override the default.",
+        "Callers can immediately call summarize() on any implementing object."
+      ],
+      "example": "interface Item { String name(); default String summarize() { return \"Item: \" + name(); } }"
+    },
+    "Explain step by step how you would implement an interface Shape (with method getArea()) in two classes, Circle and Square, and then write a method that accepts a Shape parameter to print any shape's area.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Define interface Shape with double getArea();",
+        "Circle implements Shape and returns Math.PI * radius * radius.",
+        "Square implements Shape and returns side * side.",
+        "Write static void printArea(Shape s) { System.out.println(s.getArea()); }",
+        "Call printArea(new Circle(1)) and printArea(new Square(2)).",
+        "The same method works for any class that implements Shape, because of polymorphism."
+      ],
+      "example": "printArea(new Square(2)) prints 4.0."
+    },
+    "Describe step by step how you would design a plugin system where the core application only depends on a Plugin interface (with methods like initialize() and execute()), allowing third-party developers to add new plugins without modifying the core application, and explain the role multiple interface implementation plays if a plugin also needs to be Comparable.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Define the interface Plugin with initialize() and execute().",
+        "The core application keeps its plugins as a List<Plugin> and calls initialize() and execute() on them.",
+        "Third-party developers write classes that implement Plugin with their own logic and register them.",
+        "The core never refers to a concrete plugin class, so it needs no change to support new plugins.",
+        "If plugins should be ordered, a plugin class can also implement Comparable<Plugin>; a class may implement several interfaces.",
+        "Multiple interface implementation lets one class satisfy both contracts independently (Plugin for behavior, Comparable for ordering)."
+      ],
+      "example": "class SpellCheck implements Plugin, Comparable<Plugin> { ... } and Collections.sort(plugins) orders them."
+    },
+    "Explain step by step how you would resolve a compile error caused by a class implementing two interfaces, Auditable and Loggable, that both declare a default method record() with different bodies, while preserving both behaviors under different method names.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "The compiler error appears because both interfaces provide a default record() and the class inherits two conflicting versions.",
+        "Resolve it by overriding record() in the implementing class.",
+        "Inside the override, choose what to do: call Auditable.super.record() and/or Loggable.super.record().",
+        "To keep both behaviors available under different names, add auditRecord() (calling Auditable.super.record()) and logRecord() (calling Loggable.super.record()).",
+        "Recompile: the ambiguity is gone.",
+        "Check that both original behaviors are still reachable."
+      ],
+      "example": "public void record() { Auditable.super.record(); Loggable.super.record(); }"
+    },
+    "Describe step by step what happens when you create an object of a class that defines no explicit constructors, in terms of what the compiler provides.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "You write a class with no constructor.",
+        "The compiler notices there is none and generates a public no-argument default constructor.",
+        "That constructor calls super() and leaves the fields at their default values (0, false, null).",
+        "You can create objects with new ClassName().",
+        "If you write any constructor yourself, the compiler does not generate the default one."
+      ],
+      "example": "class A { int x; } new A().x is 0. After adding A(int x) the call new A() no longer compiles."
+    },
+    "Explain step by step how you would design a parameterized constructor for a Book class that takes title and author and assigns them to the object's fields.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the constructor with the same name as the class and no return type: Book(String title, String author).",
+        "Inside, assign the parameters to the fields: this.title = title; this.author = author;",
+        "Use this. to distinguish fields from parameters of the same name.",
+        "new Book(\"Dune\", \"Herbert\") creates an object whose fields are initialized.",
+        "Note: once this constructor exists, the compiler no longer generates a no-argument constructor."
+      ],
+      "example": "Book b = new Book(\"Dune\", \"Herbert\"); b.title is \"Dune\"."
+    },
+    "Describe step by step how you would design constructor chaining for a Vehicle class with three overloaded constructors (no-arg, model-only, model-and-year), so only one constructor contains the actual initialization logic.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Choose Vehicle(String model, int year) as the primary constructor that does the real initialization.",
+        "Vehicle(String model) calls this(model, DEFAULT_YEAR).",
+        "Vehicle() calls this(\"Unknown\", DEFAULT_YEAR) or this(DEFAULT_MODEL).",
+        "Each this(...) call must be the first statement in the constructor.",
+        "All construction paths end in the primary constructor, so the logic exists only once."
+      ],
+      "example": "new Vehicle() -> Vehicle(model) -> Vehicle(model, year)."
+    },
+    "Explain step by step how this and super calls interact when constructing an object of a subclass Manager that extends Employee, where Manager's constructor takes name, salary, and teamSize.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "new Manager(name, salary, teamSize) starts Manager's constructor.",
+        "Its first statement is super(name, salary), which calls Employee's constructor.",
+        "Employee's constructor sets name and salary.",
+        "Control returns to Manager's constructor.",
+        "Manager then sets its own field: this.teamSize = teamSize.",
+        "The object now has both the inherited fields and Manager's own field set. (A constructor may use either this(...) or super(...) as first statement, not both.)"
+      ],
+      "example": "Manager(String n, double s, int t) { super(n, s); this.teamSize = t; }"
+    },
+    "Describe step by step how you would design a three-level constructor chain (Person -> Employee -> Manager) using super(...) calls, ensuring each level only initializes its own fields, and explain what would go wrong if Manager's constructor tried to directly set Person's private fields instead of calling super(...).": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Manager's constructor calls super(name, age, salary, ...) passing the arguments that Employee needs.",
+        "Employee's constructor calls super(name, age) for Person, and then sets only salary (its own field).",
+        "Person's constructor sets its own private fields (name, age), including any validation.",
+        "Each level sets only its own new fields after its super call returns.",
+        "If Manager tried to set Person's private fields directly it would not compile, because private members are not accessible from subclasses.",
+        "Even if they were accessible, it would skip Person's validation and initialization logic and could create invalid objects."
+      ],
+      "example": "Person(String n) validates n; Employee(String n, double s) { super(n); this.salary = s; }"
+    },
+    "Explain step by step how you would refactor a class with five overloaded constructors, each independently duplicating the same three validation checks, into a design using constructor chaining with a single master constructor, and how you would verify the refactor preserved behavior.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Find the three validation checks that are copied into all five constructors.",
+        "Choose (or create) the most complete constructor as the master.",
+        "Move all validation into the master constructor.",
+        "Change the other four constructors to call this(...) as their first statement, passing default or derived values.",
+        "Delete the duplicated validation from those four constructors.",
+        "Verify behavior: run tests for each of the five constructors (valid and invalid inputs) and compare results with the behavior before the refactor."
+      ],
+      "example": "Before: five copies of if (name == null) throw ...; After: one copy in the master constructor."
+    },
+    "Describe step by step how you would use a static field to count the total number of objects created from a class.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare a static field: private static int instanceCount = 0;",
+        "In every constructor write instanceCount++.",
+        "Each new object increases the one shared field by 1.",
+        "Provide a method to read it: public static int getInstanceCount().",
+        "The value is the total for the whole class, not per object."
+      ],
+      "example": "After new Car(); new Car(); Car.getInstanceCount() returns 2."
+    },
+    "Explain step by step how you would design a static utility method, such as a static method to calculate the square of a number, that can be called without creating an object.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare the method with the static keyword: public static int square(int n).",
+        "Take everything you need as parameters.",
+        "Compute using only the parameters and local variables: return n * n;",
+        "Call it through the class name: MathUtil.square(5), with no object.",
+        "It must not use instance fields, because there is no object."
+      ],
+      "example": "MathUtil.square(5) returns 25."
+    },
+    "Describe step by step how you would explain, with an example, why changing a static field through one object reference affects the value seen through all other object references of that class.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "A static field has exactly one copy, stored at class level.",
+        "Every object of the class refers to that same copy; objects do not get their own.",
+        "Write an example: class Counter { static int total = 0; }",
+        "Execute a.total = 10; (a is one object). This actually changes the shared class-level field.",
+        "Reading b.total on another object now gives 10 as well.",
+        "This shows static fields belong to the class, not to the objects."
+      ],
+      "example": "Counter a = new Counter(), b = new Counter(); a.total = 10; System.out.println(b.total); prints 10."
+    },
+    "Explain step by step how static initialization order works when a class has multiple static fields and a static initializer block, in terms of what runs first.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Static initialization happens once, when the class is first loaded/used.",
+        "Static field initializers and static blocks run in the order they appear in the source (top to bottom).",
+        "A field declared with an initial value is assigned when its position is reached.",
+        "A static block runs at its position relative to those fields (so it sees earlier fields set, later ones still at default).",
+        "All static initialization finishes before any object is created or any static member is used from outside."
+      ],
+      "example": "static int a = 1; static { a = a + 1; } static int b = a * 10; gives a = 2, b = 20."
+    },
+    "Describe step by step how you would safely implement a thread-safe singleton class using a static field, addressing the risk of multiple threads creating multiple instances.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Declare a private static field to hold the instance: private static Singleton instance;",
+        "Make the constructor private so no one else can call new.",
+        "Provide public static Singleton getInstance() that creates the object only if instance is null.",
+        "Protect the check-and-create from races: make the method synchronized, or use a static final field created at class load, or double-checked locking with a volatile field.",
+        "Later calls return the same instance.",
+        "Verify with a test that starts many threads calling getInstance() and compares the returned references."
+      ],
+      "example": "public static synchronized Singleton getInstance() { if (instance == null) instance = new Singleton(); return instance; }"
+    },
+    "Explain step by step how you would diagnose a bug where a static List field, shared across all instances of a class, is unexpectedly growing/changing due to code in an unrelated part of the program, and how you would redesign the class to fix it.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Notice that the list is static, so there is exactly one list shared by all instances and all code.",
+        "Search the code base for every place that reads or changes the list.",
+        "Find which of them modify it unexpectedly; any code with access can change the single shared list.",
+        "Redesign: if each object should have its own data, make the field an instance field (non-static).",
+        "If shared state is really needed, keep it private and expose only controlled static methods (add, getCopy) that validate changes.",
+        "Verify that unrelated code can no longer change the list directly, and re-run tests."
+      ],
+      "example": "private static final List<String> items; public static void add(String s) {...}; public static List<String> getItems() { return List.copyOf(items); }"
+    },
+    "Describe step by step how you would use try/catch to safely attempt dividing two numbers where the divisor might be zero, and handle the resulting exception gracefully.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Put the division in a try block.",
+        "Add a catch (ArithmeticException e) block for the divide-by-zero case (integer division throws it).",
+        "In the catch block handle the problem: print a message or use a default value.",
+        "The program does not crash; control leaves the try block at the exception.",
+        "After the catch block the normal flow continues."
+      ],
+      "example": "try { result = a / b; } catch (ArithmeticException e) { System.out.println(\"Cannot divide by zero\"); result = 0; }"
+    },
+    "Explain step by step how you would use throw to raise an exception when a method receives an invalid negative argument where only non-negative values are allowed.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "At the start of the method check the argument: if (n < 0).",
+        "If it is invalid, create an exception: new IllegalArgumentException(\"n must be non-negative\").",
+        "Use throw to raise it.",
+        "The method stops at the throw statement; the rest of the method does not run.",
+        "The caller must handle it with try/catch (or declare it for checked exceptions), otherwise it propagates further up."
+      ],
+      "example": "if (n < 0) throw new IllegalArgumentException(\"n must be >= 0\");"
+    },
+    "Describe step by step how you would design a custom exception class hierarchy for a banking application with a base BankingException and subclasses InsufficientFundsException and InvalidAccountException.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Define class BankingException extends Exception as the base of all banking errors.",
+        "Define InsufficientFundsException extends BankingException.",
+        "Define InvalidAccountException extends BankingException.",
+        "Throw the specific exception where the error is detected (withdraw: throw new InsufficientFundsException(...)).",
+        "Callers can catch the specific subclass, or catch BankingException to handle any banking error.",
+        "Each subclass can carry extra data (for example the shortfall or the account number)."
+      ],
+      "example": "catch (InsufficientFundsException e) { ... } catch (BankingException e) { ... }"
+    },
+    "Explain step by step how a try/catch/finally block would behave when reading a file, including what happens if an exception occurs during reading and how finally ensures the file is closed regardless.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "In the try block open the file and read from it.",
+        "If an exception occurs (for example the file is not found), execution jumps from that line to the matching catch block.",
+        "The catch block handles it (log, report, or provide a fallback).",
+        "The finally block runs afterward in every case: normal completion, handled exception or even a return.",
+        "In finally, close the file (guarding against null) so the resource is never leaked.",
+        "After finally completes, execution continues with the code after the try statement. (try-with-resources does the closing automatically.)"
+      ],
+      "example": "try { reader = new FileReader(f); ... } catch (IOException e) { log } finally { if (reader != null) reader.close(); }"
+    },
+    "Describe step by step how you would design exception handling for a method that reads and parses a configuration file, ensuring: specific errors (file missing vs invalid format) are distinguished, resources are always cleaned up, and unexpected errors are not silently hidden.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Put the file access and the parsing inside a try block.",
+        "Catch FileNotFoundException first and report that the file is missing.",
+        "Catch a parse-specific exception (for example your InvalidConfigException) separately and report a format error.",
+        "Order the catch blocks from most specific to most general, so a general one does not hide a specific one.",
+        "Use try-with-resources or finally so the file handle is closed in all cases.",
+        "Never leave a catch block empty: log unexpected exceptions or rethrow them so they are not silently hidden."
+      ],
+      "example": "catch (FileNotFoundException e) {...} catch (InvalidConfigException e) {...} catch (Exception e) { log; throw e; }"
+    },
+    "Explain step by step how you would decide, when designing a new custom exception for a library, whether it should be a checked exception (extending Exception) or an unchecked exception (extending RuntimeException), using the nature of the error condition to justify the choice.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Ask: is this a condition a caller can reasonably expect and recover from (invalid user input, missing external resource)?",
+        "If yes, lean towards a checked exception (extends Exception) so the compiler forces callers to deal with it.",
+        "Ask: is it a programming bug or a violated invariant (illegal internal state, null where it must not be)?",
+        "If yes, lean towards an unchecked exception (extends RuntimeException), because forcing every caller to handle a bug is pointless.",
+        "Consider API usability: too many checked exceptions burden callers with boilerplate.",
+        "Decide, and document in the exception's Javadoc when it is thrown and what callers should do."
+      ],
+      "example": "ConfigFileMissingException (checked, recoverable) versus InvalidStateException (unchecked, a bug)."
+    }
+  }
+}
