@@ -7,7 +7,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "prisma generate && tsc",
     "start": "node dist/src/server.js",
-    "test": "tsx tests/core.test.ts && tsx tests/aiCompare.test.ts && tsx tests/reliability.test.ts && tsx tests/assessmentPool.test.ts && tsx scripts/validateSyllabus.ts && tsx tests/syllabusValidator.test.ts",
+    "test": "tsx tests/core.test.ts && tsx tests/aiCompare.test.ts && tsx tests/reliability.test.ts && tsx tests/assessmentPool.test.ts && tsx tests/assessmentTiming.test.ts && tsx scripts/validateSyllabus.ts && tsx tests/syllabusValidator.test.ts",
     "typecheck": "tsc --noEmit",
     "prisma:migrate": "prisma migrate dev --name init",
     "prisma:migrate:deploy": "prisma migrate deploy",
@@ -16,9 +16,12 @@
     "prisma:studio": "prisma studio",
     "postinstall": "prisma generate",
     "test:integration": "tsx tests/integration.test.ts",
+    "test:timed": "tsx tests/timedAssessment.test.ts",
+    "test:timed:ui": "tsx tests/timedAssessmentUi.test.ts",
     "verify:gemini": "tsx scripts/verifyGemini.ts",
     "test:frontend": "tsx tests/frontendSafety.test.ts",
     "test:migration": "tsx scripts/testSyllabusMigration.ts",
+    "test:migration:timed": "tsx scripts/testTimedAssessmentMigration.ts",
     "audit:syllabus": "tsx scripts/validateSyllabus.ts"
   },
   "prisma": {

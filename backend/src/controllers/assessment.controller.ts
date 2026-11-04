@@ -1,25 +1,30 @@
 import { Response } from 'express';
-import type { AssessmentAttempt } from '@prisma/client';
+import type { AssessmentAttempt, AssessmentTiming } from '@prisma/client';
 import { prisma } from '../prisma';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import {
   ASSESSMENT_CONFIG,
   AssessDifficulty,
-  nextDifficulty,
-  passThresholdFor,
   selectAssessmentQuestions,
   shuffleOptions,
-  computeSubtopicBreakdown,
-  identifyWeakSubtopics,
-  keywordFallbackScore,
 } from '../services/assessment.service';
-import { evaluateShortAnswer } from '../services/llm.service';
-import { mapWithConcurrency } from '../services/aiReliability';
-import { logEvent } from '../utils/logger';
-import { blendMastery, classifyStatus } from '../services/mastery.service';
-import { regeneratePath } from '../services/learningPath.service';
-
-const DIFFICULTIES: AssessDifficulty[] = ['EASY', 'MEDIUM', 'HARD'];
+import {
+  SubmittedAnswer,
+  FinalizeResult,
+  finalizeAttempt,
+  settleIfDue,
+  applySaves,
+  recordVisibility,
+  timingView,
+} from '../services/assessmentSession.service';
+import {
+  timedAssessmentEnabled,
+  timingConfig,
+  clientReportedHiddenExceeded,
+  SubmitReason,
+  StoredAnswer,
+} from '../services/assessmentTiming.service';
+import { nowMs } from '../utils/clock';
 
 function isDifficulty(v: unknown): v is AssessDifficulty {
   return v === 'EASY' || v === 'MEDIUM' || v === 'HARD';
@@ -30,7 +35,8 @@ function isDifficulty(v: unknown): v is AssessDifficulty {
  * difficulty - used purely to decide whether the next tier is unlocked.
  * Retrying a lower difficulty later and scoring worse never re-locks a tier
  * already unlocked (Section 6: "If Hard is unlocked... do not force the
- * student back").
+ * student back"). Attempts that ended as 'expired' (EXPIRED_EMPTY) are never 'completed',
+ * so they cannot affect unlocking.
  */
 async function bestCompletedPercentage(userId: string, topicId: string, difficulty: AssessDifficulty): Promise<number | null> {
   const rows = await prisma.assessmentAttempt.findMany({
@@ -56,37 +62,99 @@ async function computeUnlockState(userId: string, topicId: string) {
   };
 }
 
+// --- timed-assessment helpers ---------------------------------------------------
+
+/** What a student must be told before every attempt (also returned by the API so the wording is not hardcoded in the page). */
+function rulesPayload() {
+  const cfg = timingConfig();
+  return {
+    questionCount: ASSESSMENT_CONFIG.QUESTIONS_PER_ASSESSMENT,
+    timeLimitMinutes: { EASY: cfg.timeLimitSeconds.EASY / 60, MEDIUM: cfg.timeLimitSeconds.MEDIUM / 60, HARD: cfg.timeLimitSeconds.HARD / 60 },
+    hiddenLimitSeconds: Math.round(cfg.hiddenLimitMs / 1000),
+    autoSubmitOnTimeout: true,
+    autoSubmitOnHidden: true,
+    detectionNote: 'Tab and window switching is detected by your browser reporting that this page is hidden. It cannot detect everything (for example a second device or a window beside this one).',
+  };
+}
+
+async function loadTiming(attemptId: string): Promise<AssessmentTiming | null> {
+  return prisma.assessmentTiming.findUnique({ where: { attemptId } });
+}
+
+function savedMap(t: AssessmentTiming | null): Record<string, { selectedAnswer?: string; answerText?: string }> {
+  const out: Record<string, { selectedAnswer?: string; answerText?: string }> = {};
+  for (const [qid, a] of Object.entries((t?.savedAnswers as unknown as Record<string, StoredAnswer>) || {})) {
+    out[qid] = { ...(a.selectedAnswer !== undefined ? { selectedAnswer: a.selectedAnswer } : {}), ...(a.answerText !== undefined ? { answerText: a.answerText } : {}) };
+  }
+  return out;
+}
+
+/** The stored result of an ended timed attempt, for idempotent replay (no re-grading, no second mastery update). */
+function storedResult(t: AssessmentTiming | null): Record<string, unknown> | null {
+  const r = t?.resultSummary as Record<string, unknown> | null | undefined;
+  return r && typeof r === 'object' ? r : null;
+}
+
+/** Respond for a FinalizeResult; when this request lost the claim, replay the winner's stored result or report "still grading". */
+async function respondFinalized(res: Response, attemptId: string, result: FinalizeResult, requestId?: string) {
+  if (result.kind === 'graded') return res.json({ ...result.payload, learningPath: result.learningPath });
+  if (result.kind === 'expired_empty') return res.json(result.payload);
+  const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
+  const timing = await loadTiming(attemptId);
+  const stored = storedResult(timing);
+  if (attempt && (attempt.status === 'completed' || attempt.status === 'expired') && stored) return res.json({ ...stored, learningPath: null, alreadySubmitted: true });
+  return res.status(202).json({ status: 'grading', attemptId, message: 'Your assessment is being scored.', requestId });
+}
+
 // GET /api/topics/:topicId/assessment/state
 export async function getAssessmentState(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   const { topicId } = req.params;
   const topic = await prisma.topic.findUnique({ where: { id: topicId } });
   if (!topic) return res.status(404).json({ error: 'Topic not found' });
+  const timed = timedAssessmentEnabled();
+
+  // Expire anything past its end before reporting: a student who comes back after the deadline sees it ended, not "resume".
+  if (timed) {
+    const open = await prisma.assessmentAttempt.findMany({ where: { userId: req.user.userId, topicId, status: { in: ['in_progress', 'grading'] } }, include: { timing: true } });
+    for (const a of open) {
+      if (a.timing) await settleIfDue(a, a.timing, nowMs(), req.id).catch(() => undefined);
+    }
+  }
 
   const unlockState = await computeUnlockState(req.user.userId, topicId);
 
   const activeAttempt = await prisma.assessmentAttempt.findFirst({
     where: { userId: req.user.userId, topicId, status: 'in_progress' },
     orderBy: { startedAt: 'desc' },
+    ...(timed ? { include: { timing: true } } : {}),
   });
+  const activeTiming = timed ? ((activeAttempt as (AssessmentAttempt & { timing: AssessmentTiming | null }) | null)?.timing ?? null) : null;
 
   return res.json({
     topicId,
     topicName: topic.name,
     difficulties: unlockState,
-    activeAttempt: activeAttempt ? { id: activeAttempt.id, difficulty: activeAttempt.difficulty, startedAt: activeAttempt.startedAt } : null,
+    activeAttempt: activeAttempt
+      ? { id: activeAttempt.id, difficulty: activeAttempt.difficulty, startedAt: activeAttempt.startedAt, ...(activeTiming ? { timing: timingView(activeTiming) } : {}) }
+      : null,
+    timed,
+    ...(timed ? { rules: rulesPayload() } : {}),
   });
 }
 
-// POST /api/topics/:topicId/assessment/start  { difficulty }
+// POST /api/topics/:topicId/assessment/start  { difficulty, acknowledgedRules? }
 // Resume-safe: if the student already has an in_progress attempt at this
 // difficulty (e.g. they refreshed the page), returns that SAME attempt and
 // question set rather than rolling a new one (Section 5). A brand new
 // attempt is only created when there is no active one.
+// Timed mode (TIMED_ASSESSMENT_ENABLED): the student must confirm the rules for every new attempt, the server sets the
+// deadline, and a legacy in-progress attempt (no deadline) is given a fresh server deadline when it is next resumed.
 export async function startAssessment(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   const { topicId } = req.params;
-  const { difficulty } = req.body as { difficulty?: string };
+  const { difficulty, acknowledgedRules } = req.body as { difficulty?: string; acknowledgedRules?: boolean };
+  const timed = timedAssessmentEnabled();
 
   if (!isDifficulty(difficulty)) {
     return res.status(400).json({ error: 'difficulty must be one of EASY, MEDIUM, HARD.' });
@@ -106,9 +174,30 @@ export async function startAssessment(req: AuthenticatedRequest, res: Response) 
   const existing = await prisma.assessmentAttempt.findFirst({
     where: { userId: req.user.userId, topicId, difficulty, status: 'in_progress' },
     orderBy: { startedAt: 'desc' },
+    ...(timed ? { include: { timing: true } } : {}),
   });
+  let existingTiming = timed ? ((existing as (AssessmentAttempt & { timing: AssessmentTiming | null }) | null)?.timing ?? null) : null;
+  const cfg = timingConfig();
 
-  let attempt = existing;
+  // A timed attempt that ran out while the student was away is ended now, and reported as ended (never silently restarted).
+  if (timed && existing && existingTiming) {
+    const settled = await settleIfDue(existing, existingTiming, nowMs(), req.id);
+    if (settled.settled) {
+      const payload = settled.result.kind === 'lost' ? storedResult(await loadTiming(existing.id)) : settled.result.payload;
+      return res.status(409).json({ code: 'ATTEMPT_ENDED', error: 'Your previous attempt ran out of time and has been submitted.', attemptId: existing.id, result: payload ?? null });
+    }
+  }
+
+  // Rules must be confirmed before every NEW attempt, and before a legacy attempt receives its (new) timer.
+  const needsAck = timed && (!existing || !existingTiming);
+  if (needsAck && acknowledgedRules !== true) {
+    return res.status(400).json({ code: 'RULES_NOT_ACKNOWLEDGED', error: 'Please review and confirm the assessment rules before starting.', rules: rulesPayload(), difficulty, timeLimitSeconds: cfg.timeLimitSeconds[difficulty] });
+  }
+
+  let attempt = existing as AssessmentAttempt | null;
+  let timing: AssessmentTiming | null = existingTiming;
+  let legacyTimerStarted = false;
+
   if (!attempt) {
     const pool = await prisma.practiceQuestion.findMany({
       where: { topicId, difficulty, subtopic: { not: null } }, // assessment bank only (has subtopic tagging)
@@ -149,6 +238,7 @@ export async function startAssessment(req: AuthenticatedRequest, res: Response) 
         return { id: q.id, questionType: q.questionType, question: q.question, subtopic: q.subtopic, maxScore: q.maxScore };
       });
 
+    const startedMs = nowMs();
     attempt = await prisma.assessmentAttempt.create({
       data: {
         userId: req.user.userId,
@@ -158,8 +248,26 @@ export async function startAssessment(req: AuthenticatedRequest, res: Response) 
         questionIds,
         servedQuestions: servedQuestions as never,
         status: 'in_progress',
+        ...(timed
+          ? { timing: { create: { timeLimitSeconds: cfg.timeLimitSeconds[difficulty], startedAt: new Date(startedMs), deadlineAt: new Date(startedMs + cfg.timeLimitSeconds[difficulty] * 1000), deadlineSource: 'NEW' } } }
+          : {}),
       },
+      ...(timed ? { include: { timing: true } } : {}),
     });
+    if (timed) timing = (attempt as AssessmentAttempt & { timing: AssessmentTiming | null }).timing;
+  } else if (timed && !timing) {
+    // Legacy in-progress attempt (started before timing existed): a fresh SERVER deadline is issued now, and the client is told.
+    const startedMs = nowMs();
+    try {
+      timing = await prisma.assessmentTiming.create({
+        data: { attemptId: attempt.id, timeLimitSeconds: cfg.timeLimitSeconds[difficulty], startedAt: new Date(startedMs), deadlineAt: new Date(startedMs + cfg.timeLimitSeconds[difficulty] * 1000), deadlineSource: 'LEGACY_RESUME' },
+      });
+      legacyTimerStarted = true;
+    } catch {
+      timing = await loadTiming(attempt.id); // a concurrent resume created it first: use that one deadline
+    }
+  } else if (timed && timing && timing.hiddenSince) {
+    await prisma.assessmentTiming.updateMany({ where: { id: timing.id }, data: { hiddenSince: null } }); // the page is visible again (it just asked to resume)
   }
 
   const served = attempt.servedQuestions as { id: string; questionType: string; question: string; subtopic: string | null; options?: unknown; maxScore: number }[];
@@ -174,213 +282,182 @@ export async function startAssessment(req: AuthenticatedRequest, res: Response) 
     difficulty,
     resumed: !!existing,
     questions: orderedQuestions,
+    ...(timed && timing
+      ? { timed: true, timing: timingView(timing), savedAnswers: savedMap(timing), legacyTimerStarted, rules: rulesPayload() }
+      : { timed: false }),
   });
 }
 
-interface SubmittedAnswer {
-  questionId: string;
-  selectedAnswer?: string;
-  answerText?: string;
+interface SubmitBody {
+  answers?: SubmittedAnswer[];
+  reason?: string; // advisory only: the SERVER decides the real reason
+  hiddenForMs?: number;
+  sentAt?: number; // client's estimate of SERVER time when the user acted; only ever buys the latency grace
 }
 
 // POST /api/assessment-attempts/:attemptId/submit  { answers }
 export async function submitAssessment(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   const { attemptId } = req.params;
-  const { answers } = req.body as { answers?: SubmittedAnswer[] };
+  const body = (req.body || {}) as SubmitBody;
+  const { answers } = body;
 
   const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
   if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
+
+  const timing = timedAssessmentEnabled() ? await loadTiming(attempt.id) : null;
+  if (timing) return submitTimed(req, res, attempt, timing, body);
+
+  // ---- untimed (legacy) path: unchanged behaviour ----
   if (attempt.status !== 'in_progress') return res.status(409).json({ error: 'This assessment attempt is already being submitted or has been completed.', requestId: req.id });
   if (!Array.isArray(answers)) return res.status(400).json({ error: 'answers array is required.' });
 
-  const topic = await prisma.topic.findUnique({ where: { id: attempt.topicId } });
-
-  // Atomic claim (fixes the check-then-act race): exactly ONE request may grade this
-  // attempt. A double-click, retry or second tab loses here with 409 instead of grading
-  // twice, blending mastery twice and regenerating the path twice. Grading can take
-  // a while (AI-graded short answers), so the status check above alone is not enough.
-  const claim = await prisma.assessmentAttempt.updateMany({
-    where: { id: attempt.id, userId: req.user.userId, status: 'in_progress' },
-    data: { status: 'grading' },
-  });
-  if (claim.count !== 1) {
+  // Atomic claim lives in finalizeAttempt: exactly ONE request may grade this attempt. A double-click, retry or
+  // second tab loses with 409 instead of grading twice, blending mastery twice and regenerating the path twice.
+  const result = await finalizeAttempt({ attempt, timing: null, reason: 'MANUAL', answers, requestId: req.id });
+  if (result.kind === 'lost') {
     return res.status(409).json({ error: 'This assessment attempt is already being submitted or has been completed.', requestId: req.id });
   }
+  return res.json(result.kind === 'graded' ? { ...result.payload, learningPath: result.learningPath } : result.payload);
+}
 
-  let outcome: Awaited<ReturnType<typeof gradeAndFinalize>>;
-  try {
-    outcome = await gradeAndFinalize(attempt, answers, req.user.userId, req.id);
-  } catch (err) {
-    // Nothing was finalised (the writes are one transaction): hand the claim back so the student can resubmit.
-    await prisma.assessmentAttempt.updateMany({ where: { id: attempt.id, status: 'grading' }, data: { status: 'in_progress' } }).catch(() => undefined);
-    logEvent('error', 'assessment.submit_failed', { requestId: req.id, attemptId: attempt.id, errorMessage: err instanceof Error ? err.message : String(err) });
-    throw err;
+async function submitTimed(req: AuthenticatedRequest, res: Response, attempt: AssessmentAttempt, timing: AssessmentTiming, body: SubmitBody) {
+  const cfg = timingConfig();
+  const at = nowMs();
+
+  // Already ended (by me earlier, the timer, the hidden-tab rule or the sweeper): idempotent replay, nothing is graded twice.
+  if (attempt.status === 'completed' || attempt.status === 'expired') {
+    const stored = storedResult(timing);
+    if (stored) return res.json({ ...stored, learningPath: null, alreadySubmitted: true });
+    return res.status(409).json({ error: 'This assessment attempt has already been submitted.', requestId: req.id });
   }
-  const { earnedTotal, possibleTotal, perQuestionResults, percentage, subtopicBreakdown, weakSubtopics, previousMastery, blended, masteryChanged } = outcome;
 
-  // The result is already saved; a path-regeneration hiccup must not turn a completed
-  // assessment into a failed request (the student could never resubmit it).
-  let regen: Awaited<ReturnType<typeof regeneratePath>> | null = null;
-  if (masteryChanged) {
-    try {
-      regen = await regeneratePath(req.user.userId, attempt.courseId);
-    } catch (err) {
-      logEvent('error', 'assessment.path_regen_failed', { requestId: req.id, attemptId: attempt.id, errorMessage: err instanceof Error ? err.message : String(err) });
+  // Past its end (deadline + grace), or hidden too long, or a stale claim: settle it first.
+  const settled = await settleIfDue(attempt, timing, at, req.id);
+  if (settled.settled) return respondFinalized(res, attempt.id, settled.result, req.id);
+  if (attempt.status === 'grading') return res.status(202).json({ status: 'grading', attemptId: attempt.id, message: 'Your assessment is being scored.', requestId: req.id });
+
+  const past = at > timing.deadlineAt.getTime();
+  let reason: SubmitReason = past ? 'TIMEOUT' : 'MANUAL';
+
+  if (body.reason === 'HIDDEN_TIMEOUT' && !past) {
+    // The client's 10-second timer is only a fast path; the server must agree the page was hidden long enough.
+    const hiddenMs = timing.hiddenSince ? at - timing.hiddenSince.getTime() : null;
+    const serverAgrees = hiddenMs !== null && hiddenMs >= cfg.hiddenLimitMs - cfg.hiddenJitterMs;
+    const clientAgrees = clientReportedHiddenExceeded(timing.hiddenSince ? timing.hiddenSince.getTime() : null, body.hiddenForMs, cfg.hiddenLimitMs);
+    if (!serverAgrees && !clientAgrees) return res.status(409).json({ code: 'NOT_DUE', error: 'The hidden-page limit has not been reached.', requestId: req.id });
+    reason = 'HIDDEN_TIMEOUT';
+  } else if (Array.isArray(body.answers) && body.answers.length > 0) {
+    // Final answers sent with the submit are merged like saves (same validation, same deadline rules).
+    const sentAt = typeof body.sentAt === 'number' ? body.sentAt : null;
+    const merged = await applySaves(attempt.id, body.answers.map((a) => ({ questionId: a.questionId, selectedAnswer: a.selectedAnswer, answerText: a.answerText })), { answeredAtMs: sentAt, atMs: at });
+    if (!merged.ok) {
+      if (merged.code === 'INVALID') return res.status(400).json({ error: merged.error, requestId: req.id });
+      if (merged.code === 'ATTEMPT_CLOSED') {
+        const fresh = await loadTiming(attempt.id);
+        const stored = storedResult(fresh);
+        return stored ? res.json({ ...stored, learningPath: null, alreadySubmitted: true }) : res.status(202).json({ status: 'grading', attemptId: attempt.id, requestId: req.id });
+      }
+      reason = 'TIMEOUT'; // DEADLINE_PASSED: the late body is ignored, the SAVED answers decide
     }
   }
 
-  const difficulty = attempt.difficulty as AssessDifficulty;
-  const threshold = passThresholdFor(difficulty);
-  const passed = threshold === null ? null : percentage >= threshold;
-  const unlockedNext = passed && nextDifficulty(difficulty);
+  const result = await finalizeAttempt({ attempt, timing, reason, answers: [], requestId: req.id });
+  return respondFinalized(res, attempt.id, result, req.id);
+}
 
+// PUT /api/assessment-attempts/:attemptId/answer  { questionId, selectedAnswer? | answerText?, rev?, answeredAt? }
+export async function saveAnswer(req: AuthenticatedRequest, res: Response) {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  if (!timedAssessmentEnabled()) return res.status(404).json({ error: 'Not found' });
+  const { attemptId } = req.params;
+  const b = (req.body || {}) as { questionId?: unknown; selectedAnswer?: unknown; answerText?: unknown; rev?: unknown; answeredAt?: unknown };
+  if (typeof b.questionId !== 'string' || !b.questionId) return res.status(400).json({ error: 'questionId is required.' });
+
+  const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
+  if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
+  const timing = await loadTiming(attempt.id);
+  if (!timing) return res.status(409).json({ code: 'NOT_TIMED', error: 'This assessment is not timed.' });
+
+  const at = nowMs();
+  if (attempt.status === 'in_progress') {
+    const settled = await settleIfDue(attempt, timing, at, req.id);
+    if (settled.settled) return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended and was submitted.', requestId: req.id });
+  }
+
+  const out = await applySaves(
+    attempt.id,
+    [{ questionId: b.questionId, selectedAnswer: b.selectedAnswer, answerText: b.answerText, rev: typeof b.rev === 'number' ? b.rev : undefined }],
+    { answeredAtMs: typeof b.answeredAt === 'number' ? b.answeredAt : null, atMs: at },
+  );
+  if (!out.ok) {
+    const status = out.code === 'INVALID' ? 400 : out.code === 'NOT_FOUND' ? 404 : 409;
+    return res.status(status).json({ code: out.code, error: out.error, serverNow: new Date(at).toISOString(), requestId: req.id });
+  }
+  return res.json({ saved: true, ignored: out.ignored, answeredCount: out.answeredCount, ...timingView(timing, at) });
+}
+
+// POST /api/assessment-attempts/:attemptId/visibility  { state: 'hidden'|'visible', hiddenForMs? }
+export async function reportVisibility(req: AuthenticatedRequest, res: Response) {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  if (!timedAssessmentEnabled()) return res.status(404).json({ error: 'Not found' });
+  const { attemptId } = req.params;
+  const { state, hiddenForMs } = (req.body || {}) as { state?: unknown; hiddenForMs?: unknown };
+  if (state !== 'hidden' && state !== 'visible') return res.status(400).json({ error: "state must be 'hidden' or 'visible'." });
+
+  const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
+  if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
+  const timing = await loadTiming(attempt.id);
+  if (!timing) return res.status(409).json({ code: 'NOT_TIMED', error: 'This assessment is not timed.' });
+  const at = nowMs();
+
+  if (attempt.status === 'completed' || attempt.status === 'expired') {
+    const stored = storedResult(timing);
+    return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended.', autoSubmitted: timing.autoSubmitted, submitReason: timing.submitReason, result: stored });
+  }
+  // Both ways of ending the attempt here answer with the same shape: { autoSubmitted, submitReason, result }.
+  const wrapEnded = async (result: FinalizeResult, reason: SubmitReason) => {
+    if (result.kind === 'lost') {
+      const fresh = await loadTiming(attempt.id);
+      const stored = storedResult(fresh);
+      return stored ? res.json({ autoSubmitted: true, submitReason: fresh?.submitReason ?? reason, result: { ...stored, learningPath: null, alreadySubmitted: true } }) : res.status(202).json({ status: 'grading', attemptId: attempt.id });
+    }
+    return res.json({ autoSubmitted: true, submitReason: reason, result: result.kind === 'graded' ? { ...result.payload, learningPath: result.learningPath } : result.payload });
+  };
+  const settled = await settleIfDue(attempt, timing, at, req.id);
+  if (settled.settled) return wrapEnded(settled.result, settled.reason);
+  if (attempt.status !== 'in_progress') return res.status(202).json({ status: 'grading', attemptId: attempt.id });
+
+  const out = await recordVisibility(attempt, timing, { state, hiddenForMs }, at, req.id);
+  if (out.kind === 'auto_submitted') return wrapEnded(out.result, out.reason);
+  if (out.kind === 'closed') return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended.' });
+  return res.json({ recorded: true, hadInterruption: out.hadInterruption, interruptionMs: out.interruptionMs, ...timingView(timing, at) });
+}
+
+// GET /api/assessment-attempts/:attemptId
+export async function getAttempt(req: AuthenticatedRequest, res: Response) {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  const { attemptId } = req.params;
+  let attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
+  if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
+
+  let timing = timedAssessmentEnabled() ? await loadTiming(attempt.id) : null;
+  const at = nowMs();
+  if (timing && (attempt.status === 'in_progress' || attempt.status === 'grading')) {
+    await settleIfDue(attempt, timing, at, req.id).catch(() => undefined);
+    attempt = (await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } })) || attempt;
+    timing = (await loadTiming(attempt.id)) || timing;
+  }
+  const ended = attempt.status === 'completed' || attempt.status === 'expired';
   return res.json({
     attemptId: attempt.id,
     topicId: attempt.topicId,
-    topicName: topic?.name,
-    difficulty,
-    score: earnedTotal,
-    maxScore: possibleTotal,
-    percentage,
-    passThreshold: threshold,
-    passed,
-    unlockedNextDifficulty: unlockedNext || null,
-    subtopicBreakdown,
-    weakSubtopics,
-    results: perQuestionResults,
-    masteryChanged,
-    topicMastery: { previous: previousMastery, current: blended, status: classifyStatus(blended) },
-    learningPath: regen && regen.status === 'ok' ? regen.path : null,
+    difficulty: attempt.difficulty,
+    status: attempt.status,
+    timed: !!timing,
+    ...(timing ? { timing: timingView(timing, at), savedAnswers: savedMap(timing), submitReason: timing.submitReason, autoSubmitted: timing.autoSubmitted } : {}),
+    result: ended ? storedResult(timing) : null,
+    ...(ended && !timing ? { score: attempt.score, maxScore: attempt.maxScore, percentage: attempt.percentage } : {}),
   });
 }
 
-// --- submit helper -----------------------------------------------------------
-
-// Short-answer/problem-solving questions are graded by the AI with small bounded
-// parallelism (they were graded one-by-one before, up to 20s each) under an overall
-// deadline; once it passes, remaining answers use the existing keyword fallback.
-// The scoring rules, rubric, clamping and fallback are unchanged.
-const MAX_PARALLEL_GRADING = 3;
-const GRADING_DEADLINE_MS = 60000;
-
-async function gradeAndFinalize(attempt: AssessmentAttempt, answers: SubmittedAnswer[], userId: string, requestId?: string) {
-  const questionRows = await prisma.practiceQuestion.findMany({ where: { id: { in: attempt.questionIds as string[] } } });
-  const dbById = new Map(questionRows.map((q) => [q.id, q])); // for SHORT_ANSWER/PROBLEM_SOLVING rubric only - unaffected by shuffle
-  const servedById = new Map(
-    (attempt.servedQuestions as { id: string; questionType: string; correctAnswer?: string; maxScore: number; subtopic: string | null }[]).map((q) => [q.id, q]),
-  );
-  const answerByQ = new Map(answers.map((a) => [a.questionId, a]));
-
-  const slots: { questionId: string; served: NonNullable<ReturnType<typeof servedById.get>>; q: NonNullable<ReturnType<typeof dbById.get>> }[] = [];
-  for (const questionId of attempt.questionIds as string[]) {
-    const served = servedById.get(questionId);
-    const q = dbById.get(questionId);
-    if (!served || !q) continue;
-    slots.push({ questionId, served, q });
-  }
-
-  const deadlineAt = Date.now() + GRADING_DEADLINE_MS;
-  const graded = await mapWithConcurrency(slots, MAX_PARALLEL_GRADING, async ({ questionId, served, q }) => {
-    const submitted = answerByQ.get(questionId);
-    const maxScore = served.maxScore;
-
-    if (served.questionType === 'MCQ') {
-      // Grade against the FROZEN, already-shuffled correctAnswer letter
-      // that was actually served for this attempt (see servedQuestions in
-      // startAssessment) - never the live PracticeQuestion row, whose
-      // letter labeling only matches the ORIGINAL, unshuffled order.
-      const isCorrect = (submitted?.selectedAnswer || '').trim().toUpperCase() === (served.correctAnswer || '').trim().toUpperCase();
-      const earned = isCorrect ? maxScore : 0;
-      return {
-        maxScore,
-        earned,
-        subtopic: served.subtopic,
-        result: { questionType: served.questionType, selectedAnswer: submitted?.selectedAnswer || null, isCorrect, earned, maxScore } as unknown,
-      };
-    }
-
-    // SHORT_ANSWER / PROBLEM_SOLVING - reuse the existing Groq/xAI
-    // integration for evaluation (Section 7); an AI failure degrades to an
-    // honest keyword-match fallback rather than breaking the assessment.
-    const answerText = submitted?.answerText || '';
-    const expectedConcepts = ((q.expectedConcepts as string[]) || []);
-    let earned = 0;
-    let feedback = '';
-    let source: 'llm' | 'fallback' = 'fallback';
-
-    if (answerText.trim()) {
-      const evalResult = Date.now() < deadlineAt
-        ? await evaluateShortAnswer({ question: q.question, studentAnswer: answerText, expectedConcepts, maxScore }, { requestId })
-        : null;
-      if (evalResult && evalResult.success) {
-        earned = evalResult.earnedScore;
-        feedback = evalResult.feedback;
-        source = 'llm';
-      } else {
-        const fallback = keywordFallbackScore(answerText, expectedConcepts, maxScore);
-        earned = fallback.earned;
-        feedback = 'AI evaluation was temporarily unavailable, so this was scored by keyword match against the expected concepts.';
-      }
-    }
-    return {
-      maxScore,
-      earned,
-      subtopic: q.subtopic,
-      result: { questionType: q.questionType, answerText, earned, maxScore, feedback, source } as unknown,
-    };
-  });
-
-  let earnedTotal = 0;
-  let possibleTotal = 0;
-  const perQuestionResults: Record<string, unknown> = {};
-  const breakdownEntries: { subtopic: string | null; earned: number; possible: number }[] = [];
-  slots.forEach((slot, i) => {
-    const g = graded[i];
-    possibleTotal += g.maxScore;
-    earnedTotal += g.earned;
-    perQuestionResults[slot.questionId] = g.result;
-    breakdownEntries.push({ subtopic: g.subtopic, earned: g.earned, possible: g.maxScore });
-  });
-
-  const percentage = possibleTotal > 0 ? Math.round((earnedTotal / possibleTotal) * 1000) / 10 : 0;
-  const subtopicBreakdown = computeSubtopicBreakdown(breakdownEntries);
-  const weakSubtopics = identifyWeakSubtopics(subtopicBreakdown);
-
-  // The attempt result and the mastery update succeed or fail TOGETHER (one
-  // transaction), and the attempt can only be finalised from the 'grading' state
-  // this request claimed - so a result can never be written twice.
-  // Connects the real result to the existing topic-mastery + adaptive learning
-  // path pipeline (Section 14) - same blendMastery/classifyStatus functions as submitPractice.
-  const mastery = await prisma.$transaction(async (tx) => {
-    const done = await tx.assessmentAttempt.updateMany({
-      where: { id: attempt.id, status: 'grading' },
-      data: {
-        status: 'completed',
-        completedAt: new Date(),
-        score: earnedTotal,
-        maxScore: possibleTotal,
-        percentage,
-        answers: perQuestionResults as never,
-        subtopicBreakdown: subtopicBreakdown as never,
-      },
-    });
-    if (done.count !== 1) throw new Error('Assessment attempt was not in the grading state when finalising.');
-
-    const existingMastery = await tx.topicMastery.findUnique({
-      where: { userId_topicId: { userId, topicId: attempt.topicId } },
-    });
-    const previousMastery = existingMastery?.masteryPercentage ?? null;
-    const blended = blendMastery(previousMastery, percentage);
-    const masteryChanged = previousMastery === null || blended !== previousMastery;
-
-    await tx.topicMastery.upsert({
-      where: { userId_topicId: { userId, topicId: attempt.topicId } },
-      update: { previousPercentage: previousMastery, masteryPercentage: blended, status: classifyStatus(blended), attempts: { increment: 1 } },
-      create: { userId, courseId: attempt.courseId, topicId: attempt.topicId, masteryPercentage: blended, status: classifyStatus(blended), attempts: 1 },
-    });
-    return { previousMastery, blended, masteryChanged };
-  }, { timeout: 15000 });
-
-  return { earnedTotal, possibleTotal, perQuestionResults, percentage, subtopicBreakdown, weakSubtopics, ...mastery };
-}

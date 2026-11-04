@@ -400,5 +400,36 @@ model AssessmentAttempt {
   course Course @relation(fields: [courseId], references: [id])
   topic  Topic  @relation(fields: [topicId], references: [id])
 
+  // Timed-assessment state lives in its own table (1:1, optional) so the existing columns/rows are never altered.
+  timing AssessmentTiming?
+
   @@index([userId, topicId, difficulty, status])
+}
+
+// Server-authoritative timer + autosave + visibility state for ONE assessment attempt.
+// A row exists only for attempts started (or resumed) while TIMED_ASSESSMENT_ENABLED is on;
+// an attempt with no row is a legacy, untimed attempt and behaves exactly as before.
+model AssessmentTiming {
+  id               String    @id @default(cuid())
+  attemptId        String    @unique
+  timeLimitSeconds Int // frozen at start: a later config change never alters a running attempt
+  startedAt        DateTime // server time the clock started (for a legacy attempt: when it was resumed)
+  deadlineAt       DateTime // the ONLY authority on when the exam ends
+  deadlineSource   String    @default("NEW") // NEW | LEGACY_RESUME (legacy attempt given a fresh server deadline)
+  savedAnswers     Json      @default("{}") // { [questionId]: { selectedAnswer? , answerText? , savedAt } } - NOT the graded result
+  answersSavedAt   DateTime?
+  hiddenSince      DateTime? // server time the page was reported hidden (cleared when visible again)
+  visibilityEvents Json      @default("[]") // audit trail: [{ state, at, source }]
+  gradingStartedAt DateTime? // set when a request claims the attempt for grading (stale-claim recovery)
+  submitReason     String? // MANUAL | TIMEOUT | HIDDEN_TIMEOUT | EXPIRED_EMPTY
+  autoSubmitted    Boolean   @default(false)
+  isProvisional    Boolean   @default(false) // some short answers were scored by the keyword fallback, not the AI
+  resultSummary    Json? // { correctCount, incorrectCount, unansweredCount, attemptedAccuracy, ... }
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  attempt AssessmentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@index([deadlineAt])
+  @@index([hiddenSince])
 }
