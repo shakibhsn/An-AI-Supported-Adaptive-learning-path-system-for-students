@@ -617,7 +617,8 @@
       <div class="min-h-[750px] flex items-center justify-center relative">
 
         <!-- DECORATIVE AMBIENT GLOWS -->
-        <div class="absolute w-72 h-72 bg-brand-400/10 rounded-full blur-3xl pointer-events-none -top-10 -left-10"></div>
+        <div class="absolute w-72 h-72 bg-brand-400/10 rounded-full blur-3xl pointer-events-none -top-10 -left-10">
+        </div>
         <div class="absolute w-72 h-72 bg-brand-600/10 rounded-full blur-3xl pointer-events-none -bottom-10 -right-10">
         </div>
 
@@ -770,9 +771,11 @@
           <div class="flex items-center justify-between mb-1">
             <h3 class="text-lg font-bold text-slate-800">My Courses</h3>
             <button onclick="switchScreen('s20')"
-              class="text-xs font-bold text-brand-600 hover:text-brand-800 transition shrink-0">View All Courses &rarr;</button>
+              class="text-xs font-bold text-brand-600 hover:text-brand-800 transition shrink-0">View All Courses
+              &rarr;</button>
           </div>
-          <p class="text-xs text-slate-500 mb-4">A quick look at a few of your courses - see the full list on the My Courses page.</p>
+          <p class="text-xs text-slate-500 mb-4">A quick look at a few of your courses - see the full list on the My
+            Courses page.</p>
           <div id="dashCourseGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Course cards are rendered by renderDashboard() from GET /api/courses
                  + GET /api/progress/:id - a short preview only (see buildCourseCard).
@@ -829,7 +832,8 @@
           <!-- Course Selector Pills (Phase 8: rendered dynamically by
                switchOverviewTab() -> renderDynamicTabBar(), one button per
                real course - see getAllCourseKeys()). -->
-          <div id="overviewTabBar" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+          <div id="overviewTabBar"
+            class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
         </div>
 
         <div id="courseOverviewBody" class="space-y-6">
@@ -860,7 +864,8 @@
         </div>
 
         <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-          <div id="diagProgressBar" class="bg-brand-500 h-2 rounded-full transition-all duration-300" style="width: 10%">
+          <div id="diagProgressBar" class="bg-brand-500 h-2 rounded-full transition-all duration-300"
+            style="width: 10%">
           </div>
         </div>
 
@@ -966,7 +971,8 @@
           </div>
           <!-- Course Switcher Pills (Phase 8: dynamically rendered, see
                switchGapTab() -> renderDynamicTabBar()). -->
-          <div id="gapTabBar" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+          <div id="gapTabBar" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          </div>
         </div>
 
         <!-- LEARNING GAPS - one dynamic body for DSA/OOP/SPL (UI redesign
@@ -1018,7 +1024,8 @@
           </div>
           <!-- Course Switcher Pills (Phase 8: dynamically rendered, see
                switchPlanTab() -> renderDynamicTabBar()). -->
-          <div id="planTabBar" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+          <div id="planTabBar" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          </div>
         </div>
 
         <!-- Phase 8 Step D: ONE shared panel, fully rebuilt per course by
@@ -1044,7 +1051,8 @@
           </div>
           <!-- Course Selector Pills (Phase 8: dynamically rendered, see
                switchContentTab() -> renderDynamicTabBar()). -->
-          <div id="contentTabBar" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+          <div id="contentTabBar" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -1202,7 +1210,7 @@
             <div id="aiChatLog" class="flex-1 py-3 space-y-3 text-xs overflow-y-auto max-h-[300px] min-h-[220px]">
               <div id="aiChatWelcome" class="bg-slate-100 text-slate-700 p-3 rounded-xl rounded-tl-none">
                 <span class="font-bold text-slate-900">Adaptive Learning Path AI:</span> Hi! I am your AI
-                academic tutor for DSA, OOP, and SPL. Click any quick prompt above or ask your own question to clarify
+                academic tutor for your courses. Click any quick prompt above or ask your own question to clarify
                 your diagnosed learning gaps.
               </div>
             </div>
@@ -1258,12 +1266,7 @@
             <div id="practiceCounter" class="text-lg font-bold text-slate-900">Practice Question 1 of 10</div>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="startPractice('dsa')" id="pTabDsa"
-              class="text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-500 text-white">DSA</button>
-            <button onclick="startPractice('oop')" id="pTabOop"
-              class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">OOP</button>
-            <button onclick="startPractice('spl')" id="pTabSpl"
-              class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">SPL</button>
+            <div id="practiceTabBar" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
         </div>
 
@@ -1320,7 +1323,8 @@
           <div class="hub-card rounded-2xl p-5 mb-6">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Adaptive Assessment</span>
             <h2 id="assessHubTitle" class="text-xl font-bold text-slate-900">Topic</h2>
-            <p class="text-xs text-slate-500 mt-1">Each level is 10 randomly-selected questions from that difficulty's question bank. Pass Easy to unlock Medium, pass Medium to unlock Hard.</p>
+            <p class="text-xs text-slate-500 mt-1">Each level is 10 randomly-selected questions from that difficulty's
+              question bank. Pass Easy to unlock Medium, pass Medium to unlock Hard.</p>
           </div>
           <div id="assessHubLevels" class="space-y-3"></div>
         </div>
@@ -1329,13 +1333,28 @@
         <div id="assessQuizView" class="hidden space-y-6">
           <div class="hub-card rounded-2xl p-5 flex items-center justify-between">
             <div>
-              <span id="assessCourseBadge" class="text-xs font-bold uppercase tracking-wider text-amber-600">Assessment</span>
+              <span id="assessCourseBadge"
+                class="text-xs font-bold uppercase tracking-wider text-amber-600">Assessment</span>
               <div id="assessCounter" class="text-lg font-bold text-slate-900">Question 1 of 10</div>
             </div>
+            <div class="text-right">
+              <div id="assessTimerWrap" class="hidden">
+                <div class="text-[10px] uppercase font-bold text-slate-400">Time left</div>
+                <div id="assessTimer" role="timer" aria-live="off" class="text-2xl font-extrabold tabular-nums text-slate-900">--:--</div>
+                <div id="assessTimerState" class="text-[11px] font-bold uppercase tracking-wide text-emerald-700">Active</div>
+              </div>
+              <div id="assessAnsweredCount" class="text-xs text-slate-500 mt-1"></div>
+              <div id="assessSaveStatus" class="text-[11px] mt-0.5 text-slate-400" aria-live="polite"></div>
+            </div>
           </div>
+          <div id="assessTimerAnnounce" class="sr-only" aria-live="polite"></div>
+          <div id="assessLegacyNote" class="hidden text-sm p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200"></div>
+          <div id="assessStatusChip" role="status" class="hidden text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 text-slate-700 border border-slate-200"></div>
+          <div id="assessEndingBanner" role="status" class="hidden text-sm font-semibold p-3 rounded-xl bg-slate-900 text-white"></div>
 
           <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-            <div id="assessProgressBar" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+            <div id="assessProgressBar" class="bg-amber-500 h-2 rounded-full transition-all duration-300"
+              style="width: 10%"></div>
           </div>
 
           <div class="hub-card rounded-xl p-3 flex items-center justify-between gap-1 overflow-x-auto">
@@ -1345,16 +1364,23 @@
 
           <div class="hub-card rounded-2xl p-6 md:p-8 space-y-6">
             <div>
-              <span id="assessSubtopicTag" class="inline-block text-xs font-bold px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200 mb-3">Subtopic</span>
-              <h3 id="assessQuestionText" class="text-lg md:text-xl font-bold text-slate-900 leading-snug">Question text goes here</h3>
+              <span id="assessSubtopicTag"
+                class="inline-block text-xs font-bold px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200 mb-3">Subtopic</span>
+              <h3 id="assessQuestionText" class="text-lg md:text-xl font-bold text-slate-900 leading-snug">Question text
+                goes here</h3>
             </div>
 
             <div id="assessOptionsContainer" class="space-y-3"></div>
-            <textarea id="assessTextAnswer" class="hidden w-full border border-slate-200 rounded-xl p-3 text-sm" rows="4" placeholder="Type your answer…"></textarea>
+            <textarea id="assessTextAnswer" class="hidden w-full border border-slate-200 rounded-xl p-3 text-sm"
+              rows="4" placeholder="Type your answer…"></textarea>
 
             <div class="flex items-center justify-between pt-6 border-t border-slate-100">
-              <button id="assessPrevBtn" onclick="navigateAssess(-1)" class="text-xs font-bold text-slate-500 hover:text-slate-800 px-4 py-2 disabled:opacity-30">← Previous</button>
-              <button id="assessNextBtn" onclick="navigateAssess(1)" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-6 py-2.5 rounded-xl shadow-sm transition">Next →</button>
+              <button id="assessPrevBtn" onclick="navigateAssess(-1)"
+                class="text-xs font-bold text-slate-500 hover:text-slate-800 px-4 py-2 disabled:opacity-30">←
+                Previous</button>
+              <button id="assessNextBtn" onclick="navigateAssess(1)"
+                class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-6 py-2.5 rounded-xl shadow-sm transition">Next
+                →</button>
             </div>
           </div>
         </div>
@@ -1376,18 +1402,74 @@
                 <div id="assessResultPercentage" class="text-3xl font-extrabold text-slate-900">80%</div>
               </div>
             </div>
+            <div id="assessResultAuto" class="hidden text-sm p-3 rounded-xl border"></div>
+            <div id="assessResultProvisional" class="hidden text-sm p-3 rounded-xl border bg-amber-50 text-amber-900 border-amber-200"></div>
+            <div id="assessResultStats" class="hidden grid grid-cols-2 md:grid-cols-4 gap-3"></div>
             <div id="assessResultUnlockMsg" class="text-sm font-semibold p-3 rounded-xl"></div>
             <div>
               <h4 class="text-sm font-bold text-slate-900 mb-2">Subtopic Breakdown</h4>
               <div id="assessResultBreakdown" class="space-y-2"></div>
             </div>
+            <!-- Answer review: filled from GET /assessment-attempts/:id/review AFTER the attempt is saved. Read-only. -->
+            <div id="assessReviewSection" class="space-y-4 pt-4 border-t border-slate-100"></div>
             <div class="flex gap-3 pt-4 border-t border-slate-100">
-              <button onclick="renderAssessmentHub()" class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-4 py-2.5 rounded-xl transition">← Back to Levels</button>
-              <button onclick="switchScreen('s09')" class="text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-4 py-2.5 rounded-xl transition">Go to Materials for weak areas</button>
+              <button onclick="renderAssessmentHub()"
+                class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-4 py-2.5 rounded-xl transition">←
+                Back to Levels</button>
+              <button onclick="switchScreen('s09')"
+                class="text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-4 py-2.5 rounded-xl transition">Go
+                to Materials for weak areas</button>
             </div>
           </div>
         </div>
 
+      </div>
+
+      <!-- Rules the student must confirm before EVERY timed attempt -->
+      <div id="assessRulesModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="assessRulesTitle">
+        <div class="min-h-full flex items-center justify-center">
+          <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4">
+            <h3 id="assessRulesTitle" class="text-lg font-bold text-slate-900">Before you start</h3>
+            <div id="assessRulesBody" class="text-sm text-slate-700 space-y-2"></div>
+            <label class="flex items-start gap-2 text-sm font-semibold text-slate-900">
+              <input id="assessRulesAck" type="checkbox" class="mt-1" onchange="document.getElementById('assessRulesStart').disabled = !this.checked" />
+              <span>I have read and understand these rules.</span>
+            </label>
+            <div class="flex justify-end gap-3 pt-2">
+              <button type="button" onclick="closeAssessRules()" class="text-xs font-bold text-slate-600 px-4 py-2.5 rounded-xl hover:bg-slate-100">Cancel</button>
+              <button id="assessRulesStart" type="button" disabled onclick="confirmAssessRules()" class="text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 disabled:cursor-not-allowed px-5 py-2.5 rounded-xl">Start assessment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab-switch confirmation: shown when the student returns after the FIRST time they left the exam tab. Cannot be dismissed without answering. -->
+      <div id="assessTabModal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 p-4 overflow-y-auto" role="alertdialog" aria-modal="true" aria-labelledby="assessTabTitle" aria-describedby="assessTabMessage">
+        <div class="min-h-full flex items-center justify-center">
+          <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4 border-t-4 border-red-500">
+            <h3 id="assessTabTitle" class="text-lg font-bold text-slate-900">Are you sure you want to continue the exam?</h3>
+            <p id="assessTabMessage" class="text-sm text-slate-700">You left the exam tab. If you leave again, your exam will be automatically submitted.</p>
+            <p id="assessTabError" class="text-xs font-semibold text-slate-600" aria-live="polite"></p>
+            <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+              <button id="assessTabNo" type="button" onclick="answerAssessTabDialog('SUBMIT')" class="text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 disabled:opacity-60 px-5 py-2.5 rounded-xl">NO — Submit Exam</button>
+              <button id="assessTabYes" type="button" onclick="answerAssessTabDialog('CONTINUE')" class="text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 disabled:opacity-60 px-5 py-2.5 rounded-xl">YES — Continue Exam</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clear confirmation before a manual submit of a timed attempt -->
+      <div id="assessSubmitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="assessSubmitTitle">
+        <div class="min-h-full flex items-center justify-center">
+          <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4">
+            <h3 id="assessSubmitTitle" class="text-lg font-bold text-slate-900">Submit your assessment?</h3>
+            <p id="assessSubmitBody" class="text-sm text-slate-700"></p>
+            <div class="flex justify-end gap-3 pt-2">
+              <button type="button" onclick="closeAssessSubmitConfirm()" class="text-xs font-bold text-slate-600 px-4 py-2.5 rounded-xl hover:bg-slate-100">Keep working</button>
+              <button type="button" onclick="confirmAssessSubmit()" class="text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 px-5 py-2.5 rounded-xl">Submit now</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1416,7 +1498,8 @@
                dropped the hardcoded "(5 Qs)" - that count already varied
                per course (2 for OS/CA/DBMS vs 5 for DSA/OOP/SPL) and would
                have been wrong for any future course anyway.) -->
-          <div id="followupTabBar" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+          <div id="followupTabBar"
+            class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
         </div>
 
         <!-- PROGRESS BAR -->
@@ -1465,7 +1548,8 @@
     <div id="s12" class="screen-view">
       <div class="max-w-3xl mx-auto space-y-6">
         <div class="hub-card rounded-2xl p-6 md:p-8 border-t-4 border-emerald-500 text-center">
-          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 shadow-xs">
+          <div
+            class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 shadow-xs">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -1550,7 +1634,8 @@
         <div class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="progressStats"></div>
           <div class="hub-card rounded-2xl p-6">
-            <h3 class="text-base font-bold text-slate-900 mb-4" id="progressDetailsHeading">Topic Proficiency Details</h3>
+            <h3 class="text-base font-bold text-slate-900 mb-4" id="progressDetailsHeading">Topic Proficiency Details
+            </h3>
             <div class="space-y-3" id="progressDetails"></div>
           </div>
         </div>
@@ -1597,7 +1682,8 @@
              narrative over the same kind of real numbers. -->
         <div class="hub-card rounded-2xl p-6">
           <h3 class="text-base font-bold text-slate-900 mb-1">Learning Insights</h3>
-          <p class="text-xs text-slate-500 mb-4">Instant, data-only observations - no AI call, just your real stored numbers.</p>
+          <p class="text-xs text-slate-500 mb-4">Instant, data-only observations - no AI call, just your real stored
+            numbers.</p>
           <div id="learningInsightsBody" class="space-y-2">Loading…</div>
         </div>
 
@@ -1659,7 +1745,8 @@
               <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Password</div>
               <div class="flex items-center gap-3 mt-1">
                 <span class="text-sm font-semibold text-slate-900 tracking-widest">••••••••••••</span>
-                <button onclick="openChangePasswordModal()" class="text-xs font-bold text-brand-500 hover:underline">Change Password</button>
+                <button onclick="openChangePasswordModal()"
+                  class="text-xs font-bold text-brand-500 hover:underline">Change Password</button>
               </div>
             </div>
           </div>
@@ -1670,10 +1757,13 @@
               <input id="profileEditName" type="text" maxlength="100"
                 class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
             </div>
-            <div id="profileEditError" class="sm:col-span-2 hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2.5"></div>
+            <div id="profileEditError"
+              class="sm:col-span-2 hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2.5">
+            </div>
             <div class="sm:col-span-2 flex gap-2">
               <button onclick="saveEditProfile()"
-                class="text-xs font-bold text-white bg-brand-500 hover:bg-brand-700 px-4 py-2 rounded-lg transition">Save Changes</button>
+                class="text-xs font-bold text-white bg-brand-500 hover:bg-brand-700 px-4 py-2 rounded-lg transition">Save
+                Changes</button>
               <button onclick="cancelEditProfile()"
                 class="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg transition">Cancel</button>
             </div>
@@ -1700,9 +1790,11 @@
         <div class="hub-card rounded-2xl p-6">
           <div class="flex items-center justify-between mb-1">
             <h3 class="text-base font-bold text-slate-900">Topic Mastery</h3>
-            <button onclick="switchScreen('s13')" class="text-xs font-bold text-brand-500 hover:underline">View Full Mastery Map →</button>
+            <button onclick="switchScreen('s13')" class="text-xs font-bold text-brand-500 hover:underline">View Full
+              Mastery Map →</button>
           </div>
-          <p class="text-xs text-slate-500 mb-4">Real status per topic you've engaged with, from your stored assessment data.</p>
+          <p class="text-xs text-slate-500 mb-4">Real status per topic you've engaged with, from your stored assessment
+            data.</p>
           <div id="profileTopicMastery" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <p class="text-sm text-slate-500 col-span-full">Loading…</p>
           </div>
@@ -1729,7 +1821,8 @@
         <!-- LEARNING TIME SUMMARY -->
         <div class="hub-card rounded-2xl p-6">
           <h3 class="text-base font-bold text-slate-900 mb-1">Learning Time Summary</h3>
-          <p class="text-xs text-slate-500 mb-4">Real, tracked active learning time - not a claim about exact external video-watch time.</p>
+          <p class="text-xs text-slate-500 mb-4">Real, tracked active learning time - not a claim about exact external
+            video-watch time.</p>
           <div id="profileLearningTime" class="space-y-2">
             <p class="text-sm text-slate-500">Loading…</p>
           </div>
@@ -1761,11 +1854,13 @@
     </div>
 
     <!-- CHANGE PASSWORD MODAL -->
-    <div id="changePasswordModal" class="hidden fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-900/40">
+    <div id="changePasswordModal"
+      class="hidden fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-900/40">
       <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-slate-900">Change Password</h3>
-          <button onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-slate-700 text-lg leading-none">✕</button>
+          <button onclick="closeChangePasswordModal()"
+            class="text-slate-400 hover:text-slate-700 text-lg leading-none">✕</button>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">Current Password</label>
@@ -1904,8 +1999,8 @@
           <h2 class="text-xl md:text-2xl font-bold text-slate-900">Your personalized learning path is ready</h2>
           <p class="text-sm text-slate-500 mt-2 mb-8 max-w-sm mx-auto">Based on your real diagnostic results, we've
             built an adaptive learning path for each course you assessed.</p>
-          <button onclick="finishOnboarding()"
-            class="btn-primary text-sm px-8 py-3.5 rounded-xl w-full transition">View Learning Path →</button>
+          <button onclick="finishOnboarding()" class="btn-primary text-sm px-8 py-3.5 rounded-xl w-full transition">View
+            Learning Path →</button>
         </div>
       </div>
     </div>
@@ -1926,7 +2021,8 @@
             <span class="font-semibold text-slate-800">Assessments</span>
           </div>
           <!-- Phase 8: dynamically rendered, see switchAssessmentsTab() -> renderDynamicTabBar(). -->
-          <div id="assessmentsTabBar" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+          <div id="assessmentsTabBar"
+            class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
         </div>
 
         <div class="hub-card rounded-2xl p-6">
@@ -1957,7 +2053,8 @@
 
         <div class="hub-card rounded-2xl p-6">
           <h2 class="text-xl md:text-2xl font-bold text-slate-900">My Courses</h2>
-          <p class="text-sm text-slate-500 mt-1">Every course you have access to, with your real mastery and status for each.</p>
+          <p class="text-sm text-slate-500 mt-1">Every course you have access to, with your real mastery and status for
+            each.</p>
         </div>
 
         <div class="hub-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
@@ -1977,7 +2074,8 @@
         <div id="myCoursesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <p class="text-sm text-slate-500 col-span-full">Loading your courses&hellip;</p>
         </div>
-        <p id="myCoursesEmpty" class="hidden text-sm text-slate-500 text-center py-8">No courses match your search/filter.</p>
+        <p id="myCoursesEmpty" class="hidden text-sm text-slate-500 text-center py-8">No courses match your
+          search/filter.</p>
       </div>
     </div>
 
@@ -2092,8 +2190,13 @@
       // are false - tab visibility and video-playback state are independent
       // pause reasons that combine, neither one can force the other to resume.
       let current = null;
+      let startGeneration = 0;
+      let pendingStart = null;
 
       const nowSec = () => Date.now() / 1000;
+      const contextKey = (activityType, ctx) => [
+        activityType, ctx.courseId, ctx.topicId || '', ctx.materialId || '',
+      ].join('\0');
 
       function tick() {
         if (current && current.resumedAt !== null) {
@@ -2144,6 +2247,7 @@
         tick();
         const token = getAuthToken();
         const url = `${API_BASE}/activity/${current.id}/end`;
+        clearInterval(current.timer);
         try {
           fetch(url, {
             method: 'POST',
@@ -2155,22 +2259,47 @@
         current = null;
       }
 
-      async function start(activityType, ctx = {}) {
-        await end(); // only one span tracked at a time - close whatever was running
+      async function start(activityType, ctx = {}, options = {}) {
         if (!ctx.courseId || !getAuthToken()) return;
+        const key = contextKey(activityType, ctx);
+        if (current && current.key === key) return;
+        if (pendingStart && pendingStart.key === key) return pendingStart.promise;
+
+        const generation = ++startGeneration;
+        pendingStart = null;
+        await endCurrent();
+        if (generation !== startGeneration || !getAuthToken()) return;
+
+        const pending = { key, promise: null };
+        pending.promise = (async () => {
+          try {
+            const row = await apiFetch('/activity/start', {
+              method: 'POST',
+              body: { courseId: ctx.courseId, topicId: ctx.topicId || undefined, materialId: ctx.materialId || undefined, activityType, source: 'in_app' },
+            });
+            if (generation !== startGeneration || !getAuthToken()) {
+              await apiFetch(`/activity/${row.id}/end`, { method: 'POST', body: { durationSeconds: 0 } });
+              return;
+            }
+            current = {
+              id: row.id, key, accumulated: 0, resumedAt: null,
+              tabHidden: document.hidden, playbackPaused: options.paused === true,
+              timer: setInterval(heartbeat, HEARTBEAT_MS),
+            };
+            _recompute();
+          } catch (e) {
+            console.error('ActivityTracker.start failed:', e.message);
+          }
+        })();
+        pendingStart = pending;
         try {
-          const row = await apiFetch('/activity/start', {
-            method: 'POST',
-            body: { courseId: ctx.courseId, topicId: ctx.topicId || undefined, materialId: ctx.materialId || undefined, activityType, source: 'in_app' },
-          });
-          current = { id: row.id, accumulated: 0, resumedAt: null, tabHidden: document.hidden, playbackPaused: false, timer: setInterval(heartbeat, HEARTBEAT_MS) };
-          _recompute();
-        } catch (e) {
-          console.error('ActivityTracker.start failed:', e.message);
+          await pending.promise;
+        } finally {
+          if (pendingStart === pending) pendingStart = null;
         }
       }
 
-      async function end() {
+      async function endCurrent() {
         if (!current) return;
         tick();
         clearInterval(current.timer);
@@ -2179,6 +2308,12 @@
         try {
           await apiFetch(`/activity/${id}/end`, { method: 'POST', body: { durationSeconds: Math.round(accumulated) } });
         } catch (_) { /* best-effort */ }
+      }
+
+      async function end() {
+        startGeneration += 1;
+        pendingStart = null;
+        await endCurrent();
       }
 
       function logInstant(activityType, ctx = {}) {
@@ -2248,6 +2383,8 @@
       let containerEl = null;
       let tickTimer = null;
       let sessionTitle = null;
+      let sessionVersion = 0;
+      let playbackActive = false;
       let wasHidden = document.hidden;
 
       function loadApi() {
@@ -2289,12 +2426,13 @@
         container.innerHTML = `
           <div class="mt-2 p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800">
             <p class="font-semibold mb-2">${escapeHtml(message)}</p>
-            <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand-700 hover:underline">Open Playlist on YouTube →</a>
+            <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-brand-700 hover:underline">Open on YouTube →</a>
           </div>`;
       }
 
       async function open(container, material, ctx) {
         close();
+        const thisSession = sessionVersion;
 
         const target = parseYouTubeEmbedTarget(material.url);
         if (!target) return; // no embed button should have been shown at all in this case
@@ -2318,15 +2456,21 @@
         try {
           await loadApi();
         } catch (e) {
-          renderFallback(container, material.url, "Couldn't load the YouTube player right now.");
+          if (thisSession === sessionVersion) renderFallback(container, material.url, "Couldn't load the YouTube player right now.");
           return;
         }
         // A second embed may have been opened (or this one closed) while
         // loadApi() was in flight - bail out rather than racing it.
-        if (container.querySelector(`#ytPlayerTarget-${material.id}`) === null) return;
+        if (thisSession !== sessionVersion || container.querySelector(`#ytPlayerTarget-${material.id}`) === null) return;
 
         containerEl = container;
         sessionTitle = material.title;
+
+        const isEligibleLearningExperience = () => thisSession === sessionVersion
+          && !!getAuthToken()
+          && document.querySelector('.screen-view.active')?.id === 's09'
+          && !!containerEl?.isConnected
+          && !!containerEl.closest('#s09');
 
         const playerVars = target.type === 'playlist'
           ? { listType: 'playlist', list: target.id, rel: 0, modestbranding: 1 }
@@ -2340,21 +2484,31 @@
           playerVars,
           events: {
             onReady: () => {
-              // Starts the tracked span, but immediately marks it paused -
-              // the clock only actually runs once YouTube reports PLAYING,
-              // never just because the embed is open (Section 6/9's "not a
-              // countdown, not a fake duration" requirement).
-              ActivityTracker.start('MATERIAL_VIEW', ctx).then(() => ActivityTracker.pausePlayback());
+              if (!isEligibleLearningExperience()) return;
               tickTimer = setInterval(updateDisplay, 1000);
               updateDisplay();
             },
             onStateChange: (e) => {
-              if (e.data === YT.PlayerState.PLAYING) ActivityTracker.resumePlayback();
-              else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) ActivityTracker.pausePlayback();
+              if (!isEligibleLearningExperience()) return;
+              if (e.data === YT.PlayerState.PLAYING) {
+                playbackActive = true;
+                ActivityTracker.start('MATERIAL_VIEW', ctx, { paused: true }).then(() => {
+                  if (playbackActive && isEligibleLearningExperience()) ActivityTracker.resumePlayback();
+                });
+              } else {
+                playbackActive = false;
+                ActivityTracker.pausePlayback();
+              }
               updateDisplay();
             },
-            onError: () => {
-              renderFallback(container, material.url, 'This video/playlist is not available to embed here.');
+            onError: (e) => {
+              if (thisSession !== sessionVersion) return;
+              // YouTube IFrame API codes: 2 bad id, 5 player error, 100 removed/private, 101/150 embedding disabled by the owner.
+              const code = e && e.data;
+              const why = code === 100 ? 'This video is unavailable (it may have been removed or made private).'
+                : (code === 101 || code === 150) ? 'The owner of this video does not allow it to be played outside YouTube.'
+                : 'This video/playlist is not available to embed here.';
+              renderFallback(container, material.url, why);
               closeInternal({ clearContainer: false });
             },
           },
@@ -2369,30 +2523,23 @@
         }
       }
 
-      function closeInternal({ clearContainer, skipRestart }) {
+      function closeInternal({ clearContainer }) {
+        sessionVersion += 1;
+        playbackActive = false;
         if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
         if (player) { try { player.destroy(); } catch (_) { /* already gone */ } player = null; }
-        const wasOnMaterialsScreen = document.querySelector('.screen-view.active')?.id === 's09';
-        const hadContainer = !!containerEl;
         if (containerEl && clearContainer) containerEl.innerHTML = '';
         containerEl = null;
         sessionTitle = null;
         ActivityTracker.end();
-        // Resume the general "browsing materials" activity span that was
-        // running before this specific video was opened (see renderMaterials) -
-        // but not when we're closing BECAUSE the student is navigating away
-        // (closeForNavigation), since something else is about to take over.
-        if (hadContainer && wasOnMaterialsScreen && clearContainer && !skipRestart) {
-          ActivityTracker.start('MATERIAL_VIEW', { courseId: courseIdCache[currentChatCourse] });
-        }
       }
 
-      function close() { closeInternal({ clearContainer: true, skipRestart: false }); }
+      function close() { closeInternal({ clearContainer: true }); }
       // Called by screen navigation (_activateScreen) - always safe/cheap to
       // call even when nothing is open. Destroys any live player so a video
       // can never keep playing invisibly in the background after the
       // student leaves the Materials screen.
-      function closeForNavigation() { closeInternal({ clearContainer: true, skipRestart: true }); }
+      function closeForNavigation() { closeInternal({ clearContainer: true }); }
 
       // Independent of ActivityTracker's own visibility handling - this one
       // only decides whether to show the "welcome back" toast, and only
@@ -2738,7 +2885,7 @@
       return { label: 'Needs Attention', cls: 'badge-critical' };
     }
 
-// Shared by the Student Overview preview and the full My Courses page, so
+    // Shared by the Student Overview preview and the full My Courses page, so
     // both read the exact same real data and render identical cards - adding
     // a course never requires touching this twice (Phase 2: scalable course
     // architecture).
@@ -3019,11 +3166,9 @@
     // work only and is what the popstate handler calls (no extra push).
     const SCREENS_NO_BACK = ['s01', 's02', 's15', 's16', 's17', 's18'];
 
-    // Screens that represent real learning activity, and which activityType
-    // covers them - _activateScreen starts/stops the tracker automatically
-    // as the student navigates, so no individual button has to remember to.
+    // Screens with existing quiz/practice tracking. Playlist/video time is
+    // started only by the embedded player once it reports active playback.
     const SCREEN_ACTIVITY = {
-      s09: () => ({ type: 'MATERIAL_VIEW', courseId: courseIdCache[currentChatCourse || 'dsa'] }),
       screen_diag: () => ({ type: 'QUIZ', courseId: courseIdCache[currentDiagCourse] }),
       screen_practice: () => ({ type: 'PRACTICE', courseId: courseIdCache[currentPracticeCourse] }),
       s11: () => ({ type: 'QUIZ', courseId: courseIdCache[currentFollowupCourse] }),
@@ -3534,6 +3679,9 @@
     };
 
     function switchContentTab(course) {
+      if (course !== currentChatCourse && document.querySelector('.screen-view.active')?.id === 's09') {
+        YouTubeEmbedManager.close();
+      }
       currentChatCourse = course;
       renderDynamicTabBar('contentTabBar', course, {
         labelFor: (key) => `${key.toUpperCase()} Content`,
@@ -3603,27 +3751,50 @@
     // now enabled for every VIDEO/PLAYLIST material across all three courses.
     let EMBED_TEST_TOPICS = null;
 
-    async function renderMaterials(course) {
+    // Language filter for the video/playlist lists ("ALL" keeps the original, unfiltered view). Only changes WHICH
+    // already-loaded resources are shown - it never fetches or invents any.
+    let materialLanguage = 'ALL';
+    const MATERIAL_LANGUAGES = [['ALL', 'All'], ['BN', 'Bangla'], ['HI', 'Hindi'], ['EN', 'English']];
+    const LANGUAGE_NAME = { BN: 'Bangla', HI: 'Hindi', EN: 'English' };
+    const materialsViewCache = {}; // course -> { data, topics } so changing the language does not refetch
+    function setMaterialLanguage(course, lang) {
+      materialLanguage = lang;
+      renderMaterials(course, { cached: true });
+    }
+    // What a stored link really is. The backend classifies it; the local fallback keeps older responses working.
+    function materialLinkKind(m) {
+      if (m.linkKind) return m.linkKind;
+      return parseYouTubeEmbedTarget(m.url) ? (m.type === 'PLAYLIST' ? 'PLAYLIST' : 'VIDEO') : (/youtube\.com|youtu\.be/.test(m.url) ? 'CHANNEL' : 'EXTERNAL');
+    }
+
+    async function renderMaterials(course, opts) {
       const panel = document.getElementById('materialsPanel');
       if (!panel) return;
-      panel.innerHTML = '<p class="text-sm text-slate-500">Loading learning materials…</p>';
+      // Re-rendering replaces every card, so a player left over from the previous render must be closed first
+      // (one player, one timer - never an orphan).
+      YouTubeEmbedManager.close();
+      const cached = opts && opts.cached && materialsViewCache[course];
+      if (!cached) panel.innerHTML = '<p class="text-sm text-slate-500">Loading learning materials…</p>';
       try {
         const courseId = courseIdCache[course];
-        const data = await apiFetch(`/courses/${courseId}/materials`);
+        const data = cached ? cached.data : await apiFetch(`/courses/${courseId}/materials`);
         const rec = recommendedMaterialTitles[course] || new Set();
 
         // Order topics by the active learning path if we have one, else as returned.
-        let topics = data.topics || [];
-        try {
-          const path = await apiFetch(`/learning-path/${courseId}`);
-          const order = (path.items || []).map((i) => i.topic.name);
-          if (order.length) {
-            topics = [...topics].sort((a, b) => {
-              const ia = order.indexOf(a.topicName), ib = order.indexOf(b.topicName);
-              return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-            });
-          }
-        } catch (_) { /* no active path yet - keep default order */ }
+        let topics = cached ? cached.topics : (data.topics || []);
+        if (!cached) {
+          try {
+            const path = await apiFetch(`/learning-path/${courseId}`);
+            const order = (path.items || []).map((i) => i.topic.name);
+            if (order.length) {
+              topics = [...topics].sort((a, b) => {
+                const ia = order.indexOf(a.topicName), ib = order.indexOf(b.topicName);
+                return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+              });
+            }
+          } catch (_) { /* no active path yet - keep default order */ }
+          materialsViewCache[course] = { data, topics };
+        }
 
         if (topics.length === 0) {
           panel.innerHTML = '<div class="hub-card rounded-2xl p-6 text-sm text-slate-500">No learning materials for this course yet.</div>';
@@ -3631,6 +3802,13 @@
         }
 
         panel.innerHTML = '';
+        const langBar = document.createElement('div');
+        langBar.id = 'materialLanguageBar';
+        langBar.className = 'flex flex-wrap items-center gap-1.5';
+        langBar.innerHTML = '<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wide mr-1">Video language</span>' + MATERIAL_LANGUAGES.map(([code, label]) =>
+          `<button type="button" data-lang="${code}" aria-pressed="${materialLanguage === code}" class="mat-lang-btn text-xs font-bold px-3 py-1.5 rounded-lg border transition ${materialLanguage === code ? 'bg-brand-500 text-white border-brand-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${label}</button>`).join('');
+        langBar.querySelectorAll('.mat-lang-btn').forEach((b) => b.addEventListener('click', () => setMaterialLanguage(course, b.dataset.lang)));
+        panel.appendChild(langBar);
         for (const t of topics) {
           const card = document.createElement('div');
           card.className = 'hub-card rounded-2xl p-5 md:p-6 space-y-4';
@@ -3639,7 +3817,16 @@
             const meta = MATERIAL_TYPE_META[m.type] || MATERIAL_TYPE_META.OTHER;
             const isRec = rec.has(m.title);
             const topicEnabled = !EMBED_TEST_TOPICS || EMBED_TEST_TOPICS.has(t.topicName);
-            const embeddable = topicEnabled && (m.type === 'VIDEO' || m.type === 'PLAYLIST') && parseYouTubeEmbedTarget(m.url);
+            const isVideoType = m.type === 'VIDEO' || m.type === 'PLAYLIST';
+            const kind = materialLinkKind(m);
+            // A YouTube channel link is a temporary "explore" fallback, never presented as a verified playlist.
+            const isChannel = isVideoType && kind === 'CHANNEL';
+            const embeddable = topicEnabled && isVideoType && !isChannel && parseYouTubeEmbedTarget(m.url);
+            const typeBadge = isChannel
+              ? { label: 'Explore on YouTube', cls: 'bg-amber-50 text-amber-800 border-amber-300 border-dashed' }
+              : meta;
+            const langBadge = isVideoType && LANGUAGE_NAME[m.language]
+              ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-slate-50 text-slate-600 border-slate-200">${LANGUAGE_NAME[m.language]}</span>` : '';
             return `
               <div class="p-3 rounded-xl border ${isRec ? 'border-brand-300 bg-brand-50/40' : 'border-slate-100 bg-white'}">
                 <div class="flex items-start gap-3">
@@ -3649,10 +3836,12 @@
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                       <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="mat-link text-sm font-bold text-slate-900 hover:text-brand-700 hover:underline" data-mat-id="${m.id}" data-topic-id="${m.topicId}">${escapeHtml(m.title)}</a>
-                      <span class="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border ${meta.cls}">${meta.label}</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border ${typeBadge.cls}">${typeBadge.label}</span>
+                      ${langBadge}
                       ${isRec ? '<span class="text-[10px] font-bold text-brand-700 bg-brand-100 px-1.5 py-0.5 rounded">AI pick</span>' : ''}
                     </div>
                     <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(m.description || '')}</p>
+                    ${isChannel ? '<p class="text-[11px] text-amber-700 mt-1">Channel page - not a verified playlist. Opens YouTube in a new tab.</p>' : ''}
                     <p class="text-[11px] text-slate-400 mt-1">${escapeHtml(m.provider || '')}${m.durationMinutes ? ' · ~' + m.durationMinutes + ' min' : ''} · ${escapeHtml((m.difficulty || '').toLowerCase())}</p>
                     ${embeddable ? `<button type="button" class="yt-embed-open mt-2 text-[11px] font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-2.5 py-1 rounded-lg transition" data-mat-id="${m.id}" data-topic-id="${m.topicId}">▶ Play Here</button>` : ''}
                   </div>
@@ -3665,7 +3854,8 @@
           // resources into Videos / Reading / Practice instead of one flat
           // mixed list - the same real materials, just organized by what
           // kind of learning activity they are.
-          const videos = t.materials.filter((m) => m.type === 'VIDEO' || m.type === 'PLAYLIST');
+          const allVideos = t.materials.filter((m) => m.type === 'VIDEO' || m.type === 'PLAYLIST');
+          const videos = materialLanguage === 'ALL' ? allVideos : allVideos.filter((m) => m.language === materialLanguage);
           const reading = t.materials.filter((m) => m.type === 'ARTICLE' || m.type === 'DOCUMENT' || m.type === 'OTHER');
           const practiceResources = t.materials.filter((m) => m.type === 'PRACTICE');
 
@@ -3681,6 +3871,7 @@
               <span class="text-[11px] text-slate-400 font-semibold">${t.materials.length} resource${t.materials.length === 1 ? '' : 's'}</span>
             </div>
             ${section('Videos', videos)}
+            ${materialLanguage !== 'ALL' && videos.length === 0 ? `<div class="mat-lang-empty text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3">No ${LANGUAGE_NAME[materialLanguage]} videos or playlists for this topic yet.${allVideos.length ? ' Choose another language to see the ' + allVideos.length + ' available.' : ''}</div>` : ''}
             ${section('Reading', reading)}
             <div>
               <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">Practice</div>
@@ -3757,8 +3948,8 @@
         const bookHtml = (b) => `
           <div class="p-3 rounded-xl border border-slate-100 bg-white flex items-start gap-3">
             ${b.cover
-              ? `<img src="${escapeHtml(b.cover)}" alt="" class="w-10 h-14 object-cover rounded-md border border-slate-100 shrink-0" loading="lazy">`
-              : `<div class="w-10 h-14 rounded-md border border-slate-200 bg-slate-50 shrink-0 flex items-center justify-center text-[9px] text-slate-400 font-semibold text-center leading-tight">No cover</div>`}
+            ? `<img src="${escapeHtml(b.cover)}" alt="" class="w-10 h-14 object-cover rounded-md border border-slate-100 shrink-0" loading="lazy">`
+            : `<div class="w-10 h-14 rounded-md border border-slate-200 bg-slate-50 shrink-0 flex items-center justify-center text-[9px] text-slate-400 font-semibold text-center leading-tight">No cover</div>`}
             <div class="flex-1 min-w-0">
               <a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-slate-900 hover:text-brand-700 hover:underline">${escapeHtml(b.title)}</a>
               <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(b.authors.join(', '))}</p>
@@ -4025,6 +4216,15 @@
       switchScreen('s09');
     }
 
+    function renderPracticeTabs() {
+      renderDynamicTabBar('practiceTabBar', currentPracticeCourse, {
+        labelFor: (key) => key.toUpperCase(),
+        activePillFor: () => 'text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-500 text-white',
+        inactiveClass: 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200',
+        onSelect: (key) => startPractice(key),
+      });
+    }
+
     // Adaptive, single-topic practice (Section 9-11): serves whatever
     // difficulty tier recommendDifficulty() picked from the student's real
     // recent attempt history on this exact topic, and shows the reason.
@@ -4032,6 +4232,7 @@
       currentPracticeCourse = course;
       currentPracticeIndex = 0;
       practiceAnswered = {};
+      practiceSession = { recorded: new Set(), saving: false }; // answers already saved on the server for THIS session
 
       try {
         const result = await apiFetch(`/topics/${topicId}/practice/next?count=5`);
@@ -4053,9 +4254,7 @@
           (shownDifficulty === 'HARD' ? 'bg-red-600' : shownDifficulty === 'EASY' ? 'bg-emerald-600' : 'bg-amber-600');
         reasonText.textContent = result.recommendation.reason;
 
-        ['pTabDsa', 'pTabOop', 'pTabSpl'].forEach((id) => {
-          document.getElementById(id).className = 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200';
-        });
+        renderPracticeTabs();
       } catch (err) {
         alert('Could not load adaptive practice: ' + err.message);
       }
@@ -4102,13 +4301,14 @@
           <div class="font-bold flex items-center gap-1.5 mb-1 ${isCorrect ? 'text-emerald-800' : 'text-red-800'}">
             <span>${isCorrect ? '✓ Correct Answer!' : '✗ Needs Revision'}</span>
           </div>
-          ${qData.explanation || ''}
+          ${escapeHtml(qData.explanation || '')}
         `;
       } else {
         feedbackBox.classList.add('hidden');
       }
 
-      qData.options.forEach((opt) => {
+      qData.options.forEach((opt, pos) => {
+        const label = String.fromCharCode(65 + pos); // what the student sees; `opt.letter` stays the real answer key
         const div = document.createElement('div');
         const isSelected = selectedLetter === opt.letter;
         const isCorrectOpt = opt.letter === qData.correctAnswer;
@@ -4124,15 +4324,15 @@
           if (practiceAnswered[currentPracticeIndex] !== undefined) return; // already answered, lock it in
           practiceAnswered[currentPracticeIndex] = opt.letter;
           renderPracticeQuestion();
-          maybeSubmitPracticeAttempt(qData.topicId);
+          maybeSubmitPracticeAttempt();
         };
 
         div.innerHTML = `
           <span class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs mr-3.5 ${isSelected
             ? (isCorrectOpt ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white')
             : (selectedLetter !== undefined && isCorrectOpt ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700')
-          }">${opt.letter}</span>
-          <span class="text-sm ${isSelected ? 'font-semibold text-slate-900' : 'text-slate-800'}">${opt.text}</span>
+          }">${label}</span>
+          <span class="text-sm ${isSelected ? 'font-semibold text-slate-900' : 'text-slate-800'}">${escapeHtml(opt.text)}</span>
           ${isSelected ? `<span class="ml-auto text-xs font-bold ${isCorrectOpt ? 'text-emerald-700 bg-emerald-100' : 'text-red-700 bg-red-100'} px-2 py-0.5 rounded">${isCorrectOpt ? 'Correct' : 'Selected'}</span>` : ''}
         `;
         container.appendChild(div);
@@ -4149,17 +4349,32 @@
       }
     }
 
-    // Records the practice attempt on the backend (fire-and-forget - this
-    // is supplementary attempt history, not blocking the UI).
-    function maybeSubmitPracticeAttempt(topicId) {
-      const answers = Object.entries(practiceAnswered).map(([idx, letter]) => ({
-        questionId: activePracticeQuestions[idx].id,
-        selectedAnswer: letter,
-      }));
-      apiFetch('/practice/submit', {
-        method: 'POST',
-        body: { courseId: courseIdCache[currentPracticeCourse], topicId, answers },
-      }).catch((err) => console.error('Failed to record practice attempt:', err.message));
+    // Records practice answers on the backend (supplementary attempt history - never blocks the UI). Every answered
+    // question is sent EXACTLY ONCE: only answers not yet saved are sent, one request at a time, so quick clicks are
+    // queued (not dropped) and earlier answers are never re-sent with later ones. A failed save keeps its answers
+    // queued and they go out with the next answer.
+    let practiceSession = { recorded: new Set(), saving: false };
+    async function maybeSubmitPracticeAttempt() {
+      const session = practiceSession; // a new practice session gets a new object, so a late reply can never touch it
+      if (session.saving) return;      // the running loop below will pick the new answer up
+      session.saving = true;
+      try {
+        while (session === practiceSession) {
+          const pending = Object.keys(practiceAnswered).map(Number).filter((i) => !session.recorded.has(i));
+          if (pending.length === 0) break;
+          const batch = pending.map((i) => ({ index: i, questionId: activePracticeQuestions[i].id, selectedAnswer: practiceAnswered[i], topicId: activePracticeQuestions[i].topicId }));
+          try {
+            await apiFetch('/practice/submit', {
+              method: 'POST',
+              body: { courseId: courseIdCache[currentPracticeCourse], topicId: batch[0].topicId, answers: batch.map(({ questionId, selectedAnswer }) => ({ questionId, selectedAnswer })) },
+            });
+            batch.forEach((b) => session.recorded.add(b.index));
+          } catch (err) {
+            console.error('Failed to record practice attempt:', err.message);
+            break; // keep them queued; they are sent with the next answer
+          }
+        }
+      } finally { session.saving = false; }
     }
 
     function navigatePractice(delta) {
@@ -4180,6 +4395,431 @@
     let assessIndex = 0;
     let assessAnswers = {}; // index -> { selectedAnswer } | { answerText }
 
+    // ---------- Timed assessments (server-authoritative; active ONLY when the backend reports timed:true) ----------
+    // The server owns the deadline, the saved answers and the hidden-page rule. This code only displays the clock,
+    // saves answers as they change, reports page visibility, and asks the server to submit. If any of it fails the
+    // server still enforces the deadline and the hidden rule on its own.
+    let assessState = null;          // last /assessment/state response
+    let assessTimed = false;         // the attempt on screen is timed
+    let assessLive = false;          // quiz on screen: timer + watchers running
+    let assessEnding = false;        // a submit is in flight (one submission at a time)
+    let assessClock = null;          // { serverAt, perfAt }: server time mapped onto the monotonic performance clock
+    let assessDeadlineMs = 0;
+    let assessTickHandle = null;
+    // Tab-switch policy: the authoritative count/state is on the server; this is a mirror used for display.
+    let assessTab = { tabSwitchCount: 0, warningState: 'NONE' };
+    let assessLeaving = false;      // pagehide fired: a reload / navigation, NOT a tab switch
+    let assessHiddenEvent = null;   // { id, acked }: the leave in progress
+    let assessHiddenDelay = null;
+    let assessTabDialogOpen = false, assessTabAnswering = false;
+    let assessRev = Date.now();      // increasing revision per save: a late retry can never overwrite a newer answer
+    const assessSaveQueue = new Map(); // questionId -> request body (latest answer per question)
+    let assessSaving = false, assessRetryDelay = 1000;
+    let assessDebounceHandle = null, assessDebounceIdx = null;
+    let assessRulesFor = null, assessRulesLegacy = false;
+    let assessAnnounced = {};
+    const assessSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    // Like apiFetch, but returns { status, ok, data } so the caller can react to server codes (409 ATTEMPT_ENDED ...).
+    async function assessApi(path, opts = {}) {
+      const token = getAuthToken();
+      if (!token) throw new Error('Not logged in.');
+      const res = await fetch(`${API_BASE}${path}`, {
+        method: opts.method || 'GET',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+        keepalive: !!opts.keepalive,
+      });
+      const data = await res.json().catch(() => ({}));
+      return { status: res.status, ok: res.ok, data };
+    }
+
+    function syncAssessClock(t) {
+      if (!t) return;
+      if (t.serverNow) assessClock = { serverAt: Date.parse(t.serverNow), perfAt: performance.now() };
+      if (t.deadlineAt) assessDeadlineMs = Date.parse(t.deadlineAt);
+    }
+    function assessServerNow() { return assessClock ? assessClock.serverAt + (performance.now() - assessClock.perfAt) : Date.now(); }
+    function fmtAssessClock(ms) {
+      const total = Math.max(0, Math.ceil(ms / 1000));
+      return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+    }
+    const assessEl = (id) => document.getElementById(id);
+
+    function assessCounts() {
+      const answered = Object.values(assessAnswers).filter((a) => a && ((typeof a.selectedAnswer === 'string' && a.selectedAnswer.trim()) || (typeof a.answerText === 'string' && a.answerText.trim()))).length;
+      return { answered, unanswered: assessQuestions.length - answered };
+    }
+    function updateAssessCounts() {
+      const c = assessCounts();
+      assessEl('assessAnsweredCount').textContent = `Answered ${c.answered} · Unanswered ${c.unanswered}`;
+    }
+    function setAssessSaveStatus(kind, detail) {
+      const el = assessEl('assessSaveStatus');
+      if (!assessTimed) { el.textContent = ''; return; }
+      const map = { saved: ['All answers saved ✓', 'text-emerald-600'], saving: ['Saving…', 'text-slate-400'], offline: ['Offline - your answers will be saved when you reconnect', 'text-red-600'], error: [detail || 'Could not save an answer', 'text-red-600'] };
+      const [text, cls] = map[kind] || ['', 'text-slate-400'];
+      el.textContent = text;
+      el.className = 'text-[11px] mt-0.5 ' + cls;
+    }
+
+    // ----- rules confirmation (before EVERY new attempt, and before a legacy attempt gets its first timer) -----
+    function openAssessRules(difficulty, opts = {}) {
+      assessRulesFor = difficulty;
+      assessRulesLegacy = !!opts.legacy;
+      const r = (assessState && assessState.rules) || { questionCount: 10, timeLimitMinutes: {}, detectionNote: '' };
+      const body = assessEl('assessRulesBody');
+      body.innerHTML = '';
+      const add = (strong, text) => {
+        const p = document.createElement('p');
+        const b = document.createElement('strong'); b.textContent = strong; p.appendChild(b);
+        p.appendChild(document.createTextNode(' ' + text));
+        body.appendChild(p);
+      };
+      add('Difficulty:', difficulty.charAt(0) + difficulty.slice(1).toLowerCase());
+      add('Questions:', String(r.questionCount));
+      add('Time limit:', `${r.timeLimitMinutes[difficulty]} minutes. The timer is kept by the server and keeps running if you refresh or lose your connection.`);
+      add('Automatic submission:', 'when the time ends, your saved answers are submitted automatically. Unanswered questions score 0.');
+      add('Tab switching:', 'the first time you leave this exam tab (or minimise the window), you will be asked when you return whether to continue the exam. If you leave a second time, your exam is submitted automatically at once, with no further warning. Your timer keeps running while you are away.');
+      add('Please note:', r.detectionNote || 'Switching is detected by the browser and cannot catch everything.');
+      add('Answers:', 'are saved automatically as you select or type them.');
+      if (assessRulesLegacy) add('This attempt is already in progress.', `It had no timer, so a new ${r.timeLimitMinutes[difficulty]}-minute timer will start now.`);
+      assessEl('assessRulesAck').checked = false;
+      assessEl('assessRulesStart').disabled = true;
+      assessEl('assessRulesModal').classList.remove('hidden');
+      assessEl('assessRulesAck').focus();
+    }
+    function closeAssessRules() { assessEl('assessRulesModal').classList.add('hidden'); assessRulesFor = null; }
+    async function confirmAssessRules() {
+      const d = assessRulesFor;
+      closeAssessRules();
+      if (d) await beginAssessment(d, true);
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!assessEl('assessRulesModal').classList.contains('hidden')) closeAssessRules();
+      else if (!assessEl('assessSubmitModal').classList.contains('hidden')) closeAssessSubmitConfirm();
+    });
+
+    // ----- live timer + watchers -----
+    function startAssessLive(result) {
+      stopAssessLive();
+      assessTimed = true; assessLive = true; assessEnding = false; assessAnnounced = {};
+      assessSaveQueue.clear(); assessSaving = false; assessRetryDelay = 1000;
+      syncAssessClock(result.timing);
+      assessEl('assessTimerWrap').classList.remove('hidden');
+      assessEl('assessEndingBanner').classList.add('hidden');
+      assessLeaving = false; assessHiddenEvent = null;
+      applyAssessTab(result.tabSwitch || { tabSwitchCount: 0, warningState: 'NONE' });
+      const note = assessEl('assessLegacyNote');
+      if (result.legacyTimerStarted) {
+        note.textContent = `This assessment was started before timers existed. A new ${Math.round(result.timing.timeLimitSeconds / 60)}-minute timer has started now.`;
+        note.classList.remove('hidden');
+      } else note.classList.add('hidden');
+      setAssessSaveStatus('saved');
+      assessTick();
+      assessTickHandle = setInterval(assessTick, 250);
+      document.addEventListener('visibilitychange', onAssessVisibility);
+      window.addEventListener('pagehide', onAssessPageHide);
+      window.addEventListener('pageshow', onAssessPageShow);
+      window.addEventListener('online', pumpAssessSaves);
+      if (assessTab.warningState === 'PENDING') openAssessTabDialog(); // refreshed while the question was open: it is shown again, never skipped
+    }
+    function stopAssessLive() {
+      assessLive = false;
+      if (assessTickHandle) clearInterval(assessTickHandle);
+      assessTickHandle = null;
+      clearTimeout(assessHiddenDelay); assessHiddenDelay = null; assessHiddenEvent = null;
+      closeAssessTabDialog();
+      clearTimeout(assessDebounceHandle); assessDebounceHandle = null;
+      document.removeEventListener('visibilitychange', onAssessVisibility);
+      window.removeEventListener('pagehide', onAssessPageHide);
+      window.removeEventListener('pageshow', onAssessPageShow);
+      updateAssessStatusChip();
+      window.removeEventListener('online', pumpAssessSaves);
+      const w = document.getElementById('assessTimerWrap'); if (w) w.classList.add('hidden');
+    }
+    function assessTick() {
+      if (!assessLive) return;
+      const rem = assessDeadlineMs - assessServerNow();
+      const el = assessEl('assessTimer');
+      el.textContent = fmtAssessClock(rem);
+      el.className = 'text-2xl font-extrabold tabular-nums ' + (rem <= 60000 ? 'text-red-600' : rem <= 300000 ? 'text-amber-600' : 'text-slate-900');
+      const stateKey = rem <= 0 ? 'expired' : rem <= 60000 ? 'final' : rem <= 300000 ? 'warning' : 'active';
+      const stEl = assessEl('assessTimerState');
+      stEl.textContent = { active: 'Active', warning: 'Warning - under 5 minutes', final: 'Final minute', expired: 'Time is up' }[stateKey];
+      stEl.className = 'text-[11px] font-bold uppercase tracking-wide ' + { active: 'text-emerald-700', warning: 'text-amber-600', final: 'text-red-600', expired: 'text-red-700' }[stateKey];
+      for (const [mark, text] of [[300000, '5 minutes left'], [60000, '1 minute left'], [30000, '30 seconds left']]) {
+        if (rem <= mark && !assessAnnounced[mark]) { assessAnnounced[mark] = true; assessEl('assessTimerAnnounce').textContent = text; }
+      }
+      if (rem <= 0 && !assessEnding) autoSubmitAssessment('AUTO_SUBMITTED_TIMEOUT');
+    }
+
+    // ----- autosave -----
+    function queueAssessSave(index) {
+      if (!assessTimed || !assessLive) return;
+      const q = assessQuestions[index];
+      if (!q) return;
+      const a = assessAnswers[index] || {};
+      const body = { questionId: q.id, rev: ++assessRev, answeredAt: Math.floor(assessServerNow()) };
+      if (q.questionType === 'MCQ') body.selectedAnswer = a.selectedAnswer || '';
+      else body.answerText = a.answerText || '';
+      assessSaveQueue.set(q.id, body);
+      setAssessSaveStatus('saving');
+      pumpAssessSaves();
+    }
+    function flushAssessDebounce() {
+      if (assessDebounceHandle === null) return;
+      clearTimeout(assessDebounceHandle); assessDebounceHandle = null;
+      const idx = assessDebounceIdx; assessDebounceIdx = null;
+      if (idx !== null) queueAssessSave(idx);
+    }
+    async function pumpAssessSaves() {
+      if (assessSaving || !assessTimed || !assessAttemptId) return;
+      assessSaving = true;
+      try {
+        while (assessSaveQueue.size && (assessLive || assessEnding)) {
+          const [qid, body] = assessSaveQueue.entries().next().value;
+          let r;
+          try { r = await assessApi(`/assessment-attempts/${assessAttemptId}/answer`, { method: 'PUT', body }); }
+          catch (_) { setAssessSaveStatus('offline'); await assessSleep(assessRetryDelay); assessRetryDelay = Math.min(8000, assessRetryDelay * 2); continue; }
+          if (r.ok) {
+            assessRetryDelay = 1000;
+            if (assessSaveQueue.get(qid) === body) assessSaveQueue.delete(qid);
+            if (r.data && r.data.serverNow) syncAssessClock({ serverNow: r.data.serverNow });
+          } else if (r.status >= 500 || r.status === 429) {
+            setAssessSaveStatus('offline'); await assessSleep(assessRetryDelay); assessRetryDelay = Math.min(8000, assessRetryDelay * 2);
+          } else if (r.status === 409 && r.data.code === 'CONFIRMATION_REQUIRED') {
+            await assessSleep(1000); // the tab-switch question is open: the answer stays queued and is sent right after it is answered
+          } else if (r.status === 409 && r.data.code === 'DEADLINE_PASSED') {
+            if (assessSaveQueue.get(qid) === body) assessSaveQueue.delete(qid); // too late: the server keeps what it already had
+          } else if (r.status === 409) { // ATTEMPT_CLOSED: the server already ended it
+            assessSaveQueue.clear();
+            handleAssessClosedByServer();
+            break;
+          } else {
+            if (assessSaveQueue.get(qid) === body) assessSaveQueue.delete(qid);
+            setAssessSaveStatus('error', r.data && r.data.error);
+          }
+        }
+      } finally { assessSaving = false; }
+      if (!assessSaveQueue.size && assessTimed && !assessEnding) setAssessSaveStatus('saved');
+    }
+    async function flushAssessSaves(maxMs) {
+      flushAssessDebounce();
+      const t0 = Date.now();
+      while (assessSaveQueue.size && Date.now() - t0 < maxMs) { pumpAssessSaves(); await assessSleep(100); }
+    }
+
+    // ----- ending an attempt -----
+    function showAssessEnding(text) {
+      const b = assessEl('assessEndingBanner'); b.textContent = text; b.classList.remove('hidden');
+      updateAssessStatusChip();
+      assessEl('assessTextAnswer').disabled = true;
+      assessEl('assessNextBtn').disabled = true;
+      assessEl('assessPrevBtn').disabled = true;
+    }
+    function finishAssessWithResult(result) {
+      stopAssessLive();
+      assessEnding = false;
+      assessEl('assessEndingBanner').classList.add('hidden');
+      assessEl('assessTextAnswer').disabled = false;
+      assessEl('assessNextBtn').disabled = false;
+      ActivityTracker.end();
+      renderAssessResult(result);
+    }
+    async function fetchEndedAssessResult() {
+      for (let i = 0; i < 60; i++) {
+        try {
+          const r = await assessApi(`/assessment-attempts/${assessAttemptId}`);
+          if (r.ok && r.data.result) return r.data.result;
+        } catch (_) { /* offline: keep trying */ }
+        await assessSleep(1500);
+      }
+      return null;
+    }
+    async function handleAssessClosedByServer() {
+      if (assessEnding) return;
+      assessEnding = true;
+      showAssessEnding('This assessment has ended. Loading your result…');
+      const result = await fetchEndedAssessResult();
+      if (result) finishAssessWithResult(result);
+      else showAssessEnding('The assessment has ended. Reconnect to see your result.');
+    }
+    // Submits and returns the result object (null only if it could not be completed after many safe retries).
+    async function submitAssessmentRequest(body) {
+      for (let tries = 0; tries < 40; tries++) {
+        try {
+          const r = await assessApi(`/assessment-attempts/${assessAttemptId}/submit`, { method: 'POST', body });
+          if (r.status === 200) return r.data;
+          if (r.status === 202) { const res = await fetchEndedAssessResult(); if (res) return res; }
+          else if (r.status === 429 || r.status >= 500) { /* retry below */ }
+          else throw new Error(r.data.error || `Request failed (${r.status})`);
+        } catch (e) {
+          if (!(e instanceof TypeError)) throw e; // a network failure is retried; anything else is real
+        }
+        showAssessEnding('Reconnecting to submit your answers…');
+        await assessSleep(3000);
+      }
+      return null;
+    }
+    // Used for the DEADLINE only: tab-switch endings are decided and executed by the server (see answerAssessTabDialog / handleAssessVisibilityResponse).
+    async function autoSubmitAssessment(reason) {
+      if (assessEnding || !assessLive) return;
+      assessEnding = true;
+      closeAssessTabDialog();
+      showAssessEnding('Time is up - submitting your saved answers…');
+      try {
+        await flushAssessSaves(3000);
+        const result = await submitAssessmentRequest({ reason });
+        if (result) finishAssessWithResult(result);
+        else throw new Error('The submission could not be completed.');
+      } catch (err) {
+        assessEnding = false; // the next tick tries again; the server also submits at the deadline on its own
+        showAssessEnding('Could not confirm the submission yet (' + err.message + ') - retrying…');
+      }
+    }
+
+    // ----- Page Visibility: first leave => confirmation on return; second leave => the SERVER submits at once -----
+    // The tab-switch count and the warning state live on the server. This code only reports "hidden" / "visible" events
+    // (each with a unique id so a retry is never counted twice) and shows the dialog the server asks for.
+    const newAssessEventId = () => 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    function updateAssessStatusChip() {
+      const chip = document.getElementById('assessStatusChip');
+      if (!chip) return;
+      if (!assessTimed || !assessLive) { chip.classList.add('hidden'); return; }
+      chip.classList.remove('hidden');
+      const used = assessTab.warningState !== 'NONE';
+      chip.textContent = `Status: ${assessEnding ? 'Submitting' : 'In progress'} · Tab switches: ${assessTab.tabSwitchCount} · ` +
+        (used ? 'Your tab-switch warning has been used - leaving the exam tab again submits your exam immediately' : 'You have one tab-switch warning');
+    }
+    function applyAssessTab(t) {
+      if (!t) return;
+      assessTab = { tabSwitchCount: t.tabSwitchCount, warningState: t.warningState };
+      updateAssessStatusChip();
+    }
+    function openAssessTabDialog() {
+      if (assessTabDialogOpen || assessEnding) return;
+      assessTabDialogOpen = true;
+      assessTabAnswering = false;
+      assessEl('assessTabError').textContent = '';
+      assessEl('assessTabYes').disabled = false;
+      assessEl('assessTabNo').disabled = false;
+      assessEl('assessTabModal').classList.remove('hidden');
+      assessEl('assessTabYes').focus();
+    }
+    function closeAssessTabDialog() {
+      assessTabDialogOpen = false;
+      assessTabAnswering = false;
+      const m = document.getElementById('assessTabModal');
+      if (m) m.classList.add('hidden');
+    }
+    // CONTINUE keeps the exam (same deadline); SUBMIT ends it now. Retried safely: the server treats a repeated answer as the same answer.
+    async function answerAssessTabDialog(choice) {
+      if (assessTabAnswering || assessEnding || !assessLive) return;
+      assessTabAnswering = true;
+      assessEl('assessTabYes').disabled = true;
+      assessEl('assessTabNo').disabled = true;
+      assessEl('assessTabError').textContent = choice === 'SUBMIT' ? 'Submitting your exam…' : 'Saving your answer…';
+      while (assessLive && !assessEnding) {
+        try {
+          const r = await assessApi(`/assessment-attempts/${assessAttemptId}/tab-warning`, { method: 'POST', body: { choice } });
+          if (r.ok && r.data.autoSubmitted && r.data.result) { assessEnding = true; closeAssessTabDialog(); finishAssessWithResult(r.data.result); return; }
+          if (r.status === 409 && r.data.code === 'ATTEMPT_CLOSED') { closeAssessTabDialog(); handleAssessClosedByServer(); return; }
+          if (r.ok && r.data.continued) { syncAssessClock(r.data); applyAssessTab(r.data.tabSwitch); closeAssessTabDialog(); pumpAssessSaves(); return; }
+          if (r.status === 409 && r.data.code === 'NOT_PENDING') { applyAssessTab(r.data.tabSwitch); closeAssessTabDialog(); pumpAssessSaves(); return; } // already answered / state moved on
+          if (r.status >= 400 && r.status < 500 && r.status !== 429) {
+            assessTabAnswering = false;
+            assessEl('assessTabYes').disabled = false; assessEl('assessTabNo').disabled = false;
+            assessEl('assessTabError').textContent = (r.data && r.data.error) || 'That did not work. Please try again.';
+            return;
+          }
+        } catch (_) { /* offline: retry below */ }
+        assessEl('assessTabError').textContent = 'Reconnecting… your answer will be sent as soon as the connection is back.';
+        await assessSleep(2000);
+      }
+    }
+    // A reload or navigation fires pagehide first (verified in Chromium), then visibilitychange:hidden. That is NOT a tab switch.
+    function onAssessPageHide() { assessLeaving = true; clearTimeout(assessHiddenDelay); assessHiddenDelay = null; }
+    function onAssessPageShow() { assessLeaving = false; } // restored from the back/forward cache: the page is alive again
+    function onAssessVisibility() {
+      if (!assessLive || !assessTimed || assessEnding) return;
+      if (document.hidden) {
+        if (assessLeaving) return; // reload / navigation, not a tab switch
+        const ev = { id: newAssessEventId(), acked: false };
+        assessHiddenEvent = ev;
+        clearTimeout(assessHiddenDelay);
+        // Report after ~0.3 s: if the page is being torn down (reload) the timer never fires and nothing is reported;
+        // a real tab switch keeps the page alive, so the report goes out (a quick return still reports hidden then visible).
+        assessHiddenDelay = setTimeout(() => { assessHiddenDelay = null; sendAssessHidden(ev); }, 300);
+      } else {
+        if (assessLeaving) return;
+        clearTimeout(assessHiddenDelay); assessHiddenDelay = null;
+        const ev = assessHiddenEvent; assessHiddenEvent = null;
+        if (ev) reportAssessVisible(ev);
+      }
+    }
+    // Returns true when the response ended or closed the attempt (nothing more to do).
+    function handleAssessVisibilityResponse(r) {
+      if (r.ok && r.data.autoSubmitted && r.data.result) { assessEnding = true; closeAssessTabDialog(); finishAssessWithResult(r.data.result); return true; }
+      if (r.status === 409 && r.data && r.data.code === 'ATTEMPT_CLOSED') { handleAssessClosedByServer(); return true; }
+      if (r.ok) { syncAssessClock(r.data); applyAssessTab(r.data.tabSwitch); if (r.data.confirmationRequired) openAssessTabDialog(); }
+      return false;
+    }
+    async function sendAssessHidden(ev) {
+      if (!assessLive || assessEnding) return;
+      try {
+        const r = await assessApi(`/assessment-attempts/${assessAttemptId}/visibility`, { method: 'POST', body: { state: 'hidden', eventId: ev.id }, keepalive: true });
+        ev.acked = true;
+        handleAssessVisibilityResponse(r);
+      } catch (_) { /* offline: the return report carries this event's id, so it is still counted */ }
+    }
+    async function reportAssessVisible(ev) {
+      const body = { state: 'visible', eventId: newAssessEventId(), ...(ev && !ev.acked ? { hiddenEventId: ev.id } : {}) };
+      for (let tries = 0; assessLive && !assessEnding; tries++) {
+        try {
+          const r = await assessApi(`/assessment-attempts/${assessAttemptId}/visibility`, { method: 'POST', body });
+          handleAssessVisibilityResponse(r);
+          return;
+        } catch (_) {
+          // Offline: keep retrying with the SAME event ids (idempotent). Meanwhile do not let the student carry on silently:
+          // if no warning has been used yet, show the question now; the server confirms it when the connection returns.
+          if (tries === 2 && assessTab.warningState === 'NONE') { assessTab = { tabSwitchCount: 1, warningState: 'PENDING' }; updateAssessStatusChip(); openAssessTabDialog(); }
+          await assessSleep(2000);
+        }
+      }
+    }
+
+    // ----- manual submit (timed) -----
+    function openAssessSubmitConfirm() {
+      flushAssessDebounce();
+      const c = assessCounts();
+      assessEl('assessSubmitBody').textContent = c.unanswered > 0
+        ? `You have answered ${c.answered} of ${assessQuestions.length} questions. The ${c.unanswered} unanswered question${c.unanswered === 1 ? '' : 's'} will score 0. You cannot change your answers after submitting.`
+        : `You have answered all ${assessQuestions.length} questions. You cannot change your answers after submitting.`;
+      assessEl('assessSubmitModal').classList.remove('hidden');
+    }
+    function closeAssessSubmitConfirm() { assessEl('assessSubmitModal').classList.add('hidden'); }
+    async function confirmAssessSubmit() {
+      closeAssessSubmitConfirm();
+      if (assessEnding || !assessLive) return;
+      assessEnding = true;
+      showAssessEnding('Submitting your answers…');
+      try {
+        await flushAssessSaves(4000);
+        const answers = assessQuestions.map((q, i) => ({ questionId: q.id, ...(assessAnswers[i] || {}) }));
+        const result = await submitAssessmentRequest({ answers, sentAt: Math.floor(assessServerNow()) });
+        if (result) finishAssessWithResult(result);
+        else throw new Error('The submission could not be completed.');
+      } catch (err) {
+        assessEnding = false;
+        assessEl('assessEndingBanner').classList.add('hidden');
+        assessEl('assessTextAnswer').disabled = false; assessEl('assessNextBtn').disabled = false;
+        renderAssessQuestion();
+        alert('Could not submit the assessment: ' + err.message);
+      }
+    }
+
     function showAssessSubView(name) {
       ['assessHubView', 'assessQuizView', 'assessResultView'].forEach((id) => {
         document.getElementById(id).classList.toggle('hidden', id !== name);
@@ -4195,6 +4835,8 @@
     }
 
     async function renderAssessmentHub() {
+      stopAssessLive();
+      assessTimed = false; assessEnding = false;
       showAssessSubView('assessHubView');
       document.getElementById('assessHubTitle').textContent = `${assessTopicName} - ${assessCourse.toUpperCase()}`;
       const levelsEl = document.getElementById('assessHubLevels');
@@ -4202,12 +4844,14 @@
 
       try {
         const state = await apiFetch(`/topics/${assessTopicId}/assessment/state`);
+        assessState = state;
         const order = ['EASY', 'MEDIUM', 'HARD'];
         const colors = { EASY: 'emerald', MEDIUM: 'amber', HARD: 'red' };
         levelsEl.innerHTML = order.map((d) => {
           const s = state.difficulties[d];
           const c = colors[d];
-          const resumeNote = state.activeAttempt && state.activeAttempt.difficulty === d ? '<span class="text-[10px] font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded ml-2">In progress - resume</span>' : '';
+          const resumeNote = state.activeAttempt && state.activeAttempt.difficulty === d ? `<span class="text-[10px] font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded ml-2">${state.timed && state.activeAttempt.timing ? 'In progress - timer running' : 'In progress - resume'}</span>` : '';
+          const limitNote = state.timed && state.rules ? ` · ${state.rules.timeLimitMinutes[d]} min time limit` : '';
           return `
             <div class="hub-card rounded-2xl p-5 flex items-center justify-between ${!s.unlocked ? 'opacity-60' : ''}">
               <div>
@@ -4216,9 +4860,10 @@
                   ${resumeNote}
                 </div>
                 <p class="text-xs text-slate-500 mt-0.5">
-                  ${s.unlocked ? '10 questions' : `Locked - requires ≥ ${state.difficulties[order[order.indexOf(d) - 1]]?.passThreshold ?? ''}% on ${order[order.indexOf(d) - 1]}`}
+                  ${s.unlocked ? `10 questions${limitNote}` : `Locked - requires ≥ ${state.difficulties[order[order.indexOf(d) - 1]]?.passThreshold ?? ''}% on ${order[order.indexOf(d) - 1]}`}
                   ${s.bestPercentage !== null ? ` · Best: ${s.bestPercentage}%` : ''}
                 </p>
+                ${state.lastAttempts && state.lastAttempts[d] ? `<button type="button" data-review-attempt="${escapeHtml(state.lastAttempts[d])}" class="mt-1 text-[11px] font-bold text-brand-700 hover:underline">Review last attempt</button>` : ''}
               </div>
               <button ${s.unlocked ? '' : 'disabled'} data-start-difficulty="${d}"
                 class="text-xs font-bold text-white px-4 py-2 rounded-xl transition inline-flex items-center gap-1.5 ${s.unlocked ? `bg-${c}-600 hover:bg-${c}-700` : 'bg-slate-300 cursor-not-allowed'}">
@@ -4227,6 +4872,16 @@
             </div>`;
         }).join('');
 
+        if (state.timerUnavailable) {
+          const note = document.createElement('div');
+          note.className = 'text-sm p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200';
+          note.textContent = state.timerUnavailableMessage;
+          levelsEl.prepend(note);
+          levelsEl.querySelectorAll('[data-start-difficulty]').forEach((b) => { b.disabled = true; b.classList.add('opacity-60', 'cursor-not-allowed'); });
+        }
+        levelsEl.querySelectorAll('[data-review-attempt]').forEach((btn) => {
+          btn.addEventListener('click', () => openAssessReview(btn.dataset.reviewAttempt));
+        });
         levelsEl.querySelectorAll('[data-start-difficulty]').forEach((btn) => {
           btn.addEventListener('click', () => startAssessLevel(btn.dataset.startDifficulty));
         });
@@ -4235,15 +4890,41 @@
       }
     }
 
+    // Timed assessments ask for the rules to be confirmed first; untimed ones (feature off) start exactly as before.
     async function startAssessLevel(difficulty) {
+      if (assessState && assessState.timed) {
+        const active = assessState.activeAttempt && assessState.activeAttempt.difficulty === difficulty ? assessState.activeAttempt : null;
+        if (active && active.timing) return beginAssessment(difficulty, false); // resuming a timed attempt: rules were confirmed when it began
+        return openAssessRules(difficulty, { legacy: !!active });
+      }
+      return beginAssessment(difficulty, false);
+    }
+
+    async function beginAssessment(difficulty, acknowledged) {
       try {
-        const result = await apiFetch(`/topics/${assessTopicId}/assessment/start`, { method: 'POST', body: { difficulty } });
+        const r = await assessApi(`/topics/${assessTopicId}/assessment/start`, { method: 'POST', body: acknowledged ? { difficulty, acknowledgedRules: true } : { difficulty } });
+        if (r.status === 409 && r.data.code === 'ATTEMPT_ENDED') {
+          assessAttemptId = r.data.attemptId;
+          showAssessSubView('assessResultView');
+          if (r.data.result) renderAssessResult(r.data.result);
+          return;
+        }
+        if (r.status === 400 && r.data.code === 'RULES_NOT_ACKNOWLEDGED') { openAssessRules(difficulty, {}); return; }
+        if (r.status === 503 && r.data.code === 'TIMER_UNAVAILABLE') { alert(r.data.error); return; } // timer infrastructure missing: nothing was started or changed
+        if (!r.ok) throw new Error(r.data.error || `Request failed (${r.status})`);
+        const result = r.data;
         assessAttemptId = result.attemptId;
         assessDifficulty = result.difficulty;
         assessQuestions = result.questions;
         assessIndex = 0;
         assessAnswers = {};
+        if (result.timed && result.savedAnswers) {
+          assessQuestions.forEach((q, i) => { const a = result.savedAnswers[q.id]; if (a) assessAnswers[i] = a; });
+        }
+        assessEnding = false;
         showAssessSubView('assessQuizView');
+        if (result.timed && result.timing) startAssessLive(result);
+        else { assessTimed = false; stopAssessLive(); assessEl('assessLegacyNote').classList.add('hidden'); setAssessSaveStatus('saved'); }
         renderAssessQuestion();
         ActivityTracker.start('QUIZ', { courseId: courseIdCache[assessCourse], topicId: assessTopicId });
       } catch (err) {
@@ -4252,6 +4933,7 @@
     }
 
     function renderAssessQuestion() {
+      flushAssessDebounce();
       const q = assessQuestions[assessIndex];
       document.getElementById('assessCourseBadge').textContent = `${assessCourse.toUpperCase()} · ${assessDifficulty} Assessment`;
       document.getElementById('assessCounter').textContent = `Question ${assessIndex + 1} of ${assessQuestions.length}`;
@@ -4283,7 +4965,7 @@
           const isSelected = selectedLetter === opt.letter;
           const div = document.createElement('div');
           div.className = `flex items-center p-4 border rounded-xl cursor-pointer transition ${isSelected ? 'border-2 border-amber-600 bg-amber-50/60 shadow-sm' : 'border-slate-200 hover:bg-amber-50/30 bg-white'}`;
-          div.onclick = () => { assessAnswers[assessIndex] = { selectedAnswer: opt.letter }; renderAssessQuestion(); };
+          div.onclick = () => { if (assessEnding) return; const idx = assessIndex; assessAnswers[idx] = { selectedAnswer: opt.letter }; queueAssessSave(idx); renderAssessQuestion(); };
           div.innerHTML = `
             <span class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs mr-3.5 ${isSelected ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700'}">${opt.letter}</span>
             <span class="text-sm ${isSelected ? 'font-semibold text-slate-900' : 'text-slate-800'}">${escapeHtml(opt.text)}</span>
@@ -4295,10 +4977,18 @@
         optionsContainer.innerHTML = '';
         textArea.classList.remove('hidden');
         textArea.value = assessAnswers[assessIndex]?.answerText || '';
-        textArea.oninput = () => { assessAnswers[assessIndex] = { answerText: textArea.value }; };
+        textArea.disabled = assessEnding;
+        textArea.oninput = () => {
+          const idx = assessIndex;
+          assessAnswers[idx] = { answerText: textArea.value };
+          updateAssessCounts();
+          if (assessTimed) { clearTimeout(assessDebounceHandle); assessDebounceIdx = idx; assessDebounceHandle = setTimeout(() => { assessDebounceHandle = null; assessDebounceIdx = null; queueAssessSave(idx); }, 700); }
+        };
+        textArea.onblur = () => flushAssessDebounce();
       }
 
-      document.getElementById('assessPrevBtn').disabled = assessIndex === 0;
+      updateAssessCounts();
+      document.getElementById('assessPrevBtn').disabled = assessIndex === 0 || assessEnding;
       const nextBtn = document.getElementById('assessNextBtn');
       if (assessIndex === assessQuestions.length - 1) {
         nextBtn.textContent = 'Submit Assessment →';
@@ -4318,6 +5008,7 @@
     }
 
     async function submitCurrentAssessment() {
+      if (assessTimed) return openAssessSubmitConfirm(); // timed attempts confirm first, then submit the saved answers
       const nextBtn = document.getElementById('assessNextBtn');
       const originalLabel = nextBtn.textContent;
       nextBtn.textContent = 'Scoring your assessment…';
@@ -4336,17 +5027,23 @@
       }
     }
 
-    function renderAssessResult(result) {
+    function renderAssessResult(result, prefetchedReview) {
       showAssessSubView('assessResultView');
       const passed = result.passed;
-      document.getElementById('assessResultBadge').textContent = passed === false ? 'Below Pass Threshold' : 'Assessment Complete';
-      document.getElementById('assessResultBadge').className = `text-xs font-bold uppercase tracking-wider ${passed === false ? 'text-red-600' : 'text-emerald-600'}`;
-      document.getElementById('assessResultTitle').textContent = `${result.difficulty.charAt(0) + result.difficulty.slice(1).toLowerCase()} Assessment Completed`;
-      document.getElementById('assessResultScore').textContent = `${result.score}/${result.maxScore}`;
-      document.getElementById('assessResultPercentage').textContent = `${result.percentage}%`;
+      const expired = result.status === 'expired';
+      document.getElementById('assessResultBadge').textContent = expired ? 'Not Scored' : (passed === false ? 'Below Pass Threshold' : 'Assessment Complete');
+      document.getElementById('assessResultBadge').className = `text-xs font-bold uppercase tracking-wider ${expired ? 'text-slate-500' : passed === false ? 'text-red-600' : 'text-emerald-600'}`;
+      const diffLabel = result.difficulty.charAt(0) + result.difficulty.slice(1).toLowerCase();
+      document.getElementById('assessResultTitle').textContent = expired ? `${diffLabel} Assessment Ended - Not Scored` : `${diffLabel} Assessment ${result.studentChoseSubmit ? 'Submitted - You Chose to Submit' : result.autoSubmitted ? 'Submitted Automatically' : 'Completed'}`;
+      document.getElementById('assessResultScore').textContent = expired ? '-' : `${result.score}/${result.maxScore}`;
+      document.getElementById('assessResultPercentage').textContent = expired ? '-' : `${result.percentage}%`;
+      renderAssessResultExtras(result);
 
       const unlockMsg = document.getElementById('assessResultUnlockMsg');
-      if (result.unlockedNextDifficulty) {
+      if (expired) {
+        unlockMsg.className = 'text-sm font-semibold p-3 rounded-xl bg-slate-50 text-slate-700 border border-slate-200';
+        unlockMsg.textContent = 'This attempt was not scored and did not change your progress. You can start a new attempt whenever you are ready.';
+      } else if (result.unlockedNextDifficulty) {
         unlockMsg.className = 'text-sm font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
         unlockMsg.textContent = `${result.unlockedNextDifficulty.charAt(0) + result.unlockedNextDifficulty.slice(1).toLowerCase()} Unlocked ✓`;
       } else if (result.passThreshold !== null && !result.passed) {
@@ -4367,6 +5064,191 @@
             <span class="text-xs text-slate-500">${v.percentage}%</span>
           </div>`;
       }).join('');
+      // `prefetchedReview` is passed when the review was already fetched (reopening from the levels list) - no second request.
+      if (prefetchedReview) renderAssessReview(document.getElementById('assessReviewSection'), prefetchedReview, result);
+      else loadAssessReview(result.attemptId || assessAttemptId, result);
+    }
+
+    // ---- Answer review (read-only; shown only for a finished attempt) ----
+    const REVIEW_STATUS = {
+      CORRECT: { label: 'Correct', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      INCORRECT: { label: 'Incorrect', cls: 'bg-red-50 text-red-700 border-red-200' },
+      PARTIAL: { label: 'Partly correct', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+      UNANSWERED: { label: 'Not answered', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
+    };
+    const REVIEW_TYPE = { MCQ: 'Multiple choice', SHORT_ANSWER: 'Short answer', PROBLEM_SOLVING: 'Problem / application' };
+
+    async function loadAssessReview(attemptId, submitResult) {
+      const box = document.getElementById('assessReviewSection');
+      if (!box) return;
+      if (!attemptId) { box.innerHTML = ''; return; }
+      box.innerHTML = '<p class="text-sm text-slate-500">Loading your answer review…</p>';
+      try {
+        const r = await assessApi(`/assessment-attempts/${attemptId}/review`);
+        if (attemptId !== (submitResult && submitResult.attemptId || assessAttemptId)) return; // the student moved on
+        if (!r.ok) throw new Error(r.data.error || `Request failed (${r.status})`);
+        renderAssessReview(box, r.data, submitResult);
+      } catch (err) {
+        box.innerHTML = '';
+        const p = document.createElement('p'); p.className = 'text-sm text-red-600'; p.textContent = 'Could not load the answer review: ' + err.message + ' ';
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'text-xs font-bold text-brand-700 underline'; b.textContent = 'Try again';
+        b.addEventListener('click', () => loadAssessReview(attemptId, submitResult));
+        p.appendChild(b); box.appendChild(p);
+      }
+    }
+
+    function reviewEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; }
+
+    function renderAssessReview(box, rv, submitResult) {
+      box.innerHTML = '';
+      box.appendChild(reviewEl('h4', 'text-base font-bold text-slate-900', 'Answer review'));
+      const s = rv.summary;
+      const tiles = reviewEl('div', 'grid grid-cols-2 md:grid-cols-5 gap-3');
+      const tile = (label, value) => { const d = reviewEl('div', 'p-3 bg-white border border-slate-100 rounded-xl'); d.appendChild(reviewEl('div', 'text-[11px] text-slate-400 uppercase font-semibold', label)); d.appendChild(reviewEl('div', 'text-lg font-bold text-slate-900', value)); tiles.appendChild(d); };
+      tile('Score', rv.scored ? `${s.score}/${s.maxScore} (${s.percentage}%)` : 'Not scored');
+      tile('Correct', String(s.correct));
+      tile('Incorrect', String(s.incorrect));
+      if (s.partial > 0) tile('Partly correct', String(s.partial));
+      tile('Not answered', String(s.unanswered));
+      box.appendChild(tiles);
+
+      // Level result + mastery + next step: all taken from the SAVED attempt / saved mastery; nothing is computed here.
+      const info = reviewEl('div', 'space-y-2 text-sm');
+      const lvl = !rv.scored ? 'This attempt was not scored.' : s.passThreshold === null ? 'Hard level result recorded.' : s.passed ? `Level result: passed (threshold ${s.passThreshold}%).` : `Level result: below the ${s.passThreshold}% threshold.`;
+      info.appendChild(reviewEl('p', 'text-slate-700', lvl));
+      const tm = submitResult && submitResult.topicMastery ? submitResult.topicMastery : rv.mastery;
+      if (tm && rv.scored) {
+        const label = submitResult && submitResult.topicMastery ? 'Updated mastery' : 'Current mastery';
+        const prev = typeof tm.previous === 'number' ? `${tm.previous}% → ` : '';
+        info.appendChild(reviewEl('p', 'text-slate-700', `${label} for ${rv.topicName || 'this topic'}: ${prev}${tm.current}%${tm.status ? ' (' + tm.status + ')' : ''}`));
+      }
+      if (rv.nextAction) info.appendChild(reviewEl('p', 'font-semibold text-slate-900 bg-brand-50 border border-brand-100 rounded-xl p-3', 'Next step: ' + rv.nextAction.message));
+      box.appendChild(info);
+
+      const list = reviewEl('div', 'space-y-3');
+      rv.questions.forEach((q) => list.appendChild(renderReviewQuestion(q)));
+      box.appendChild(list);
+    }
+
+    function renderReviewQuestion(q) {
+      const st = REVIEW_STATUS[q.status] || REVIEW_STATUS.UNANSWERED;
+      const card = reviewEl('div', 'review-q p-4 bg-white border border-slate-100 rounded-xl space-y-3');
+      card.dataset.status = q.status;
+      const head = reviewEl('div', 'flex items-center justify-between gap-2 flex-wrap');
+      head.appendChild(reviewEl('span', 'text-xs font-bold text-slate-500', `Question ${q.index} · ${REVIEW_TYPE[q.questionType] || q.questionType}${q.subtopic ? ' · ' + q.subtopic : ''}`));
+      head.appendChild(reviewEl('span', `review-status text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded border ${st.cls}`, st.label));
+      card.appendChild(head);
+      card.appendChild(reviewEl('p', 'review-question text-sm font-semibold text-slate-900', q.question));
+
+      if (q.questionType === 'MCQ') {
+        const opts = reviewEl('div', 'space-y-1.5');
+        (q.options || []).forEach((o) => {
+          const isCorrect = o.letter === q.correctAnswer, isChosen = o.letter === q.selectedAnswer;
+          const cls = isCorrect ? 'border-emerald-300 bg-emerald-50' : isChosen ? 'border-red-300 bg-red-50' : 'border-slate-100 bg-white';
+          const row = reviewEl('div', `review-opt flex items-start gap-2 text-sm p-2 rounded-lg border ${cls}`);
+          row.appendChild(reviewEl('span', 'font-bold text-slate-600', o.letter + '.'));
+          row.appendChild(reviewEl('span', 'flex-1 text-slate-800', o.text));
+          if (isCorrect) row.appendChild(reviewEl('span', 'text-[10px] font-bold text-emerald-700 uppercase', 'Correct answer'));
+          if (isChosen) row.appendChild(reviewEl('span', `text-[10px] font-bold uppercase ${isCorrect ? 'text-emerald-700' : 'text-red-700'}`, 'Your answer'));
+          opts.appendChild(row);
+        });
+        card.appendChild(opts);
+        if (q.status === 'UNANSWERED') card.appendChild(reviewEl('p', 'review-unanswered text-sm text-slate-600', 'You did not answer this question.'));
+      } else {
+        if (q.status === 'UNANSWERED') {
+          card.appendChild(reviewEl('p', 'review-unanswered text-sm text-slate-600', 'You did not answer this question.'));
+        } else {
+          const mine = reviewEl('div', 'text-sm');
+          mine.appendChild(reviewEl('div', 'text-[11px] text-slate-400 uppercase font-semibold', 'Your answer'));
+          mine.appendChild(reviewEl('div', 'review-submitted whitespace-pre-wrap text-slate-800 bg-slate-50 border border-slate-100 rounded-lg p-2', q.submittedAnswer));
+          card.appendChild(mine);
+          card.appendChild(reviewEl('p', 'text-xs text-slate-500', `Marks: ${q.earned} of ${q.maxScore}${q.evaluatedBy === 'fallback' ? ' (scored by keyword match - AI marking was unavailable)' : ''}`));
+          if (q.evaluationFeedback) card.appendChild(reviewEl('p', 'text-xs text-slate-600', 'Feedback: ' + q.evaluationFeedback));
+        }
+        if (q.keyPoints && q.keyPoints.length) {
+          const kp = reviewEl('div', 'text-sm');
+          kp.appendChild(reviewEl('div', 'text-[11px] text-slate-400 uppercase font-semibold', 'A complete answer covers'));
+          const ul = reviewEl('ul', 'review-keypoints list-disc pl-5 text-slate-800');
+          q.keyPoints.forEach((k) => ul.appendChild(reviewEl('li', null, k)));
+          kp.appendChild(ul); card.appendChild(kp);
+        }
+        if (q.solution && q.solution.steps && q.solution.steps.length) {
+          const sol = reviewEl('div', 'review-solution text-sm bg-amber-50/60 border border-amber-200 rounded-lg p-3 space-y-2');
+          const head = reviewEl('div', 'flex items-center gap-2');
+          head.appendChild(reviewEl('span', 'text-[11px] text-amber-800 uppercase font-bold', 'Worked solution'));
+          head.appendChild(reviewEl('span', 'review-unverified text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border bg-white text-amber-800 border-amber-300', 'Unverified'));
+          sol.appendChild(head);
+          const ol = reviewEl('ol', 'list-decimal pl-5 space-y-1 text-slate-800');
+          q.solution.steps.forEach((st) => ol.appendChild(reviewEl('li', null, st)));
+          sol.appendChild(ol);
+          if (q.solution.example) sol.appendChild(reviewEl('p', 'text-slate-700', 'Example: ' + q.solution.example));
+          sol.appendChild(reviewEl('p', 'text-[11px] text-amber-800', q.solutionMessage || 'Unverified worked solution - not approved by an instructor.'));
+          card.appendChild(sol);
+        } else if (q.solutionMessage) card.appendChild(reviewEl('p', 'review-solution-missing text-xs text-slate-500 italic', q.solutionMessage));
+      }
+      if (q.explanation) {
+        const ex = reviewEl('div', 'review-explanation text-sm bg-brand-50/60 border border-brand-100 rounded-lg p-3');
+        ex.appendChild(reviewEl('div', 'text-[11px] text-brand-700 uppercase font-bold mb-0.5', 'Explanation'));
+        ex.appendChild(reviewEl('div', 'text-slate-800', q.explanation));
+        card.appendChild(ex);
+      } else if (q.questionType === 'MCQ' || q.questionType === 'SHORT_ANSWER') {
+        card.appendChild(reviewEl('p', 'review-explanation-missing text-xs text-slate-500 italic', q.explanationMessage || 'A verified explanation is not available for this question yet.'));
+      }
+      return card;
+    }
+
+    // Reopen the answer review of the last finished attempt at a level (from the levels list).
+    async function openAssessReview(attemptId) {
+      try {
+        const r = await assessApi(`/assessment-attempts/${attemptId}/review`);
+        if (!r.ok) throw new Error(r.data.error || `Request failed (${r.status})`);
+        const rv = r.data;
+        assessAttemptId = attemptId;
+        renderAssessResult({
+          attemptId, difficulty: rv.difficulty, status: rv.status, score: rv.summary.score, maxScore: rv.summary.maxScore, percentage: rv.summary.percentage,
+          passed: rv.summary.passed, passThreshold: rv.summary.passThreshold, unlockedNextDifficulty: rv.summary.unlockedNextDifficulty,
+          subtopicBreakdown: rv.subtopicBreakdown || {}, weakSubtopics: rv.weakSubtopics || [],
+        }, rv);
+      } catch (err) {
+        alert('Could not open the answer review: ' + err.message);
+      }
+    }
+
+    // Timed-assessment extras: why it ended, marks earned vs possible, accuracy on attempted answers, counts, provisional label.
+    function renderAssessResultExtras(result) {
+      const auto = assessEl('assessResultAuto');
+      const prov = assessEl('assessResultProvisional');
+      const stats = assessEl('assessResultStats');
+      auto.classList.add('hidden'); prov.classList.add('hidden'); stats.classList.add('hidden'); stats.innerHTML = '';
+      if (result.autoSubmitted) {
+        const why = { AUTO_SUBMITTED_TIMEOUT: 'The time limit ended, so your saved answers were submitted automatically.', AUTO_SUBMITTED_TAB_SWITCH: 'You left the exam tab a second time, so your saved answers were submitted automatically.', AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED: 'You left the exam tab and chose to submit, so your saved answers were submitted.', EXPIRED_EMPTY: result.notice || 'No answers were saved before the assessment ended, so it was not scored.', TIMEOUT: 'The time limit ended, so your saved answers were submitted automatically.', HIDDEN_TIMEOUT: 'You left the exam tab, so your saved answers were submitted automatically.' };
+        const chose = result.studentChoseSubmit === true || result.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED';
+        auto.textContent = (chose ? 'You chose to submit. ' : 'AUTO-SUBMITTED. ') + (why[result.submitReason] || 'Your saved answers were submitted automatically.') + (result.status === 'expired' ? '' : ' Questions you did not answer score 0.');
+        auto.className = chose ? 'text-sm p-3 rounded-xl border bg-amber-50 text-amber-900 border-amber-200' : 'text-sm p-3 rounded-xl border bg-red-50 text-red-800 border-red-200';
+      }
+      if (result.provisional) {
+        prov.textContent = 'PROVISIONAL RESULT. Some written answers were scored by keyword matching because AI marking was not available. These marks will not be re-graded automatically.';
+        prov.classList.remove('hidden');
+      }
+      if (typeof result.unansweredCount === 'number' && result.status !== 'expired') {
+        const cells = [
+          ['Marks', `${result.score}/${result.maxScore}`],
+          ['Accuracy on answered', result.attemptedAccuracy === null || result.attemptedAccuracy === undefined ? '-' : result.attemptedAccuracy + '%'],
+          ['Correct', String(result.correctCount)],
+          ['Incorrect', String(result.incorrectCount)],
+          ['Unanswered', String(result.unansweredCount)],
+          ['Answered', String(result.answeredCount)],
+          ...(result.submitReason ? [['Submitted by', { MANUAL: 'You (manual)', AUTO_SUBMITTED_TIMEOUT: 'Time expired', AUTO_SUBMITTED_TAB_SWITCH: 'Tab switch', AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED: 'You chose to submit', TIMEOUT: 'Time expired', HIDDEN_TIMEOUT: 'Tab switch' }[result.submitReason] || String(result.submitReason)]] : []),
+          ...(typeof result.tabSwitchCount === 'number' ? [['Tab switches', String(result.tabSwitchCount)]] : []),
+        ];
+        cells.forEach(([label, value]) => {
+          const d = document.createElement('div'); d.className = 'p-3 bg-white border border-slate-100 rounded-xl';
+          const l = document.createElement('div'); l.className = 'text-[11px] text-slate-400 uppercase font-semibold'; l.textContent = label;
+          const v = document.createElement('div'); v.className = 'text-lg font-bold text-slate-900'; v.textContent = value;
+          d.appendChild(l); d.appendChild(v); stats.appendChild(d);
+        });
+        stats.classList.remove('hidden');
+      }
     }
 
     // ================= FOLLOW-UP ASSESSMENT ENGINE (SEPARATE FOR DSA, OOP, SPL) =================
@@ -4886,7 +5768,73 @@
       spl_arrow: { q: "When to use arrow (->) vs dot (.) in C structs?", course: 'spl', topic: 'Structures' },
     };
 
+    // True while a chat request is in flight: blocks double sends (Enter + click, chips,
+    // explain buttons) and keeps the input/send button disabled until the reply or an error arrives.
+    let aiChatBusy = false;
+    function setAiChatBusy(busy) {
+      aiChatBusy = busy;
+      const input = document.getElementById('aiCustomInput');
+      const btn = document.getElementById('aiSendBtn');
+      if (input) input.disabled = busy;
+      if (btn) btn.disabled = busy;
+    }
+
+    // Appends one AI reply bubble. The reply is UNTRUSTED model output, so it is only ever
+    // written with textContent / text nodes (never innerHTML) - it cannot inject HTML or script.
+    function appendAiBubble(log, text, opts) {
+      const fallback = !!(opts && opts.fallback);
+      const aiBubble = document.createElement('div');
+      aiBubble.className = "bg-slate-100 text-slate-700 p-3 rounded-xl rounded-tl-none leading-relaxed text-xs border border-slate-200/60" + (fallback ? ' opacity-80' : '');
+      aiBubble.style.whiteSpace = 'pre-wrap';
+      const label = document.createElement('span');
+      label.className = 'font-bold text-brand-700';
+      label.textContent = 'Adaptive Learning Path AI: ';
+      aiBubble.appendChild(label);
+      aiBubble.appendChild(document.createTextNode(text));
+      log.appendChild(aiBubble);
+      log.scrollTop = log.scrollHeight;
+      return aiBubble;
+    }
+
+    // Student-controlled "Continue": shown ONLY when the backend says the reply was cut short
+    // (canContinue). One click = one request; the button is disabled while it runs, so a
+    // double click cannot trigger a second paid continuation (the server also enforces this).
+    function appendContinueButton(log, course, topic, interactionId) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mt-1 ml-1 px-3 py-1.5 rounded-lg bg-brand-500 text-white text-[11px] font-bold hover:bg-brand-600 disabled:opacity-60';
+      btn.textContent = 'Continue \u2193';
+      btn.onclick = async () => {
+        if (btn.disabled || aiChatBusy) return;
+        btn.disabled = true;
+        btn.textContent = 'Continuing\u2026';
+        setAiChatBusy(true);
+        try {
+          const courseId = courseIdCache[course];
+          const result = await apiFetch('/ai/chat', { method: 'POST', body: { courseId, topic, continueInteractionId: interactionId } });
+          if (result.source === 'fallback') {
+            // The AI could not continue right now; the backend kept the Continue available.
+            btn.disabled = false;
+            btn.textContent = 'Continue \u2193 (try again)';
+            return;
+          }
+          btn.remove();
+          appendAiBubble(log, result.reply);
+          if (result.canContinue && result.interactionId) appendContinueButton(log, course, topic, result.interactionId);
+        } catch (err) {
+          if (/nothing to continue/i.test(err.message)) { btn.remove(); return; }
+          btn.disabled = false;
+          btn.textContent = 'Continue \u2193 (try again)';
+        } finally {
+          setAiChatBusy(false);
+        }
+      };
+      log.appendChild(btn);
+      log.scrollTop = log.scrollHeight;
+    }
+
     async function sendChatToBackend(course, topic, message, userBubbleEl, style) {
+      setAiChatBusy(true);
       const log = document.getElementById('aiChatLog');
       const loadingBubble = document.createElement('div');
       loadingBubble.className = "bg-slate-100 text-slate-500 p-3 rounded-xl rounded-tl-none leading-relaxed text-xs border border-slate-200/60 italic";
@@ -4913,14 +5861,10 @@
         });
         loadingBubble.remove();
 
-        const aiBubble = document.createElement('div');
-        aiBubble.className = "bg-slate-100 text-slate-700 p-3 rounded-xl rounded-tl-none leading-relaxed text-xs border border-slate-200/60";
-        if (result.source === 'fallback') {
-          aiBubble.className += ' opacity-80';
+        appendAiBubble(log, result.reply, { fallback: result.source === 'fallback' });
+        if (result.source !== 'fallback' && result.canContinue && result.interactionId) {
+          appendContinueButton(log, course, topic, result.interactionId);
         }
-        aiBubble.innerHTML = `<span class="font-bold text-brand-700">Adaptive Learning Path AI:</span> ${result.reply}`;
-        log.appendChild(aiBubble);
-        log.scrollTop = log.scrollHeight;
       } catch (err) {
         loadingBubble.remove();
         const errBubble = document.createElement('div');
@@ -4928,10 +5872,13 @@
         errBubble.textContent = "Sorry, I couldn't reach the AI assistant: " + err.message;
         log.appendChild(errBubble);
         log.scrollTop = log.scrollHeight;
+      } finally {
+        setAiChatBusy(false);
       }
     }
 
     function handleAiPromptClick(promptKey) {
+      if (aiChatBusy) return;
       const info = PROMPT_KEY_INFO[promptKey];
       if (!info) return;
       currentChatCourse = info.course;
@@ -4980,6 +5927,7 @@
     let currentChatTopic = 'Linked Lists';
 
     function sendAiCustomMessage() {
+      if (aiChatBusy) return;
       const input = document.getElementById('aiCustomInput');
       const text = input.value.trim();
       if (!text) return;
@@ -5006,6 +5954,7 @@
     };
 
     function explainAtMyLevel(style) {
+      if (aiChatBusy) return;
       const log = document.getElementById('aiChatLog');
       const userBubble = document.createElement('div');
       userBubble.className = "bg-brand-50 text-brand-900 p-3 rounded-xl rounded-tr-none ml-4 font-semibold border border-brand-100 text-xs";
