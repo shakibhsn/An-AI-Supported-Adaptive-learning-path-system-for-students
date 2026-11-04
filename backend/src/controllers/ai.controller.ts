@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { MATERIAL_BASE_SELECT } from '../services/materialResource.service';
 import { prisma } from '../prisma';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import * as llm from '../services/llm.service';
@@ -87,7 +88,7 @@ export async function personalize(req: AuthenticatedRequest, res: Response) {
     pathTopicNames.length
       ? prisma.learningMaterial.findMany({
           where: { courseId, isActive: true, topic: { name: { in: pathTopicNames } } },
-          include: { topic: { select: { name: true } } },
+          select: { ...MATERIAL_BASE_SELECT, topic: { select: { name: true } } },
           orderBy: { sortOrder: 'asc' },
         })
       : Promise.resolve([]),
@@ -194,7 +195,7 @@ export async function chatEndpoint(req: AuthenticatedRequest, res: Response) {
       include: { topic: { select: { name: true } } },
     }),
     topicRow
-      ? prisma.learningMaterial.findMany({ where: { topicId: topicRow.id, isActive: true }, take: 5, orderBy: { sortOrder: 'asc' } })
+      ? prisma.learningMaterial.findMany({ where: { topicId: topicRow.id, isActive: true }, select: MATERIAL_BASE_SELECT, take: 5, orderBy: { sortOrder: 'asc' } })
       : Promise.resolve([]),
     topicRow ? searchBooksForTopic(course.name, topicRow.name) : Promise.resolve({ books: [], unavailable: true }),
   ]);

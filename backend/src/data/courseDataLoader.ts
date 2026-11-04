@@ -88,6 +88,8 @@ export interface MaterialSeed {
   provider?: string | null;
   difficulty: string;
   durationMinutes?: number | null;
+  /** Optional: "BN" | "HI" | "EN". Omit when unknown - never guess. */
+  language?: string | null;
 }
 
 export interface LoadedCourseData {

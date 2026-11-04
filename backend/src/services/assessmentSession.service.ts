@@ -21,8 +21,8 @@ import { regeneratePath } from './learningPath.service';
 import { logEvent } from '../utils/logger';
 import { nowMs as clockNowMs, now as clockNow } from '../utils/clock';
 import {
-  SubmitReason, StoredAnswer, timingConfig, countSavedAnswers, isAnsweredEntry, isFinalisableAfterDeadline, hiddenExceeded,
-  clientReportedHiddenExceeded, mayAcceptSave, validateAnswerInput, summarizeResults, remainingMs,
+  SubmitReason, StoredAnswer, timingConfig, countSavedAnswers, isAnsweredEntry, isFinalisableAfterDeadline,
+  WarningState, TabState, normalizeWarningState, onTabHidden, onWarningChoice, savesBlockedByWarning, mayAcceptSave, validateAnswerInput, summarizeResults, remainingMs,
 } from './assessmentTiming.service';
 
 export interface SubmittedAnswer { questionId: string; selectedAnswer?: string; answerText?: string }
@@ -31,7 +31,49 @@ type ServedQ = { id: string; questionType: string; question: string; subtopic: s
 const MAX_PARALLEL_GRADING = 3;
 const GRADING_DEADLINE_MS = 60000;
 
-export const isAuto = (r: SubmitReason) => r === 'TIMEOUT' || r === 'HIDDEN_TIMEOUT' || r === 'EXPIRED_EMPTY';
+export const isAuto = (r: SubmitReason) =>
+  r === 'AUTO_SUBMITTED_TIMEOUT' || r === 'AUTO_SUBMITTED_TAB_SWITCH' || r === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED' || r === 'EXPIRED_EMPTY';
+
+// ---------------------------------------------------------------------------------------------------------------
+// Timer infrastructure probe: TIMED_ASSESSMENT_ENABLED=true is only meaningful if the AssessmentTiming table exists.
+// If it does not, NEW exams must be refused (never silently started untimed) and the cause logged clearly.
+// ---------------------------------------------------------------------------------------------------------------
+let infraOk = false;
+let infraCheckedAt = 0;
+let infraLoggedAt = 0;
+const INFRA_RECHECK_MS = 3000;
+
+export async function timerInfrastructureReady(): Promise<boolean> {
+  if (infraOk) return true; // a table does not disappear while the server runs
+  const t = clockNowMs();
+  if (t - infraCheckedAt < INFRA_RECHECK_MS && infraCheckedAt !== 0) return false;
+  infraCheckedAt = t;
+  try {
+    const rows = await prisma.$queryRaw<{ ok: boolean }[]>`SELECT to_regclass('public."AssessmentTiming"') IS NOT NULL AS ok`;
+    infraOk = rows[0]?.ok === true;
+  } catch {
+    infraOk = false;
+  }
+  return infraOk;
+}
+
+/** Logs the diagnostic (at most once a minute) with what the operator must do. */
+export function logTimerInfrastructureMissing(requestId?: string): void {
+  const t = Date.now();
+  if (t - infraLoggedAt < 60_000) return;
+  infraLoggedAt = t;
+  logEvent('error', 'assessment.timer_infrastructure_missing', {
+    requestId,
+    problem: 'TIMED_ASSESSMENT_ENABLED is true but table "AssessmentTiming" does not exist in this database',
+    effect: 'new assessments are refused (503 TIMER_UNAVAILABLE); existing attempts are untouched and can still be submitted',
+    fix: 'apply migration 20261105090000_timed_assessment (after a backup), or set TIMED_ASSESSMENT_ENABLED=false',
+  });
+}
+
+/** Test hook only: forget the cached probe result. */
+export function resetTimerInfrastructureCacheForTests(): void {
+  infraOk = false; infraCheckedAt = 0; infraLoggedAt = 0;
+}
 
 export function savedToAnswerList(saved: unknown): SubmittedAnswer[] {
   const out: SubmittedAnswer[] = [];
@@ -43,14 +85,28 @@ export function savedToAnswerList(saved: unknown): SubmittedAnswer[] {
 }
 
 export function timingView(t: Pick<AssessmentTiming, 'deadlineAt' | 'timeLimitSeconds' | 'deadlineSource' | 'startedAt'>, atMs = clockNowMs()) {
-  const cfg = timingConfig();
   return {
     deadlineAt: t.deadlineAt.toISOString(),
     serverNow: new Date(atMs).toISOString(),
     remainingMs: remainingMs(t.deadlineAt.getTime(), atMs),
     timeLimitSeconds: t.timeLimitSeconds,
-    hiddenLimitSeconds: Math.round(cfg.hiddenLimitMs / 1000),
     deadlineSource: t.deadlineSource,
+  };
+}
+
+export interface TabStateView {
+  tabSwitchCount: number;
+  warningState: WarningState;
+  warningShownAt: string | null;
+  warningAnsweredAt: string | null;
+}
+/** What the student's page (and the result screen) may know about the tab-switch policy state. */
+export function tabSwitchView(t: Pick<AssessmentTiming, 'tabSwitchCount' | 'warningState' | 'warningShownAt' | 'warningAnsweredAt'>): TabStateView {
+  return {
+    tabSwitchCount: t.tabSwitchCount,
+    warningState: normalizeWarningState(t.warningState),
+    warningShownAt: t.warningShownAt ? t.warningShownAt.toISOString() : null,
+    warningAnsweredAt: t.warningAnsweredAt ? t.warningAnsweredAt.toISOString() : null,
   };
 }
 
@@ -61,7 +117,7 @@ export function timingView(t: Pick<AssessmentTiming, 'deadlineAt' | 'timeLimitSe
 export interface FinalizeInput {
   attempt: AssessmentAttempt;
   timing: AssessmentTiming | null;
-  reason: SubmitReason; // MANUAL | TIMEOUT | HIDDEN_TIMEOUT (EXPIRED_EMPTY is decided inside)
+  reason: SubmitReason; // MANUAL | AUTO_SUBMITTED_TIMEOUT | AUTO_SUBMITTED_TAB_SWITCH (EXPIRED_EMPTY is decided inside)
   /** Used for untimed (legacy) attempts and MANUAL. For timed auto reasons the SAVED answers are re-read after the claim. */
   answers: SubmittedAnswer[];
   requestId?: string;
@@ -84,11 +140,14 @@ export async function finalizeAttempt(input: FinalizeInput): Promise<FinalizeRes
   try {
     // Answers are taken AFTER the claim: a save that committed before the claim is included, a later one is refused.
     let answers = input.answers;
+    let tab: TabState = { count: timing?.tabSwitchCount ?? 0, warningState: normalizeWarningState(timing?.warningState) };
     // (A manual submit has already merged its final answers into the saved set, under the same row lock.)
     if (timing) {
-      const fresh = await prisma.assessmentTiming.findUnique({ where: { id: timing.id }, select: { savedAnswers: true } });
+      const fresh = await prisma.assessmentTiming.findUnique({ where: { id: timing.id }, select: { savedAnswers: true, tabSwitchCount: true, warningState: true } });
       answers = savedToAnswerList(fresh?.savedAnswers);
+      if (fresh) tab = { count: fresh.tabSwitchCount, warningState: normalizeWarningState(fresh.warningState) };
     }
+    const requestedReason = input.reason;
 
     const topic = await prisma.topic.findUnique({ where: { id: attempt.topicId } });
     const base = { attemptId: attempt.id, topicId: attempt.topicId, topicName: topic?.name, difficulty: attempt.difficulty };
@@ -102,6 +161,7 @@ export async function finalizeAttempt(input: FinalizeInput): Promise<FinalizeRes
         ...base, status: 'expired', submitReason: reason, resultFlag: 'AUTO_SUBMITTED', autoSubmitted: true, provisional: false,
         score: null, maxScore: served.reduce((a, q) => a + q.maxScore, 0), percentage: null, passed: null, passThreshold: passThresholdFor(attempt.difficulty as AssessDifficulty),
         unlockedNextDifficulty: null, subtopicBreakdown: {}, weakSubtopics: [], results: {}, masteryChanged: false, topicMastery: null,
+        tabSwitchCount: tab.count, warningState: tab.warningState, studentChoseSubmit: requestedReason === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED',
         ...summary,
         notice: 'No answers were saved before the assessment ended, so it was not scored and did not affect your progress.',
       };
@@ -114,7 +174,7 @@ export async function finalizeAttempt(input: FinalizeInput): Promise<FinalizeRes
       return { kind: 'expired_empty', payload };
     }
 
-    const outcome = await gradeAndFinalize(attempt, answers, attempt.userId, { requestId, timing, reason });
+    const outcome = await gradeAndFinalize(attempt, answers, attempt.userId, { requestId, timing, reason, tab });
     let regen: Awaited<ReturnType<typeof regeneratePath>> | null = null;
     if (outcome.masteryChanged) {
       try { regen = await regeneratePath(attempt.userId, attempt.courseId); }
@@ -133,9 +193,9 @@ async function gradeAndFinalize(
   attempt: AssessmentAttempt,
   answers: SubmittedAnswer[],
   userId: string,
-  ctx: { requestId?: string; timing: AssessmentTiming | null; reason: SubmitReason },
+  ctx: { requestId?: string; timing: AssessmentTiming | null; reason: SubmitReason; tab: TabState },
 ) {
-  const { requestId, timing, reason } = ctx;
+  const { requestId, timing, reason, tab } = ctx;
   const questionRows = await prisma.practiceQuestion.findMany({ where: { id: { in: attempt.questionIds as string[] } } });
   const dbById = new Map(questionRows.map((q) => [q.id, q])); // rubric only - unaffected by shuffle
   const servedList = (attempt.servedQuestions as ServedQ[]);
@@ -232,7 +292,7 @@ async function gradeAndFinalize(
       score: earnedTotal, maxScore: possibleTotal, percentage, passThreshold: threshold, passed, unlockedNextDifficulty: unlockedNext || null,
       subtopicBreakdown, weakSubtopics, results: perQuestionResults, masteryChanged,
       topicMastery: { previous: previousMastery, current: blended, status: classifyStatus(blended) },
-      ...(timing ? { submitReason: reason, resultFlag: autoSubmitted ? 'AUTO_SUBMITTED' : null, autoSubmitted, provisional: summary.isProvisional, ...summary } : {}),
+      ...(timing ? { submitReason: reason, resultFlag: autoSubmitted ? 'AUTO_SUBMITTED' : null, autoSubmitted, provisional: summary.isProvisional, tabSwitchCount: tab.count, warningState: tab.warningState, studentChoseSubmit: reason === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED', ...summary } : {}),
     };
     if (timing) {
       await tx.assessmentTiming.update({ where: { id: timing.id }, data: { submitReason: reason, autoSubmitted, isProvisional: summary.isProvisional, resultSummary: payload as never } });
@@ -245,13 +305,13 @@ async function gradeAndFinalize(
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Settling (server-side expiry / hidden rule / stale claims)
+// Settling (server-side expiry / stale claims)
 // ---------------------------------------------------------------------------------------------------------------
 
 export type SettleOutcome = { settled: false } | { settled: true; result: FinalizeResult; reason: SubmitReason };
 
 /**
- * If this attempt is past its end (deadline + grace) or was hidden too long, finalise it now with the SAVED answers.
+ * If this attempt is past its end (deadline + grace), finalise it now with the SAVED answers.
  * Also hands back a grading claim that has been stuck longer than the stale limit (a crashed request / restart).
  * Safe to call from any request and from the sweeper: the claim makes it idempotent.
  */
@@ -269,19 +329,18 @@ export async function settleIfDue(attempt: AssessmentAttempt, timing: Assessment
   }
   if (current.status !== 'in_progress') return { settled: false };
 
-  let reason: SubmitReason | null = null;
-  if (isFinalisableAfterDeadline(timing.deadlineAt.getTime(), atMs, cfg.graceMs)) reason = 'TIMEOUT';
-  else if (hiddenExceeded(timing.hiddenSince ? timing.hiddenSince.getTime() : null, atMs, cfg.hiddenLimitMs, cfg.hiddenJitterMs)) reason = 'HIDDEN_TIMEOUT';
-  if (!reason) return { settled: false };
+  if (!isFinalisableAfterDeadline(timing.deadlineAt.getTime(), atMs, cfg.graceMs)) return { settled: false };
 
+  const reason: SubmitReason = 'AUTO_SUBMITTED_TIMEOUT';
   const result = await finalizeAttempt({ attempt: current, timing, reason, answers: [], requestId });
   return { settled: true, result, reason };
 }
 
-/** One sweep: finalise every overdue / over-hidden attempt and release stale claims. Returns counts (used by tests and logs). */
+/** One sweep: finalise every overdue attempt and release stale claims. Returns counts (used by tests and logs). */
 let sweeping = false;
 export async function sweepTimedAttempts(atMs = clockNowMs()): Promise<{ finalised: number; released: number }> {
   if (sweeping) return { finalised: 0, released: 0 };
+  if (!(await timerInfrastructureReady())) return { finalised: 0, released: 0 }; // table missing: nothing to sweep (the cause is logged elsewhere)
   sweeping = true;
   const cfg = timingConfig();
   const at = new Date(atMs);
@@ -297,13 +356,7 @@ export async function sweepTimedAttempts(atMs = clockNowMs()): Promise<{ finalis
       if (s.settled) finalised++; else released++;
     }
     const due = await prisma.assessmentTiming.findMany({
-      where: {
-        attempt: { status: 'in_progress' },
-        OR: [
-          { deadlineAt: { lte: new Date(atMs - cfg.graceMs) } },
-          { hiddenSince: { lte: new Date(atMs - cfg.hiddenLimitMs - cfg.hiddenJitterMs) } },
-        ],
-      },
+      where: { attempt: { status: 'in_progress' }, deadlineAt: { lte: new Date(atMs - cfg.graceMs) } },
       include: { attempt: true }, take: 50, orderBy: { deadlineAt: 'asc' },
     });
     for (const t of due) {
@@ -340,7 +393,7 @@ export interface SaveItem { questionId: string; selectedAnswer?: unknown; answer
 
 export type SaveOutcome =
   | { ok: true; ignored: boolean; answeredCount: number }
-  | { ok: false; code: 'NOT_FOUND' | 'ATTEMPT_CLOSED' | 'DEADLINE_PASSED' | 'INVALID'; error: string };
+  | { ok: false; code: 'NOT_FOUND' | 'ATTEMPT_CLOSED' | 'DEADLINE_PASSED' | 'CONFIRMATION_REQUIRED' | 'INVALID'; error: string };
 
 /**
  * Applies one or more answer saves under a row lock on the attempt, so a save can never slip in after the
@@ -357,6 +410,9 @@ export async function applySaves(attemptId: string, items: SaveItem[], opts: { a
     const attempt = await tx.assessmentAttempt.findUniqueOrThrow({ where: { id: attemptId }, select: { servedQuestions: true } });
     const timing = await tx.assessmentTiming.findUnique({ where: { attemptId } });
     if (!timing) return { ok: false, code: 'INVALID', error: 'This assessment is not timed.' } as SaveOutcome;
+    if (savesBlockedByWarning(normalizeWarningState(timing.warningState), timing.warningShownAt)) {
+      return { ok: false, code: 'CONFIRMATION_REQUIRED', error: 'Please answer the question about continuing the exam first.' } as SaveOutcome;
+    }
     if (!mayAcceptSave(timing.deadlineAt.getTime(), atMs, cfg.graceMs, opts.answeredAtMs)) {
       return { ok: false, code: 'DEADLINE_PASSED', error: 'The time limit has passed; this answer was not saved.' } as SaveOutcome;
     }
@@ -382,44 +438,115 @@ export async function applySaves(attemptId: string, items: SaveItem[], opts: { a
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Visibility
+// Tab switching (Page Visibility): first leave => dialog on return; second leave => immediate submission
 // ---------------------------------------------------------------------------------------------------------------
 
 export type VisibilityOutcome =
-  | { kind: 'recorded'; hadInterruption: boolean; interruptionMs: number | null }
-  | { kind: 'auto_submitted'; result: FinalizeResult; reason: SubmitReason }
+  | { kind: 'recorded'; tab: TabStateView; confirmationRequired: boolean; duplicate: boolean }
+  | { kind: 'auto_submitted'; result: FinalizeResult; reason: SubmitReason; tab: TabStateView }
   | { kind: 'closed' };
 
+interface EventRec { id?: string; state: string; at: string; [k: string]: unknown }
+
+/**
+ * Records one visibility report and applies the policy. Everything is decided from the STORED state under a row lock,
+ * so a refresh, a retry, a stale page or two simultaneous reports can neither reset nor double-count it:
+ *  - every report carries an event id; a repeated id is ignored (idempotent),
+ *  - if the page's 'hidden' report never arrived, the 'visible' report carries that hidden event's id and it is applied first.
+ * A second leave finalises the attempt inside this same request (no timer, no waiting period).
+ */
 export async function recordVisibility(
   attempt: AssessmentAttempt,
   timing: AssessmentTiming,
-  input: { state: 'hidden' | 'visible'; hiddenForMs?: unknown },
+  input: { state: 'hidden' | 'visible'; eventId: string; hiddenEventId?: string },
   atMs = clockNowMs(),
   requestId?: string,
 ): Promise<VisibilityOutcome> {
-  const cfg = timingConfig();
-  const events = Array.isArray(timing.visibilityEvents) ? (timing.visibilityEvents as unknown[]).slice(-199) : [];
-  const hiddenSince = timing.hiddenSince ? timing.hiddenSince.getTime() : null;
+  const iso = new Date(atMs).toISOString();
+  const step = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "AssessmentTiming" WHERE "id" = ${timing.id} FOR UPDATE`;
+    const cur = await tx.assessmentTiming.findUniqueOrThrow({ where: { id: timing.id } });
+    const att = await tx.assessmentAttempt.findUniqueOrThrow({ where: { id: attempt.id }, select: { status: true } });
+    if (att.status !== 'in_progress') return { kind: 'closed' as const };
 
-  if (input.state === 'hidden') {
-    events.push({ state: 'hidden', at: new Date(atMs).toISOString() });
-    await prisma.assessmentTiming.updateMany({ where: { id: timing.id, hiddenSince: null }, data: { hiddenSince: new Date(atMs), visibilityEvents: events as never } });
-    return { kind: 'recorded', hadInterruption: false, interruptionMs: null };
+    const events = ((Array.isArray(cur.visibilityEvents) ? cur.visibilityEvents : []) as unknown as EventRec[]).slice(-199);
+    let state: TabState = { count: cur.tabSwitchCount, warningState: normalizeWarningState(cur.warningState) };
+    let shownAt = cur.warningShownAt;
+    let hiddenSince = cur.hiddenSince;
+    let submit = false;
+    let duplicate = false;
+    const seen = (id: string, st: string) => events.some((e) => e.id === id && e.state === st);
+    const applyHidden = (id: string): boolean => {
+      if (seen(id, 'hidden')) return false;
+      const n = onTabHidden(state);
+      events.push({ id, state: 'hidden', at: iso, switchNo: n.count });
+      state = { count: n.count, warningState: n.warningState };
+      hiddenSince = new Date(atMs);
+      if (n.action === 'SUBMIT') submit = true;
+      return true;
+    };
+
+    if (input.state === 'hidden') {
+      duplicate = !applyHidden(input.eventId);
+    } else {
+      if (input.hiddenEventId) applyHidden(input.hiddenEventId); // its own report never reached us
+      if (seen(input.eventId, 'visible')) duplicate = true;
+      else events.push({ id: input.eventId, state: 'visible', at: iso });
+      if (!submit) {
+        hiddenSince = null;
+        if (state.warningState === 'PENDING' && !shownAt) shownAt = new Date(atMs); // the dialog is presented now
+      }
+    }
+    const updated = await tx.assessmentTiming.update({
+      where: { id: timing.id },
+      data: { tabSwitchCount: state.count, warningState: state.warningState, warningShownAt: shownAt, hiddenSince, visibilityEvents: events as never },
+    });
+    return { kind: 'state' as const, submit, duplicate, updated, confirmation: input.state === 'visible' && state.warningState === 'PENDING' };
+  }, { timeout: 10000 });
+
+  if (step.kind === 'closed') return { kind: 'closed' };
+  const tab = tabSwitchView(step.updated);
+  if (step.submit) {
+    const result = await finalizeAttempt({ attempt, timing: step.updated, reason: 'AUTO_SUBMITTED_TAB_SWITCH', answers: [], requestId });
+    return { kind: 'auto_submitted', result, reason: 'AUTO_SUBMITTED_TAB_SWITCH', tab };
   }
+  return { kind: 'recorded', tab, confirmationRequired: step.confirmation, duplicate: step.duplicate };
+}
 
-  // visible
-  const serverGap = hiddenSince !== null ? atMs - hiddenSince : null;
-  const tooLong = hiddenExceeded(hiddenSince, atMs, cfg.hiddenLimitMs, cfg.hiddenJitterMs);
-  const clientTooLong = clientReportedHiddenExceeded(hiddenSince, input.hiddenForMs, cfg.hiddenLimitMs);
-  events.push({ state: 'visible', at: new Date(atMs).toISOString(), hiddenMs: serverGap, ...(hiddenSince === null && typeof input.hiddenForMs === 'number' ? { clientReportedHiddenMs: input.hiddenForMs } : {}) });
+export type WarningChoiceOutcome =
+  | { kind: 'continued'; tab: TabStateView; repeat: boolean }
+  | { kind: 'submitted'; result: FinalizeResult; reason: SubmitReason; tab: TabStateView }
+  | { kind: 'rejected'; code: 'NOT_PENDING' | 'INVALID_CHOICE'; tab: TabStateView }
+  | { kind: 'closed' };
 
-  if (tooLong || clientTooLong) {
-    await prisma.assessmentTiming.update({ where: { id: timing.id }, data: { visibilityEvents: events as never } }).catch(() => undefined);
-    const result = await finalizeAttempt({ attempt, timing, reason: 'HIDDEN_TIMEOUT', answers: [], requestId });
-    return { kind: 'auto_submitted', result, reason: 'HIDDEN_TIMEOUT' };
-  }
-  await prisma.assessmentTiming.update({ where: { id: timing.id }, data: { hiddenSince: null, visibilityEvents: events as never } });
-  const clientMs = typeof input.hiddenForMs === 'number' && Number.isFinite(input.hiddenForMs) ? input.hiddenForMs : null;
-  const interruption = serverGap ?? clientMs;
-  return { kind: 'recorded', hadInterruption: interruption !== null && interruption > 0, interruptionMs: interruption };
+/** The student answered "Are you sure you want to continue the exam?". YES keeps the same deadline; NO submits at once. */
+export async function answerTabWarning(
+  attempt: AssessmentAttempt,
+  timing: AssessmentTiming,
+  choice: unknown,
+  atMs = clockNowMs(),
+  requestId?: string,
+): Promise<WarningChoiceOutcome> {
+  const now = new Date(atMs);
+  const step = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "AssessmentTiming" WHERE "id" = ${timing.id} FOR UPDATE`;
+    const cur = await tx.assessmentTiming.findUniqueOrThrow({ where: { id: timing.id } });
+    const att = await tx.assessmentAttempt.findUniqueOrThrow({ where: { id: attempt.id }, select: { status: true } });
+    if (att.status !== 'in_progress') return { kind: 'closed' as const };
+    const state: TabState = { count: cur.tabSwitchCount, warningState: normalizeWarningState(cur.warningState) };
+    const o = onWarningChoice(state, choice);
+    if (!o.ok) {
+      if (o.reason === 'NOT_PENDING' && choice === 'CONTINUE' && state.warningState === 'ACCEPTED') return { kind: 'continued' as const, row: cur, repeat: true }; // a retried YES
+      return { kind: 'rejected' as const, code: o.reason, row: cur };
+    }
+    const row = await tx.assessmentTiming.update({ where: { id: timing.id }, data: { warningState: o.warningState, warningAnsweredAt: now, warningShownAt: cur.warningShownAt ?? now } });
+    return o.action === 'CONTINUE_EXAM' ? { kind: 'continued' as const, row, repeat: false } : { kind: 'submit' as const, row };
+  }, { timeout: 10000 });
+
+  if (step.kind === 'closed') return { kind: 'closed' };
+  const tab = tabSwitchView(step.row);
+  if (step.kind === 'rejected') return { kind: 'rejected', code: step.code, tab };
+  if (step.kind === 'continued') return { kind: 'continued', tab, repeat: step.repeat };
+  const result = await finalizeAttempt({ attempt, timing: step.row, reason: 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED', answers: [], requestId });
+  return { kind: 'submitted', result, reason: 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED', tab };
 }

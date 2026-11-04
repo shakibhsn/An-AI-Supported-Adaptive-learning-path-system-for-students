@@ -5,21 +5,45 @@
  * Policy (approved):
  *  - The deadline is the end of the exam. The 5 s latency grace is NOT extra exam time: during it a save is accepted
  *    only if the student's answer was made (client estimate, server-offset) at or before the deadline.
- *  - A page hidden for more than 10 s auto-submits. A short interruption never does.
+ *  - Tab switching (Page Visibility): the FIRST time the student leaves the exam tab nothing is submitted; when they return
+ *    they must answer "continue?" (YES keeps going, NO submits). Leaving a SECOND time submits immediately, with no dialog
+ *    and no waiting period. The first leave has no time limit of its own; the main deadline keeps running throughout.
  *  - Auto-submitted attempts with no saved answer finalise as EXPIRED_EMPTY (no mastery / unlock effect).
  */
 
 import type { AssessDifficulty } from './assessment.service';
 
-export type SubmitReason = 'MANUAL' | 'TIMEOUT' | 'HIDDEN_TIMEOUT' | 'EXPIRED_EMPTY';
+export type SubmitReason =
+  | 'MANUAL'
+  | 'AUTO_SUBMITTED_TIMEOUT'
+  | 'AUTO_SUBMITTED_TAB_SWITCH' // second leave of the exam tab
+  | 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED' // student answered NO to "continue the exam?" (stored as an automatic submission)
+  | 'EXPIRED_EMPTY';
+
+const CURRENT_REASONS: ReadonlySet<string> = new Set(['MANUAL', 'AUTO_SUBMITTED_TIMEOUT', 'AUTO_SUBMITTED_TAB_SWITCH', 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED', 'EXPIRED_EMPTY']);
+
+/**
+ * Values written before the rename. Nothing is rewritten in the database; every READ (and every request body) goes
+ * through normalizeSubmitReason so old rows / old clients keep their meaning and no submission history is lost.
+ */
+const LEGACY_REASONS: Record<string, SubmitReason> = {
+  TIMEOUT: 'AUTO_SUBMITTED_TIMEOUT',
+  HIDDEN_TIMEOUT: 'AUTO_SUBMITTED_TAB_SWITCH',
+};
+export function normalizeSubmitReason(raw: unknown): SubmitReason | null {
+  if (typeof raw !== 'string') return null;
+  if (CURRENT_REASONS.has(raw)) return raw as SubmitReason;
+  return LEGACY_REASONS[raw] ?? null;
+}
+/** Normalises the reason fields inside a stored result payload (resultSummary JSON) without touching anything else. */
+export function normalizeResultPayload<T extends Record<string, unknown>>(payload: T): T {
+  const r = normalizeSubmitReason(payload.submitReason);
+  return r ? { ...payload, submitReason: r } : payload;
+}
 
 export const TIMING_DEFAULTS = {
   TIME_LIMIT_SECONDS: { EASY: 15 * 60, MEDIUM: 20 * 60, HARD: 30 * 60 } as Record<AssessDifficulty, number>,
   GRACE_MS: 5000,
-  HIDDEN_LIMIT_MS: 10000,
-  // The server measures the hidden gap between two requests, so it can read a few hundred ms longer than the
-  // student really was away. This allowance stops a 9.x s absence being punished. Documented, small, configurable.
-  HIDDEN_JITTER_MS: 1500,
   STALE_GRADING_MS: 5 * 60 * 1000,
   MAX_TEXT_ANSWER_CHARS: 5000,
 };
@@ -42,8 +66,6 @@ export function timingConfig() {
       HARD: num(process.env.ASSESSMENT_TIME_HARD_SECONDS, TIMING_DEFAULTS.TIME_LIMIT_SECONDS.HARD),
     } as Record<AssessDifficulty, number>,
     graceMs: num(process.env.ASSESSMENT_GRACE_MS, TIMING_DEFAULTS.GRACE_MS),
-    hiddenLimitMs: num(process.env.ASSESSMENT_HIDDEN_LIMIT_MS, TIMING_DEFAULTS.HIDDEN_LIMIT_MS),
-    hiddenJitterMs: num(process.env.ASSESSMENT_HIDDEN_JITTER_MS, TIMING_DEFAULTS.HIDDEN_JITTER_MS),
     staleGradingMs: num(process.env.ASSESSMENT_STALE_GRADING_MS, TIMING_DEFAULTS.STALE_GRADING_MS),
   };
 }
@@ -80,14 +102,44 @@ export function isFinalisableAfterDeadline(deadlineMs: number, nowMs: number, gr
   return nowMs >= deadlineMs + graceMs;
 }
 
-/** Hidden longer than the rule allows, measured by the SERVER between its own two timestamps. */
-export function hiddenExceeded(hiddenSinceMs: number | null, nowMs: number, limitMs: number, jitterMs: number): boolean {
-  return hiddenSinceMs !== null && nowMs - hiddenSinceMs > limitMs + jitterMs;
+// --- tab switching (replaces the earlier "hidden for more than 10 s" rule) ----------------------------------
+
+export type WarningState = 'NONE' | 'PENDING' | 'ACCEPTED' | 'DECLINED';
+export interface TabState { count: number; warningState: WarningState }
+
+export function normalizeWarningState(raw: unknown): WarningState {
+  return raw === 'PENDING' || raw === 'ACCEPTED' || raw === 'DECLINED' ? raw : 'NONE';
 }
 
-/** A client "I was hidden for N ms" claim is only trusted when the server never saw the hidden report (beacon lost). */
-export function clientReportedHiddenExceeded(hiddenSinceMs: number | null, hiddenForMs: unknown, limitMs: number): boolean {
-  return hiddenSinceMs === null && typeof hiddenForMs === 'number' && Number.isFinite(hiddenForMs) && hiddenForMs > limitMs;
+/**
+ * The student LEFT the exam tab (a new, de-duplicated hidden event).
+ *  - Nothing recorded yet: this is the first leave. count 1, the warning becomes PENDING; the dialog is shown when they return.
+ *  - Anything recorded already (after YES, or even before they answered the dialog): the SECOND leave => submit now.
+ * No timers are involved: the decision depends only on the stored state, so refresh/reconnect cannot reset it.
+ */
+export function onTabHidden(s: TabState): TabState & { action: 'WARN_ON_RETURN' | 'SUBMIT' } {
+  if (s.count === 0 && s.warningState === 'NONE') return { count: 1, warningState: 'PENDING', action: 'WARN_ON_RETURN' };
+  return { count: s.count + 1, warningState: s.warningState, action: 'SUBMIT' };
+}
+
+export type WarningChoice = 'CONTINUE' | 'SUBMIT';
+export type ChoiceOutcome =
+  | { ok: true; warningState: 'ACCEPTED' | 'DECLINED'; action: 'CONTINUE_EXAM' | 'SUBMIT_DECLINED' }
+  | { ok: false; reason: 'NOT_PENDING' | 'INVALID_CHOICE' };
+
+/** The student answered the "Are you sure you want to continue the exam?" dialog. Only valid while it is pending. */
+export function onWarningChoice(s: TabState, choice: unknown): ChoiceOutcome {
+  if (choice !== 'CONTINUE' && choice !== 'SUBMIT') return { ok: false, reason: 'INVALID_CHOICE' };
+  if (s.warningState !== 'PENDING') return { ok: false, reason: 'NOT_PENDING' };
+  return choice === 'CONTINUE' ? { ok: true, warningState: 'ACCEPTED', action: 'CONTINUE_EXAM' } : { ok: true, warningState: 'DECLINED', action: 'SUBMIT_DECLINED' };
+}
+
+/**
+ * Answer saves are refused only while the dialog is actually being shown (shownAt set) and unanswered.
+ * Answers typed just BEFORE leaving still land: the dialog does not exist until the student returns.
+ */
+export function savesBlockedByWarning(warningState: WarningState, warningShownAt: Date | null | undefined): boolean {
+  return warningState === 'PENDING' && !!warningShownAt;
 }
 
 // --- answers -------------------------------------------------------------------

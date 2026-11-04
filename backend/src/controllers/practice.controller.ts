@@ -3,7 +3,8 @@ import { prisma } from '../prisma';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import { calculateTopicScores, classifyStatus, blendMastery, AnswerRecord } from '../services/mastery.service';
 import { regeneratePath } from '../services/learningPath.service';
-import { recommendDifficulty, Difficulty, AttemptRecord } from '../services/adaptiveQuestion.service';
+import { recommendDifficulty, Difficulty, AttemptRecord, pickPracticeQuestions, shufflePracticeOptions } from '../services/adaptiveQuestion.service';
+import { logEvent } from '../utils/logger';
 
 export async function getPractice(req: Request, res: Response) {
   const { topicId } = req.query;
@@ -96,15 +97,14 @@ export async function getAdaptivePractice(req: AuthenticatedRequest, res: Respon
     }
   }
 
-  const unseen = pool.filter((q) => !recentCorrectQuestionIds.has(q.id));
-  const chosen = (unseen.length >= count ? unseen : pool).sort(() => Math.random() - 0.5).slice(0, count);
+  const chosen = pickPracticeQuestions(pool, recentCorrectQuestionIds, count);
 
   const shaped = chosen.map((q) => ({
     id: q.id,
     topicId: q.topicId,
     topicName: q.topic.name,
     question: q.question,
-    options: q.options,
+    options: shufflePracticeOptions((q.options as { letter: string; text: string }[]) || []),
     correctAnswer: q.correctAnswer,
     explanation: q.explanation,
     difficulty: q.difficulty,
@@ -123,24 +123,36 @@ export async function getAdaptivePractice(req: AuthenticatedRequest, res: Respon
 
 export async function submitPractice(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
-  const { courseId, answers } = req.body as {
+  const userId = req.user.userId;
+  const { courseId, answers: rawAnswers } = req.body as {
     courseId: string;
     topicId?: string;
     answers: { questionId: string; selectedAnswer: string }[];
   };
 
-  if (!courseId || !Array.isArray(answers) || answers.length === 0) {
+  if (!courseId || !Array.isArray(rawAnswers) || rawAnswers.length === 0) {
     return res.status(400).json({ error: 'courseId and at least one answer are required.' });
   }
-  if (answers.some((a) => typeof a?.questionId !== 'string' || typeof a?.selectedAnswer !== 'string')) {
+  if (rawAnswers.some((a) => typeof a?.questionId !== 'string' || typeof a?.selectedAnswer !== 'string')) {
     return res.status(400).json({ error: 'Each answer must have a questionId and a selectedAnswer, both strings.' });
   }
+
+  // One answer per question per request: the same question listed twice must not be scored (or recorded) twice.
+  const answers = Array.from(new Map(rawAnswers.map((a) => [a.questionId, a])).values());
 
   const questions = await prisma.practiceQuestion.findMany({
     where: { id: { in: answers.map((a) => a.questionId) } },
     include: { topic: true },
   });
   const questionById = new Map(questions.map((q) => [q.id, q]));
+  if (questions.length === 0) return res.status(400).json({ error: 'No valid answers submitted.' });
+
+  // The course comes from the QUESTIONS, not from the client: a question can only be recorded under the course it
+  // belongs to. (Previously the client-supplied courseId was stored as-is, so a mismatching id created mastery/attempt
+  // rows under the wrong course - or failed with a 500 half-way through the writes.)
+  if (questions.some((q) => q.topic.courseId !== courseId)) {
+    return res.status(400).json({ error: 'One or more answered questions do not belong to this course.' });
+  }
 
   const scoringInput: AnswerRecord[] = [];
   const topicIdByName = new Map<string, string>();
@@ -154,83 +166,47 @@ export async function submitPractice(req: AuthenticatedRequest, res: Response) {
     if (isCorrect) totalCorrect++;
     scoringInput.push({ topic: q.topic.name, isCorrect });
     topicIdByName.set(q.topic.name, q.topicId);
-    questionAttempts.push({
-      userId: req.user.userId,
-      questionId: q.id,
-      topicId: q.topicId,
-      difficulty: q.difficulty,
-      isCorrect,
-    });
-  }
-
-  if (scoringInput.length === 0) {
-    return res.status(400).json({ error: 'No valid answers submitted.' });
-  }
-
-  // Per-question history - powers adaptive difficulty selection (Section 9)
-  // and "avoid repeating recently-correct questions" (Section 19).
-  if (questionAttempts.length > 0) {
-    await prisma.practiceQuestionAttempt.createMany({ data: questionAttempts });
+    questionAttempts.push({ userId, questionId: q.id, topicId: q.topicId, difficulty: q.difficulty, isCorrect });
   }
 
   const perTopic = calculateTopicScores(scoringInput);
 
-  // One PracticeAttempt row per topic the submission touched (mirrors how
-  // follow-up records per-topic), plus a real TopicMastery update per topic.
-  const results = [];
-  let masteryChanged = false;
+  // All writes succeed or fail TOGETHER: a failed request can no longer leave attempt history without its
+  // PracticeAttempt / mastery update (or the reverse). The mastery rule itself (blendMastery / classifyStatus) is unchanged.
+  const { results, masteryChanged } = await prisma.$transaction(async (tx) => {
+    // Per-question history - powers adaptive difficulty selection (Section 9) and "avoid repeating recently-correct" (Section 19).
+    await tx.practiceQuestionAttempt.createMany({ data: questionAttempts });
 
-  for (const [topicName, data] of Object.entries(perTopic)) {
-    const topicId = topicIdByName.get(topicName)!;
+    const out: { topic: string; correct: number; total: number; practiceScore: number; previousMastery: number | null; newMastery: number; status: string }[] = [];
+    let changed = false;
+    for (const [topicName, data] of Object.entries(perTopic)) {
+      const topicId = topicIdByName.get(topicName)!;
 
-    await prisma.practiceAttempt.create({
-      data: {
-        userId: req.user.userId,
-        courseId,
-        topicId,
-        score: data.correct,
-        totalQuestions: data.total,
-      },
-    });
+      await tx.practiceAttempt.create({ data: { userId, courseId, topicId, score: data.correct, totalQuestions: data.total } });
 
-    const existing = await prisma.topicMastery.findUnique({
-      where: { userId_topicId: { userId: req.user.userId, topicId } },
-    });
-    const previous = existing?.masteryPercentage ?? null;
-    const blended = blendMastery(previous, data.score);
-    if (previous === null || blended !== previous) masteryChanged = true;
+      const existing = await tx.topicMastery.findUnique({ where: { userId_topicId: { userId, topicId } } });
+      const previous = existing?.masteryPercentage ?? null;
+      const blended = blendMastery(previous, data.score);
+      if (previous === null || blended !== previous) changed = true;
 
-    await prisma.topicMastery.upsert({
-      where: { userId_topicId: { userId: req.user.userId, topicId } },
-      update: {
-        previousPercentage: previous,
-        masteryPercentage: blended,
-        status: classifyStatus(blended),
-        attempts: { increment: 1 },
-      },
-      create: {
-        userId: req.user.userId,
-        courseId,
-        topicId,
-        masteryPercentage: blended,
-        status: classifyStatus(blended),
-        attempts: 1,
-      },
-    });
+      await tx.topicMastery.upsert({
+        where: { userId_topicId: { userId, topicId } },
+        update: { previousPercentage: previous, masteryPercentage: blended, status: classifyStatus(blended), attempts: { increment: 1 } },
+        create: { userId, courseId, topicId, masteryPercentage: blended, status: classifyStatus(blended), attempts: 1 },
+      });
 
-    results.push({
-      topic: topicName,
-      correct: data.correct,
-      total: data.total,
-      practiceScore: data.score,
-      previousMastery: previous,
-      newMastery: blended,
-      status: classifyStatus(blended),
-    });
+      out.push({ topic: topicName, correct: data.correct, total: data.total, practiceScore: data.score, previousMastery: previous, newMastery: blended, status: classifyStatus(blended) });
+    }
+    return { results: out, masteryChanged: changed };
+  }, { timeout: 15000 });
+
+  // Practice changed mastery -> keep the adaptive path in sync (Section 21). The answers are already saved, so a
+  // path-regeneration hiccup must not turn a successful save into a failed request.
+  let regen: Awaited<ReturnType<typeof regeneratePath>> | null = null;
+  if (masteryChanged) {
+    try { regen = await regeneratePath(userId, courseId); }
+    catch (err) { logEvent('error', 'practice.path_regen_failed', { requestId: req.id, errorMessage: err instanceof Error ? err.message : String(err) }); }
   }
-
-  // Practice changed mastery -> keep the adaptive path in sync (Section 21).
-  const regen = masteryChanged ? await regeneratePath(req.user.userId, courseId) : null;
 
   return res.json({
     score: totalCorrect,

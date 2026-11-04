@@ -4,7 +4,7 @@
  */
 import {
   TIMING_DEFAULTS, timingConfig, timedAssessmentEnabled, remainingMs, saveWindow, mayAcceptSave, isFinalisableAfterDeadline,
-  hiddenExceeded, clientReportedHiddenExceeded, isAnsweredEntry, countSavedAnswers, validateAnswerInput, summarizeResults,
+  onTabHidden, onWarningChoice, savesBlockedByWarning, normalizeWarningState, normalizeSubmitReason, normalizeResultPayload, isAnsweredEntry, countSavedAnswers, validateAnswerInput, summarizeResults,
 } from '../src/services/assessmentTiming.service';
 import { nowMs, setClockForTests } from '../src/utils/clock';
 import { ASSESSMENT_CONFIG } from '../src/services/assessment.service';
@@ -19,7 +19,8 @@ function check(cond: boolean, label: string, extra = '') {
 for (const k of ['ASSESSMENT_TIME_EASY_SECONDS', 'ASSESSMENT_TIME_MEDIUM_SECONDS', 'ASSESSMENT_TIME_HARD_SECONDS', 'ASSESSMENT_GRACE_MS', 'TIMED_ASSESSMENT_ENABLED']) delete process.env[k];
 let c = timingConfig();
 check(c.timeLimitSeconds.EASY === 900 && c.timeLimitSeconds.MEDIUM === 1200 && c.timeLimitSeconds.HARD === 1800, 'default limits: Easy 15, Medium 20, Hard 30 minutes');
-check(c.graceMs === 5000 && c.hiddenLimitMs === 10000, 'default grace 5 s and hidden limit 10 s');
+check(c.graceMs === 5000, 'default latency grace is 5 s');
+check(!('hiddenLimitMs' in c) && !('hiddenJitterMs' in c), 'the old 10-second hidden-page rule and its allowance are gone from the configuration');
 process.env.ASSESSMENT_TIME_EASY_SECONDS = '60';
 c = timingConfig();
 check(c.timeLimitSeconds.EASY === 60 && c.timeLimitSeconds.HARD === 1800, 'limits are configurable from the backend environment (not hardcoded in the page)');
@@ -53,14 +54,42 @@ check(mayAcceptSave(D, D + 2000, 5000, Number.NaN) === false && mayAcceptSave(D,
 check(mayAcceptSave(D, D + 5001, 5000, D - 10) === false, 'after the grace window nothing is accepted');
 check(isFinalisableAfterDeadline(D, D + 4999, 5000) === false && isFinalisableAfterDeadline(D, D + 5000, 5000) === true, 'the server finalises on its own only after deadline + grace (so in-flight saves can land)');
 
-// --- hidden tab ---------------------------------------------------------------------------------------------------------
-check(hiddenExceeded(null, D, 10000, 1500) === false, 'not hidden: never exceeded');
-check(hiddenExceeded(D - 5000, D, 10000, 1500) === false, 'hidden 5 s: no submission');
-check(hiddenExceeded(D - 10000, D, 10000, 1500) === false && hiddenExceeded(D - 11000, D, 10000, 1500) === false, 'hidden 10-11 s is inside the 1.5 s measurement-jitter allowance');
-check(hiddenExceeded(D - 11501, D, 10000, 1500) === true, 'hidden clearly longer than 10 s: exceeded');
-check(clientReportedHiddenExceeded(null, 12000, 10000) === true, 'a client-reported long absence is trusted only when the server never saw the hidden report');
-check(clientReportedHiddenExceeded(D, 99999, 10000) === false, 'once the server has its own hidden timestamp, a client claim is ignored');
-check(clientReportedHiddenExceeded(null, 3000, 10000) === false && clientReportedHiddenExceeded(null, 'x', 10000) === false, 'short or malformed client claims do not submit');
+// --- tab switching: first leave => dialog on return; second leave => immediate submission ---------------------------
+const noSwitches = { count: 0, warningState: 'NONE' as const };
+const first = onTabHidden(noSwitches);
+check(first.count === 1 && first.warningState === 'PENDING' && first.action === 'WARN_ON_RETURN', 'first time the tab is left: counted, warning becomes PENDING, nothing is submitted');
+const secondAfterYes = onTabHidden({ count: 1, warningState: 'ACCEPTED' });
+check(secondAfterYes.count === 2 && secondAfterYes.action === 'SUBMIT', 'leaving again after choosing YES: submit immediately');
+const secondBeforeAnswer = onTabHidden({ count: 1, warningState: 'PENDING' });
+check(secondBeforeAnswer.count === 2 && secondBeforeAnswer.action === 'SUBMIT', 'leaving again before answering the dialog also submits immediately');
+check(onTabHidden({ count: 5, warningState: 'ACCEPTED' }).action === 'SUBMIT', 'every later leave submits (never a second dialog)');
+check(onTabHidden(noSwitches).action === 'WARN_ON_RETURN' && noSwitches.count === 0, 'the rule is a pure function: it does not mutate the stored state');
+check(JSON.stringify(Object.keys(first).sort()) === JSON.stringify(['action', 'count', 'warningState']), 'the decision depends on stored state only (no durations, clocks or timers)');
+
+const yes = onWarningChoice({ count: 1, warningState: 'PENDING' }, 'CONTINUE');
+check(yes.ok && yes.warningState === 'ACCEPTED' && yes.action === 'CONTINUE_EXAM', 'YES while pending: ACCEPTED, exam continues');
+const no = onWarningChoice({ count: 1, warningState: 'PENDING' }, 'SUBMIT');
+check(no.ok && no.warningState === 'DECLINED' && no.action === 'SUBMIT_DECLINED', 'NO while pending: DECLINED, submit now');
+check(!onWarningChoice(noSwitches, 'CONTINUE').ok && !onWarningChoice({ count: 1, warningState: 'ACCEPTED' }, 'SUBMIT').ok, 'an answer with no pending dialog is rejected (cannot be used to reset or skip state)');
+const bad = onWarningChoice({ count: 1, warningState: 'PENDING' }, 'maybe');
+check(!bad.ok && bad.reason === 'INVALID_CHOICE', 'an unknown choice is rejected');
+
+const shown = new Date();
+check(savesBlockedByWarning('PENDING', shown) === true, 'answer saves are blocked while the dialog is on screen and unanswered');
+check(savesBlockedByWarning('PENDING', null) === false, 'answers typed just before leaving (dialog not shown yet) are still accepted');
+check(savesBlockedByWarning('ACCEPTED', shown) === false && savesBlockedByWarning('NONE', null) === false, 'saves are allowed after YES and when no warning exists');
+check(normalizeWarningState('PENDING') === 'PENDING' && normalizeWarningState('garbage') === 'NONE' && normalizeWarningState(undefined) === 'NONE', 'unknown stored warning values fall back to NONE');
+
+// --- reason names + compatibility ---
+check(normalizeSubmitReason('AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED') === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED', 'the decline reason AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED is recognised');
+check(normalizeSubmitReason('AUTO_SUBMITTED_TAB_SWITCH') === 'AUTO_SUBMITTED_TAB_SWITCH' && normalizeSubmitReason('AUTO_SUBMITTED_TIMEOUT') === 'AUTO_SUBMITTED_TIMEOUT' && normalizeSubmitReason('MANUAL') === 'MANUAL' && normalizeSubmitReason('EXPIRED_EMPTY') === 'EXPIRED_EMPTY', 'the four current reason values are recognised');
+check(normalizeSubmitReason('HIDDEN_TIMEOUT') === 'AUTO_SUBMITTED_TAB_SWITCH' && normalizeSubmitReason('TIMEOUT') === 'AUTO_SUBMITTED_TIMEOUT', 'pre-rename values map to the new names (history keeps its meaning)');
+check(normalizeSubmitReason('nonsense') === null && normalizeSubmitReason(undefined) === null && normalizeSubmitReason(42) === null, 'unknown / missing values are not invented into a reason');
+const np = normalizeResultPayload({ submitReason: 'TIMEOUT', score: 3 });
+check(np.submitReason === 'AUTO_SUBMITTED_TIMEOUT' && np.score === 3, 'a stored result payload is normalised without touching other fields');
+const orig = { submitReason: 'HIDDEN_TIMEOUT' };
+normalizeResultPayload(orig);
+check(orig.submitReason === 'HIDDEN_TIMEOUT', 'normalising never mutates the stored object');
 
 // --- answers ------------------------------------------------------------------------------------------------------------
 check(isAnsweredEntry({ selectedAnswer: 'B' }) && isAnsweredEntry({ answerText: 'x' }) && !isAnsweredEntry({ answerText: '   ' }) && !isAnsweredEntry({ selectedAnswer: '' }) && !isAnsweredEntry(null), 'what counts as an answered question');

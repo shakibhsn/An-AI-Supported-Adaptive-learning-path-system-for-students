@@ -131,9 +131,10 @@ async function main() {
   check(await hasTable(), 'AssessmentTiming table created');
   const cols = await q<{ column_name: string; data_type: string; is_nullable: string; column_default: string | null }>(`SELECT column_name, data_type, is_nullable, column_default FROM information_schema.columns WHERE table_schema='public' AND table_name='AssessmentTiming'`);
   const col = (c: string) => cols.find((x) => x.column_name === c);
-  check(cols.length === 17, `AssessmentTiming has the 17 documented columns`, `got ${cols.length}`);
+  check(cols.length === 21, `AssessmentTiming has the 21 documented columns`, `got ${cols.length}`);
   check(col('deadlineAt')?.is_nullable === 'NO' && col('hiddenSince')?.is_nullable === 'YES' && col('submitReason')?.is_nullable === 'YES', 'required vs optional columns are as designed');
   check(/false/.test(col('autoSubmitted')?.column_default ?? '') && /false/.test(col('isProvisional')?.column_default ?? '') && /NEW/.test(col('deadlineSource')?.column_default ?? ''), 'defaults are as designed (autoSubmitted/isProvisional false, source NEW)');
+  check(col('tabSwitchCount')?.is_nullable === 'NO' && /0/.test(col('tabSwitchCount')?.column_default ?? '') && col('warningState')?.is_nullable === 'NO' && /NONE/.test(col('warningState')?.column_default ?? '') && col('warningShownAt')?.is_nullable === 'YES' && col('warningAnsweredAt')?.is_nullable === 'YES', 'tab-switch columns: tabSwitchCount INT NOT NULL 0, warningState TEXT NOT NULL NONE, shown/answered timestamps nullable');
   check((await q(`SELECT 1 FROM pg_indexes WHERE tablename='AssessmentTiming' AND indexname='AssessmentTiming_attemptId_key'`)).length === 1, 'unique index on attemptId (one timing row per attempt)');
   const fk = await q<{ confdeltype: string }>(`SELECT confdeltype FROM pg_constraint WHERE conname='AssessmentTiming_attemptId_fkey'`);
   check(fk.length === 1 && fk[0].confdeltype === 'c', 'foreign key to AssessmentAttempt with ON DELETE CASCADE');
@@ -144,7 +145,7 @@ async function main() {
 
   // 6. the table works, enforces uniqueness, and cascades
   const tm = await db.assessmentTiming.create({ data: { attemptId: liveAttempt.id, timeLimitSeconds: 1200, startedAt: new Date(), deadlineAt: new Date(Date.now() + 1200_000) } });
-  check(tm.deadlineSource === 'NEW' && tm.autoSubmitted === false && JSON.stringify(tm.savedAnswers) === '{}', 'a new timing row gets the defaults');
+  check(tm.deadlineSource === 'NEW' && tm.autoSubmitted === false && JSON.stringify(tm.savedAnswers) === '{}' && tm.tabSwitchCount === 0 && tm.warningState === 'NONE' && tm.warningShownAt === null && tm.warningAnsweredAt === null, 'a new timing row gets the defaults (no switches, no warning state)');
   let dup = false;
   try { await db.assessmentTiming.create({ data: { attemptId: liveAttempt.id, timeLimitSeconds: 1, startedAt: new Date(), deadlineAt: new Date() } }); } catch { dup = true; }
   check(dup, 'a second timing row for the same attempt is rejected (unique)');

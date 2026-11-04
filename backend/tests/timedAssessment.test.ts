@@ -8,6 +8,8 @@
  */
 
 import './integration/testEnv';
+import fs from 'fs';
+import path from 'path';
 import http from 'http';
 import type { AddressInfo } from 'net';
 
@@ -23,7 +25,7 @@ const { signToken } = require('../src/utils/auth.utils') as typeof import('../sr
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { setClockForTests, nowMs } = require('../src/utils/clock') as typeof import('../src/utils/clock');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const { sweepTimedAttempts } = require('../src/services/assessmentSession.service') as typeof import('../src/services/assessmentSession.service');
+const { sweepTimedAttempts, resetTimerInfrastructureCacheForTests } = require('../src/services/assessmentSession.service') as typeof import('../src/services/assessmentSession.service');
 
 let passed = 0;
 let failed = 0;
@@ -39,7 +41,8 @@ console.error = (...a: unknown[]) => { logLines.push(a.map(String).join(' ')); }
 
 // --- fake clock --------------------------------------------------------------------------------------------------
 let offset = 0;
-setClockForTests(() => Date.now() + offset);
+let frozenAt: number | null = null; // set only by tests that need exact-millisecond control
+setClockForTests(() => (frozenAt !== null ? frozenAt : Date.now() + offset));
 const advance = (ms: number) => { offset += ms; };
 
 // --- Groq mock ---------------------------------------------------------------------------------------------------
@@ -114,7 +117,12 @@ async function main() {
   const start = (s: Student, extra: object = {}) => api('POST', `/api/topics/${topic.id}/assessment/start`, s.token, { difficulty: 'EASY', acknowledgedRules: true, ...extra });
   const served = async (attemptId: string) => (await prisma.assessmentAttempt.findUniqueOrThrow({ where: { id: attemptId } })).servedQuestions as any[];
   const save = (s: Student, attemptId: string, body: object) => api('PUT', `/api/assessment-attempts/${attemptId}/answer`, s.token, body);
-  const vis = (s: Student, attemptId: string, body: object) => api('POST', `/api/assessment-attempts/${attemptId}/visibility`, s.token, body);
+  let evSeq = 0;
+  const nextEv = () => 'ev-' + ++evSeq + '-' + Math.random().toString(36).slice(2, 8);
+  // every visibility report carries an event id (a retry of the SAME id is ignored by the server)
+  const vis = (s: Student, attemptId: string, body: object) => api('POST', `/api/assessment-attempts/${attemptId}/visibility`, s.token, { eventId: nextEv(), ...body });
+  const warn = (s: Student, attemptId: string, choice: unknown) => api('POST', `/api/assessment-attempts/${attemptId}/tab-warning`, s.token, { choice });
+  const answeredIn = async (attemptId: string) => Object.values((((await rowOf(attemptId)).answers as any) || {})).filter((r: any) => r && r.selectedAnswer).length;
   const submit = (s: Student, attemptId: string, body: object = {}) => api('POST', `/api/assessment-attempts/${attemptId}/submit`, s.token, body);
   const getAttempt = (s: Student, attemptId: string) => api('GET', `/api/assessment-attempts/${attemptId}`, s.token);
   const mastery = (s: Student) => prisma.topicMastery.findMany({ where: { userId: s.user.id } });
@@ -147,7 +155,7 @@ async function main() {
   // ===== 2. rules confirmation + server deadline + configurable limits ========================================
   const A = await newStudent('A');
   const noAck = await api('POST', `/api/topics/${topic.id}/assessment/start`, A.token, { difficulty: 'EASY' });
-  check(noAck.status === 400 && noAck.json.code === 'RULES_NOT_ACKNOWLEDGED' && noAck.json.rules?.hiddenLimitSeconds === 10, 'starting without confirming the rules is refused and the rules are returned');
+  check(noAck.status === 400 && noAck.json.code === 'RULES_NOT_ACKNOWLEDGED' && noAck.json.rules?.tabSwitch?.freeWarnings === 1 && noAck.json.rules?.tabSwitch?.secondLeaveSubmitsImmediately === true, 'starting without confirming the rules is refused and the rules are returned');
   check((await prisma.assessmentAttempt.count({ where: { userId: A.user.id } })) === 0, 'no attempt is created until the rules are confirmed');
   const stateBefore = await api('GET', `/api/topics/${topic.id}/assessment/state`, A.token);
   check(stateBefore.json.timed === true && stateBefore.json.rules.timeLimitMinutes.EASY === 15 && stateBefore.json.rules.timeLimitMinutes.MEDIUM === 20 && stateBefore.json.rules.timeLimitMinutes.HARD === 30 && stateBefore.json.rules.questionCount === 10, 'state exposes the backend-configured limits (15 / 20 / 30 min) and 10 questions');
@@ -188,10 +196,11 @@ async function main() {
   const isoCodes = [
     (await save(B, a1.json.attemptId, { questionId: q0.id, selectedAnswer: 'A' })).status,
     (await vis(B, a1.json.attemptId, { state: 'hidden' })).status,
+    (await warn(B, a1.json.attemptId, 'CONTINUE')).status,
     (await getAttempt(B, a1.json.attemptId)).status,
     (await submit(B, a1.json.attemptId, { answers: [] })).status,
   ];
-  check(isoCodes.every((c) => c === 404), "student B cannot save to, report on, read or submit student A's attempt (all 404)", JSON.stringify(isoCodes));
+  check(isoCodes.every((c) => c === 404), "student B cannot save to, report on, answer the tab-switch dialog of, read or submit student A's attempt (all 404)", JSON.stringify(isoCodes));
   const afterIso = await rowOf(a1.json.attemptId);
   check(afterIso.status === 'in_progress' && JSON.stringify(afterIso.timing!.savedAnswers) === before && afterIso.timing!.hiddenSince === null && (await mastery(B)).length === 0, "A's attempt and B's data are untouched by those attempts");
   check((await api('PUT', `/api/assessment-attempts/${a1.json.attemptId}/answer`, null, { questionId: q0.id, selectedAnswer: 'A' })).status === 401, 'unauthenticated saves are rejected');
@@ -223,19 +232,37 @@ async function main() {
   const afterRestart = await start(A);
   check(afterRestart.json.resumed === true && afterRestart.json.timing.deadlineAt === a1.json.timing.deadlineAt && Object.keys(afterRestart.json.savedAnswers).length === 7, 'after the HTTP server is stopped and started again the attempt, answers and deadline are intact');
 
-  // ===== 7. tab hidden < 10 s =============================================================================================
-  const h1 = await vis(A, a1.json.attemptId, { state: 'hidden' });
-  check(h1.status === 200 && h1.json.recorded === true && (await rowOf(a1.json.attemptId)).timing!.hiddenSince !== null, 'hidden is recorded with a SERVER timestamp');
-  advance(5_000);
-  const v1 = await vis(A, a1.json.attemptId, { state: 'visible', hiddenForMs: 4800 });
-  check(v1.status === 200 && v1.json.hadInterruption === true && v1.json.interruptionMs >= 5000 && v1.json.interruptionMs < 6000, 'back after 5 s: a warning-worthy interruption is reported');
-  const afterShort = await rowOf(a1.json.attemptId);
-  check(afterShort.status === 'in_progress' && afterShort.timing!.hiddenSince === null && (afterShort.timing!.visibilityEvents as any[]).length === 2, 'under 10 s: NOT submitted, the hidden marker is cleared, both events are logged');
-  await vis(A, a1.json.attemptId, { state: 'hidden' });
-  advance(9_000);
-  const v2 = await vis(A, a1.json.attemptId, { state: 'visible' });
-  check(v2.json.recorded === true && (await rowOf(a1.json.attemptId)).status === 'in_progress', 'hidden 9 s (inside the 10 s rule): still not submitted');
-  check((await vis(A, a1.json.attemptId, { state: 'sideways' })).status === 400, 'an invalid visibility state is rejected');
+  // ===== 7. FIRST tab switch: recorded; the dialog is required on return; nothing is submitted ============================
+  {
+    const aid = a1.json.attemptId as string;
+    const deadlineBefore = (await rowOf(aid)).timing!.deadlineAt.getTime();
+    const h1 = await vis(A, aid, { state: 'hidden', eventId: 'A-hide-1' });
+    check(h1.status === 200 && h1.json.recorded === true && h1.json.confirmationRequired === false && h1.json.tabSwitch.tabSwitchCount === 1 && h1.json.tabSwitch.warningState === 'PENDING', 'first time the exam tab is left: switch recorded (count 1), warning PENDING, nothing submitted');
+    const r1 = await rowOf(aid);
+    check(r1.status === 'in_progress' && r1.timing!.hiddenSince !== null && r1.timing!.tabSwitchCount === 1 && r1.timing!.warningState === 'PENDING' && r1.timing!.warningShownAt === null, 'the server stored the count, the PENDING state and the hidden timestamp');
+    const dupHide = await vis(A, aid, { state: 'hidden', eventId: 'A-hide-1' });
+    check(dupHide.json.duplicate === true && (await rowOf(aid)).timing!.tabSwitchCount === 1, 'a retried report of the same event is ignored (idempotent: still count 1)');
+    advance(120_000); // two minutes away: no cap on the first switch, and the main countdown never pauses
+    const stillOpen = await getAttempt(A, aid);
+    check(stillOpen.json.status === 'in_progress' && Math.abs(stillOpen.json.timing.remainingMs - (deadlineBefore - nowMs())) < 1000, 'after 2 minutes hidden the exam is still open (no hidden-duration limit) and the countdown kept running');
+    const back = await vis(A, aid, { state: 'visible', eventId: 'A-show-1' });
+    check(back.json.confirmationRequired === true && back.json.tabSwitch.warningState === 'PENDING' && back.json.tabSwitch.warningShownAt !== null, 'returning: the server asks for the confirmation (dialog shown) - still not submitted');
+    const r2 = await rowOf(aid);
+    check(r2.status === 'in_progress' && r2.timing!.hiddenSince === null && (r2.timing!.visibilityEvents as any[]).map((e) => e.state).join() === 'hidden,visible', 'hidden and return timestamps are in the audit trail, hidden marker cleared');
+    const blocked = await save(A, aid, { questionId: q0.id, selectedAnswer: 'C', rev: 4 });
+    check(blocked.status === 409 && blocked.json.code === 'CONFIRMATION_REQUIRED', 'while the dialog is open answer saves are refused (cannot be bypassed by editing the page)');
+    const resumedPending = await start(A);
+    check(resumedPending.json.resumed === true && resumedPending.json.tabSwitch.warningState === 'PENDING' && resumedPending.json.tabSwitch.tabSwitchCount === 1 && resumedPending.json.timing.deadlineAt === a1.json.timing.deadlineAt, 'REFRESH while the dialog is pending: warning state and count are NOT reset (the dialog is shown again) and the deadline is unchanged');
+    check((await warn(A, aid, 'maybe')).status === 400, 'an unknown choice is rejected');
+    check((await warn(B, aid, 'CONTINUE')).status === 404 && (await rowOf(aid)).timing!.warningState === 'PENDING', "another student cannot answer this student's dialog");
+    const yes = await warn(A, aid, 'CONTINUE');
+    check(yes.status === 200 && yes.json.continued === true && yes.json.tabSwitch.warningState === 'ACCEPTED' && yes.json.tabSwitch.warningAnsweredAt !== null && yes.json.deadlineAt === a1.json.timing.deadlineAt, 'YES: the exam continues with the ORIGINAL deadline and the first warning is marked used');
+    check((await warn(A, aid, 'CONTINUE')).json.repeat === true && (await rowOf(aid)).timing!.warningState === 'ACCEPTED', 'a retried YES is harmless');
+    check((await warn(A, aid, 'SUBMIT')).status === 409 && (await rowOf(aid)).status === 'in_progress', 'after YES the dialog cannot be answered again');
+    check((await save(A, aid, { questionId: q0.id, selectedAnswer: 'B', rev: 5 })).status === 200, 'after YES answers are saved again');
+    const resumedAccepted = await start(A);
+    check(resumedAccepted.json.tabSwitch.warningState === 'ACCEPTED' && resumedAccepted.json.tabSwitch.tabSwitchCount === 1 && resumedAccepted.json.timing.deadlineAt === a1.json.timing.deadlineAt, 'refresh after YES: the used warning is remembered, same deadline');
+  }
 
   // ===== 8. manual submit: result fields, mastery once, idempotent replay ====================================
   await answerN(A, a1.json.attemptId, 10);
@@ -266,7 +293,7 @@ async function main() {
   check(lateNoProof.status === 409 && lateNoProof.json.code === 'DEADLINE_PASSED', 'a save after the deadline with no proof of timing is refused: the grace is not extra exam time');
   advance(5_000); // beyond deadline + grace
   const settle = await getAttempt(C, c1.json.attemptId);
-  check(settle.json.status === 'completed' && settle.json.autoSubmitted === true && settle.json.submitReason === 'TIMEOUT', 'past deadline + grace the attempt is finalised by the server as TIMEOUT (no client involved)');
+  check(settle.json.status === 'completed' && settle.json.autoSubmitted === true && settle.json.submitReason === 'AUTO_SUBMITTED_TIMEOUT', 'past deadline + grace the attempt is finalised by the server as TIMEOUT (no client involved)');
   const cr = settle.json.result;
   check(cr.resultFlag === 'AUTO_SUBMITTED' && cr.score === 4 && cr.maxScore === 10 && cr.percentage === 40, 'partial result: earned 4 of 10 possible marks (blanks get 0)', JSON.stringify([cr.score, cr.maxScore]));
   check(cr.correctCount === 4 && cr.incorrectCount === 0 && cr.unansweredCount === 6 && cr.answeredCount === 4 && cr.attemptedAccuracy === 100, 'counts: 4 correct, 0 incorrect, 6 unanswered; accuracy on attempted answers 100%');
@@ -292,7 +319,7 @@ async function main() {
   const futureClaim = await save(G, g1.json.attemptId, { questionId: gm[2].id, selectedAnswer: gm[2].correctAnswer, rev: 1, answeredAt: nowMs() + 60_000 });
   check(futureClaim.status === 409, 'a made-up future timestamp is refused');
   const lateSubmit = await submit(G, g1.json.attemptId, { answers: [{ questionId: gm[3].id, selectedAnswer: gm[3].correctAnswer }] });
-  check(lateSubmit.status === 200 && lateSubmit.json.submitReason === 'TIMEOUT' && lateSubmit.json.score === 2 && lateSubmit.json.answeredCount === 2, 'a submit that arrives after the deadline is TIMEOUT and grades only the SAVED answers (late body ignored)', JSON.stringify([lateSubmit.json.score, lateSubmit.json.submitReason]));
+  check(lateSubmit.status === 200 && lateSubmit.json.submitReason === 'AUTO_SUBMITTED_TIMEOUT' && lateSubmit.json.score === 2 && lateSubmit.json.answeredCount === 2, 'a submit that arrives after the deadline is TIMEOUT and grades only the SAVED answers (late body ignored)', JSON.stringify([lateSubmit.json.score, lateSubmit.json.submitReason]));
 
   // ===== 11. sweeper (also the startup sweep after a restart) + idempotency ============================================
   const S = await newStudent('S');
@@ -302,7 +329,7 @@ async function main() {
   const sw1 = await sweepTimedAttempts();
   check(sw1.finalised >= 1, 'the sweeper finalises an abandoned, overdue attempt on its own');
   const rowS = await rowOf(s1.json.attemptId);
-  check(rowS.status === 'completed' && rowS.timing!.submitReason === 'TIMEOUT' && rowS.timing!.autoSubmitted === true && rowS.score === 1, 'swept attempt: TIMEOUT, AUTO_SUBMITTED, graded from the saved answer');
+  check(rowS.status === 'completed' && rowS.timing!.submitReason === 'AUTO_SUBMITTED_TIMEOUT' && rowS.timing!.autoSubmitted === true && rowS.score === 1, 'swept attempt: TIMEOUT, AUTO_SUBMITTED, graded from the saved answer');
   const sw2 = await sweepTimedAttempts();
   check(sw2.finalised === 0 && (await mastery(S))[0].attempts === 1, 'a second sweep finalises nothing and does not touch mastery again');
 
@@ -328,78 +355,134 @@ async function main() {
   await answerN(E2, e2.json.attemptId, 2, true);
   advance(900_000 + 6000);
   const ended = await start(E2);
-  check(ended.status === 409 && ended.json.code === 'ATTEMPT_ENDED' && ended.json.result?.submitReason === 'TIMEOUT' && (await prisma.assessmentAttempt.count({ where: { userId: E2.user.id } })) === 1, 'resuming after time ran out reports ATTEMPT_ENDED with the result; nothing is silently restarted');
+  check(ended.status === 409 && ended.json.code === 'ATTEMPT_ENDED' && ended.json.result?.submitReason === 'AUTO_SUBMITTED_TIMEOUT' && (await prisma.assessmentAttempt.count({ where: { userId: E2.user.id } })) === 1, 'resuming after time ran out reports ATTEMPT_ENDED with the result; nothing is silently restarted');
 
-  // ===== 13. hidden > 10 s ==================================================================================================
-  const H = await newStudent('H');
-  const hh = await start(H);
-  await answerN(H, hh.json.attemptId, 3, true);
-  await vis(H, hh.json.attemptId, { state: 'hidden' });
-  advance(13_000);
-  const back = await vis(H, hh.json.attemptId, { state: 'visible' });
-  check(back.status === 200 && back.json.autoSubmitted === true && back.json.submitReason === 'HIDDEN_TIMEOUT' && back.json.result.resultFlag === 'AUTO_SUBMITTED', 'returning after 13 s hidden: auto-submitted as HIDDEN_TIMEOUT and flagged AUTO_SUBMITTED');
-  check(back.json.result.score === 3 && back.json.result.unansweredCount === 7 && (await mastery(H))[0].attempts === 1, 'hidden-timeout result: saved answers graded, blanks zero, mastery once');
-  // hidden with the page never returning: the SERVER enforces it
-  const H2 = await newStudent('H2');
-  const hh2 = await start(H2);
-  await answerN(H2, hh2.json.attemptId, 2, true);
-  await vis(H2, hh2.json.attemptId, { state: 'hidden' });
-  advance(8_000);
-  check((await sweepTimedAttempts()).finalised === 0 && (await rowOf(hh2.json.attemptId)).status === 'in_progress', 'sweeper leaves a page hidden for only 8 s alone');
-  advance(5_000);
-  await sweepTimedAttempts();
-  const r2 = await rowOf(hh2.json.attemptId);
-  check(r2.status === 'completed' && r2.timing!.submitReason === 'HIDDEN_TIMEOUT', 'a page hidden for 13 s and never reported back is auto-submitted by the server sweep (no client needed)');
-  // hidden with no answers
-  const H3 = await newStudent('H3');
-  const hh3 = await start(H3);
-  await vis(H3, hh3.json.attemptId, { state: 'hidden' });
-  advance(14_000);
-  const back3 = await vis(H3, hh3.json.attemptId, { state: 'visible' });
-  check(back3.json.autoSubmitted === true && back3.json.result.submitReason === 'EXPIRED_EMPTY' && (await mastery(H3)).length === 0, 'hidden > 10 s with nothing answered: EXPIRED_EMPTY, no mastery');
-  // lost "hidden" beacon: the client's own report is used only then
-  const H4 = await newStudent('H4');
-  const hh4 = await start(H4);
-  await answerN(H4, hh4.json.attemptId, 1, true);
-  const shortClaim = await vis(H4, hh4.json.attemptId, { state: 'visible', hiddenForMs: 3000 });
-  check(shortClaim.json.recorded === true && (await rowOf(hh4.json.attemptId)).status === 'in_progress', 'a client-reported 3 s absence with no server record does not submit');
-  const longClaim = await vis(H4, hh4.json.attemptId, { state: 'visible', hiddenForMs: 25_000 });
-  check(longClaim.json.autoSubmitted === true && longClaim.json.submitReason === 'HIDDEN_TIMEOUT', 'if the hidden report was lost (offline), a client-reported 25 s absence still triggers the rule');
-  const events = ((await rowOf(hh4.json.attemptId)).timing!.visibilityEvents as any[]);
-  check(events.some((e) => e.clientReportedHiddenMs === 25000), 'such a decision is marked client-reported in the audit trail');
-  // client fast path validation
-  const H5 = await newStudent('H5');
-  const hh5 = await start(H5);
-  await answerN(H5, hh5.json.attemptId, 1, true);
-  const early = await submit(H5, hh5.json.attemptId, { reason: 'HIDDEN_TIMEOUT' });
-  check(early.status === 409 && early.json.code === 'NOT_DUE' && (await rowOf(hh5.json.attemptId)).status === 'in_progress', "the client's 10 s timer cannot end the exam unless the server also saw the page hidden that long");
-  await vis(H5, hh5.json.attemptId, { state: 'hidden' });
-  advance(10_500);
-  const fast = await submit(H5, hh5.json.attemptId, { reason: 'HIDDEN_TIMEOUT' });
-  check(fast.status === 200 && fast.json.submitReason === 'HIDDEN_TIMEOUT' && fast.json.autoSubmitted === true, "once the server agrees (hidden ~10.5 s), the client's fast-path submit is accepted as HIDDEN_TIMEOUT");
+  // ===== 13. SECOND tab switch: immediate submission (no waiting period, no second dialog) ====================
+  {
+    const mk = async (tag: string, answers: number) => {
+      const S2 = await newStudent(tag);
+      const s2 = await start(S2);
+      if (answers > 0) await answerN(S2, s2.json.attemptId, answers, true);
+      return { S2, id: s2.json.attemptId as string };
+    };
+    // after YES
+    const a = await mk('second', 3);
+    await vis(a.S2, a.id, { state: 'hidden' });
+    advance(2000);
+    await vis(a.S2, a.id, { state: 'visible' });
+    await warn(a.S2, a.id, 'CONTINUE');
+    const second = await vis(a.S2, a.id, { state: 'hidden', eventId: 'second-leave' });
+    check(second.status === 200 && second.json.autoSubmitted === true && second.json.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH' && second.json.result.resultFlag === 'AUTO_SUBMITTED' && second.json.result.tabSwitchCount === 2, 'second leave after YES: submitted IMMEDIATELY inside the hidden report (AUTO_SUBMITTED_TAB_SWITCH), no waiting period');
+    check(second.json.confirmationRequired === undefined, 'and no second dialog is offered');
+    const ra = await rowOf(a.id);
+    check(ra.status === 'completed' && ra.timing!.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH' && ra.timing!.autoSubmitted && ra.timing!.tabSwitchCount === 2 && (await answeredIn(a.id)) === 3, 'stored: completed, reason, count 2, and all 3 saved answers are in the graded result');
+    check((await mastery(a.S2)).length === 1 && (await mastery(a.S2))[0].attempts === 1, 'normal mastery pipeline, blended once');
+    check((await save(a.S2, a.id, { questionId: (await served(a.id))[0].id, selectedAnswer: 'A' })).status === 409, 'the student cannot continue that attempt (saves refused)');
+    const replay = await vis(a.S2, a.id, { state: 'hidden', eventId: 'second-leave' });
+    check(replay.status === 409 && replay.json.code === 'ATTEMPT_CLOSED' && replay.json.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH' && (await mastery(a.S2))[0].attempts === 1, 'a repeat of the same event cannot create a second submission');
 
-  // ===== 14. simultaneous timer + visibility + manual + read: ONE submission =============================================
-  const X = await newStudent('X');
-  const x1 = await start(X);
-  await answerN(X, x1.json.attemptId, 5, true);
-  advance(900_000 + 500);
-  evalCalls = 0;
-  const burst = await Promise.all([
-    submit(X, x1.json.attemptId, { reason: 'TIMEOUT', answers: [] }),
-    vis(X, x1.json.attemptId, { state: 'visible', hiddenForMs: 20_000 }),
-    submit(X, x1.json.attemptId, { answers: [] }),
-    submit(X, x1.json.attemptId, { reason: 'HIDDEN_TIMEOUT', hiddenForMs: 30_000 }),
-    getAttempt(X, x1.json.attemptId),
-    sweepTimedAttempts().then(() => ({ status: 200, json: null })),
-  ]);
-  check(burst.every((r) => [200, 202, 409].includes(r.status)), 'every concurrent request ends in a defined, safe response', JSON.stringify(burst.map((r) => r.status)));
-  const xm = await mastery(X);
-  check(xm.length === 1 && xm[0].attempts === 1 && xm[0].masteryPercentage === 50, 'simultaneous timer + visibility + manual events: mastery blended exactly ONCE (attempts=1, 50%)', JSON.stringify(xm.map((m) => [m.attempts, m.masteryPercentage])));
-  const xr = await rowOf(x1.json.attemptId);
-  check(xr.status === 'completed' && xr.score === 5 && (await prisma.assessmentAttempt.count({ where: { userId: X.user.id, status: 'completed' } })) === 1, 'exactly one finalised result exists for the attempt');
-  check(evalCalls === 0, 'no AI call was made for MCQ-only answers (and none was duplicated)');
-  const replays = burst.filter((r) => r.status === 200 && r.json && r.json.score !== undefined && r.json.score !== null);
-  check(replays.every((r) => r.json.score === 5), 'every response that carries a result carries the same result');
+    // second leave before the dialog was answered
+    const b = await mk('secondEarly', 2);
+    await vis(b.S2, b.id, { state: 'hidden' });
+    const shown = await vis(b.S2, b.id, { state: 'visible' });
+    const early2 = await vis(b.S2, b.id, { state: 'hidden' });
+    check(shown.json.confirmationRequired === true && early2.json.autoSubmitted === true && early2.json.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH', 'leaving again while the dialog is still unanswered also submits immediately');
+
+    // second leave with nothing saved
+    const c = await mk('secondEmpty', 0);
+    await vis(c.S2, c.id, { state: 'hidden' }); await vis(c.S2, c.id, { state: 'visible' }); await warn(c.S2, c.id, 'CONTINUE');
+    const emp = await vis(c.S2, c.id, { state: 'hidden' });
+    check(emp.json.autoSubmitted === true && emp.json.result.submitReason === 'EXPIRED_EMPTY' && (await rowOf(c.id)).status === 'expired' && (await mastery(c.S2)).length === 0, 'second leave with no saved answer: EXPIRED_EMPTY (not scored, no mastery)');
+
+    // the 'hidden' report was lost: the return report carries its id and it is applied exactly once
+    const d = await mk('lostHidden', 1);
+    const lost1 = await vis(d.S2, d.id, { state: 'visible', hiddenEventId: 'lost-hide-1' });
+    check(lost1.json.confirmationRequired === true && lost1.json.tabSwitch.tabSwitchCount === 1 && lost1.json.tabSwitch.warningState === 'PENDING', "lost 'hidden' report: the 'visible' report carries its id, so the first switch is still counted and the dialog is required");
+    const late1 = await vis(d.S2, d.id, { state: 'hidden', eventId: 'lost-hide-1' });
+    check(late1.json.duplicate === true && (await rowOf(d.id)).timing!.tabSwitchCount === 1, 'the delayed original report is recognised as a duplicate (count stays 1)');
+    await warn(d.S2, d.id, 'CONTINUE');
+    const lost2 = await vis(d.S2, d.id, { state: 'visible', hiddenEventId: 'lost-hide-2' });
+    check(lost2.json.autoSubmitted === true && lost2.json.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH', "a lost second 'hidden' report is not a bypass: the return report submits");
+
+    // duplicate delivery of one event, in parallel
+    const e = await mk('dupEvents', 1);
+    const dups = await Promise.all([1, 2, 3].map(() => vis(e.S2, e.id, { state: 'hidden', eventId: 'same-event' })));
+    const er = await rowOf(e.id);
+    check(dups.every((r) => r.status === 200) && er.timing!.tabSwitchCount === 1 && er.timing!.warningState === 'PENDING' && er.status === 'in_progress', 'the same event delivered three times at once counts ONCE and submits nothing');
+  }
+
+  // ===== 13b. NO: immediate submission, reason AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED =========================
+  {
+    const mk = async (tag: string, answers: number) => {
+      const S2 = await newStudent(tag);
+      const s2 = await start(S2);
+      if (answers > 0) await answerN(S2, s2.json.attemptId, answers, true);
+      await vis(S2, s2.json.attemptId, { state: 'hidden' });
+      await vis(S2, s2.json.attemptId, { state: 'visible' });
+      return { S2, id: s2.json.attemptId as string };
+    };
+    const a = await mk('declines', 3);
+    const no = await warn(a.S2, a.id, 'SUBMIT');
+    check(no.status === 200 && no.json.autoSubmitted === true && no.json.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED' && no.json.result.studentChoseSubmit === true && no.json.result.resultFlag === 'AUTO_SUBMITTED', 'NO: submitted immediately as AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED (automatic internally, flagged for "You chose to submit")');
+    const ra = await rowOf(a.id);
+    check(ra.status === 'completed' && ra.timing!.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED' && ra.timing!.warningState === 'DECLINED' && ra.timing!.warningAnsweredAt !== null && (await answeredIn(a.id)) === 3, 'stored: DECLINED, answered timestamp, and the 3 saved answers are in the graded result');
+    check((await mastery(a.S2))[0].attempts === 1 && no.json.result.unansweredCount === 7 && no.json.result.answeredCount === 3, 'normal pipeline: mastery once; counts show 3 answered, 7 unanswered (unanswered score 0)');
+    const again = await warn(a.S2, a.id, 'SUBMIT');
+    check(again.status === 409 && again.json.code === 'ATTEMPT_CLOSED' && (await mastery(a.S2))[0].attempts === 1, 'pressing NO twice cannot create a second submission');
+    const zero = await mk('declinesEmpty', 0);
+    const noZero = await warn(zero.S2, zero.id, 'SUBMIT');
+    check(noZero.json.result.submitReason === 'EXPIRED_EMPTY' && noZero.json.result.studentChoseSubmit === true && (await rowOf(zero.id)).status === 'expired' && (await mastery(zero.S2)).length === 0, 'NO with zero saved answers: EXPIRED_EMPTY (not scored, no mastery, no unlock impact)');
+    check((await api('GET', `/api/topics/${topic.id}/assessment/state`, zero.S2.token)).json.difficulties.EASY.bestPercentage === null, '...and no unlock/best-score effect');
+  }
+
+  // ===== 14. deadline + tab-switch events + manual submit at the same moment: ONE submission ===============================
+  {
+    const X = await newStudent('X');
+    const x1 = await start(X);
+    await answerN(X, x1.json.attemptId, 5, true);
+    await vis(X, x1.json.attemptId, { state: 'hidden' }); await vis(X, x1.json.attemptId, { state: 'visible' }); await warn(X, x1.json.attemptId, 'CONTINUE');
+    advance(900_000 + 500); // deadline passed, still inside the grace
+    const burst = await Promise.all([
+      submit(X, x1.json.attemptId, { answers: [] }),
+      vis(X, x1.json.attemptId, { state: 'hidden' }),
+      vis(X, x1.json.attemptId, { state: 'hidden' }),
+      submit(X, x1.json.attemptId, { answers: [] }),
+      getAttempt(X, x1.json.attemptId),
+      sweepTimedAttempts().then(() => ({ status: 200, json: null })),
+    ]);
+    check(burst.every((r) => [200, 202, 409].includes(r.status)), 'every concurrent request ends in a defined, safe response', JSON.stringify(burst.map((r) => r.status)));
+    const xm = await mastery(X);
+    const xr = await rowOf(x1.json.attemptId);
+    check(xm.length === 1 && xm[0].attempts === 1 && xm[0].masteryPercentage === 50, 'deadline + two second-leave events + two submits together: mastery blended exactly ONCE (attempts=1)', JSON.stringify(xm.map((m) => [m.attempts, m.masteryPercentage])));
+    check(xr.status === 'completed' && (await prisma.assessmentAttempt.count({ where: { userId: X.user.id, status: 'completed' } })) === 1 && ['AUTO_SUBMITTED_TAB_SWITCH', 'AUTO_SUBMITTED_TIMEOUT'].includes(xr.timing!.submitReason as string), 'exactly one finalised result exists, with one of the two automatic reasons', String(xr.timing?.submitReason));
+    check(burst.filter((r) => r.json && r.json.score !== undefined && r.json.score !== null).every((r) => r.json.score === 5), 'every response that carries a result carries the same result');
+
+    // three DIFFERENT second-leave events in parallel: still a single submission
+    const Y = await newStudent('Y');
+    const y1 = await start(Y);
+    await answerN(Y, y1.json.attemptId, 2, true);
+    await vis(Y, y1.json.attemptId, { state: 'hidden' }); await vis(Y, y1.json.attemptId, { state: 'visible' }); await warn(Y, y1.json.attemptId, 'CONTINUE');
+    const triple = await Promise.all([1, 2, 3].map(() => vis(Y, y1.json.attemptId, { state: 'hidden' })));
+    const ym = await mastery(Y);
+    check(triple.some((r) => r.status === 200 && r.json.autoSubmitted === true) && ym.length === 1 && ym[0].attempts === 1 && (await prisma.assessmentAttempt.count({ where: { userId: Y.user.id, status: 'completed' } })) === 1, 'three simultaneous second-leave events create ONE submission and ONE mastery update');
+  }
+
+  // ===== 14b. deadline: no cap on the first switch; the countdown never pauses; AUTO_SUBMITTED_TIMEOUT =====================
+  {
+    const T2 = await newStudent('deadlineAfterSwitch');
+    const t2 = await start(T2);
+    await answerN(T2, t2.json.attemptId, 2, true);
+    await vis(T2, t2.json.attemptId, { state: 'hidden' }); // first leave, and the student never returns
+    advance(800_000);
+    await sweepTimedAttempts();
+    check((await rowOf(t2.json.attemptId)).status === 'in_progress', 'away for 13+ minutes after the first switch: still open (no hidden-duration cap)');
+    const mid = await getAttempt(T2, t2.json.attemptId);
+    check(mid.json.timing.remainingMs > 0 && mid.json.timing.remainingMs < 105_000, 'and the original countdown has kept running (about 100 s left)', String(mid.json.timing.remainingMs));
+    advance(110_000);
+    await sweepTimedAttempts();
+    const done = await rowOf(t2.json.attemptId);
+    check(done.status === 'completed' && done.timing!.submitReason === 'AUTO_SUBMITTED_TIMEOUT' && (await answeredIn(t2.json.attemptId)) === 2, 'the original deadline submits automatically (AUTO_SUBMITTED_TIMEOUT) with the saved answers, even while the dialog was pending');
+  }
 
   // ===== 15. short-answer evaluation delay / failure =========================================================================
   const W = await newStudent('W');
@@ -501,6 +584,62 @@ async function main() {
   check(pr.json.submitReason === undefined && qr.json.submitReason === 'MANUAL', 'untimed submit has no timing fields; timed submit adds them');
   const pLegacyAgain = await submit(P, pLegacy.id, { answers: pAnswers });
   check(pLegacyAgain.status === 409, 'untimed duplicate submit is still rejected with 409, exactly as before');
+
+  // ===== 21. reason names + compatibility with the pre-rename values =====
+  {
+    // rows written under the OLD names keep their meaning; nothing is rewritten in the database
+    const O = await newStudent('oldRow');
+    const oldAttempt = await prisma.assessmentAttempt.create({ data: { userId: O.user.id, courseId: course.id, topicId: topic.id, difficulty: 'EASY', questionIds: lserved.map((q) => q.id), servedQuestions: lserved as never, status: 'completed', score: 3, maxScore: 10, percentage: 30 } });
+    await prisma.assessmentTiming.create({ data: { attemptId: oldAttempt.id, timeLimitSeconds: 900, startedAt: new Date(), deadlineAt: new Date(), submitReason: 'TIMEOUT', autoSubmitted: true, resultSummary: { status: 'completed', difficulty: 'EASY', submitReason: 'HIDDEN_TIMEOUT', score: 3, maxScore: 10 } as never } });
+    const g = await getAttempt(O, oldAttempt.id);
+    check(g.json.submitReason === 'AUTO_SUBMITTED_TIMEOUT' && g.json.result.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH', 'history written under TIMEOUT / HIDDEN_TIMEOUT is returned as AUTO_SUBMITTED_TIMEOUT / AUTO_SUBMITTED_TAB_SWITCH (no submission history lost)');
+    check(g.json.tabSwitch.tabSwitchCount === 0 && g.json.tabSwitch.warningState === 'NONE', 'a row from before the tab-switch columns reads as no switches / no warning (column defaults)');
+    const rp = await submit(O, oldAttempt.id, { answers: [] });
+    check(rp.status === 200 && rp.json.alreadySubmitted === true && rp.json.submitReason === 'AUTO_SUBMITTED_TAB_SWITCH' && rp.json.score === 3, 'a replayed old result is returned under the new name, unchanged');
+    const raw = await prisma.assessmentTiming.findUniqueOrThrow({ where: { attemptId: oldAttempt.id } });
+    check(raw.submitReason === 'TIMEOUT' && (raw.resultSummary as any).submitReason === 'HIDDEN_TIMEOUT', 'the stored legacy values themselves are NOT modified');
+    check((await mastery(O)).length === 0, 'reading an old result never touches mastery');
+    // the retired 10-second rule has no effect any more: an old client that still sends a reason is simply ignored
+    const R = await newStudent('oldClient');
+    const r1 = await start(R);
+    await answerN(R, r1.json.attemptId, 2, true);
+    const stale = await submit(R, r1.json.attemptId, { reason: 'HIDDEN_TIMEOUT', hiddenForMs: 99999, answers: [] });
+    check(stale.status === 200 && stale.json.submitReason === 'MANUAL', 'a request still carrying the retired HIDDEN_TIMEOUT fields is treated as an ordinary manual submit (no remote way to trigger a tab-switch submission)');
+  }
+
+  // ===== 23. flag ON but the timer table is MISSING: refuse new exams, never start one untimed, touch nothing =====
+  {
+    const sqlText = fs.readFileSync(path.join(__dirname, '../prisma/proposed/20261105090000_timed_assessment/migration.sql'), 'utf8');
+    const statements = sqlText.replace(/^--.*$/gm, '').split(';').map((x) => x.trim()).filter(Boolean);
+    const M = await newStudent('infraExisting');
+    const keep = await prisma.assessmentAttempt.create({ data: { userId: M.user.id, courseId: course.id, topicId: topic.id, difficulty: 'EASY', questionIds: lserved.map((q) => q.id), servedQuestions: lserved as never, status: 'in_progress' } });
+    const N2 = await newStudent('infraNew');
+    const logFrom = logLines.length;
+    try {
+      await prisma.$executeRawUnsafe('DROP TABLE "AssessmentTiming"');
+      resetTimerInfrastructureCacheForTests();
+
+      const st = await api('GET', `/api/topics/${topic.id}/assessment/state`, M.token);
+      check(st.status === 200 && st.json.timed === false && st.json.timerUnavailable === true && /temporarily unavailable/.test(st.json.timerUnavailableMessage) && st.json.activeAttempt?.id === keep.id, 'state: reports timerUnavailable with a student-friendly message; the existing attempt is still listed');
+      const s1 = await start(M);
+      check(s1.status === 503 && s1.json.code === 'TIMER_UNAVAILABLE' && /temporarily unavailable/.test(s1.json.error) && !/AssessmentTiming|prisma|relation/i.test(JSON.stringify(s1.json)), 'start (existing attempt): 503 with a friendly message and no internal details');
+      const s2 = await start(N2);
+      check(s2.status === 503 && (await prisma.assessmentAttempt.count({ where: { userId: N2.user.id } })) === 0, 'start (new student): 503 and NO attempt is created (no silent untimed exam)');
+      const afterKeep = await prisma.assessmentAttempt.findUniqueOrThrow({ where: { id: keep.id } });
+      check(afterKeep.status === 'in_progress' && afterKeep.score === null && (await prisma.assessmentAttempt.count({ where: { userId: M.user.id } })) === 1, 'the existing attempt is untouched (still in progress, no copy, no score)');
+      check((await save(M, keep.id, { questionId: lserved[0].id, selectedAnswer: 'A' })).status === 503 && (await vis(M, keep.id, { state: 'hidden' })).status === 503, 'autosave and visibility routes also answer 503 instead of crashing');
+      check(logLines.slice(logFrom).some((l) => l.includes('assessment.timer_infrastructure_missing') && l.includes('fix')), 'a clear diagnostic error with the fix is logged');
+      check(!logLines.slice(logFrom).some((l) => /assessment\.submit_failed|Unhandled|TypeError/.test(l)), 'no crash / unhandled error in the logs');
+      const legacySubmit = await submit(M, keep.id, { answers: [{ questionId: lserved[0].id, selectedAnswer: 'A' }, { questionId: lserved[1].id, answerText: 'a node and a pointer' }] });
+      check(legacySubmit.status === 200 && legacySubmit.json.submitReason === undefined && legacySubmit.json.status === 'completed', 'an attempt that already exists can still be submitted the normal (untimed) way, exactly as before the feature');
+    } finally {
+      for (const stmt of statements) await prisma.$executeRawUnsafe(stmt); // ALWAYS put the table back, even if an assertion above threw
+      resetTimerInfrastructureCacheForTests();
+    }
+    const ok = await start(N2);
+    check(ok.status === 200 && ok.json.timed === true && !!ok.json.timing, 'once the table exists again, exams start normally (recovers without a restart)');
+    await prisma.assessmentAttempt.delete({ where: { id: ok.json.attemptId } });
+  }
 
   // ===== 20. privacy of logs ==========================================================================================
   const allLogs = logLines.join('\n');

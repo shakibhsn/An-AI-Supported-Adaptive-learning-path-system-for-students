@@ -284,6 +284,9 @@ model LearningMaterial {
   provider        String? // e.g. "YouTube", "GeeksforGeeks", "MDN"
   difficulty      String   @default("BEGINNER") // "BEGINNER" | "INTERMEDIATE" | "ADVANCED"
   durationMinutes Int?
+  // Spoken/written language of the resource: "BN" (Bangla) | "HI" (Hindi) | "EN" (English). NULL = not recorded
+  // (every pre-existing row). Additive and nullable so old rows and old code keep working unchanged.
+  language        String?
   sortOrder       Int      @default(0)
   isActive        Boolean  @default(true)
   createdAt       DateTime @default(now())
@@ -421,6 +424,10 @@ model AssessmentTiming {
   hiddenSince      DateTime? // server time the page was reported hidden (cleared when visible again)
   visibilityEvents Json      @default("[]") // audit trail: [{ state, at, source }]
   gradingStartedAt DateTime? // set when a request claims the attempt for grading (stale-claim recovery)
+  tabSwitchCount    Int       @default(0) // times the student left the exam tab (Page Visibility); the 2nd leave submits at once
+  warningState      String    @default("NONE") // NONE | PENDING (must answer on return) | ACCEPTED (chose YES) | DECLINED (chose NO)
+  warningShownAt    DateTime? // when the "continue the exam?" dialog was presented
+  warningAnsweredAt DateTime? // when the student answered it
   submitReason     String? // MANUAL | TIMEOUT | HIDDEN_TIMEOUT | EXPIRED_EMPTY
   autoSubmitted    Boolean   @default(false)
   isProvisional    Boolean   @default(false) // some short answers were scored by the keyword fallback, not the AI

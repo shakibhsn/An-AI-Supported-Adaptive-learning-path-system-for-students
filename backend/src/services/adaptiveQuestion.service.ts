@@ -16,6 +16,8 @@
  *   - Otherwise stay put.
  */
 
+import { shuffle } from './assessment.service'; // unbiased Fisher-Yates (DB-free utility); the assessment engine itself is not touched
+
 export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
 
 export const ADAPTIVE_CONFIG = {
@@ -90,4 +92,25 @@ export function recommendDifficulty(history: AttemptRecord[], currentDifficulty:
     currentDifficulty, recommendedDifficulty: currentDifficulty, changed: false, direction: 'hold', sampleSize, accuracy,
     reason: `${pct}% accuracy on your last ${sampleSize} ${currentDifficulty} questions is steady - staying at ${currentDifficulty}.`,
   };
+}
+
+/**
+ * Which questions a practice session serves. Prefers questions the student has not answered correctly lately; if that
+ * leaves too few, uses the whole tier pool. The order is a FAIR shuffle (the previous `sort(() => Math.random() - 0.5)`
+ * favoured some questions: e.g. the first item was served first 32% of the time instead of 20%).
+ * Never returns the same question twice (pool ids are unique).
+ */
+export function pickPracticeQuestions<T extends { id: string }>(pool: T[], recentCorrectIds: ReadonlySet<string>, count: number): T[] {
+  const unique = Array.from(new Map(pool.map((q) => [q.id, q])).values());
+  const unseen = unique.filter((q) => !recentCorrectIds.has(q.id));
+  return shuffle(unseen.length >= count ? unseen : unique).slice(0, count);
+}
+
+/**
+ * Shuffles the ORDER of a question's options. Every option keeps its own key (`letter`) and text, so the stored answer
+ * key and the grading are unaffected; the page labels rows A, B, C... by position and submits the option's own key.
+ * (Stored practice answer keys are heavily skewed - about 71% are "B" - so a fixed order made guessing "B" profitable.)
+ */
+export function shufflePracticeOptions<O extends { letter: string }>(options: O[]): O[] {
+  return shuffle(Array.isArray(options) ? options : []);
 }

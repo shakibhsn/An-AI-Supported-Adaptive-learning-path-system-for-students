@@ -1,0 +1,540 @@
+{
+  "_status": "UNVERIFIED. Drafted by the AI assistant; NOT reviewed or approved by an instructor. Shown to students with an \"Unverified\" label.",
+  "solutions": {
+    "Describe, step by step, how to insert a new value at a given index in a fixed-size array that already has empty capacity at the end.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Check that the array has spare capacity (count < capacity); otherwise the insert is not allowed.",
+        "Check that the index is valid (0 <= index <= count).",
+        "Start at the last used element (position count-1) and move each element one position to the right, working backwards until you have moved the element at the target index. Going backwards avoids overwriting a value you still need.",
+        "Write the new value into the target index, which is now free.",
+        "Increase the element count by 1."
+      ],
+      "example": "Array [10, 20, 30, _, _] (count 3), insert 15 at index 1: move 30 to index 3, move 20 to index 2, write 15 at index 1 -> [10, 15, 20, 30, _], count 4. Cost: O(n) because of the shifting."
+    },
+    "Describe, step by step, how to delete the element at a given index from an array so there is no gap afterward.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Check that the index is valid (0 <= index < count).",
+        "Starting at index+1, move each element one position to the left (element at i+1 overwrites the element at i), working forwards to the last used element. The first move overwrites the element being deleted.",
+        "Decrease the element count by 1 so the old last slot is treated as unused.",
+        "Optionally clear the old last slot."
+      ],
+      "example": "[10, 15, 20, 30] delete index 1: 20 -> index 1, 30 -> index 2 -> [10, 20, 30], count 3. Cost: O(n)."
+    },
+    "Given a sorted array of 8 elements, describe step by step how binary search finds a target value, including what happens to the search range at each step.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Set low = 0 and high = 7 (the whole range of 8 elements).",
+        "Compute mid = (low + high) / 2 (integer division) and compare target with a[mid].",
+        "If they are equal, the search ends: found at mid.",
+        "If target < a[mid], the target can only be in the left half, so set high = mid - 1. If target > a[mid], set low = mid + 1.",
+        "Repeat from step 2 while low <= high. If low > high the range is empty and the target is not present."
+      ],
+      "example": "a = [2, 5, 8, 12, 16, 23, 38, 56], target 23: low 0, high 7, mid 3 (12) -> 23 > 12 so low 4; mid 5 (23) -> found. The range shrank 8 -> 4 -> found, roughly halving each step (O(log n))."
+    },
+    "Describe an efficient way to find both the minimum and maximum values in an unsorted array using a single traversal.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "If the array is empty there is no min or max; otherwise set both min and max to the first element.",
+        "Walk through the remaining elements once, from index 1 to the end.",
+        "For each element x: if x < min, set min = x; if x > max, set max = x.",
+        "After the last element, min and max hold the answers."
+      ],
+      "example": "[7, 3, 9, 1, 5]: start min=max=7; 3 -> min 3; 9 -> max 9; 1 -> min 1; 5 changes nothing -> min 1, max 9. One pass, O(n) time, O(1) extra space."
+    },
+    "Describe an approach to delete several specified indices from an array in a single efficient pass, rather than deleting them one at a time.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Mark which indices must be deleted (for example in a boolean array or by sorting the index list), so each element can be tested in O(1).",
+        "Use two positions: a read index that scans every element once, and a write index that starts at 0.",
+        "For each read position: if it is not marked for deletion, copy that element to the write position and increase the write index; if it is marked, skip it.",
+        "When the scan ends, the write index is the new element count; elements before it are exactly the kept values in their original order."
+      ],
+      "example": "[a, b, c, d, e], delete indices {1, 3}: keep a, c, e -> [a, c, e, ...], count 3. Total O(n) instead of O(n*k) for k separate shifting deletions."
+    },
+    "Describe how to traverse a 2D array (matrix) to compute the sum of each row and store the results in a separate result array.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Create a result array with one slot per row.",
+        "Use an outer loop over each row index r.",
+        "For each row set a running sum to 0, then use an inner loop over every column c and add matrix[r][c] to the running sum.",
+        "When the inner loop ends, store the running sum into result[r].",
+        "After the last row, result holds all row sums."
+      ],
+      "example": "[[1, 2, 3], [4, 5, 6]] -> result [6, 15]. Time O(rows x cols)."
+    },
+    "Describe, step by step, how you would traverse a singly linked list and print the value stored in each node.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Set current = head.",
+        "If current is null the list is empty: nothing to print, stop.",
+        "While current is not null: print current.data.",
+        "Move on with current = current.next.",
+        "When current becomes null the end of the list has been reached and the traversal stops."
+      ],
+      "example": "head -> 4 -> 7 -> 9 -> null prints 4, 7, 9. Time O(n)."
+    },
+    "Describe, step by step, how you would insert a new node with a given value at the end (tail) of a singly linked list when only a head pointer is available.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Create a new node with the given value and next = null.",
+        "If head is null (empty list), set head = new node and stop.",
+        "Otherwise set current = head and move forward while current.next is not null; this finds the last node.",
+        "Set current.next = new node.",
+        "The new node is now the tail."
+      ],
+      "example": "head -> 3 -> 5, insert 8: walk from 3 to 5 (5.next is null), set 5.next = 8 -> 3 -> 5 -> 8. O(n) because there is no tail pointer."
+    },
+    "Describe step by step how you would insert a new value into a sorted singly linked list so that the list remains sorted.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Create the new node.",
+        "If the list is empty or the new value is <= head.value, put the new node before head: new.next = head, head = new. This is the special case of inserting at the head.",
+        "Otherwise walk with prev and current (prev starts at head, current at head.next), moving forward while current is not null and current.value < new value.",
+        "Stop at the first node whose value is greater (or at the end).",
+        "Link new.next = current and prev.next = new. If current is null this inserts at the tail."
+      ],
+      "example": "List 2 -> 5 -> 9, insert 6: prev=5, current=9 (9 > 6) -> 2 -> 5 -> 6 -> 9."
+    },
+    "Describe step by step how you would remove all nodes containing a given value from a singly linked list.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "While head is not null and head.value equals the target, move head = head.next (this removes leading matches).",
+        "If the list is now empty, stop.",
+        "Set prev = head and current = head.next.",
+        "While current is not null: if current.value equals the target, bypass it with prev.next = current.next (do not move prev); otherwise move prev = current.",
+        "In both cases move current to prev.next (the next unchecked node).",
+        "When current is null every matching node has been unlinked (and can be freed)."
+      ],
+      "example": "Remove 4 from 4 -> 4 -> 1 -> 4 -> 2: head moves to 1; then the 4 after 1 is bypassed -> 1 -> 2. One pass, O(n)."
+    },
+    "Describe step by step how you would delete a node from the middle of a doubly linked list given only a pointer to that node, without traversing from the head.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "You are given a pointer p to the node, so no search is needed.",
+        "If p.prev is not null, set p.prev.next = p.next; otherwise p was the head, so set head = p.next.",
+        "If p.next is not null, set p.next.prev = p.prev; otherwise p was the tail, so set tail = p.prev (if a tail pointer is kept).",
+        "Release/discard p (optionally clear its pointers).",
+        "Only a fixed number of pointer changes were needed, so the deletion is O(1)."
+      ],
+      "example": "A <-> B <-> C, delete B: A.next = C and C.prev = A -> A <-> C."
+    },
+    "Describe step by step how you would find the k-th node from the end of a singly linked list in a single pass (one traversal), without knowing the list's length in advance.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Set two pointers, fast and slow, both at head.",
+        "Move fast forward k nodes (fast = fast.next, k times). If fast becomes null before all k moves are made, k is greater than the list length: report that no such node exists.",
+        "Now, while fast is not null, move fast and slow forward together, one node each.",
+        "When fast has run off the end (null), slow is exactly k nodes behind it, i.e. on the k-th node from the end.",
+        "Return slow. Only one traversal is made: O(n) time, O(1) space."
+      ],
+      "example": "1 -> 2 -> 3 -> 4 -> 5 with k = 2: after 2 moves fast is on 3. Moving together: (fast 4, slow 2), (fast 5, slow 3), (fast null, slow 4). Slow is on 4, the 2nd node from the end."
+    },
+    "Describe step by step how push and pop operations work on an array-based stack that tracks a 'top' index.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Keep an array and an integer top. For an empty stack set top = -1.",
+        "push(x): if top == capacity-1 report overflow; otherwise top = top + 1 and array[top] = x.",
+        "pop(): if top == -1 report underflow; otherwise take v = array[top], then top = top - 1, and return v.",
+        "top always indexes the most recently pushed element, so pops return items in last-in-first-out order."
+      ],
+      "example": "push 5, push 8 -> top = 1; pop returns 8 and top becomes 0."
+    },
+    "Describe step by step how a stack is used to convert an infix expression to postfix notation (conceptually, without writing code).": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Start with an empty output list and an empty operator stack.",
+        "Read tokens left to right.",
+        "Operand: append it straight to the output.",
+        "Operator: while the stack top is an operator with higher or equal precedence (for left-associative operators), pop it to the output; then push the new operator.",
+        "\"(\": push it. \")\": pop operators to the output until the matching \"(\" appears, then discard the \"(\".",
+        "At the end pop every remaining operator to the output."
+      ],
+      "example": "A + B * C: output A; push +; output B; * has higher precedence than + so push *; output C; pop * then + -> A B C * +."
+    },
+    "Describe step by step how a stack can be used to evaluate a postfix (Reverse Polish Notation) expression such as '3 4 + 5 *'.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Create an empty stack and read tokens left to right.",
+        "Operand: push it.",
+        "Operator: pop the right operand first (b) and then the left operand (a), compute a op b, and push the result.",
+        "Continue until all tokens are read.",
+        "The single value left on the stack is the answer."
+      ],
+      "example": "3 4 + 5 *: push 3, push 4; \"+\" pops 4 and 3, pushes 7; push 5; \"*\" pops 5 and 7, pushes 35. Result 35."
+    },
+    "Describe step by step how you would implement a stack using a fixed-size array so that both overflow and underflow are correctly detected and handled.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Store the items in an array of fixed capacity and keep top = -1 for an empty stack.",
+        "push(x): if top == capacity-1 the stack is full, so signal overflow and do not write; else top++ and array[top] = x.",
+        "pop(): if top == -1 the stack is empty, so signal underflow; else read array[top], top--, return the value.",
+        "peek(): if top == -1 signal that the stack is empty; else return array[top] without changing top.",
+        "Checking before every access prevents reading or writing outside the array."
+      ],
+      "example": "Capacity 2: push 1, push 2 succeed; a third push reports overflow. After two pops a third pop reports underflow."
+    },
+    "Describe step by step how you would design a stack that automatically resizes (grows) to avoid overflow, including what happens during a push that exceeds current capacity.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Keep an array, its capacity and the current size (number of items).",
+        "On push(x): if size == capacity the array is full.",
+        "When full, allocate a new array with larger capacity (typically double), copy the existing size elements into it, and replace the old array.",
+        "Now store x at index size and increase size.",
+        "Most pushes cost O(1); a resize costs O(n) but happens only after the capacity has doubled, so the amortized cost per push is O(1)."
+      ],
+      "example": "Capacity 4 and 4 items: the 5th push allocates capacity 8, copies 4 items, then stores the new item."
+    },
+    "Describe step by step how you would implement a single array to hold two stacks that grow toward each other from opposite ends, and explain how overflow is detected.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Use one array of size n. Stack A starts empty with topA = -1 and grows upward (0, 1, 2, ...).",
+        "Stack B starts empty with topB = n and grows downward (n-1, n-2, ...).",
+        "push to A: if topA + 1 == topB the array is full (overflow); otherwise topA++ and store the value. push to B: if topB - 1 == topA overflow; otherwise topB-- and store.",
+        "pop from A: if topA == -1 underflow, else return array[topA] and topA--. pop from B: if topB == n underflow, else return array[topB] and topB++.",
+        "Overflow happens only when the two tops meet, so unused space of one stack can be used by the other."
+      ],
+      "example": "n = 6: A holds 1, 2 (topA = 1); B holds 9 (topB = 5). Space remains until topA + 1 == topB."
+    },
+    "Describe step by step how enqueue and dequeue operations work on a simple array-based queue using front and rear indices (non-circular).": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Keep an array with front = 0 and rear = -1 for an empty queue.",
+        "enqueue(x): if rear == capacity-1 the array is full (overflow); otherwise rear++ and array[rear] = x.",
+        "dequeue(): if front > rear the queue is empty (underflow); otherwise take array[front], front++, and return the value.",
+        "The queue content is the elements from index front to rear, so items leave in first-in-first-out order.",
+        "Note: freed slots before front are not reused in this simple (non-circular) design."
+      ],
+      "example": "enqueue 4, 6, 9 (front 0, rear 2); dequeue returns 4 (front 1)."
+    },
+    "Describe step by step how the enqueue operation works on a circular queue implemented with an array of fixed size n, front and rear indices, and a count variable.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "If count == n the queue is full: reject (or resize).",
+        "Compute rear = (rear + 1) mod n.",
+        "Store the new value at array[rear].",
+        "Increase count by 1.",
+        "The modulo makes rear wrap to index 0 after n-1, so slots freed at the front are reused."
+      ],
+      "example": "n = 4, rear = 3: next enqueue gives rear = (3 + 1) mod 4 = 0 and writes at index 0 if the queue is not full."
+    },
+    "Describe step by step how the dequeue operation works on a circular queue implemented with an array, front/rear indices, and a count variable.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "If count == 0 the queue is empty: report underflow and stop.",
+        "Read value = array[front].",
+        "Compute front = (front + 1) mod n.",
+        "Decrease count by 1.",
+        "Return the retrieved value to the caller."
+      ],
+      "example": "n = 4, front = 3: after the dequeue front = (3 + 1) mod 4 = 0."
+    },
+    "Describe step by step how a queue is used to perform a level-order (breadth-first) traversal of a binary tree.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "If the tree is empty, stop. Otherwise create an empty queue and enqueue the root.",
+        "While the queue is not empty, dequeue the front node and visit it (print or process it).",
+        "If the node has a left child, enqueue the left child.",
+        "If the node has a right child, enqueue the right child.",
+        "Repeat. Because children join the back of the queue, all nodes of one level are visited before any node of the next level."
+      ],
+      "example": "Tree 1 with children 2, 3 and 2 with child 4: queue [1] -> visit 1, queue [2, 3] -> visit 2, queue [3, 4] -> visit 3, then 4. Order 1 2 3 4."
+    },
+    "Describe step by step how a queue-based buffer would handle simulating customers arriving at and being served by a single-teller bank, including what happens when the queue is empty.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "When a customer arrives, enqueue them at the rear together with their arrival time.",
+        "When the teller is free, check the queue.",
+        "If the queue is not empty, dequeue the front customer, record service start time, and compute waiting time = service start - arrival time; the teller is busy for that customer's service duration.",
+        "If the queue is empty when the teller is free, the teller stays idle until the next arrival (then that customer is served immediately with zero wait).",
+        "Repeat as events happen; at the end summarise (average wait, longest queue, teller idle time)."
+      ],
+      "example": "Arrivals at t = 0, 1, 2 with 3-minute service: customer 1 starts at 0 (wait 0), customer 2 starts at 3 (wait 2), customer 3 starts at 6 (wait 4)."
+    },
+    "Describe step by step how you would implement a queue using two stacks (an 'input' stack and an 'output' stack), including how dequeue is handled.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Use two stacks: inStack and outStack, both empty at the start.",
+        "enqueue(x): always push x onto inStack.",
+        "dequeue(): if outStack is empty, pop every element from inStack and push it onto outStack; this reverses the order so the oldest item is now on top.",
+        "If outStack is still empty the queue is empty (underflow); otherwise pop and return the top of outStack.",
+        "If outStack was not empty, just pop from it directly.",
+        "Each element moves between stacks at most once, so the amortized cost of every operation is O(1)."
+      ],
+      "example": "enqueue 1, 2, 3: inStack [1, 2, 3 (top)]. dequeue moves them: outStack [3, 2, 1 (top)] and returns 1. Next dequeue returns 2 without any transfer."
+    },
+    "Describe step by step how you would identify and write the base case for a recursive function that computes the sum of the first n positive integers.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Ask: for which smallest input is the answer known without recursion? For the sum of the first n positive integers, sum(0) = 0 (or sum(1) = 1).",
+        "Write the base case: if n == 0 return 0.",
+        "Write the recursive case so that it moves toward the base case: sum(n) = n + sum(n - 1).",
+        "Check reachability: for every valid n >= 0 repeatedly subtracting 1 reaches 0, so the recursion stops.",
+        "Without the base case the function would keep calling itself with smaller and smaller n and never terminate."
+      ],
+      "example": "sum(3) = 3 + sum(2) = 3 + 2 + sum(1) = 3 + 2 + 1 + sum(0) = 6."
+    },
+    "Describe step by step how you would design the recursive case for a function that reverses a string using recursion.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Base case: if the string is empty or has one character, return it unchanged.",
+        "Recursive case: split the string into the first character and the rest.",
+        "Recursively reverse the rest.",
+        "Append the first character to the end of the reversed rest.",
+        "Return that combined string."
+      ],
+      "example": "reverse(\"abc\") = reverse(\"bc\") + \"a\" = (reverse(\"c\") + \"b\") + \"a\" = \"c\" + \"b\" + \"a\" = \"cba\"."
+    },
+    "Describe step by step how you would design a recursive function to compute the greatest common divisor (GCD) of two integers using the Euclidean algorithm.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Base case: if b == 0, return a (the GCD of a and 0 is a).",
+        "Recursive case: return gcd(b, a mod b).",
+        "Each call replaces the pair by (b, remainder); the remainder is always smaller than b, so the second number strictly decreases.",
+        "It reaches 0 after finitely many calls, which triggers the base case.",
+        "The value returned by the base case is the GCD of the original pair."
+      ],
+      "example": "gcd(48, 18) -> gcd(18, 12) -> gcd(12, 6) -> gcd(6, 0) = 6."
+    },
+    "Describe step by step how the call stack changes as recursive function factorial(3) executes and then returns, until the final result is produced.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Call factorial(3): a frame for n = 3 is pushed; it needs factorial(2) before it can multiply.",
+        "factorial(2) is pushed and needs factorial(1).",
+        "factorial(1) is pushed and needs factorial(0).",
+        "factorial(0) is the base case: it returns 1 and its frame is popped.",
+        "factorial(1) resumes: 1 * 1 = 1, returns, frame popped.",
+        "factorial(2) resumes: 2 * 1 = 2, returns, frame popped.",
+        "factorial(3) resumes: 3 * 2 = 6, returns, and the stack is empty again."
+      ],
+      "example": "Stack growth: [3] -> [3, 2] -> [3, 2, 1] -> [3, 2, 1, 0]; then it unwinds, giving 1, 1, 2, 6."
+    },
+    "Describe step by step how excessive recursion depth in a program can be diagnosed and fixed, using a recursive function that processes a very large list as an example.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Symptom: the program crashes with a stack overflow (or \"maximum recursion depth exceeded\") only when the input is large, e.g. a list with hundreds of thousands of items.",
+        "Diagnose: check whether the recursion depth grows with the input size (one frame per element). If yes, a large enough input will exhaust the call stack.",
+        "Check whether the language guarantees tail-call optimization. Most common languages (e.g. Java, Python) do not, so a tail-recursive form is not a safe fix.",
+        "Fix: rewrite it iteratively with a loop, or keep an explicit stack (a heap-allocated data structure) and push/pop the work yourself instead of using the call stack.",
+        "Verify: run old and new versions on small inputs and compare outputs, then run the new version on the large input to confirm it completes."
+      ],
+      "example": "Summing a list recursively (sum(list) = first + sum(rest)) needs n frames; a for loop with a running total needs one frame and gives the same result."
+    },
+    "Describe step by step how you would trace through and determine the time complexity of a recursive function with the recurrence T(n) = 2T(n-1) + O(1), without using a formula, by expanding the recursion.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Write T(n) = 2T(n-1) + c.",
+        "Substitute T(n-1) = 2T(n-2) + c: T(n) = 4T(n-2) + 2c + c.",
+        "Again with T(n-2) = 2T(n-3) + c: T(n) = 8T(n-3) + 4c + 2c + c.",
+        "Pattern after k steps: T(n) = 2^k * T(n-k) + c(2^k - 1). Each level doubles the number of calls while the argument drops by 1.",
+        "The recursion stops when n - k reaches the base case, i.e. k = n, so T(n) = 2^n * T(0) + c(2^n - 1).",
+        "This is proportional to 2^n, so the time complexity is exponential, O(2^n)."
+      ],
+      "example": "Calls per level: 1, 2, 4, 8, ... for n levels, so about 2^n calls in total."
+    },
+    "Describe step by step how you would perform a post-order traversal of a binary tree.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "If the current node is null, return (base case: nothing to do).",
+        "Recursively traverse the left subtree.",
+        "Recursively traverse the right subtree.",
+        "Visit (process) the current node.",
+        "Because the node is visited after both children, every child is processed before its parent."
+      ],
+      "example": "Tree 1 with children 2 and 3: visit 2, visit 3, then 1. Output 2 3 1."
+    },
+    "Describe step by step how you would insert the value 15 into a binary search tree, starting comparisons from the root.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Start at the root and compare 15 with its value.",
+        "If 15 is smaller, go to the left child; if it is larger, go to the right child (a duplicate is handled according to the chosen rule).",
+        "Repeat the comparison at each node reached.",
+        "Stop when the child you need to move to is null.",
+        "Create a new node with value 15 and attach it at that empty position as a leaf."
+      ],
+      "example": "Root 10, right child 20: 15 > 10 go right; 15 < 20 go left; left of 20 is empty, so 15 becomes the left child of 20."
+    },
+    "Describe step by step how a left rotation is performed on a node in an AVL tree to fix a right-heavy imbalance.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Identify the unbalanced node P (balance factor +2, right-heavy) and its right child R, which becomes the new root of this subtree.",
+        "Save R's left subtree (call it T).",
+        "Make P the left child of R: R.left = P.",
+        "Make T the right child of P: P.right = T. (T held values between P and R, so it fits there.)",
+        "Reconnect the subtree's parent to R (or set the tree root to R if P was the root).",
+        "Recompute heights and balance factors for P first, then R."
+      ],
+      "example": "Chain 10 -> 20 -> 30 (each the right child): P = 10, R = 20. After rotation 20 is the root with children 10 and 30, a balanced tree."
+    },
+    "Describe step by step the algorithm to search for a target value in a binary search tree.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Set current = root.",
+        "If current is null, the target is not in the tree.",
+        "If target == current.value, return success (found).",
+        "If target < current.value, set current = current.left; otherwise set current = current.right.",
+        "Repeat from step 2."
+      ],
+      "example": "Searching 6 in a tree with root 8 (left child 4 whose right child is 6): 6 < 8 go left; 6 > 4 go right; found 6. Time O(height)."
+    },
+    "Describe step by step how you would find the lowest common ancestor (LCA) of two given nodes in a binary search tree, using the BST property (without extra data structures).": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Set current = root, and let the two target values be p and q.",
+        "If both p and q are smaller than current.value, the LCA lies in the left subtree: move to current.left.",
+        "If both are larger, move to current.right.",
+        "Otherwise the targets are on different sides of current (or one of them equals current): current is the lowest common ancestor.",
+        "Return current. The BST ordering means no other structure is needed; time O(height)."
+      ],
+      "example": "Root 6 (left 2, right 8), nodes 2 and 8: 2 < 6 < 8, so they split at 6, the LCA. "
+    },
+    "Describe step by step how you would compute the height of a binary tree using recursion.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Base case: for a null node return -1 (height counted in edges) or 0 (height counted in nodes); use the same convention throughout.",
+        "Compute leftHeight = height(node.left).",
+        "Compute rightHeight = height(node.right).",
+        "Take the larger of the two.",
+        "Add 1 for the current node's own level/edge and return it."
+      ],
+      "example": "Using the node-count convention: a single node has height 1 + max(0, 0) = 1; a root with one child has height 2."
+    },
+    "Describe step by step how breadth-first search (BFS) traverses a graph starting from a given source vertex.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Create an empty queue and a visited set.",
+        "Mark the source as visited and enqueue it.",
+        "While the queue is not empty, dequeue a vertex v and process it.",
+        "For each neighbor w of v: if w is not visited, mark it visited and enqueue it.",
+        "Repeat until the queue is empty. Marking on enqueue stops vertices from being added twice and prevents infinite loops in graphs with cycles."
+      ],
+      "example": "Edges A-B, A-C, B-D, C-D from A: visit A; enqueue B, C; visit B enqueue D; visit C (D already marked); visit D. Order A B C D (nearest vertices first)."
+    },
+    "Describe step by step how you would build an adjacency list representation for an undirected graph given a list of edges.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Create an empty neighbor list for every vertex (an array of lists or a map).",
+        "For each edge (u, v) in the input, append v to u's list.",
+        "Because the graph is undirected, also append u to v's list.",
+        "Repeat for all edges.",
+        "To find the neighbors of a vertex, read its list directly."
+      ],
+      "example": "Edges (1,2), (1,3), (2,3): 1: [2, 3], 2: [1, 3], 3: [1, 2]."
+    },
+    "Describe step by step how you would determine, using an adjacency list, the degree (number of neighbors) of every vertex in an undirected graph.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Create a degree value for every vertex, starting at 0.",
+        "For each vertex v, take the length of its adjacency list.",
+        "That length is the degree, because each list entry is one edge touching v.",
+        "Store or print degree(v) for every vertex.",
+        "Check: the sum of all degrees equals 2 x (number of edges), because each edge is counted at both ends."
+      ],
+      "example": "Lists 1: [2, 3], 2: [1, 3], 3: [1, 2] -> degrees 2, 2, 2; sum 6 = 2 x 3 edges."
+    },
+    "Describe step by step how Dijkstra's algorithm computes the shortest path from a single source vertex in a graph with non-negative edge weights.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Set dist[source] = 0 and dist[v] = infinity for every other vertex. Put the source in a min-priority queue keyed by distance.",
+        "Repeatedly remove the vertex u with the smallest tentative distance that is not yet finalized; its distance is now final (edge weights are non-negative).",
+        "For each neighbor v of u with edge weight w, compute dist[u] + w.",
+        "If dist[u] + w < dist[v], update dist[v] to the smaller value (relaxation) and update/insert v in the priority queue.",
+        "Continue until the queue is empty (or all vertices are finalized). dist[] now holds the shortest distances from the source."
+      ],
+      "example": "A-B 4, A-C 1, C-B 2 from A: dist A 0; C 1; then B via C = 3 (better than 4) -> dist B = 3."
+    },
+    "Describe step by step how you would reconstruct the actual shortest path (not just the distance) from source to a target vertex after running Dijkstra's algorithm.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "While running Dijkstra, keep a predecessor array. Whenever a relaxation shortens dist[v] through u, set pred[v] = u.",
+        "After the algorithm finishes, check the target: if its distance is still infinity (no predecessor), there is no path.",
+        "Start at the target and repeatedly move to pred[current], collecting each vertex, until you reach the source.",
+        "The collected list is in reverse order (target to source); reverse it to get source to target.",
+        "Output that sequence as the actual shortest path."
+      ],
+      "example": "pred[B] = C and pred[C] = A: walking back from B gives B, C, A; reversed the path is A -> C -> B."
+    },
+    "Describe step by step how you would use DFS to find all bridges (cut edges) in an undirected connected graph.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Run a DFS from any vertex, giving each vertex a discovery time disc[v] when it is first reached.",
+        "Maintain low[v]: the smallest discovery time reachable from v's DFS subtree using tree edges plus at most one back edge. Initially low[v] = disc[v].",
+        "For a tree edge (u, v), recurse into v and then update low[u] = min(low[u], low[v]).",
+        "For a back edge from u to an already-visited vertex w that is not u's parent, update low[u] = min(low[u], disc[w]).",
+        "After returning from v, the tree edge (u, v) is a bridge if low[v] > disc[u]: nothing in v's subtree can reach u or any ancestor except through that edge.",
+        "Collect all such edges. The whole procedure visits each vertex and edge once: O(V + E)."
+      ],
+      "example": "Triangle A-B-C plus a pendant D attached to C: edge C-D is a bridge (low[D] > disc[C]); the triangle edges are not, because back edges give low values at or below their endpoints."
+    },
+    "Describe step by step how a simple hash function for strings might compute an index for a hash table of size m (e.g., using character codes).": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Start with hash = 0.",
+        "For each character in the string, update hash = hash * P + code(character), where P is a small prime such as 31, so that the position of each character matters.",
+        "After the last character take index = hash mod m (m = table size) to fit the table.",
+        "Use index as the bucket for the key; equal strings always give the same index.",
+        "In practice keep the intermediate values reduced (mod m or a large prime) to avoid overflow."
+      ],
+      "example": "m = 10, \"ab\" with P = 31, codes a = 97, b = 98: hash = 97; then 97*31 + 98 = 3105; 3105 mod 10 = 5 -> bucket 5."
+    },
+    "Describe step by step how insertion works in a hash table that uses linear probing for collision resolution.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Compute i = hash(key) mod m.",
+        "If slot i is empty (or marked deleted), store the key/value there and stop.",
+        "If it is occupied, move to the next slot: i = (i + 1) mod m (wrap around at the end).",
+        "Repeat until an empty slot is found; if you return to the starting slot the table is full.",
+        "Insert the pair in that slot."
+      ],
+      "example": "m = 5, keys 7 and 12 both hash to 2: 7 is stored at 2; 12 finds slot 2 taken and goes to slot 3."
+    },
+    "Describe step by step how lookup works in a hash table that uses chaining for collision resolution, when searching for a given key.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Compute the bucket index i = hash(key) mod m.",
+        "Go to the chain (linked list) stored at bucket i.",
+        "Walk along the chain, comparing each stored key with the target key.",
+        "If a stored key equals the target, return its value.",
+        "If the end of the chain is reached with no match, report that the key is not present."
+      ],
+      "example": "Bucket 3 holds (k1) -> (k9) -> (k4); looking up k9 compares k1, then finds k9. Average O(1 + load factor)."
+    },
+    "Describe step by step what happens when a hash table using chaining is resized (rehashed) after its load factor exceeds a threshold.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Detect that the load factor (entries / buckets) is above the threshold.",
+        "Allocate a new bucket array, usually twice as large.",
+        "Go through every key-value pair in every chain of the old table.",
+        "Recompute each key's index with the new table size (hash(key) mod newSize) and insert it into the matching chain of the new array. The old positions cannot be reused because the modulus changed.",
+        "Replace the old array with the new one and discard it.",
+        "This costs O(n) but happens rarely, so the amortized cost per insertion stays O(1)."
+      ],
+      "example": "4 buckets with 3+ entries each become 8 buckets; a key at index 5 mod 4 = 1 may move to 5 mod 8 = 5."
+    },
+    "Describe step by step how you would decide when and how to resize a hash table that uses open addressing with linear probing, to avoid performance degradation and eventual insertion failure.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "After every insertion compute the load factor = entries / table size.",
+        "Choose a threshold (for example 0.7); linear probing slows down sharply, and fails when the table is full, as the load factor approaches 1.",
+        "When the load factor exceeds the threshold, allocate a new array about twice as large (often the next prime size).",
+        "Rehash every existing key: recompute the index with the new size and re-apply linear probing to place it (the old probe positions are not valid any more). Skip deleted markers.",
+        "Switch to the new array and discard the old one.",
+        "Later insertions work with the lower load factor, keeping probe sequences short."
+      ],
+      "example": "Table size 10 with 8 entries (0.8): resize to 20, reinsert all 8 entries, new load factor 0.4."
+    },
+    "Describe step by step how you would use a hash table to find the first non-repeating character in a string.": {
+      "status": "UNVERIFIED",
+      "steps": [
+        "Create an empty hash map from character to count.",
+        "First pass: for each character in the string, increase its count in the map (average O(1) per operation).",
+        "Second pass: go through the string again from the beginning, in original order.",
+        "For each character look up its count; the first character whose count is 1 is the answer.",
+        "If no character has count 1, report that there is none.",
+        "Two linear passes with O(1) average map operations give O(n) time and O(k) space for k distinct characters."
+      ],
+      "example": "\"swiss\": counts s=3, w=1, i=1; scanning in order, s (3) is skipped and w (1) is the first non-repeating character."
+    }
+  }
+}

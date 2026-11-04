@@ -1,0 +1,4 @@
+{
+  "_readme": "Verified spoken language per resource URL. A language is applied ONLY when an entry has a language (BN/HI/EN), a named verifier and the evidence used (e.g. 'listened to the first 3 videos'). Never add an entry from the channel name alone. Empty on purpose: nothing has been verified yet, so every resource's language stays NULL (shown only under 'All').",
+  "verified": {}
+}

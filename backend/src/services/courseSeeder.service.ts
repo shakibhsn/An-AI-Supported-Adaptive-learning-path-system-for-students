@@ -13,7 +13,10 @@
  */
 
 import type { PrismaClient } from '@prisma/client';
+import { verifiedLanguageFor, materialLanguageSupported, normalizeLanguage } from './materialResource.service';
 import type { LoadedCourseData } from '../data/courseDataLoader';
+
+const isVideoType = (t: string) => t === 'VIDEO' || t === 'PLAYLIST';
 
 export async function seedCourseContent(prisma: PrismaClient, data: LoadedCourseData): Promise<{ courseId: string }> {
   const { meta } = data;
@@ -95,6 +98,7 @@ export async function seedCourseContent(prisma: PrismaClient, data: LoadedCourse
     assessCount++;
   }
 
+  const withLanguage = await materialLanguageSupported();
   let materialCount = 0;
   for (const [topicName, mats] of Object.entries(data.materials)) {
     const topic = topicByName[topicName];
@@ -102,7 +106,8 @@ export async function seedCourseContent(prisma: PrismaClient, data: LoadedCourse
     for (let i = 0; i < mats.length; i++) {
       const m = mats[i];
       await prisma.learningMaterial.create({
-        data: { courseId: course.id, topicId: topic.id, title: m.title, description: m.description, type: m.type, url: m.url, provider: m.provider, difficulty: m.difficulty, durationMinutes: m.durationMinutes ?? null, sortOrder: i },
+        data: { courseId: course.id, topicId: topic.id, title: m.title, description: m.description, type: m.type, url: m.url, provider: m.provider, difficulty: m.difficulty, durationMinutes: m.durationMinutes ?? null, sortOrder: i, ...(withLanguage && (normalizeLanguage(m.language) ?? (isVideoType(m.type) ? verifiedLanguageFor(m.url) : null)) ? { language: normalizeLanguage(m.language) ?? (isVideoType(m.type) ? verifiedLanguageFor(m.url) : null) } : {}) },
+        select: { id: true },
       });
       materialCount++;
     }

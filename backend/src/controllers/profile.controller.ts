@@ -5,6 +5,7 @@ import { getActivitySummary } from '../services/activity.service';
 import { reasonForWeakTopic, reasonForRevisionTopic } from '../services/recommendation.service';
 import { MasteryStatus } from '../services/mastery.service';
 import { getPrerequisiteMap } from '../services/learningPath.service';
+import { MATERIAL_BASE_SELECT } from '../services/materialResource.service';
 
 // GET /api/profile/summary
 // Every number here is a real aggregate over the student's own rows - no
@@ -57,7 +58,7 @@ export async function getActivityFeed(req: AuthenticatedRequest, res: Response) 
   const limit = Math.min(Math.max(parseInt(String(req.query.limit ?? '15'), 10) || 15, 1), 100);
 
   const [materials, assessments, practices, followUps, diagnostics, longMaterialViews] = await Promise.all([
-    prisma.materialCompletion.findMany({ where: { userId }, include: { material: true }, orderBy: { completedAt: 'desc' }, take: limit }),
+    prisma.materialCompletion.findMany({ where: { userId }, include: { material: { select: MATERIAL_BASE_SELECT } }, orderBy: { completedAt: 'desc' }, take: limit }),
     prisma.assessmentAttempt.findMany({ where: { userId, status: 'completed' }, include: { topic: true }, orderBy: { completedAt: 'desc' }, take: limit }),
     prisma.practiceAttempt.findMany({ where: { userId }, include: { topic: true }, orderBy: { completedAt: 'desc' }, take: limit }),
     prisma.followUpAttempt.findMany({ where: { userId }, include: { topic: true }, orderBy: { completedAt: 'desc' }, take: limit }),
@@ -66,7 +67,7 @@ export async function getActivityFeed(req: AuthenticatedRequest, res: Response) 
     // never a claim about exact external YouTube watch time (Section 6).
     prisma.learningActivity.findMany({
       where: { userId, activityType: 'MATERIAL_VIEW', source: 'in_app', endedAt: { not: null }, durationSeconds: { gte: 60 } },
-      include: { topic: true, material: true },
+      include: { topic: true, material: { select: MATERIAL_BASE_SELECT } },
       orderBy: { endedAt: 'desc' },
       take: limit,
     }),

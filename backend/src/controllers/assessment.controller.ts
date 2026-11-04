@@ -15,16 +15,24 @@ import {
   settleIfDue,
   applySaves,
   recordVisibility,
+  answerTabWarning,
   timingView,
+  tabSwitchView,
+  timerInfrastructureReady,
+  logTimerInfrastructureMissing,
 } from '../services/assessmentSession.service';
 import {
   timedAssessmentEnabled,
+  normalizeSubmitReason,
+  normalizeResultPayload,
   timingConfig,
-  clientReportedHiddenExceeded,
+  normalizeWarningState,
   SubmitReason,
   StoredAnswer,
 } from '../services/assessmentTiming.service';
 import { nowMs } from '../utils/clock';
+import { workedSolutionFor } from '../services/workedSolutions.service';
+import { buildReview, nextAction, ServedForReview, SavedResult } from '../services/assessmentReview.service';
 
 function isDifficulty(v: unknown): v is AssessDifficulty {
   return v === 'EASY' || v === 'MEDIUM' || v === 'HARD';
@@ -70,9 +78,9 @@ function rulesPayload() {
   return {
     questionCount: ASSESSMENT_CONFIG.QUESTIONS_PER_ASSESSMENT,
     timeLimitMinutes: { EASY: cfg.timeLimitSeconds.EASY / 60, MEDIUM: cfg.timeLimitSeconds.MEDIUM / 60, HARD: cfg.timeLimitSeconds.HARD / 60 },
-    hiddenLimitSeconds: Math.round(cfg.hiddenLimitMs / 1000),
     autoSubmitOnTimeout: true,
-    autoSubmitOnHidden: true,
+    // Tab switching: the first time you leave the exam tab you are asked, on return, whether to continue; the second time the exam is submitted at once.
+    tabSwitch: { freeWarnings: 1, secondLeaveSubmitsImmediately: true },
     detectionNote: 'Tab and window switching is detected by your browser reporting that this page is hidden. It cannot detect everything (for example a second device or a window beside this one).',
   };
 }
@@ -92,7 +100,20 @@ function savedMap(t: AssessmentTiming | null): Record<string, { selectedAnswer?:
 /** The stored result of an ended timed attempt, for idempotent replay (no re-grading, no second mastery update). */
 function storedResult(t: AssessmentTiming | null): Record<string, unknown> | null {
   const r = t?.resultSummary as Record<string, unknown> | null | undefined;
-  return r && typeof r === 'object' ? r : null;
+  return r && typeof r === 'object' ? normalizeResultPayload(r) : null; // old rows keep their meaning under the new names
+}
+
+const TIMER_UNAVAILABLE_MESSAGE = 'The timed assessment is temporarily unavailable, so it could not be started. Nothing has been changed and your progress is safe. Please try again later or tell your instructor.';
+
+/** Timed mode is active only when the flag is on AND the timer table exists. */
+async function timedModeActive(): Promise<boolean> {
+  return timedAssessmentEnabled() && (await timerInfrastructureReady());
+}
+
+/** Flag on but the timer infrastructure is missing: refuse (never start an untimed exam silently), log the cause, show a friendly message. */
+function refuseTimerUnavailable(res: Response, requestId?: string) {
+  logTimerInfrastructureMissing(requestId);
+  return res.status(503).json({ code: 'TIMER_UNAVAILABLE', error: TIMER_UNAVAILABLE_MESSAGE, requestId });
 }
 
 /** Respond for a FinalizeResult; when this request lost the claim, replay the winner's stored result or report "still grading". */
@@ -106,13 +127,28 @@ async function respondFinalized(res: Response, attemptId: string, result: Finali
   return res.status(202).json({ status: 'grading', attemptId, message: 'Your assessment is being scored.', requestId });
 }
 
+/** Automatic endings (tab switch, declined dialog, deadline) all answer with { autoSubmitted, submitReason, result }. */
+async function respondAutoEnded(res: Response, attemptId: string, result: FinalizeResult, reason: SubmitReason) {
+  if (result.kind === 'lost') {
+    const fresh = await loadTiming(attemptId);
+    const stored = storedResult(fresh);
+    return stored
+      ? res.json({ autoSubmitted: true, submitReason: normalizeSubmitReason(fresh?.submitReason) ?? reason, result: { ...stored, learningPath: null, alreadySubmitted: true } })
+      : res.status(202).json({ status: 'grading', attemptId });
+  }
+  return res.json({ autoSubmitted: true, submitReason: reason, result: result.kind === 'graded' ? { ...result.payload, learningPath: result.learningPath } : result.payload });
+}
+
 // GET /api/topics/:topicId/assessment/state
 export async function getAssessmentState(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   const { topicId } = req.params;
   const topic = await prisma.topic.findUnique({ where: { id: topicId } });
   if (!topic) return res.status(404).json({ error: 'Topic not found' });
-  const timed = timedAssessmentEnabled();
+  const flagOn = timedAssessmentEnabled();
+  const timed = flagOn && (await timerInfrastructureReady());
+  const timerUnavailable = flagOn && !timed;
+  if (timerUnavailable) logTimerInfrastructureMissing(req.id);
 
   // Expire anything past its end before reporting: a student who comes back after the deadline sees it ended, not "resume".
   if (timed) {
@@ -123,6 +159,9 @@ export async function getAssessmentState(req: AuthenticatedRequest, res: Respons
   }
 
   const unlockState = await computeUnlockState(req.user.userId, topicId);
+  const finished = await prisma.assessmentAttempt.findMany({ where: { userId: req.user.userId, topicId, status: { in: ['completed', 'expired'] } }, orderBy: { startedAt: 'desc' }, select: { id: true, difficulty: true } });
+  const lastAttempts: Record<string, string | null> = { EASY: null, MEDIUM: null, HARD: null };
+  for (const a of finished) if (lastAttempts[a.difficulty] === null) lastAttempts[a.difficulty] = a.id;
 
   const activeAttempt = await prisma.assessmentAttempt.findFirst({
     where: { userId: req.user.userId, topicId, status: 'in_progress' },
@@ -135,10 +174,12 @@ export async function getAssessmentState(req: AuthenticatedRequest, res: Respons
     topicId,
     topicName: topic.name,
     difficulties: unlockState,
+    lastAttempts,
     activeAttempt: activeAttempt
-      ? { id: activeAttempt.id, difficulty: activeAttempt.difficulty, startedAt: activeAttempt.startedAt, ...(activeTiming ? { timing: timingView(activeTiming) } : {}) }
+      ? { id: activeAttempt.id, difficulty: activeAttempt.difficulty, startedAt: activeAttempt.startedAt, ...(activeTiming ? { timing: timingView(activeTiming), tabSwitch: tabSwitchView(activeTiming) } : {}) }
       : null,
     timed,
+    ...(timerUnavailable ? { timerUnavailable: true, timerUnavailableMessage: TIMER_UNAVAILABLE_MESSAGE } : {}),
     ...(timed ? { rules: rulesPayload() } : {}),
   });
 }
@@ -154,7 +195,10 @@ export async function startAssessment(req: AuthenticatedRequest, res: Response) 
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   const { topicId } = req.params;
   const { difficulty, acknowledgedRules } = req.body as { difficulty?: string; acknowledgedRules?: boolean };
-  const timed = timedAssessmentEnabled();
+  const flagOn = timedAssessmentEnabled();
+  const timed = flagOn && (await timerInfrastructureReady());
+  // Flag on but no timer table: refuse BEFORE reading or creating anything (no silent untimed exam, existing attempts untouched).
+  if (flagOn && !timed) return refuseTimerUnavailable(res, req.id);
 
   if (!isDifficulty(difficulty)) {
     return res.status(400).json({ error: 'difficulty must be one of EASY, MEDIUM, HARD.' });
@@ -266,8 +310,13 @@ export async function startAssessment(req: AuthenticatedRequest, res: Response) 
     } catch {
       timing = await loadTiming(attempt.id); // a concurrent resume created it first: use that one deadline
     }
-  } else if (timed && timing && timing.hiddenSince) {
-    await prisma.assessmentTiming.updateMany({ where: { id: timing.id }, data: { hiddenSince: null } }); // the page is visible again (it just asked to resume)
+  } else if (timed && timing) {
+    // Resume (refresh / returning): the page is visible again. A warning that is still pending is presented NOW (its dialog
+    // appears again on the page); the stored switch count and warning state are never reset by a resume.
+    const data: { hiddenSince?: null; warningShownAt?: Date } = {};
+    if (timing.hiddenSince) data.hiddenSince = null;
+    if (normalizeWarningState(timing.warningState) === 'PENDING' && !timing.warningShownAt) data.warningShownAt = new Date(nowMs());
+    if (Object.keys(data).length > 0) timing = await prisma.assessmentTiming.update({ where: { id: timing.id }, data });
   }
 
   const served = attempt.servedQuestions as { id: string; questionType: string; question: string; subtopic: string | null; options?: unknown; maxScore: number }[];
@@ -283,15 +332,13 @@ export async function startAssessment(req: AuthenticatedRequest, res: Response) 
     resumed: !!existing,
     questions: orderedQuestions,
     ...(timed && timing
-      ? { timed: true, timing: timingView(timing), savedAnswers: savedMap(timing), legacyTimerStarted, rules: rulesPayload() }
+      ? { timed: true, timing: timingView(timing), tabSwitch: tabSwitchView(timing), savedAnswers: savedMap(timing), legacyTimerStarted, rules: rulesPayload() }
       : { timed: false }),
   });
 }
 
 interface SubmitBody {
   answers?: SubmittedAnswer[];
-  reason?: string; // advisory only: the SERVER decides the real reason
-  hiddenForMs?: number;
   sentAt?: number; // client's estimate of SERVER time when the user acted; only ever buys the latency grace
 }
 
@@ -305,7 +352,7 @@ export async function submitAssessment(req: AuthenticatedRequest, res: Response)
   const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
   if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
 
-  const timing = timedAssessmentEnabled() ? await loadTiming(attempt.id) : null;
+  const timing = (await timedModeActive()) ? await loadTiming(attempt.id) : null; // timer table missing => the normal (untimed) submit of an attempt that already exists
   if (timing) return submitTimed(req, res, attempt, timing, body);
 
   // ---- untimed (legacy) path: unchanged behaviour ----
@@ -322,32 +369,24 @@ export async function submitAssessment(req: AuthenticatedRequest, res: Response)
 }
 
 async function submitTimed(req: AuthenticatedRequest, res: Response, attempt: AssessmentAttempt, timing: AssessmentTiming, body: SubmitBody) {
-  const cfg = timingConfig();
   const at = nowMs();
 
-  // Already ended (by me earlier, the timer, the hidden-tab rule or the sweeper): idempotent replay, nothing is graded twice.
+  // Already ended (by me earlier, the timer, a tab-switch rule or the sweeper): idempotent replay, nothing is graded twice.
   if (attempt.status === 'completed' || attempt.status === 'expired') {
     const stored = storedResult(timing);
     if (stored) return res.json({ ...stored, learningPath: null, alreadySubmitted: true });
     return res.status(409).json({ error: 'This assessment attempt has already been submitted.', requestId: req.id });
   }
 
-  // Past its end (deadline + grace), or hidden too long, or a stale claim: settle it first.
+  // Past its end (deadline + grace), or a stale claim: settle it first.
   const settled = await settleIfDue(attempt, timing, at, req.id);
   if (settled.settled) return respondFinalized(res, attempt.id, settled.result, req.id);
   if (attempt.status === 'grading') return res.status(202).json({ status: 'grading', attemptId: attempt.id, message: 'Your assessment is being scored.', requestId: req.id });
 
   const past = at > timing.deadlineAt.getTime();
-  let reason: SubmitReason = past ? 'TIMEOUT' : 'MANUAL';
+  let reason: SubmitReason = past ? 'AUTO_SUBMITTED_TIMEOUT' : 'MANUAL';
 
-  if (body.reason === 'HIDDEN_TIMEOUT' && !past) {
-    // The client's 10-second timer is only a fast path; the server must agree the page was hidden long enough.
-    const hiddenMs = timing.hiddenSince ? at - timing.hiddenSince.getTime() : null;
-    const serverAgrees = hiddenMs !== null && hiddenMs >= cfg.hiddenLimitMs - cfg.hiddenJitterMs;
-    const clientAgrees = clientReportedHiddenExceeded(timing.hiddenSince ? timing.hiddenSince.getTime() : null, body.hiddenForMs, cfg.hiddenLimitMs);
-    if (!serverAgrees && !clientAgrees) return res.status(409).json({ code: 'NOT_DUE', error: 'The hidden-page limit has not been reached.', requestId: req.id });
-    reason = 'HIDDEN_TIMEOUT';
-  } else if (Array.isArray(body.answers) && body.answers.length > 0) {
+  if (Array.isArray(body.answers) && body.answers.length > 0) {
     // Final answers sent with the submit are merged like saves (same validation, same deadline rules).
     const sentAt = typeof body.sentAt === 'number' ? body.sentAt : null;
     const merged = await applySaves(attempt.id, body.answers.map((a) => ({ questionId: a.questionId, selectedAnswer: a.selectedAnswer, answerText: a.answerText })), { answeredAtMs: sentAt, atMs: at });
@@ -358,7 +397,8 @@ async function submitTimed(req: AuthenticatedRequest, res: Response, attempt: As
         const stored = storedResult(fresh);
         return stored ? res.json({ ...stored, learningPath: null, alreadySubmitted: true }) : res.status(202).json({ status: 'grading', attemptId: attempt.id, requestId: req.id });
       }
-      reason = 'TIMEOUT'; // DEADLINE_PASSED: the late body is ignored, the SAVED answers decide
+      if (merged.code === 'DEADLINE_PASSED') reason = 'AUTO_SUBMITTED_TIMEOUT'; // the late body is ignored, the SAVED answers decide
+      // CONFIRMATION_REQUIRED: a tab-switch dialog is open; the body is ignored and the SAVED answers are submitted
     }
   }
 
@@ -370,6 +410,7 @@ async function submitTimed(req: AuthenticatedRequest, res: Response, attempt: As
 export async function saveAnswer(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   if (!timedAssessmentEnabled()) return res.status(404).json({ error: 'Not found' });
+  if (!(await timerInfrastructureReady())) return refuseTimerUnavailable(res, req.id);
   const { attemptId } = req.params;
   const b = (req.body || {}) as { questionId?: unknown; selectedAnswer?: unknown; answerText?: unknown; rev?: unknown; answeredAt?: unknown };
   if (typeof b.questionId !== 'string' || !b.questionId) return res.status(400).json({ error: 'questionId is required.' });
@@ -397,13 +438,18 @@ export async function saveAnswer(req: AuthenticatedRequest, res: Response) {
   return res.json({ saved: true, ignored: out.ignored, answeredCount: out.answeredCount, ...timingView(timing, at) });
 }
 
-// POST /api/assessment-attempts/:attemptId/visibility  { state: 'hidden'|'visible', hiddenForMs? }
+// POST /api/assessment-attempts/:attemptId/visibility  { state: 'hidden'|'visible', eventId, hiddenEventId? }
+// First time the student leaves the exam tab: recorded, the warning becomes PENDING (the dialog is shown on return).
+// Any later leave: the attempt is submitted inside THIS request (AUTO_SUBMITTED_TAB_SWITCH) - no timer, no second dialog.
 export async function reportVisibility(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   if (!timedAssessmentEnabled()) return res.status(404).json({ error: 'Not found' });
+  if (!(await timerInfrastructureReady())) return refuseTimerUnavailable(res, req.id);
   const { attemptId } = req.params;
-  const { state, hiddenForMs } = (req.body || {}) as { state?: unknown; hiddenForMs?: unknown };
+  const { state, eventId, hiddenEventId } = (req.body || {}) as { state?: unknown; eventId?: unknown; hiddenEventId?: unknown };
   if (state !== 'hidden' && state !== 'visible') return res.status(400).json({ error: "state must be 'hidden' or 'visible'." });
+  if (typeof eventId !== 'string' || eventId.length < 1 || eventId.length > 80) return res.status(400).json({ error: 'eventId (1-80 characters) is required.' });
+  if (hiddenEventId !== undefined && (typeof hiddenEventId !== 'string' || hiddenEventId.length < 1 || hiddenEventId.length > 80)) return res.status(400).json({ error: 'hiddenEventId must be a short string.' });
 
   const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
   if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
@@ -413,25 +459,50 @@ export async function reportVisibility(req: AuthenticatedRequest, res: Response)
 
   if (attempt.status === 'completed' || attempt.status === 'expired') {
     const stored = storedResult(timing);
-    return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended.', autoSubmitted: timing.autoSubmitted, submitReason: timing.submitReason, result: stored });
+    return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended.', autoSubmitted: timing.autoSubmitted, submitReason: normalizeSubmitReason(timing.submitReason), result: stored });
   }
-  // Both ways of ending the attempt here answer with the same shape: { autoSubmitted, submitReason, result }.
-  const wrapEnded = async (result: FinalizeResult, reason: SubmitReason) => {
-    if (result.kind === 'lost') {
-      const fresh = await loadTiming(attempt.id);
-      const stored = storedResult(fresh);
-      return stored ? res.json({ autoSubmitted: true, submitReason: fresh?.submitReason ?? reason, result: { ...stored, learningPath: null, alreadySubmitted: true } }) : res.status(202).json({ status: 'grading', attemptId: attempt.id });
-    }
-    return res.json({ autoSubmitted: true, submitReason: reason, result: result.kind === 'graded' ? { ...result.payload, learningPath: result.learningPath } : result.payload });
-  };
   const settled = await settleIfDue(attempt, timing, at, req.id);
-  if (settled.settled) return wrapEnded(settled.result, settled.reason);
+  if (settled.settled) return respondAutoEnded(res, attempt.id, settled.result, settled.reason);
   if (attempt.status !== 'in_progress') return res.status(202).json({ status: 'grading', attemptId: attempt.id });
 
-  const out = await recordVisibility(attempt, timing, { state, hiddenForMs }, at, req.id);
-  if (out.kind === 'auto_submitted') return wrapEnded(out.result, out.reason);
-  if (out.kind === 'closed') return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended.' });
-  return res.json({ recorded: true, hadInterruption: out.hadInterruption, interruptionMs: out.interruptionMs, ...timingView(timing, at) });
+  const out = await recordVisibility(attempt, timing, { state, eventId, ...(typeof hiddenEventId === 'string' ? { hiddenEventId } : {}) }, at, req.id);
+  if (out.kind === 'auto_submitted') return respondAutoEnded(res, attempt.id, out.result, out.reason);
+  if (out.kind === 'closed') {
+    const fresh = await loadTiming(attempt.id);
+    return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended.', autoSubmitted: fresh?.autoSubmitted ?? false, submitReason: normalizeSubmitReason(fresh?.submitReason), result: storedResult(fresh) });
+  }
+  return res.json({ recorded: true, duplicate: out.duplicate, confirmationRequired: out.confirmationRequired, tabSwitch: out.tab, ...timingView(timing, at) });
+}
+
+// POST /api/assessment-attempts/:attemptId/tab-warning  { choice: 'CONTINUE' | 'SUBMIT' }
+// The answer to "Are you sure you want to continue the exam?". CONTINUE keeps the original deadline; SUBMIT ends the exam now.
+export async function confirmTabWarning(req: AuthenticatedRequest, res: Response) {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  if (!timedAssessmentEnabled()) return res.status(404).json({ error: 'Not found' });
+  if (!(await timerInfrastructureReady())) return refuseTimerUnavailable(res, req.id);
+  const { attemptId } = req.params;
+  const { choice } = (req.body || {}) as { choice?: unknown };
+
+  const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
+  if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
+  const timing = await loadTiming(attempt.id);
+  if (!timing) return res.status(409).json({ code: 'NOT_TIMED', error: 'This assessment is not timed.' });
+  const at = nowMs();
+
+  const closedReply = async () => {
+    const fresh = await loadTiming(attempt.id);
+    return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended.', autoSubmitted: fresh?.autoSubmitted ?? false, submitReason: normalizeSubmitReason(fresh?.submitReason), result: storedResult(fresh) });
+  };
+  if (attempt.status === 'completed' || attempt.status === 'expired') return closedReply();
+  const settled = await settleIfDue(attempt, timing, at, req.id);
+  if (settled.settled) return respondAutoEnded(res, attempt.id, settled.result, settled.reason);
+  if (attempt.status !== 'in_progress') return res.status(202).json({ status: 'grading', attemptId: attempt.id });
+
+  const out = await answerTabWarning(attempt, timing, choice, at, req.id);
+  if (out.kind === 'closed') return closedReply();
+  if (out.kind === 'rejected') return res.status(out.code === 'INVALID_CHOICE' ? 400 : 409).json({ code: out.code, error: out.code === 'INVALID_CHOICE' ? "choice must be 'CONTINUE' or 'SUBMIT'." : 'There is no pending question about continuing the exam.', tabSwitch: out.tab });
+  if (out.kind === 'submitted') return respondAutoEnded(res, attempt.id, out.result, out.reason);
+  return res.json({ continued: true, repeat: out.repeat, tabSwitch: out.tab, ...timingView(timing, at) });
 }
 
 // GET /api/assessment-attempts/:attemptId
@@ -441,7 +512,7 @@ export async function getAttempt(req: AuthenticatedRequest, res: Response) {
   let attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
   if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
 
-  let timing = timedAssessmentEnabled() ? await loadTiming(attempt.id) : null;
+  let timing = (await timedModeActive()) ? await loadTiming(attempt.id) : null;
   const at = nowMs();
   if (timing && (attempt.status === 'in_progress' || attempt.status === 'grading')) {
     await settleIfDue(attempt, timing, at, req.id).catch(() => undefined);
@@ -455,9 +526,46 @@ export async function getAttempt(req: AuthenticatedRequest, res: Response) {
     difficulty: attempt.difficulty,
     status: attempt.status,
     timed: !!timing,
-    ...(timing ? { timing: timingView(timing, at), savedAnswers: savedMap(timing), submitReason: timing.submitReason, autoSubmitted: timing.autoSubmitted } : {}),
+    ...(timing ? { timing: timingView(timing, at), tabSwitch: tabSwitchView(timing), savedAnswers: savedMap(timing), submitReason: normalizeSubmitReason(timing.submitReason), autoSubmitted: timing.autoSubmitted } : {}),
     result: ended ? storedResult(timing) : null,
     ...(ended && !timing ? { score: attempt.score, maxScore: attempt.maxScore, percentage: attempt.percentage } : {}),
   });
 }
 
+
+// GET /api/assessment-attempts/:attemptId/review
+// Question-by-question review of a FINISHED attempt (completed or expired). Strictly read-only: it reports what was saved
+// when the attempt was finalised and never grades, recomputes a score, touches mastery or writes anything. Before the
+// attempt ends it refuses (409), so correct answers and explanations can never be read mid-exam.
+export async function getAttemptReview(req: AuthenticatedRequest, res: Response) {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: req.params.attemptId } });
+  if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
+  if (attempt.status !== 'completed' && attempt.status !== 'expired') {
+    return res.status(409).json({ code: 'REVIEW_NOT_AVAILABLE', error: 'The answer review opens after you submit the assessment.' });
+  }
+
+  const questionIds = attempt.questionIds as string[];
+  const courseRow = await prisma.course.findUnique({ where: { id: attempt.courseId }, select: { code: true } });
+  const rows = await prisma.practiceQuestion.findMany({ where: { id: { in: questionIds } }, select: { id: true, explanation: true, expectedConcepts: true } });
+  const bank = new Map(rows.map((r) => [r.id, { explanation: r.explanation, expectedConcepts: r.expectedConcepts as unknown }]));
+  const review = buildReview({
+    id: attempt.id, difficulty: attempt.difficulty, status: attempt.status, score: attempt.score, maxScore: attempt.maxScore, percentage: attempt.percentage,
+    questionIds, served: attempt.servedQuestions as unknown as ServedForReview[], saved: (attempt.answers as unknown as Record<string, SavedResult> | null),
+    subtopicBreakdown: attempt.subtopicBreakdown as unknown as Record<string, { percentage: number }> | null,
+  }, bank, (text) => workedSolutionFor(courseRow?.code, text));
+
+  // Mastery: the value this attempt produced when it is stored (timed attempts keep their result); otherwise the CURRENT
+  // mastery, labelled as such - an older untimed attempt's own before/after is not stored and is not reconstructed.
+  const timing = (await timedModeActive()) ? await loadTiming(attempt.id) : null;
+  const stored = storedResult(timing);
+  const storedMastery = stored && typeof stored.topicMastery === 'object' && stored.topicMastery ? (stored.topicMastery as { previous: number | null; current: number; status: string }) : null;
+  const live = await prisma.topicMastery.findUnique({ where: { userId_topicId: { userId: attempt.userId, topicId: attempt.topicId } }, select: { masteryPercentage: true, status: true } });
+  const mastery = !review.scored ? null
+    : storedMastery ? { ...storedMastery, source: 'THIS_ATTEMPT' as const }
+    : live ? { previous: null, current: live.masteryPercentage, status: live.status, source: 'CURRENT' as const } : null;
+  const topic = await prisma.topic.findUnique({ where: { id: attempt.topicId }, select: { name: true } });
+
+  res.setHeader('Cache-Control', 'no-store');
+  return res.json({ ...review, subtopicBreakdown: (attempt.subtopicBreakdown as unknown as Record<string, unknown> | null) ?? {}, topicId: attempt.topicId, topicName: topic?.name ?? null, completedAt: attempt.completedAt, mastery, nextAction: nextAction(review) });
+}

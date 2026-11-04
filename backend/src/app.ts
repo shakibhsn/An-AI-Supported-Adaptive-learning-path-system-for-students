@@ -80,7 +80,7 @@ app.use('/api/auth/register', authLimiter);
 // A gentler global limiter for everything else (auth brute-force, scraping).
 // Timed-assessment autosave / visibility reports are frequent and small: they get their own PER-STUDENT limit and are
 // exempt from the shared per-IP bucket (campus NAT: many students on one IP must not throttle each other's answers).
-const TIMED_ATTEMPT_ROUTE = /^\/assessment-attempts\/[^/]+\/(answer|visibility)\/?$/;
+const TIMED_ATTEMPT_ROUTE = /^\/assessment-attempts\/[^/]+\/(answer|visibility|tab-warning)\/?$/;
 const timedAssessmentLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: Number(process.env.ASSESSMENT_SAVES_PER_USER_PER_MIN) || 240,
