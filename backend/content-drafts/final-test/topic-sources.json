@@ -1,0 +1,1466 @@
+[
+ {
+  "course": "CA",
+  "topic": "Cache Memory",
+  "syllabus": {
+   "name": "Cache Memory",
+   "unit": "Weeks 20-21",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopics \"Cache Replacement Policies\" and \"Write Policies\" are not stated at weekly level"
+   ],
+   "weeks": [
+    20,
+    21
+   ],
+   "evidence": [
+    "Wk20: Basics of Cache",
+    "Wk21: Cache Miss, Cache performance"
+   ]
+  },
+  "practiceSubtopics": [
+   "Cache Mapping Techniques",
+   "Write Policies",
+   "Cache Performance (Hit/Miss)",
+   "Cache Replacement Policies"
+  ]
+ },
+ {
+  "course": "CA",
+  "topic": "Computer Organization Fundamentals",
+  "syllabus": {
+   "name": "Computer Organization Fundamentals",
+   "unit": "Weeks 1-2",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Von Neumann Architecture\" appears only in the UGC paragraph (Von Neumann SISD organization)"
+   ],
+   "weeks": [
+    1,
+    2
+   ],
+   "evidence": [
+    "Wk1: Introduction to Computer Architecture",
+    "Wk2: Components of Computer, Performance of Processor"
+   ]
+  },
+  "practiceSubtopics": [
+   "Instruction Cycle",
+   "Von Neumann Architecture",
+   "System Buses",
+   "Computer Organization vs Architecture"
+  ]
+ },
+ {
+  "course": "CA",
+  "topic": "CPU Organization",
+  "syllabus": {
+   "name": "CPU Organization",
+   "unit": "Weeks 14-15",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Control Unit\" (hardwired/microprogrammed) appears only in the UGC paragraph"
+   ],
+   "weeks": [
+    14,
+    15
+   ],
+   "evidence": [
+    "Wk14: Logic Design Convention, Building a Datapath",
+    "Wk15: Simple Non-Pipelined Implementation of MIPS Datapath"
+   ]
+  },
+  "practiceSubtopics": [
+   "Control Unit",
+   "Register Organization",
+   "Datapath",
+   "ALU"
+  ]
+ },
+ {
+  "course": "CA",
+  "topic": "Digital Logic and Boolean Concepts",
+  "syllabus": {
+   "name": "Digital Logic and Boolean Concepts",
+   "unit": "Extension",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "The titles of the prerequisites CSE 225 and CSE 226 are not in the PDF, so whether they cover digital logic cannot be confirmed"
+   ],
+   "weeks": [],
+   "evidence": [
+    "Not in the weekly outline or UGC paragraph; Wk14 names only \"Logic Design Convention\"."
+   ]
+  },
+  "practiceSubtopics": [
+   "Boolean Algebra",
+   "Combinational Circuits",
+   "Logic Gates",
+   "Karnaugh Maps"
+  ]
+ },
+ {
+  "course": "CA",
+  "topic": "I/O Organization",
+  "syllabus": {
+   "name": "I/O Organization",
+   "unit": "Optional (UGC only)",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [],
+   "evidence": [
+    "UGC Course Contents: \"I/O systems, channels, interrupts, DMA\". Not in the weekly outline."
+   ]
+  },
+  "practiceSubtopics": [
+   "Interrupts",
+   "DMA",
+   "I/O Techniques",
+   "Bus Arbitration"
+  ]
+ },
+ {
+  "course": "CA",
+  "topic": "Instruction Set Architecture",
+  "syllabus": {
+   "name": "Instruction Set Architecture",
+   "unit": "Weeks 4-8",
+   "subtopics": [],
+   "needsSubtopics": [
+    "MIPS instruction set",
+    "Procedures",
+    "Translating a program"
+   ],
+   "pendingVerification": [
+    "Existing subtopics \"RISC vs CISC\" (UGC only) and \"Addressing Modes\" (not stated) need review"
+   ],
+   "weeks": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "evidence": [
+    "Wk4: Introduction to ISA, Operations of Computer, Operands of Computer",
+    "Wk5: Signed & Unsigned number, Representing Instructions",
+    "Wk6: Logical Operations, Branching Instructions",
+    "Wk7: Procedures",
+    "Wk8: Translating a Program, Fallacies and pitfalls"
+   ]
+  },
+  "practiceSubtopics": [
+   "Addressing Modes",
+   "Instruction Formats",
+   "RISC vs CISC",
+   "Instruction Types"
+  ]
+ },
+ {
+  "course": "CA",
+  "topic": "Memory Hierarchy",
+  "syllabus": {
+   "name": "Memory Hierarchy",
+   "unit": "Week 20",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    20
+   ],
+   "evidence": [
+    "Wk20: Introduction to Memory Hierarchy, Basics of Cache"
+   ]
+  },
+  "practiceSubtopics": [
+   "Memory Hierarchy Levels",
+   "Memory Performance Metrics",
+   "Locality of Reference",
+   "Primary vs Secondary Memory"
+  ]
+ },
+ {
+  "course": "CA",
+  "topic": "Number Systems and Data Representation",
+  "syllabus": {
+   "name": "Number Systems and Data Representation",
+   "unit": "Weeks 5 and 13",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Base Conversion\" is not stated"
+   ],
+   "weeks": [
+    5,
+    13
+   ],
+   "evidence": [
+    "Wk5: Signed & Unsigned number",
+    "Wk13: Floating Point"
+   ]
+  },
+  "practiceSubtopics": [
+   "IEEE 754 Floating Point",
+   "Base Conversion",
+   "Binary Arithmetic",
+   "Signed Number Representation"
+  ]
+ },
+ {
+  "course": "CA",
+  "topic": "Performance and Parallelism",
+  "syllabus": {
+   "name": "Performance and Parallelism",
+   "unit": "Weeks 2-3",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Flynn's Taxonomy\" / parallel machine classes appear only in the UGC paragraph"
+   ],
+   "weeks": [
+    2,
+    3
+   ],
+   "evidence": [
+    "Wk2: Performance of Processor",
+    "Wk3: Power Wall, Multiprocessor, Pitfalls, Amdahl's Law"
+   ]
+  },
+  "practiceSubtopics": [
+   "Performance Metrics",
+   "Amdahl's Law",
+   "Parallel Processing",
+   "Flynn's Taxonomy"
+  ]
+ },
+ {
+  "course": "CA",
+  "topic": "Pipelining",
+  "syllabus": {
+   "name": "Pipelining",
+   "unit": "Weeks 16-19",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    16,
+    17,
+    18,
+    19
+   ],
+   "evidence": [
+    "Wk16: Pipelining Overview",
+    "Wk17: Pipeline Hazards",
+    "Wk18: Pipelined Datapath & Control",
+    "Wk19: Forwarding vs Stalling, Branch Prediction"
+   ]
+  },
+  "practiceSubtopics": [
+   "Pipeline Hazards",
+   "Hazard Resolution",
+   "Branch Prediction",
+   "Pipeline Stages"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "Concurrency Control",
+  "syllabus": {
+   "name": "Concurrency Control",
+   "unit": "Extension",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopics \"Locking Protocols\", \"Two-Phase Locking\", \"Deadlock Handling\", \"Timestamp Ordering\" are not in the outline"
+   ],
+   "weeks": [],
+   "evidence": [
+    "Weekly outline has only \"Transaction: consistency and serializability\" (Wk21). Locking, two-phase locking and timestamp ordering are not named."
+   ]
+  },
+  "practiceSubtopics": [
+   "Locking Protocols",
+   "Deadlock Handling",
+   "Two-Phase Locking",
+   "Timestamp Ordering"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "Database Fundamentals",
+  "syllabus": {
+   "name": "Database Fundamentals",
+   "unit": "Weeks 1 and 5",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Schema models",
+    "Data definition and manipulation languages"
+   ],
+   "pendingVerification": [],
+   "weeks": [
+    1,
+    5
+   ],
+   "evidence": [
+    "Wk1: Introduction to database, relational database, necessity of database management systems. Different data models and administration of database.",
+    "Wk5: Introduction to schema models, definition and manipulation language"
+   ]
+  },
+  "practiceSubtopics": [
+   "Three-Schema Architecture",
+   "DBMS vs File System",
+   "Database Languages",
+   "Data Models & Users"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "ER Model",
+  "syllabus": {
+   "name": "ER Model",
+   "unit": "Weeks 10-11",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Database design case study"
+   ],
+   "pendingVerification": [
+    "Existing subtopic \"Generalization & Specialization\" is not stated"
+   ],
+   "weeks": [
+    10,
+    11
+   ],
+   "evidence": [
+    "Wk10: Entity relationship data model: attributes and constraints.",
+    "Wk11: Entity relationship data model: case study to design database."
+   ]
+  },
+  "practiceSubtopics": [
+   "Relationships and Cardinality",
+   "Generalization & Specialization",
+   "Entities and Attributes",
+   "Keys in ER Model"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "Functional Dependencies",
+  "syllabus": {
+   "name": "Functional Dependencies",
+   "unit": "Week 13",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    13
+   ],
+   "evidence": [
+    "Wk13: Database theories: functional dependencies, impact of functional dependencies."
+   ]
+  },
+  "practiceSubtopics": [
+   "FD Basics & Notation",
+   "Armstrong's Axioms & Closure",
+   "Keys from FDs"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "Indexing",
+  "syllabus": {
+   "name": "Indexing",
+   "unit": "Weeks 17-19",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Hashing (static and dynamic)"
+   ],
+   "pendingVerification": [
+    "Existing subtopic \"Multilevel Index\" is not stated"
+   ],
+   "weeks": [
+    17,
+    18,
+    19
+   ],
+   "evidence": [
+    "Wk17: Indexing and Hashing: introduction, importance, types, applications",
+    "Wk18: Indexing: B+ tree structure, manipulation of B+ tree structure",
+    "Wk19: Hashing: Dynamic hash structure and its manipulation"
+   ]
+  },
+  "practiceSubtopics": [
+   "Index Basics",
+   "B+ Tree Index",
+   "Hash Index",
+   "Multilevel Index"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "Normalization",
+  "syllabus": {
+   "name": "Normalization",
+   "unit": "Weeks 14-16",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    14,
+    15,
+    16
+   ],
+   "evidence": [
+    "Wk14: anomaly problems, normalization, different normal forms",
+    "Wk15: application of functional dependencies to normalize the database into different normal forms",
+    "Wk16: Application of Normalization in designing database on real life problems"
+   ]
+  },
+  "practiceSubtopics": [
+   "3NF",
+   "BCNF",
+   "1NF",
+   "2NF"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "Relational Algebra",
+  "syllabus": {
+   "name": "Relational Algebra",
+   "unit": "Weeks 2-3",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    2,
+    3
+   ],
+   "evidence": [
+    "Wk2: Relational Algebra: Basic Operations",
+    "Wk3: Relational Algebra: complex Operations"
+   ]
+  },
+  "practiceSubtopics": [
+   "Join Operations",
+   "Set Operators",
+   "Basic Operators"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "Relational Model",
+  "syllabus": {
+   "name": "Relational Model",
+   "unit": "Week 6",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    6
+   ],
+   "evidence": [
+    "Wk6: Relational Database: constraints, attributes, manipulations."
+   ]
+  },
+  "practiceSubtopics": [
+   "Keys",
+   "Integrity Constraints",
+   "Relational Model Basics"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "SQL",
+  "syllabus": {
+   "name": "SQL",
+   "unit": "Weeks 7-9",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Views",
+    "Data definition and manipulation statements"
+   ],
+   "pendingVerification": [],
+   "weeks": [
+    7,
+    8,
+    9
+   ],
+   "evidence": [
+    "Wk7: Relational Database: simple query details",
+    "Wk8: Relational Database: complex query details",
+    "Wk9: Relational Database: View concepts"
+   ]
+  },
+  "practiceSubtopics": [
+   "JOIN Operations",
+   "Subqueries",
+   "Aggregate Functions & GROUP BY",
+   "SELECT Queries"
+  ]
+ },
+ {
+  "course": "DBMS",
+  "topic": "Transactions",
+  "syllabus": {
+   "name": "Transactions",
+   "unit": "Weeks 20-22",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Atomicity and backup"
+   ],
+   "pendingVerification": [],
+   "weeks": [
+    20,
+    21,
+    22
+   ],
+   "evidence": [
+    "Wk20: Transaction: definition, characteristics, importance, states",
+    "Wk21: Transaction: consistency and serializability",
+    "Wk22: Transaction: atomicity and back up system."
+   ]
+  },
+  "practiceSubtopics": [
+   "ACID Properties",
+   "Schedules & Recovery",
+   "Transaction States"
+  ]
+ },
+ {
+  "course": "DSA",
+  "topic": "Arrays",
+  "syllabus": {
+   "name": "Arrays",
+   "unit": "Week 5",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Memory mapping",
+    "1-D arrays",
+    "2-D arrays (row-major, column-major)"
+   ],
+   "pendingVerification": [
+    "Existing subtopics \"Insertion\" and \"Deletion\" are not stated in the outline"
+   ],
+   "weeks": [
+    5
+   ],
+   "evidence": [
+    "Wk5: Arrays: Memory Mapping, 1D Array, 2D Array (Row-major, Column-Major)"
+   ]
+  },
+  "practiceSubtopics": [
+   "Traversal",
+   "Searching",
+   "Insertion",
+   "Deletion"
+  ]
+ },
+ {
+  "course": "DSA",
+  "topic": "Graphs",
+  "syllabus": {
+   "name": "Graphs",
+   "unit": "Weeks 16-18",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Graph properties",
+    "Directed acyclic graphs",
+    "Topological sort",
+    "Graph applications"
+   ],
+   "pendingVerification": [
+    "Existing subtopic \"Shortest Path\" is DSA II content (CSE 2217), not in this outline",
+    "Existing subtopic \"Connectivity\" is not stated"
+   ],
+   "weeks": [
+    16,
+    17,
+    18
+   ],
+   "evidence": [
+    "Wk16: Introduction to Graphs, Properties of Graphs, Graph Representations: Adjacency Matrix and Adjacency List",
+    "Wk17: Graph Traversals: BFS and DFS using Adjacency Matrix and Adjacency Lists",
+    "Wk18: Applications of Graphs, Directed Acyclic Graph, Topological Sort"
+   ]
+  },
+  "practiceSubtopics": [
+   "Representation",
+   "Shortest Path",
+   "Connectivity",
+   "Traversal (BFS/DFS)"
+  ]
+ },
+ {
+  "course": "DSA",
+  "topic": "Hashing",
+  "syllabus": {
+   "name": "Hashing",
+   "unit": "Extension (taught in DSA II, CSE 2217, Weeks 19-20)",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [],
+   "evidence": [
+    "Not in the DSA I weekly outline or its UGC contents paragraph. The supplied DSA II outline teaches hash tables in Weeks 19-20."
+   ]
+  },
+  "practiceSubtopics": [
+   "Load Factor",
+   "Collision Handling",
+   "Applications",
+   "Hash Functions"
+  ]
+ },
+ {
+  "course": "DSA",
+  "topic": "Linked Lists",
+  "syllabus": {
+   "name": "Linked Lists",
+   "unit": "Weeks 9-11",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Doubly linked lists",
+    "Circular linked lists"
+   ],
+   "pendingVerification": [
+    "Existing subtopic \"Searching\" is not stated in the outline"
+   ],
+   "weeks": [
+    9,
+    10,
+    11
+   ],
+   "evidence": [
+    "Wk9: Linked List: Singly (Creation, Display, Insertion)",
+    "Wk10: Singly (Deletion), Doubly (Creation, Insertion)",
+    "Wk11: Doubly (Deletion), Circular (Creation, Display, Insertion, Deletion)"
+   ]
+  },
+  "practiceSubtopics": [
+   "Deletion",
+   "Insertion",
+   "Searching",
+   "Traversal"
+  ]
+ },
+ {
+  "course": "DSA",
+  "topic": "Queues",
+  "syllabus": {
+   "name": "Queues",
+   "unit": "Week 14",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Circular Queues\" is not stated (the outline names circular linked lists, not circular queues)"
+   ],
+   "weeks": [
+    14
+   ],
+   "evidence": [
+    "Wk14: Queue: Implementation using Arrays and Linked Lists"
+   ]
+  },
+  "practiceSubtopics": [
+   "Circular Queues",
+   "Applications",
+   "Implementation",
+   "Enqueue/Dequeue Operations"
+  ]
+ },
+ {
+  "course": "DSA",
+  "topic": "Recursion",
+  "syllabus": {
+   "name": "Recursion",
+   "unit": "Week 6",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    6
+   ],
+   "evidence": [
+    "Wk6: Introduction to Recursion"
+   ]
+  },
+  "practiceSubtopics": [
+   "Stack Usage",
+   "Recursive Case",
+   "Base Case",
+   "Tracing and Complexity"
+  ]
+ },
+ {
+  "course": "DSA",
+  "topic": "Stacks",
+  "syllabus": {
+   "name": "Stacks",
+   "unit": "Weeks 13 and 15",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Tower of Hanoi",
+    "Infix to postfix conversion",
+    "Postfix expression evaluation"
+   ],
+   "pendingVerification": [],
+   "weeks": [
+    13,
+    15
+   ],
+   "evidence": [
+    "Wk13: Stack: Implementation using Arrays and Linked Lists",
+    "Wk15: Stack: Application, Tower of Hanoi, Infix to Postfix, Postfix Expression Evaluation"
+   ]
+  },
+  "practiceSubtopics": [
+   "Overflow/Underflow",
+   "Applications",
+   "Push/Pop Operations",
+   "Implementation"
+  ]
+ },
+ {
+  "course": "DSA",
+  "topic": "Trees",
+  "syllabus": {
+   "name": "Trees",
+   "unit": "Weeks 19-20",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Height and Balance\": balance/AVL is not in the outline"
+   ],
+   "weeks": [
+    19,
+    20
+   ],
+   "evidence": [
+    "Wk19: Introduction to Trees, Properties of Trees",
+    "Wk20: Tree Traversal Algorithms, Tree Applications"
+   ]
+  },
+  "practiceSubtopics": [
+   "Search",
+   "Insertion",
+   "Traversal",
+   "Height and Balance"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Abstract Classes",
+  "syllabus": {
+   "name": "Abstract Classes",
+   "unit": "Week 13",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    13
+   ],
+   "evidence": [
+    "Wk13: Abstraction, Abstract Class, abstract method"
+   ]
+  },
+  "practiceSubtopics": [
+   "Abstract Class vs Interface",
+   "Instantiation Rules",
+   "Use Cases",
+   "Abstract Methods"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Access Modifiers",
+  "syllabus": {
+   "name": "Access Modifiers",
+   "unit": "Week 6",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Packages"
+   ],
+   "pendingVerification": [
+    "Existing subtopics \"Scope Rules\" and \"Best Practices\" are not stated"
+   ],
+   "weeks": [
+    6
+   ],
+   "evidence": [
+    "Wk6: Package, access modifier"
+   ]
+  },
+  "practiceSubtopics": [
+   "Scope Rules",
+   "Default (Package-Private)",
+   "Public/Private/Protected",
+   "Best Practices"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Constructors",
+  "syllabus": {
+   "name": "Constructors",
+   "unit": "Weeks 4-5",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    4,
+    5
+   ],
+   "evidence": [
+    "Wk4/5: Class and Object (Constructor, ...)"
+   ]
+  },
+  "practiceSubtopics": [
+   "Constructor Chaining",
+   "this/super Calls",
+   "Default Constructors",
+   "Parameterized Constructors"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Encapsulation",
+  "syllabus": {
+   "name": "Encapsulation",
+   "unit": "Week 7",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    7
+   ],
+   "evidence": [
+    "Wk7: OOP Feature: Encapsulation (getter/setter)"
+   ]
+  },
+  "practiceSubtopics": [
+   "Getters and Setters",
+   "Data Hiding",
+   "Access Control",
+   "Benefits"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Exception Handling",
+  "syllabus": {
+   "name": "Exception Handling",
+   "unit": "Weeks 15-16",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    15,
+    16
+   ],
+   "evidence": [
+    "Wk15: Exception - try/catch/finally, nested try/catch, throw vs. throws, method stack",
+    "Wk16: Checked/unchecked exception. User Defined Exception"
+   ]
+  },
+  "practiceSubtopics": [
+   "Custom Exceptions",
+   "Throw/Throws",
+   "Try/Catch",
+   "Finally Block"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Inheritance",
+  "syllabus": {
+   "name": "Inheritance",
+   "unit": "Weeks 8-9",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Object class",
+    "Overriding equals() and toString()"
+   ],
+   "pendingVerification": [],
+   "weeks": [
+    8,
+    9
+   ],
+   "evidence": [
+    "Wk8: Inheritance, this and super keyword, Object Class",
+    "Wk9: Method Overriding, override equals() and toString() method"
+   ]
+  },
+  "practiceSubtopics": [
+   "Method Overriding",
+   "super/base Usage",
+   "Single Inheritance",
+   "Class Hierarchies"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Interfaces",
+  "syllabus": {
+   "name": "Interfaces",
+   "unit": "Week 14",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Default Methods\" is not stated"
+   ],
+   "weeks": [
+    14
+   ],
+   "evidence": [
+    "Wk14: Interface- variables, methods, abstract class vs. interface"
+   ]
+  },
+  "practiceSubtopics": [
+   "Multiple Inheritance via Interfaces",
+   "Contract Definition",
+   "Implementation",
+   "Default Methods"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Overloading",
+  "syllabus": {
+   "name": "Overloading",
+   "unit": "Week 7",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    7
+   ],
+   "evidence": [
+    "Wk7: Method overloading (constructor overloading)"
+   ]
+  },
+  "practiceSubtopics": [
+   "Ambiguity Resolution",
+   "Method Signatures",
+   "Constructor Overloading",
+   "Return Type Rules"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Polymorphism",
+  "syllabus": {
+   "name": "Polymorphism",
+   "unit": "Week 11",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Compile-time Polymorphism\" is not stated"
+   ],
+   "weeks": [
+    11
+   ],
+   "evidence": [
+    "Wk11: SubClass Polymorphism, Benefit of Polymorphism"
+   ]
+  },
+  "practiceSubtopics": [
+   "Dynamic Dispatch",
+   "Runtime Polymorphism",
+   "Interfaces and Polymorphism",
+   "Compile-time Polymorphism"
+  ]
+ },
+ {
+  "course": "OOP",
+  "topic": "Static Members",
+  "syllabus": {
+   "name": "Static Members",
+   "unit": "Week 10",
+   "subtopics": [],
+   "needsSubtopics": [
+    "final keyword"
+   ],
+   "pendingVerification": [],
+   "weeks": [
+    10
+   ],
+   "evidence": [
+    "Wk10: Static & Final keyword"
+   ]
+  },
+  "practiceSubtopics": [
+   "Class-level vs Instance-level",
+   "Static Variables",
+   "Static Initialization",
+   "Static Methods"
+  ]
+ },
+ {
+  "course": "OS",
+  "topic": "CPU Scheduling",
+  "syllabus": {
+   "name": "CPU Scheduling",
+   "unit": "Weeks 4-5",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    4,
+    5
+   ],
+   "evidence": [
+    "Wk4: CPU Scheduling",
+    "Wk5: CPU Scheduling, Thread Scheduling (Contd.)"
+   ]
+  },
+  "practiceSubtopics": [
+   "Round Robin",
+   "Priority Scheduling",
+   "SJF",
+   "FCFS"
+  ]
+ },
+ {
+  "course": "OS",
+  "topic": "Deadlocks",
+  "syllabus": {
+   "name": "Deadlocks",
+   "unit": "Weeks 18-19",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    18,
+    19
+   ],
+   "evidence": [
+    "Wk18: Deadlock (Resource allocation And Deadlock, Deadlock)",
+    "Wk19: Deadlock (Detection, Avoidance, Prevention And Recovery)"
+   ]
+  },
+  "practiceSubtopics": [
+   "Necessary Conditions",
+   "Avoidance (Banker's Algorithm)",
+   "Detection and Recovery",
+   "Prevention"
+  ]
+ },
+ {
+  "course": "OS",
+  "topic": "File Systems",
+  "syllabus": {
+   "name": "File Systems",
+   "unit": "Weeks 20-21",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    20,
+    21
+   ],
+   "evidence": [
+    "Wk20/21: Internal representation of Files; File Systems (files, directories) File System Implementation"
+   ]
+  },
+  "practiceSubtopics": [
+   "File Allocation Methods",
+   "Inodes and Indexing",
+   "Directory Structures",
+   "Free Space Management"
+  ]
+ },
+ {
+  "course": "OS",
+  "topic": "Memory Management",
+  "syllabus": {
+   "name": "Memory Management",
+   "unit": "Weeks 13-14",
+   "subtopics": [],
+   "needsSubtopics": [
+    "Swapping"
+   ],
+   "pendingVerification": [],
+   "weeks": [
+    13,
+    14
+   ],
+   "evidence": [
+    "Wk13: Memory Management (Swapping, Paging)",
+    "Wk14: Memory Management (Segmentation)"
+   ]
+  },
+  "practiceSubtopics": [
+   "Paging",
+   "Contiguous Allocation",
+   "Address Binding",
+   "Segmentation"
+  ]
+ },
+ {
+  "course": "OS",
+  "topic": "OS Fundamentals",
+  "syllabus": {
+   "name": "OS Fundamentals",
+   "unit": "Week 1",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopics \"Kernel Architecture\", \"Dual-Mode Operation\", \"Interrupts and Traps\" are not stated at weekly level"
+   ],
+   "weeks": [
+    1
+   ],
+   "evidence": [
+    "Wk1: Introduction, Course Overview, Operating System- its role in computer systems"
+   ]
+  },
+  "practiceSubtopics": [
+   "System Calls",
+   "Kernel Architecture",
+   "Dual-Mode Operation",
+   "Interrupts and Traps"
+  ]
+ },
+ {
+  "course": "OS",
+  "topic": "Processes",
+  "syllabus": {
+   "name": "Processes",
+   "unit": "Weeks 2-3",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopics \"Process Creation\" and \"Context Switching\" are not stated"
+   ],
+   "weeks": [
+    2,
+    3
+   ],
+   "evidence": [
+    "Wk2/3: The Structure of Processes, Process States, System call"
+   ]
+  },
+  "practiceSubtopics": [
+   "Process States",
+   "Process Creation",
+   "Context Switching",
+   "Process Control Block"
+  ]
+ },
+ {
+  "course": "OS",
+  "topic": "Synchronization",
+  "syllabus": {
+   "name": "Synchronization",
+   "unit": "Weeks 7-10",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopics \"Mutex Locks\" and \"Classical Problems\" are not stated"
+   ],
+   "weeks": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "evidence": [
+    "Wk7-10: Process Synchronization, Critical Section problems, Semaphores, Monitors"
+   ]
+  },
+  "practiceSubtopics": [
+   "Semaphores",
+   "Critical Section",
+   "Mutex Locks",
+   "Classical Problems"
+  ]
+ },
+ {
+  "course": "OS",
+  "topic": "Threads",
+  "syllabus": {
+   "name": "Threads",
+   "unit": "Week 5",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopics \"Threading Models\" and \"Thread Pools and Scheduling\" are not stated"
+   ],
+   "weeks": [
+    5
+   ],
+   "evidence": [
+    "Wk5: Process and Threads (process model and implementation); Thread Scheduling"
+   ]
+  },
+  "practiceSubtopics": [
+   "Threading Models",
+   "Multithreading Benefits",
+   "Thread Basics",
+   "Thread Pools and Scheduling"
+  ]
+ },
+ {
+  "course": "OS",
+  "topic": "Virtual Memory",
+  "syllabus": {
+   "name": "Virtual Memory",
+   "unit": "Weeks 15-16",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Page Replacement Algorithms\" is not stated"
+   ],
+   "weeks": [
+    15,
+    16
+   ],
+   "evidence": [
+    "Wk15/16: Memory Management (Virtual Memory)"
+   ]
+  },
+  "practiceSubtopics": [
+   "Page Replacement Algorithms",
+   "Thrashing",
+   "Demand Paging",
+   "Page Fault Handling"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Arrays & Pointers",
+  "syllabus": {
+   "name": "Arrays & Pointers",
+   "unit": "Optional (UGC only)",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [],
+   "evidence": [
+    "UGC Course Contents: \"Pointers and arrays\". Not named in the weekly outline."
+   ]
+  },
+  "practiceSubtopics": [
+   "Multi-dimensional Arrays",
+   "Array Decay",
+   "Pointer vs Array",
+   "Pointer Indexing"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Call Stack",
+  "syllabus": {
+   "name": "Call Stack",
+   "unit": "Extension",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [],
+   "evidence": [
+    "Not in the weekly outline or the UGC contents paragraph."
+   ]
+  },
+  "practiceSubtopics": [
+   "Stack Frames",
+   "Recursion and the Stack",
+   "Stack Overflow",
+   "Function Calls"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Data Types",
+  "syllabus": {
+   "name": "Data Types",
+   "unit": "Weeks 1-2",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopics \"Type Casting\" and \"Signed/Unsigned Modifiers\" are not stated"
+   ],
+   "weeks": [
+    1,
+    2
+   ],
+   "evidence": [
+    "Wk1/2: ... Declaration and use of variables & data types ..."
+   ]
+  },
+  "practiceSubtopics": [
+   "Type Casting",
+   "Signed/Unsigned Modifiers",
+   "Type Sizes",
+   "Primitive Types"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Deallocation",
+  "syllabus": {
+   "name": "Deallocation",
+   "unit": "Extension",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [],
+   "evidence": [
+    "Not in the weekly outline or the UGC contents paragraph."
+   ]
+  },
+  "practiceSubtopics": [
+   "Dangling Pointers",
+   "Memory Leaks",
+   "Double-Free",
+   "free()"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Dereferencing",
+  "syllabus": {
+   "name": "Dereferencing",
+   "unit": "Week 19",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Overlaps with Pointers (same week)",
+    "Existing subtopics \"Function Pointers\" and \"Pointer-to-Pointer\" are not stated"
+   ],
+   "weeks": [
+    19
+   ],
+   "evidence": [
+    "Wk19: ... Directly and indirectly referencing a variable, Pointer operators & and * ..."
+   ]
+  },
+  "practiceSubtopics": [
+   "Function Pointers",
+   "Dereference Operator",
+   "Common Errors",
+   "Pointer-to-Pointer"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Dynamic Memory",
+  "syllabus": {
+   "name": "Dynamic Memory",
+   "unit": "Extension",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [],
+   "evidence": [
+    "Not in the weekly outline or the UGC contents paragraph."
+   ]
+  },
+  "practiceSubtopics": [
+   "malloc/calloc",
+   "Heap vs Stack",
+   "Allocation Errors",
+   "realloc"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Pointers",
+  "syllabus": {
+   "name": "Pointers",
+   "unit": "Week 19",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopic \"Null Pointers\" is not stated"
+   ],
+   "weeks": [
+    19
+   ],
+   "evidence": [
+    "Wk19: Pointer: Introduction to pointers and pointer arithmetic, Directly and indirectly referencing a variable, Pointer operators & and *, Pass-by-reference with pointer arguments."
+   ]
+  },
+  "practiceSubtopics": [
+   "Pointer Arithmetic",
+   "Declaration",
+   "Null Pointers",
+   "Address-of Operator"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Storage Classes",
+  "syllabus": {
+   "name": "Storage Classes",
+   "unit": "Optional (UGC only)",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [],
+   "evidence": [
+    "UGC Course Contents: \"scope rules and storage classes\". Not named in the weekly outline."
+   ]
+  },
+  "practiceSubtopics": [
+   "static",
+   "extern",
+   "register",
+   "auto"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Strings",
+  "syllabus": {
+   "name": "Strings",
+   "unit": "Weeks 15-16",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [],
+   "weeks": [
+    15,
+    16
+   ],
+   "evidence": [
+    "Wk15/16: Introduction, Initialization and use of string, Different string handling functions"
+   ]
+  },
+  "practiceSubtopics": [
+   "String Functions",
+   "Char Arrays vs Pointers",
+   "String Manipulation",
+   "Null Termination"
+  ]
+ },
+ {
+  "course": "SPL",
+  "topic": "Structures",
+  "syllabus": {
+   "name": "Structures",
+   "unit": "Weeks 17-18",
+   "subtopics": [],
+   "needsSubtopics": [],
+   "pendingVerification": [
+    "Existing subtopics \"Struct Pointers\" and \"Nested Structures\" are not stated"
+   ],
+   "weeks": [
+    17,
+    18
+   ],
+   "evidence": [
+    "Wk17/18: Introduction and use of structures."
+   ]
+  },
+  "practiceSubtopics": [
+   "Struct Pointers",
+   "Struct Definition",
+   "Nested Structures",
+   "Member Access"
+  ]
+ }
+]

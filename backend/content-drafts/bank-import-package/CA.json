@@ -1,0 +1,4724 @@
+{
+ "status": "UNVERIFIED_DRAFTS",
+ "course": "CA",
+ "count": 120,
+ "items": [
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "Instruction Cycle",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Briefly describe what happens during the 'fetch' phase of the instruction cycle.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "read instruction from memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "use program counter (PC) to locate instruction",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "load instruction into instruction register",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "increment PC",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "read instruction from memory",
+    "use program counter (PC) to locate instruction",
+    "load instruction into instruction register",
+    "increment PC"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin5l00t9tcdycypcm6et"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "Von Neumann Architecture",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "What is the 'stored program concept' and why was it significant?",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "program instructions stored in memory like data",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "no physical rewiring needed to change programs",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "enables general-purpose computers",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "proposed by von Neumann",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "program instructions stored in memory like data",
+    "no physical rewiring needed to change programs",
+    "enables general-purpose computers",
+    "proposed by von Neumann"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin5m00tbtcdy4y4sl361"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "System Buses",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how the address bus, data bus, and control bus work together when the CPU reads a value from memory.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "CPU places address on address bus",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "control bus signals a read operation",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "memory decodes the address",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "memory places the requested data on the data bus",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "CPU reads the data bus",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "CPU places address on address bus",
+    "control bus signals a read operation",
+    "memory decodes the address",
+    "memory places the requested data on the data bus",
+    "CPU reads the data bus"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin5n00tdtcdy1yz66ryb"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "Computer Organization vs Architecture",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, with an example, the difference between computer architecture and computer organization.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "architecture = programmer-visible attributes (ISA, addressing modes)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "organization = hardware implementation details (control signals, buses, pipelining)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "same architecture can have different organizations",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "example: same ISA implemented with different cache sizes/clock speeds",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "architecture = programmer-visible attributes (ISA, addressing modes)",
+    "organization = hardware implementation details (control signals, buses, pipelining)",
+    "same architecture can have different organizations",
+    "example: same ISA implemented with different cache sizes/clock speeds"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin5p00tftcdykucn22ev"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "Von Neumann Architecture",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why the Von Neumann bottleneck limits CPU performance even if the CPU itself becomes faster.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "single shared bus between CPU and memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "memory access speed cannot keep pace with faster CPUs",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "CPU often idles waiting for data/instructions",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "mitigated by caching",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "single shared bus between CPU and memory",
+    "memory access speed cannot keep pace with faster CPUs",
+    "CPU often idles waiting for data/instructions",
+    "mitigated by caching"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin5w00tttcdykocsabxo"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "Instruction Cycle",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe the role of the Memory Data Register (MDR) and Memory Address Register (MAR) during an instruction fetch.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "MAR holds the address to be accessed in memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "MDR holds the data/instruction read from or written to memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "MAR is sent to the address bus",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "MDR connects to the data bus",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "MAR holds the address to be accessed in memory",
+    "MDR holds the data/instruction read from or written to memory",
+    "MAR is sent to the address bus",
+    "MDR connects to the data bus"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin5x00tvtcdymoq8qaj7"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "System Buses",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain the difference between a single shared system bus and separate dedicated buses (address, data, control), including one advantage and one disadvantage of each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "shared bus is cheaper but needs arbitration and allows only one transfer at a time",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "dedicated buses allow simultaneous transfers but cost more and are more complex",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "tradeoff between cost and performance",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "shared bus is cheaper but needs arbitration and allows only one transfer at a time",
+    "dedicated buses allow simultaneous transfers but cost more and are more complex",
+    "tradeoff between cost and performance"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin5y00txtcdygbd2ny0u"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "Instruction Cycle",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Walk through the complete fetch-decode-execute cycle for a simple ADD instruction that adds two register values, listing what happens in each phase.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "fetch: PC addresses memory, instruction loaded into IR, PC incremented",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "decode: control unit interprets opcode and operands (registers)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "execute: ALU adds the register values",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "result written back to the destination register",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "fetch: PC addresses memory, instruction loaded into IR, PC incremented",
+    "decode: control unit interprets opcode and operands (registers)",
+    "execute: ALU adds the register values",
+    "result written back to the destination register"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin5z00tztcdydxgg9ohh"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "System Buses",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why increasing bus width (number of parallel data lines) improves bandwidth, and discuss one physical cost/limitation of simply widening a bus.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "wider bus transfers more bits per cycle, raising bandwidth",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "more physical wires/pins increase cost and board complexity",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "signal skew/synchronization issues at high widths",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "wider bus transfers more bits per cycle, raising bandwidth",
+    "more physical wires/pins increase cost and board complexity",
+    "signal skew/synchronization issues at high widths"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6600udtcdyxckukjrg"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "Von Neumann Architecture",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Discuss one hardware technique used in modern Von-Neumann-based CPUs to reduce the impact of the Von Neumann bottleneck.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "caching (cache memory) to reduce memory latency",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "pipelining to overlap fetch and execute",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "prefetching instructions",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "wider/faster memory buses",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "caching (cache memory) to reduce memory latency",
+    "pipelining to overlap fetch and execute",
+    "prefetching instructions",
+    "wider/faster memory buses"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6800uftcdyx28w3tp8"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "Computer Organization vs Architecture",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Two CPUs, X and Y, implement the same ISA. CPU X uses a simple single-cycle design; CPU Y uses a 5-stage pipeline with the same clock. Explain what stays the same and what differs between X and Y, tying your answer to the architecture/organization distinction.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "same architecture: same instructions, registers, addressing modes execute correctly on both",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "different organization: internal implementation (pipelining) differs",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "Y likely has higher throughput despite the same ISA",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "programmer-visible behavior is unaffected by the organizational choice",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "same architecture: same instructions, registers, addressing modes execute correctly on both",
+    "different organization: internal implementation (pipelining) differs",
+    "Y likely has higher throughput despite the same ISA",
+    "programmer-visible behavior is unaffected by the organizational choice"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6900uhtcdy980256wk"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1g00mptcdy45tkb3ba",
+   "topicName": "Computer Organization Fundamentals",
+   "subtopic": "Instruction Cycle",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A CPU executes an instruction that uses indirect addressing, where the operand field holds the address of a memory location that itself contains the actual address of the data. Describe every step of the instruction cycle, including the extra memory accesses needed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "fetch instruction using PC",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "decode to recognize indirect addressing mode",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "first memory access: read the address stored at the operand field location",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "second memory access: use this address to fetch the actual data",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "more memory accesses increase latency versus direct addressing",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "fetch instruction using PC",
+    "decode to recognize indirect addressing mode",
+    "first memory access: read the address stored at the operand field location",
+    "second memory access: use this address to fetch the actual data",
+    "more memory accesses increase latency versus direct addressing"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6a00ujtcdylsslwe3l"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "Base Conversion",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the general method for converting a decimal integer to binary.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "repeatedly divide by 2",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "record remainders",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "read remainders in reverse order",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "stop when the quotient is 0",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "repeatedly divide by 2",
+    "record remainders",
+    "read remainders in reverse order",
+    "stop when the quotient is 0"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6h00uxtcdy2smsp25d"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "Signed Number Representation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "What is two's complement and why is it used to represent negative numbers in computers?",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "invert the bits and add 1",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "allows addition/subtraction with the same hardware circuit",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "avoids a separate representation for signed magnitude",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "only one representation of zero",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "invert the bits and add 1",
+    "allows addition/subtraction with the same hardware circuit",
+    "avoids a separate representation for signed magnitude",
+    "only one representation of zero"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6i00uztcdy2ftc8o8w"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "Binary Arithmetic",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Show step by step how to add the 4-bit binary numbers 0111 and 0001, including any carry.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "add bit by bit from right to left",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "1+1 produces a carry",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "propagate the carry to the next column",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "final result is 1000",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "add bit by bit from right to left",
+    "1+1 produces a carry",
+    "propagate the carry to the next column",
+    "final result is 1000"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6j00v1tcdyknk9wosx"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "Base Conversion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how to convert the hexadecimal number 1F to binary.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "convert each hex digit to its 4-bit binary equivalent",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "1 -> 0001",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "F -> 1111",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "concatenate to get 00011111",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "convert each hex digit to its 4-bit binary equivalent",
+    "1 -> 0001",
+    "F -> 1111",
+    "concatenate to get 00011111"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6k00v3tcdytz36zq0x"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "Signed Number Representation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why two's complement has only one representation for zero, unlike sign-magnitude or one's complement.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "sign-magnitude and one's complement have both +0 and -0",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "computing -0 in two's complement wraps back around to 0",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "simplifies zero-detection circuitry",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "sign-magnitude and one's complement have both +0 and -0",
+    "computing -0 in two's complement wraps back around to 0",
+    "simplifies zero-detection circuitry"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6p00vhtcdy0aq93ssk"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "IEEE 754 Floating Point",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe the three fields of an IEEE 754 floating point number and what each one represents.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "sign bit indicates positive or negative",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "exponent field (biased) determines the scale/magnitude",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "mantissa/fraction stores the significant digits",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "normalized form assumes an implicit leading 1",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "sign bit indicates positive or negative",
+    "exponent field (biased) determines the scale/magnitude",
+    "mantissa/fraction stores the significant digits",
+    "normalized form assumes an implicit leading 1"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6q00vjtcdyjnydl77d"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "Binary Arithmetic",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Using 8-bit two's complement, compute 00010100 (20) minus 00011001 (25) and give the result along with its decimal value.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "take the two's complement of the subtrahend",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "add it to the minuend",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "discard any carry-out beyond 8 bits",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "result 11111011 equals -5 in decimal",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "take the two's complement of the subtrahend",
+    "add it to the minuend",
+    "discard any carry-out beyond 8 bits",
+    "result 11111011 equals -5 in decimal"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6r00vltcdylf69szf5"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "Base Conversion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Convert the decimal number 0.625 to binary, showing the fractional conversion steps.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "multiply the fractional part by 2 repeatedly",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "record the integer part produced at each step",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "stop when the fraction becomes 0 or desired precision is reached",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "result is 0.101",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "multiply the fractional part by 2 repeatedly",
+    "record the integer part produced at each step",
+    "stop when the fraction becomes 0 or desired precision is reached",
+    "result is 0.101"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6r00vntcdy3um0fvx6"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "Binary Arithmetic",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what 'overflow' means in fixed-width two's complement addition and state the rule for detecting it using the carry into and out of the sign bit.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "overflow occurs when the result exceeds the representable range",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "it happens when adding two numbers of the same sign yields a result of the opposite sign",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "detection rule: carry into the sign bit differs from the carry out of the sign bit",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "it does not occur when operands have different signs",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "overflow occurs when the result exceeds the representable range",
+    "it happens when adding two numbers of the same sign yields a result of the opposite sign",
+    "detection rule: carry into the sign bit differs from the carry out of the sign bit",
+    "it does not occur when operands have different signs"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6y00w1tcdyedvqq6hu"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "IEEE 754 Floating Point",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the purpose of 'normalization' (implicit leading 1) in IEEE 754 floating point representation and why it improves precision.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the mantissa is normalized so the leading bit is always 1",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "that leading 1 is not stored, giving one extra bit of precision for free",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "ensures a unique representation for each value",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "maximizes the number of significant bits used",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the mantissa is normalized so the leading bit is always 1",
+    "that leading 1 is not stored, giving one extra bit of precision for free",
+    "ensures a unique representation for each value",
+    "maximizes the number of significant bits used"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin6z00w3tcdy2pkcthxu"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "Signed Number Representation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A programmer adds two large positive 8-bit signed (two's complement) numbers and gets a negative result. Explain what went wrong and how the hardware could detect this condition.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "signed overflow: the result exceeded +127 and wrapped into the negative range",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "both operands had the same sign (positive) but the result has the opposite sign",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "overflow flag is set when the carry into the sign bit differs from the carry out of it",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the raw bit pattern is still valid binary, just misinterpreted as signed",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "signed overflow: the result exceeded +127 and wrapped into the negative range",
+    "both operands had the same sign (positive) but the result has the opposite sign",
+    "overflow flag is set when the carry into the sign bit differs from the carry out of it",
+    "the raw bit pattern is still valid binary, just misinterpreted as signed"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7100w5tcdy5q5s25ty"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1h00mrtcdyfil8i6js",
+   "topicName": "Number Systems and Data Representation",
+   "subtopic": "IEEE 754 Floating Point",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Walk through, step by step, how the decimal value -6.25 would be converted into IEEE 754 single-precision format, including the sign bit, biased exponent, and mantissa.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "determine the sign bit from the negative value (1)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "convert the magnitude to binary (110.01)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "normalize to 1.xxxx x 2^e form (1.1001 x 2^2)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "add the bias 127 to exponent e=2, giving 129",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "store the fractional bits after the implicit leading 1 as the mantissa",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "determine the sign bit from the negative value (1)",
+    "convert the magnitude to binary (110.01)",
+    "normalize to 1.xxxx x 2^e form (1.1001 x 2^2)",
+    "add the bias 127 to exponent e=2, giving 129",
+    "store the fractional bits after the implicit leading 1 as the mantissa"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7200w7tcdy7n41fnd8"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Boolean Algebra",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "State the Boolean algebra identity, null, and idempotent laws for the OR operation.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "A+0=A (identity)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "A+1=1 (null/dominance)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "A+A=A (idempotent)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "A+0=A (identity)",
+    "A+1=1 (null/dominance)",
+    "A+A=A (idempotent)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7800wltcdy66rnflgo"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Logic Gates",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe the truth table behavior of a NAND gate.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "output of NAND is NOT(AND)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "outputs 0 only when both inputs are 1",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "outputs 1 for all other input combinations",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "output of NAND is NOT(AND)",
+    "outputs 0 only when both inputs are 1",
+    "outputs 1 for all other input combinations"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7900wntcdybic2fyfr"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Combinational Circuits",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how a half-adder circuit computes the sum and carry for two 1-bit inputs A and B.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Sum = A XOR B",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "Carry = A AND B",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "no carry-in is considered",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "basic building block for larger adders",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "Sum = A XOR B",
+    "Carry = A AND B",
+    "no carry-in is considered",
+    "basic building block for larger adders"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7900wptcdyacpjzn1b"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Boolean Algebra",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Simplify the Boolean expression A + A.B using Boolean algebra laws, showing your steps.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "apply the distributive law: A + AB = A(1+B)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "1+B=1 by the null law",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "result simplifies to A",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this is the absorption law",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "apply the distributive law: A + AB = A(1+B)",
+    "1+B=1 by the null law",
+    "result simplifies to A",
+    "this is the absorption law"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7a00wrtcdyfv633sfk"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Karnaugh Maps",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how adjacency in a Karnaugh map relates to differing by exactly one variable, and why that matters for simplification.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "adjacent cells differ in exactly one bit/variable",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "grouping adjacent 1s allows that differing variable to be eliminated",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "larger groups (2, 4, 8 cells) yield simpler terms",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "reduces the literal count in the final expression",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "adjacent cells differ in exactly one bit/variable",
+    "grouping adjacent 1s allows that differing variable to be eliminated",
+    "larger groups (2, 4, 8 cells) yield simpler terms",
+    "reduces the literal count in the final expression"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7h00x5tcdysr2q4gis"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Combinational Circuits",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between combinational and sequential circuits.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "combinational output depends only on current inputs",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "sequential circuits have memory/feedback and depend on past states too",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "combinational circuits have no clock dependency",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "sequential circuits use flip-flops/latches",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "combinational output depends only on current inputs",
+    "sequential circuits have memory/feedback and depend on past states too",
+    "combinational circuits have no clock dependency",
+    "sequential circuits use flip-flops/latches"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7i00x7tcdyng0e145k"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Boolean Algebra",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Simplify the Boolean expression (A.B) + (A.B') + (A'.B) step by step, where ' denotes NOT.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "factor A out of the first two terms using the distributive law",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "B+B'=1 (complement law) giving A",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "combine A with A'.B using distributive/absorption: A+A'B = A+B",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the final simplified result is A+B",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "factor A out of the first two terms using the distributive law",
+    "B+B'=1 (complement law) giving A",
+    "combine A with A'.B using distributive/absorption: A+A'B = A+B",
+    "the final simplified result is A+B"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7j00x9tcdyl9yo515l"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Logic Gates",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a circuit using only NAND gates that implements the AND function of two inputs A and B. Describe the gate arrangement.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a NAND gate alone gives NOT(A.B)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "feeding the NAND output into a second NAND configured as a NOT gate inverts it back",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "two NAND gates in sequence produce A.B",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "demonstrates that NAND is a universal gate",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a NAND gate alone gives NOT(A.B)",
+    "feeding the NAND output into a second NAND configured as a NOT gate inverts it back",
+    "two NAND gates in sequence produce A.B",
+    "demonstrates that NAND is a universal gate"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7k00xbtcdysdg9ivpm"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Combinational Circuits",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a multiplexer and a decoder could be combined to implement an arbitrary Boolean function of n variables (a 'universal logic module' approach).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a decoder generates one unique line per input combination (minterm)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a multiplexer or OR-ing of selected decoder outputs realizes any desired function",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "equivalent to a sum-of-minterms (canonical SOP) implementation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "flexible, but can need many gates for large n",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a decoder generates one unique line per input combination (minterm)",
+    "a multiplexer or OR-ing of selected decoder outputs realizes any desired function",
+    "equivalent to a sum-of-minterms (canonical SOP) implementation",
+    "flexible, but can need many gates for large n"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7q00xptcdytgz5krv2"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Karnaugh Maps",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why Karnaugh maps become impractical for functions with many variables (e.g. more than 5 or 6), and name an alternative simplification method used in practice for larger problems.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "map size grows as 2^n, becoming hard to visualize/manage beyond ~4-6 variables",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "visual grouping becomes error-prone at high dimensions",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the Quine-McCluskey algorithm (tabular method) is used for larger problems",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "modern tools use computer-aided logic minimization/CAD algorithms",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "map size grows as 2^n, becoming hard to visualize/manage beyond ~4-6 variables",
+    "visual grouping becomes error-prone at high dimensions",
+    "the Quine-McCluskey algorithm (tabular method) is used for larger problems",
+    "modern tools use computer-aided logic minimization/CAD algorithms"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7r00xrtcdycendnn4x"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Boolean Algebra",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Using a truth table or Boolean algebra, prove that NAND is a universal gate by showing how to construct NOT, AND, and OR using only NAND gates.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "NOT: tie both NAND inputs together to get NOT(A)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "AND: a NAND followed by a NAND-based NOT inverts the output back to A.B",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "OR: apply De Morgan - NOT(NOT A NAND NOT B) using NAND-built NOTs and a NAND gives A+B",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "demonstrates any Boolean function is expressible with NAND alone",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "NOT: tie both NAND inputs together to get NOT(A)",
+    "AND: a NAND followed by a NAND-based NOT inverts the output back to A.B",
+    "OR: apply De Morgan - NOT(NOT A NAND NOT B) using NAND-built NOTs and a NAND gives A+B",
+    "demonstrates any Boolean function is expressible with NAND alone"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7s00xttcdy5rquyzz4"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1i00mttcdy0ovtymya",
+   "topicName": "Digital Logic and Boolean Concepts",
+   "subtopic": "Karnaugh Maps",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given the truth table minterms m0, m1, m2, m5, m6, m7 for a 3-variable function F(A,B,C) (A is MSB), construct a Karnaugh map and derive the minimized Boolean expression step by step.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "plot each minterm as a 1 in the appropriate K-map cell using Gray-code ordering",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "identify adjacent groups of 1s (pairs, quads), including wrap-around adjacency",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "select the minimum number of largest possible groups that cover all 1s",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "read off each group as a reduced product term and OR them together for the final expression",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "plot each minterm as a 1 in the appropriate K-map cell using Gray-code ordering",
+    "identify adjacent groups of 1s (pairs, quads), including wrap-around adjacency",
+    "select the minimum number of largest possible groups that cover all 1s",
+    "read off each group as a reduced product term and OR them together for the final expression"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin7u00xvtcdywol9k2wy"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "Register Organization",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "List and briefly describe the purpose of the Program Counter (PC) and Instruction Register (IR).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "PC holds the address of the next instruction",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "IR holds the currently fetched instruction",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "both are CPU registers updated during the fetch cycle",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "PC holds the address of the next instruction",
+    "IR holds the currently fetched instruction",
+    "both are CPU registers updated during the fetch cycle"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8000y9tcdyqub99cu2"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "Control Unit",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain in your own words what the Control Unit does during instruction execution.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "interprets/decodes the opcode",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "generates control signals for other components (ALU, registers, memory)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "coordinates the timing of the fetch-decode-execute cycle",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "interprets/decodes the opcode",
+    "generates control signals for other components (ALU, registers, memory)",
+    "coordinates the timing of the fetch-decode-execute cycle"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8100ybtcdy57nl2mkm"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "ALU",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how the ALU would compute the result of an instruction that adds the contents of two registers.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "operand values are read from the two source registers",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "values are fed into the ALU's adder circuit",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the ALU computes the sum",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the result is written to the destination register",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "operand values are read from the two source registers",
+    "values are fed into the ALU's adder circuit",
+    "the ALU computes the sum",
+    "the result is written to the destination register"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8200ydtcdy1e4zb14g"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "Datapath",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, in general terms, the path data takes through the CPU datapath during a register-to-register ADD instruction.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "registers supply operand values onto internal buses",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "buses carry the values to the ALU input",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the ALU performs the addition",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the result travels back over a bus to the destination register",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "registers supply operand values onto internal buses",
+    "buses carry the values to the ALU input",
+    "the ALU performs the addition",
+    "the result travels back over a bus to the destination register"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8200yftcdykr5qfwk7"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "ALU",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the role of condition code / status flags (zero, carry, sign, overflow) that an ALU sets after an operation.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "flags record properties of the most recent ALU result",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "used by conditional branch instructions to make decisions",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the zero flag indicates a zero result",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the carry/overflow flags indicate arithmetic exceeded the representable range",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "flags record properties of the most recent ALU result",
+    "used by conditional branch instructions to make decisions",
+    "the zero flag indicates a zero result",
+    "the carry/overflow flags indicate arithmetic exceeded the representable range"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8800yttcdynwm41rmq"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "Datapath",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe why increasing the number of internal buses in a CPU datapath can improve performance, and what it costs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "more buses allow multiple simultaneous data transfers",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "can reduce the number of clock cycles needed per instruction",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "increases hardware complexity and chip area/cost",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "more control logic is needed to manage multiple buses",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "more buses allow multiple simultaneous data transfers",
+    "can reduce the number of clock cycles needed per instruction",
+    "increases hardware complexity and chip area/cost",
+    "more control logic is needed to manage multiple buses"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8900yvtcdyw9r4yrsm"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "Register Organization",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how the Stack Pointer and Program Counter cooperate when a CALL (function call) instruction is executed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the current PC value (return address) is pushed onto the stack",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the stack pointer is adjusted to reflect the push",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the PC is loaded with the address of the called function",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "on return, the saved address is popped back into the PC",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the current PC value (return address) is pushed onto the stack",
+    "the stack pointer is adjusted to reflect the push",
+    "the PC is loaded with the address of the called function",
+    "on return, the saved address is popped back into the PC"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8b00yxtcdyrduogmcd"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "Control Unit",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, step by step, how a microprogrammed control unit would execute a single machine instruction, from fetching the microprogram to generating control signals.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the opcode is used to find the starting address of its microprogram in the control store",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "microinstructions are fetched and executed sequentially (sequencing logic)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "each microinstruction asserts specific control signals for that micro-step",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "continues until the microprogram for that instruction completes, then returns to fetch the next machine instruction",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the opcode is used to find the starting address of its microprogram in the control store",
+    "microinstructions are fetched and executed sequentially (sequencing logic)",
+    "each microinstruction asserts specific control signals for that micro-step",
+    "continues until the microprogram for that instruction completes, then returns to fetch the next machine instruction"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8c00yztcdy7aognp31"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "ALU",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how carry-lookahead logic reduces the critical path delay of binary addition compared to a ripple-carry adder, at a conceptual level.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "ripple-carry waits for each stage's carry before the next can compute, creating a long sequential delay",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "carry-lookahead precomputes carry generate/propagate signals for groups of bits in parallel",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "allows carries to be determined without waiting for the full ripple chain",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "trades additional gate complexity for lower latency",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "ripple-carry waits for each stage's carry before the next can compute, creating a long sequential delay",
+    "carry-lookahead precomputes carry generate/propagate signals for groups of bits in parallel",
+    "allows carries to be determined without waiting for the full ripple chain",
+    "trades additional gate complexity for lower latency"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8h00zdtcdyf62p1rjv"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "Register Organization",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Discuss one hardware technique (other than simply adding more architectural registers) that helps reduce the performance cost of limited register counts in a CPU.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "register renaming to reuse physical registers and avoid false dependencies",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "register windowing for fast procedure calls",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "compiler-level register allocation optimizations",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "caching to reduce the penalty of spilling to memory",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "register renaming to reuse physical registers and avoid false dependencies",
+    "register windowing for fast procedure calls",
+    "compiler-level register allocation optimizations",
+    "caching to reduce the penalty of spilling to memory"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8i00zftcdy6k4mhak7"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "Datapath",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Compare, step by step, how many clock cycles a simple single-bus datapath versus a three-bus datapath would need to execute an instruction that reads two registers, adds them in the ALU, and writes the result to a third register. Explain the difference.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "single-bus: must transfer one operand at a time over the shared bus, needing multiple cycles",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "three-bus: can supply both ALU operands simultaneously on two buses and write the result on the third in the same cycle",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "three-bus design can complete the operation faster at the cost of more wiring and control complexity",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "single-bus: must transfer one operand at a time over the shared bus, needing multiple cycles",
+    "three-bus: can supply both ALU operands simultaneously on two buses and write the result on the third in the same cycle",
+    "three-bus design can complete the operation faster at the cost of more wiring and control complexity"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8i00zhtcdy0ndzevnk"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1k00mvtcdyk4tx0fro",
+   "topicName": "CPU Organization",
+   "subtopic": "Control Unit",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design (in words) the sequence of micro-operations a control unit must generate to execute a machine instruction 'ADD R1, R2, R3' (R1 = R2 + R3) in a microprogrammed CPU, from fetch through writeback.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "fetch: PC -> MAR, memory read, instruction -> IR, PC incremented",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "decode: opcode identifies ADD and the three register operands",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "execute: R2 and R3 contents gated onto ALU input buses, ALU control set to addition",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "writeback: ALU result stored into R1",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "control unit asserts the specific control signals for each of these micro-steps in sequence",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "fetch: PC -> MAR, memory read, instruction -> IR, PC incremented",
+    "decode: opcode identifies ADD and the three register operands",
+    "execute: R2 and R3 contents gated onto ALU input buses, ALU control set to addition",
+    "writeback: ALU result stored into R1",
+    "control unit asserts the specific control signals for each of these micro-steps in sequence"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8j00zjtcdyd27w5dmf"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "Instruction Formats",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe the typical fields found in a simple one-address machine instruction format.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an opcode field specifying the operation",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "one address/operand field (often combined implicitly with an accumulator)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "fixed or variable instruction length",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an opcode field specifying the operation",
+    "one address/operand field (often combined implicitly with an accumulator)",
+    "fixed or variable instruction length"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8p00zxtcdyh9xlijky"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "RISC vs CISC",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "List two general characteristics that distinguish RISC processors from CISC processors.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "RISC uses simple, fixed-length instructions vs CISC's complex, variable-length instructions",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "RISC typically executes one cycle per instruction vs CISC instructions that may take multiple cycles",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "RISC has fewer addressing modes and relies more on registers/the compiler",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "RISC uses simple, fixed-length instructions vs CISC's complex, variable-length instructions",
+    "RISC typically executes one cycle per instruction vs CISC instructions that may take multiple cycles",
+    "RISC has fewer addressing modes and relies more on registers/the compiler"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8r00zztcdy1e25algu"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "Addressing Modes",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how the CPU resolves the operand when an instruction uses direct addressing mode with address field value 500.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the CPU reads the address field value (500) from the instruction",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "it treats 500 directly as the memory address",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "it accesses memory at address 500 to fetch the operand",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "no extra indirection is needed",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the CPU reads the address field value (500) from the instruction",
+    "it treats 500 directly as the memory address",
+    "it accesses memory at address 500 to fetch the operand",
+    "no extra indirection is needed"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8s0101tcdyps3st3wx"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "Instruction Types",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Classify the following operations into instruction type categories: ADD two registers, JUMP to a label, LOAD a value from memory, and compare two values.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "ADD is an arithmetic/logical instruction",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "JUMP is a control transfer (branch) instruction",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "LOAD is a data transfer instruction",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "COMPARE is typically an arithmetic/logical instruction that sets condition flags",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "ADD is an arithmetic/logical instruction",
+    "JUMP is a control transfer (branch) instruction",
+    "LOAD is a data transfer instruction",
+    "COMPARE is typically an arithmetic/logical instruction that sets condition flags"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin8t0103tcdym36qx4jf"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "RISC vs CISC",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the main engineering tradeoff between RISC and CISC approaches in terms of hardware complexity versus compiler/software complexity.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "RISC pushes complexity to the compiler/software, keeping hardware simple and fast to pipeline",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "CISC embeds complex operations in hardware/microcode, simplifying some compiler tasks but complicating the hardware",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the tradeoff affects code density, cycle count, and ease of pipelining",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "RISC pushes complexity to the compiler/software, keeping hardware simple and fast to pipeline",
+    "CISC embeds complex operations in hardware/microcode, simplifying some compiler tasks but complicating the hardware",
+    "the tradeoff affects code density, cycle count, and ease of pipelining"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin90010htcdynmfjc51q"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "Addressing Modes",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Compare direct addressing and indirect addressing, including why indirect addressing requires an extra memory access.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "direct: the address field holds the actual operand address directly",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "indirect: the address field holds the address of a memory location that itself holds the operand address",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "indirect requires reading memory once to get the real address, then again to get the operand",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "indirect is more flexible (supports pointers) but slower",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "direct: the address field holds the actual operand address directly",
+    "indirect: the address field holds the address of a memory location that itself holds the operand address",
+    "indirect requires reading memory once to get the real address, then again to get the operand",
+    "indirect is more flexible (supports pointers) but slower"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin90010jtcdy54z751gq"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "Instruction Formats",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, with an example, why a RISC instruction set with fixed 32-bit instruction length simplifies pipeline design compared to a CISC variable-length instruction set.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "fixed length means the fetch stage always knows exactly how many bytes to fetch per instruction",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "variable length requires decoding part of the instruction just to know its length, complicating the fetch/decode stage boundary",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "simplifies overlap of fetch/decode across pipeline stages",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "reduces hazards related to misaligned or ambiguous instruction boundaries",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "fixed length means the fetch stage always knows exactly how many bytes to fetch per instruction",
+    "variable length requires decoding part of the instruction just to know its length, complicating the fetch/decode stage boundary",
+    "simplifies overlap of fetch/decode across pipeline stages",
+    "reduces hazards related to misaligned or ambiguous instruction boundaries"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin91010ltcdy8zrr8z11"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "Addressing Modes",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A base-indexed addressing mode computes the effective address as Base register + Index register + Displacement. Describe, step by step, how the CPU would compute the effective address for accessing array element arr[i], given Base = address of arr[0], Index = i times element size, and Displacement = 0.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the CPU reads the base register value (array start address)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the CPU reads/computes the index register value (i scaled by element size)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "it adds the displacement (0 in this case)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "it sums base + index + displacement to get the effective memory address",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "it accesses memory at that effective address to get arr[i]",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the CPU reads the base register value (array start address)",
+    "the CPU reads/computes the index register value (i scaled by element size)",
+    "it adds the displacement (0 in this case)",
+    "it sums base + index + displacement to get the effective memory address",
+    "it accesses memory at that effective address to get arr[i]"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin92010ntcdylb2nbt4z"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "Addressing Modes",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how auto-increment/auto-decrement addressing modes can make array/pointer traversal more efficient, and identify what additional hardware support they require.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "automatically increments or decrements the register holding the pointer/address after (or before) use",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "saves a separate explicit increment instruction, reducing instruction count",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "requires the addressing hardware/control unit to support an extra register update as part of the addressing calculation",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "automatically increments or decrements the register holding the pointer/address after (or before) use",
+    "saves a separate explicit increment instruction, reducing instruction count",
+    "requires the addressing hardware/control unit to support an extra register update as part of the addressing calculation"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin980111tcdydj8k2v3t"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "RISC vs CISC",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Discuss why the historical RISC vs. CISC debate has become less clear-cut in modern processor design (e.g. with x86 chips internally using RISC-like micro-ops, or ARM gaining CISC-like extensions).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "modern CISC processors (x86) decode complex instructions into simpler internal micro-operations executed by a RISC-like core",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "modern RISC processors (ARM) have added more complex instructions/extensions over time for performance or compatibility",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the distinction today is more about ISA design philosophy than strict implementation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "both camps borrow techniques (pipelining, superscalar execution, etc.) from each other",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "modern CISC processors (x86) decode complex instructions into simpler internal micro-operations executed by a RISC-like core",
+    "modern RISC processors (ARM) have added more complex instructions/extensions over time for performance or compatibility",
+    "the distinction today is more about ISA design philosophy than strict implementation",
+    "both camps borrow techniques (pipelining, superscalar execution, etc.) from each other"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin990113tcdya8fw7794"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "Instruction Formats",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "An ISA uses a fixed 16-bit instruction word with a 4-bit opcode field. Explain how many distinct operations can be encoded, and discuss the consequence of needing more operations than this allows.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "4 opcode bits allow 2^4 = 16 distinct operation codes",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "if more than 16 distinct operations are needed, the designer must widen the opcode field (reducing bits for operands)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "or use opcode extension/secondary opcode fields (e.g. reusing an addressing-mode field) to encode additional operations",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "illustrates the fundamental tradeoff between opcode space and operand space in a fixed-width format",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "4 opcode bits allow 2^4 = 16 distinct operation codes",
+    "if more than 16 distinct operations are needed, the designer must widen the opcode field (reducing bits for operands)",
+    "or use opcode extension/secondary opcode fields (e.g. reusing an addressing-mode field) to encode additional operations",
+    "illustrates the fundamental tradeoff between opcode space and operand space in a fixed-width format"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin990115tcdy6vp8cfw3"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1l00mxtcdyof9yz8kh",
+   "topicName": "Instruction Set Architecture",
+   "subtopic": "Addressing Modes",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how the effective address is computed for an instruction using indexed addressing with auto-increment, where Index register = 200, element size = 4 bytes, used to access successive array elements in a loop.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the effective address = the current index register value (200), used to access the current array element",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "after the access, the index register is automatically incremented by the element size (4) to point to the next element",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the next iteration uses the updated address (204) without needing a separate increment instruction",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this mode is well suited to sequential array traversal",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the effective address = the current index register value (200), used to access the current array element",
+    "after the access, the index register is automatically incremented by the element size (4) to point to the next element",
+    "the next iteration uses the updated address (204) without needing a separate increment instruction",
+    "this mode is well suited to sequential array traversal"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin9a0117tcdycjzkc55w"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Memory Hierarchy Levels",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "List the typical levels of the memory hierarchy from fastest/smallest to slowest/largest.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "registers",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "cache (L1/L2/L3)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "main memory (RAM)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "secondary storage (disk/SSD)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "registers",
+    "cache (L1/L2/L3)",
+    "main memory (RAM)",
+    "secondary storage (disk/SSD)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin9g011ltcdyd2lh49sh"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Primary vs Secondary Memory",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between volatile and non-volatile memory, giving one example of each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "volatile memory loses its data when power is removed",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "RAM is a common example of volatile memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "non-volatile memory retains data without power",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "hard disk/SSD/flash memory are examples of non-volatile memory",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "volatile memory loses its data when power is removed",
+    "RAM is a common example of volatile memory",
+    "non-volatile memory retains data without power",
+    "hard disk/SSD/flash memory are examples of non-volatile memory"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin9h011ntcdy0ppti1kz"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Locality of Reference",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Give an example of a program access pattern that demonstrates spatial locality, and explain why.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "example: iterating through array elements in order",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "accessing arr[0], arr[1], arr[2]... accesses nearby memory addresses",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "each access is close to the previous address",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this is the definition of spatial locality",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "example: iterating through array elements in order",
+    "accessing arr[0], arr[1], arr[2]... accesses nearby memory addresses",
+    "each access is close to the previous address",
+    "this is the definition of spatial locality"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin9h011ptcdy6x7cgs66"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Memory Performance Metrics",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain what 'cost per byte' generally means when comparing memory hierarchy levels and how it typically changes from registers down to secondary storage.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "cost per byte is the price to store one byte at that memory level",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "registers/cache are the most expensive per byte",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "secondary storage is the cheapest per byte",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this cost difference is one reason hierarchies use small fast memory plus large cheap memory together",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "cost per byte is the price to store one byte at that memory level",
+    "registers/cache are the most expensive per byte",
+    "secondary storage is the cheapest per byte",
+    "this cost difference is one reason hierarchies use small fast memory plus large cheap memory together"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin9i011rtcdyh2v58y4r"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Memory Performance Metrics",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the formula for average memory access time in a system with one cache level and main memory, and what each term represents.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "average access time = hit time + miss rate x miss penalty",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "hit time: time to access data already in the cache",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "miss rate: fraction of accesses not found in the cache",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "miss penalty: extra time required to fetch from main memory on a miss",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "average access time = hit time + miss rate x miss penalty",
+    "hit time: time to access data already in the cache",
+    "miss rate: fraction of accesses not found in the cache",
+    "miss penalty: extra time required to fetch from main memory on a miss"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin9o0125tcdy2ppt0hln"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Locality of Reference",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how both temporal and spatial locality together justify fetching an entire block/line of memory into cache rather than just the single byte requested.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "spatial locality predicts nearby addresses will likely be needed soon, justifying fetching a whole block",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "temporal locality predicts the same addresses will be reused soon, justifying keeping that block cached",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "fetching a block amortizes the cost of a slow memory access over multiple future accesses",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "spatial locality predicts nearby addresses will likely be needed soon, justifying fetching a whole block",
+    "temporal locality predicts the same addresses will be reused soon, justifying keeping that block cached",
+    "fetching a block amortizes the cost of a slow memory access over multiple future accesses"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin9p0127tcdypnxecssd"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Memory Hierarchy Levels",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, step by step, what happens when the CPU requests data and it is NOT found in L1 cache but IS found in L2 cache, in a system with L1, L2, and main memory.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the CPU checks L1 cache first; the data is not present (L1 miss)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the request is passed to L2 cache",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "the data is found in L2 (L2 hit)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the data is returned to the CPU and typically also copied into L1 for future fast access",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "the overall access is slower than an L1 hit but faster than going to main memory",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the CPU checks L1 cache first; the data is not present (L1 miss)",
+    "the request is passed to L2 cache",
+    "the data is found in L2 (L2 hit)",
+    "the data is returned to the CPU and typically also copied into L1 for future fast access",
+    "the overall access is slower than an L1 hit but faster than going to main memory"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin9q0129tcdythmtv15q"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Primary vs Secondary Memory",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A computer is running low on RAM while multiple programs are open. Explain, step by step, how virtual memory techniques use secondary storage to let the system keep running despite insufficient physical RAM.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the operating system designates a portion of disk as swap/page space",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "inactive memory pages are moved (swapped out) from RAM to disk to free physical memory",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "pages are brought back (swapped in) from disk to RAM when needed again",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this gives the illusion of more memory than physically exists, at the cost of disk access latency when swapping occurs",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the operating system designates a portion of disk as swap/page space",
+    "inactive memory pages are moved (swapped out) from RAM to disk to free physical memory",
+    "pages are brought back (swapped in) from disk to RAM when needed again",
+    "this gives the illusion of more memory than physically exists, at the cost of disk access latency when swapping occurs"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin9r012btcdy1gtobyk5"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Memory Performance Metrics",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Derive and explain the average memory access time formula for a three-level hierarchy (L1, L2, main memory), using local miss rates at each level.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "AMAT = L1 hit time + L1 miss rate x (L2 hit time + L2 miss rate x main memory access time)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "each level's penalty is only incurred on a miss at the level above",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "local miss rate is used at each successive level",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the formula generalizes recursively for more levels",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "AMAT = L1 hit time + L1 miss rate x (L2 hit time + L2 miss rate x main memory access time)",
+    "each level's penalty is only incurred on a miss at the level above",
+    "local miss rate is used at each successive level",
+    "the formula generalizes recursively for more levels"
+   ],
+   "legacyPracticeQuestionId": "cmuwsina1012ptcdy9dpk157h"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Locality of Reference",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why 'thrashing' can occur in a memory hierarchy when a program's working set size exceeds the capacity of a given cache level, and describe its performance impact.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the working set is the set of memory locations actively used by a program over a time window",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "if the working set exceeds cache capacity, needed data is repeatedly evicted before reuse",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this causes high miss rates (thrashing) instead of the expected locality benefit",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "performance degrades toward the speed of the next slower memory level",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the working set is the set of memory locations actively used by a program over a time window",
+    "if the working set exceeds cache capacity, needed data is repeatedly evicted before reuse",
+    "this causes high miss rates (thrashing) instead of the expected locality benefit",
+    "performance degrades toward the speed of the next slower memory level"
+   ],
+   "legacyPracticeQuestionId": "cmuwsina2012rtcdym5t1x8ze"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Memory Hierarchy Levels",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A system designer must choose cache sizes for L1 and L2 under a fixed silicon budget. Explain the tradeoffs involved and describe a reasoned strategy for sizing each level.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "L1 must be very fast, so it is kept small to meet tight timing constraints (single-cycle access)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "L2 can be larger and slightly slower, capturing more of the working set that overflows L1",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "balance capacity versus access time at each level, since larger caches generally take longer to search",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the strategy explains sizing L1 small/fast and L2 larger/cheaper per constraints",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "L1 must be very fast, so it is kept small to meet tight timing constraints (single-cycle access)",
+    "L2 can be larger and slightly slower, capturing more of the working set that overflows L1",
+    "balance capacity versus access time at each level, since larger caches generally take longer to search",
+    "the strategy explains sizing L1 small/fast and L2 larger/cheaper per constraints"
+   ],
+   "legacyPracticeQuestionId": "cmuwsina3012ttcdy31r6qz6f"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00mztcdy4xgqzvwv",
+   "topicName": "Memory Hierarchy",
+   "subtopic": "Primary vs Secondary Memory",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A database server needs both durability (nothing lost on power failure) and high-speed access to frequently used records. Describe, step by step, how it could architecturally combine primary and secondary memory properties (e.g. using RAM caching plus disk/SSD persistence) to meet both needs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "keep frequently accessed ('hot') records cached in RAM for fast access",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "persist all data durably on secondary storage (disk/SSD) so it survives power loss",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "write-through or write-back policies determine when RAM changes are flushed to persistent storage",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "on restart, data is reloaded from secondary storage into the RAM cache as needed",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "keep frequently accessed ('hot') records cached in RAM for fast access",
+    "persist all data durably on secondary storage (disk/SSD) so it survives power loss",
+    "write-through or write-back policies determine when RAM changes are flushed to persistent storage",
+    "on restart, data is reloaded from secondary storage into the RAM cache as needed"
+   ],
+   "legacyPracticeQuestionId": "cmuwsina4012vtcdyd0bt6a1u"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Cache Mapping Techniques",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Briefly describe the difference between direct-mapped and fully associative cache placement.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "direct-mapped: each block maps to exactly one specific line",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "fully associative: a block can go in any line",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "direct-mapped is simpler/faster to check; fully associative is more flexible but costlier",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "direct-mapped: each block maps to exactly one specific line",
+    "fully associative: a block can go in any line",
+    "direct-mapped is simpler/faster to check; fully associative is more flexible but costlier"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinad0139tcdym8dhzav0"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Cache Performance (Hit/Miss)",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what 'miss rate' means and how it relates to 'hit rate'.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "miss rate = fraction of accesses not found in the cache",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "hit rate = fraction of accesses found in the cache",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "hit rate + miss rate = 1 (100% of accesses)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "miss rate = fraction of accesses not found in the cache",
+    "hit rate = fraction of accesses found in the cache",
+    "hit rate + miss rate = 1 (100% of accesses)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinae013btcdy347j9zqz"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Write Policies",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step what happens when the CPU writes a new value to a memory address, under a write-through cache policy.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the CPU writes the new value into the cache line (if present)",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "simultaneously, the same value is written to main memory",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this ensures main memory and cache always stay consistent after every write",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "the CPU writes the new value into the cache line (if present)",
+    "simultaneously, the same value is written to main memory",
+    "this ensures main memory and cache always stay consistent after every write"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinag013dtcdyuttkwotp"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Cache Replacement Policies",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how the LRU replacement policy decides which cache line to evict when the cache is full and a new block must be loaded.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the cache tracks how recently each line was accessed",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "when a new block must be placed and the set/cache is full, it identifies the line that was least recently accessed",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "it evicts that line and loads the new block in its place",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "it updates the tracking information for the new access",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the cache tracks how recently each line was accessed",
+    "when a new block must be placed and the set/cache is full, it identifies the line that was least recently accessed",
+    "it evicts that line and loads the new block in its place",
+    "it updates the tracking information for the new access"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinah013ftcdyl2qc12rp"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Cache Performance (Hit/Miss)",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between compulsory, capacity, and conflict misses (the '3 Cs' of cache misses).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compulsory: first-ever access to a block (cold miss)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "capacity: the cache is too small to hold the entire working set, even with optimal placement",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "conflict: limited associativity forces eviction of blocks that would otherwise fit, due to mapping restrictions",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "compulsory: first-ever access to a block (cold miss)",
+    "capacity: the cache is too small to hold the entire working set, even with optimal placement",
+    "conflict: limited associativity forces eviction of blocks that would otherwise fit, due to mapping restrictions"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinaq013ttcdy0v2sfbig"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Write Policies",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the tradeoff between write-through and write-back cache policies in terms of memory traffic and data consistency after a crash.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "write-through keeps memory always consistent/up to date, simplifying recovery but generating more memory traffic",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "write-back reduces memory traffic by batching writes, but risks losing modified data if a crash occurs before eviction",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "write-back needs a dirty bit to know which lines need to be flushed",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "write-through keeps memory always consistent/up to date, simplifying recovery but generating more memory traffic",
+    "write-back reduces memory traffic by batching writes, but risks losing modified data if a crash occurs before eviction",
+    "write-back needs a dirty bit to know which lines need to be flushed"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinar013vtcdybaq42d5j"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Cache Mapping Techniques",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A main memory address is divided into tag, set index, and block offset fields for a set-associative cache. Describe, step by step, how the cache uses these fields to check whether a requested address is a hit.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the set index field selects which set to search",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "within that set, the tag field of the address is compared against the tags of all lines in the set",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the block offset selects the specific byte/word within the matched line's block",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if a tag matches and the valid bit is set, it is a hit; otherwise it is a miss",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the set index field selects which set to search",
+    "within that set, the tag field of the address is compared against the tags of all lines in the set",
+    "the block offset selects the specific byte/word within the matched line's block",
+    "if a tag matches and the valid bit is set, it is a hit; otherwise it is a miss"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinas013xtcdya3y4rruc"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Cache Replacement Policies",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Compare LRU and FIFO replacement policies using a short access sequence example, and explain a scenario where they would evict different blocks.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "FIFO evicts based purely on load order, ignoring reuse",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "LRU evicts based on recency of actual use",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "example: a block loaded early but accessed again recently would be kept by LRU but could still be evicted by FIFO since FIFO ignores the recent re-access",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "shows LRU can better reflect real usage patterns than FIFO",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "FIFO evicts based purely on load order, ignoring reuse",
+    "LRU evicts based on recency of actual use",
+    "example: a block loaded early but accessed again recently would be kept by LRU but could still be evicted by FIFO since FIFO ignores the recent re-access",
+    "shows LRU can better reflect real usage patterns than FIFO"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinat013ztcdypajazo65"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Cache Mapping Techniques",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why increasing associativity has diminishing returns on miss rate reduction beyond a certain point (e.g. going from 8-way to 16-way often helps little).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "most conflict misses are resolved by modest associativity (e.g. 2-way to 8-way)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "beyond that point, remaining misses are dominated by capacity and compulsory misses which associativity cannot fix",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "extra associativity adds hardware cost/latency with little further hit-rate benefit",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "most conflict misses are resolved by modest associativity (e.g. 2-way to 8-way)",
+    "beyond that point, remaining misses are dominated by capacity and compulsory misses which associativity cannot fix",
+    "extra associativity adds hardware cost/latency with little further hit-rate benefit"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinb1014dtcdyz910f6vg"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Cache Performance (Hit/Miss)",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how multi-level caching (L1 + L2) changes the effective miss penalty seen by the CPU compared to a single-level cache, assuming an L1 miss can still hit in L2.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an L1 miss penalty is reduced because the data is often found in L2 rather than having to go all the way to main memory",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "only a miss at both L1 and L2 incurs the full main-memory latency",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "overall average access time is improved versus a single-level cache with the same L1 size",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an L1 miss penalty is reduced because the data is often found in L2 rather than having to go all the way to main memory",
+    "only a miss at both L1 and L2 incurs the full main-memory latency",
+    "overall average access time is improved versus a single-level cache with the same L1 size"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinb2014ftcdyq1kmfji4"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Write Policies",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A system uses a write-back cache with a dirty bit. Describe, step by step, exactly what happens when a dirty cache line must be evicted to make room for a new block.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check the dirty bit of the line being evicted",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "if dirty, write the current cache line's data back to main memory (write-back) before reuse",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "if not dirty, the line can simply be overwritten/discarded since memory is already up to date",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "load the new block into the now-free line and update its tag/valid bits",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "check the dirty bit of the line being evicted",
+    "if dirty, write the current cache line's data back to main memory (write-back) before reuse",
+    "if not dirty, the line can simply be overwritten/discarded since memory is already up to date",
+    "load the new block into the now-free line and update its tag/valid bits"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinb4014htcdytv0sypgx"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1m00n1tcdycokxg8r7",
+   "topicName": "Cache Memory",
+   "subtopic": "Cache Mapping Techniques",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A direct-mapped cache has 8 lines. Two frequently alternating memory blocks both map to line 3 due to their addresses. Explain step by step the performance problem this causes ('thrashing' via conflict misses), and describe one architectural change that would fix it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "both blocks compete for the same single line, so loading one evicts the other",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "if the program alternates between them, every access becomes a miss (thrashing) despite the rest of the cache being unused",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "increasing associativity (e.g. making it 2-way set-associative) would let both blocks coexist in the same set simultaneously, eliminating this specific conflict",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "both blocks compete for the same single line, so loading one evicts the other",
+    "if the program alternates between them, every access becomes a miss (thrashing) despite the rest of the cache being unused",
+    "increasing associativity (e.g. making it 2-way set-associative) would let both blocks coexist in the same set simultaneously, eliminating this specific conflict"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinb5014jtcdyz9eowyro"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "I/O Techniques",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe programmed I/O (polling) and name one disadvantage of this approach.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the CPU repeatedly checks a status flag/register",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "it continues checking until the device signals ready",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "disadvantage: it wastes CPU cycles busy-waiting, especially for slow devices",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the CPU repeatedly checks a status flag/register",
+    "it continues checking until the device signals ready",
+    "disadvantage: it wastes CPU cycles busy-waiting, especially for slow devices"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinbd014xtcdy4og25as2"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "DMA",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a DMA controller does during a disk-to-memory data transfer.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the DMA controller manages the address and data transfer between device and memory directly",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "it frees the CPU from managing the transfer word by word",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "it notifies the CPU (often via an interrupt) only once the full transfer is complete",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the DMA controller manages the address and data transfer between device and memory directly",
+    "it frees the CPU from managing the transfer word by word",
+    "it notifies the CPU (often via an interrupt) only once the full transfer is complete"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinbe014ztcdy108a7vh6"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "Interrupts",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, what happens from the moment an I/O device raises an interrupt to the CPU resuming its interrupted program.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the device asserts the interrupt signal",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the CPU finishes its current instruction and saves its current state (PC, registers)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the CPU jumps to the interrupt service routine (ISR) to handle the device request",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "after the ISR completes, the CPU restores the saved state and resumes the interrupted program",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the device asserts the interrupt signal",
+    "the CPU finishes its current instruction and saves its current state (PC, registers)",
+    "the CPU jumps to the interrupt service routine (ISR) to handle the device request",
+    "after the ISR completes, the CPU restores the saved state and resumes the interrupted program"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinbf0151tcdyb1b5iouh"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "Bus Arbitration",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, a simple centralized bus arbitration scheme where a single bus arbiter grants bus access to requesting devices.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a device asserts a bus request line to the arbiter",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the arbiter checks priority/order among all pending requests",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the arbiter asserts a grant signal to the selected device",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "that device then uses the bus; others must wait for their turn",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a device asserts a bus request line to the arbiter",
+    "the arbiter checks priority/order among all pending requests",
+    "the arbiter asserts a grant signal to the selected device",
+    "that device then uses the bus; others must wait for their turn"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinbg0153tcdywsv5uev8"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "I/O Techniques",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Compare programmed I/O, interrupt-driven I/O, and DMA in terms of how much CPU involvement each requires during a data transfer.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "programmed I/O: the CPU continuously polls and transfers data itself - highest CPU involvement",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "interrupt-driven I/O: the CPU does other work and is only notified when the device is ready, but still transfers each unit of data itself",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "DMA: the CPU just sets up the transfer; the DMA controller moves the bulk data; the CPU is notified only at completion - lowest CPU involvement",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "programmed I/O: the CPU continuously polls and transfers data itself - highest CPU involvement",
+    "interrupt-driven I/O: the CPU does other work and is only notified when the device is ready, but still transfers each unit of data itself",
+    "DMA: the CPU just sets up the transfer; the DMA controller moves the bulk data; the CPU is notified only at completion - lowest CPU involvement"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinbo015htcdymmf5p1pi"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "Bus Arbitration",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between centralized and distributed bus arbitration schemes.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "centralized: a single dedicated arbiter receives all requests and grants access",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "distributed: arbitration logic is spread across devices themselves, which negotiate access without one central controller",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "tradeoffs in complexity, fault tolerance, and scalability exist between the two",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "centralized: a single dedicated arbiter receives all requests and grants access",
+    "distributed: arbitration logic is spread across devices themselves, which negotiate access without one central controller",
+    "tradeoffs in complexity, fault tolerance, and scalability exist between the two"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinbp015jtcdykhjn6uxu"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "Interrupts",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how a system with multiple interrupt priority levels would handle a higher-priority interrupt arriving while a lower-priority interrupt is already being serviced.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the CPU checks the priority of the new interrupt against the one currently being serviced",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "if the new interrupt has higher priority, the CPU suspends the current ISR (nested interrupt) and services the higher-priority one first",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "after the higher-priority ISR completes, control returns to finish the original lower-priority ISR",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if the new interrupt has equal or lower priority, it typically waits until the current ISR finishes",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the CPU checks the priority of the new interrupt against the one currently being serviced",
+    "if the new interrupt has higher priority, the CPU suspends the current ISR (nested interrupt) and services the higher-priority one first",
+    "after the higher-priority ISR completes, control returns to finish the original lower-priority ISR",
+    "if the new interrupt has equal or lower priority, it typically waits until the current ISR finishes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinbr015ltcdye3qlt9w3"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "DMA",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, the sequence of actions in a typical DMA-based disk-to-memory transfer, from CPU setup to transfer completion.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the CPU programs the DMA controller with the source address, destination address, and transfer length",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the CPU continues executing other instructions while the DMA controller performs the transfer",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the DMA controller takes control of the bus as needed to move data directly between disk and memory",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the DMA controller raises an interrupt to notify the CPU once the full transfer is complete",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the CPU programs the DMA controller with the source address, destination address, and transfer length",
+    "the CPU continues executing other instructions while the DMA controller performs the transfer",
+    "the DMA controller takes control of the bus as needed to move data directly between disk and memory",
+    "the DMA controller raises an interrupt to notify the CPU once the full transfer is complete"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinbs015ntcdy17lkk6y7"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "DMA",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between 'burst mode' and 'cycle stealing' DMA transfer modes in terms of their effect on CPU availability during the transfer.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "burst mode: the DMA controller takes the bus for the entire block transfer in one continuous burst, maximizing transfer speed but blocking the CPU from the bus for that duration",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "cycle stealing: the DMA controller takes the bus only briefly between CPU cycles, slowing the transfer somewhat but letting the CPU continue nearly uninterrupted",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "there is a tradeoff between transfer speed and CPU responsiveness",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "burst mode: the DMA controller takes the bus for the entire block transfer in one continuous burst, maximizing transfer speed but blocking the CPU from the bus for that duration",
+    "cycle stealing: the DMA controller takes the bus only briefly between CPU cycles, slowing the transfer somewhat but letting the CPU continue nearly uninterrupted",
+    "there is a tradeoff between transfer speed and CPU responsiveness"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinc00161tcdyde1ri4b1"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "Bus Arbitration",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Discuss why a fully centralized bus arbiter can become a single point of failure or a bottleneck in a system with many I/O devices, and name one alternative approach.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "all arbitration requests funnel through one component, so its failure halts all bus access",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "as device count grows, the centralized arbiter must handle more requests, potentially limiting scalability",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "an alternative: distributed arbitration schemes let devices negotiate access among themselves without one central controller",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "all arbitration requests funnel through one component, so its failure halts all bus access",
+    "as device count grows, the centralized arbiter must handle more requests, potentially limiting scalability",
+    "an alternative: distributed arbitration schemes let devices negotiate access among themselves without one central controller"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinc10163tcdygmne3hgg"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "I/O Techniques",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A system needs to handle keyboard input (rare, small, latency-sensitive) and disk-to-memory transfers (frequent, large, throughput-sensitive). Recommend and justify an appropriate I/O technique for each device.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "keyboard: interrupt-driven I/O is appropriate since input is infrequent and the CPU should not waste cycles polling; low latency response to a rare event matters more than raw throughput",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "disk: DMA is appropriate since transfers are large and frequent; letting a DMA controller move the bulk data frees the CPU almost entirely, which matters most for throughput",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the justification should reference CPU overhead per technique matched to each device's access pattern",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "keyboard: interrupt-driven I/O is appropriate since input is infrequent and the CPU should not waste cycles polling; low latency response to a rare event matters more than raw throughput",
+    "disk: DMA is appropriate since transfers are large and frequent; letting a DMA controller move the bulk data frees the CPU almost entirely, which matters most for throughput",
+    "the justification should reference CPU overhead per technique matched to each device's access pattern"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinc20165tcdyx1x1vvc9"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1n00n3tcdydcykoxow",
+   "topicName": "I/O Organization",
+   "subtopic": "Interrupts",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how a CPU determines which interrupt service routine to run when two devices with DIFFERENT fixed priority levels interrupt at nearly the same time, using a vectored, prioritized interrupt system.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the interrupt controller detects both pending interrupt requests",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the interrupt controller compares their priority levels and selects the higher-priority device first",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the selected device supplies its interrupt vector, which the CPU uses to locate its specific ISR",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the CPU services the higher-priority interrupt first; the lower-priority request remains pending (or is serviced after, depending on masking) until the first ISR completes",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the interrupt controller detects both pending interrupt requests",
+    "the interrupt controller compares their priority levels and selects the higher-priority device first",
+    "the selected device supplies its interrupt vector, which the CPU uses to locate its specific ISR",
+    "the CPU services the higher-priority interrupt first; the lower-priority request remains pending (or is serviced after, depending on masking) until the first ISR completes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinc30167tcdybf1svrz2"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Pipeline Stages",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "List the five classic pipeline stages and briefly state what happens in each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Fetch: retrieve the instruction from memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "Decode: interpret the opcode and operands, read registers",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "Execute: the ALU performs the operation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "Memory: access data memory if needed (load/store); Writeback: store the result into the destination register",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "Fetch: retrieve the instruction from memory",
+    "Decode: interpret the opcode and operands, read registers",
+    "Execute: the ALU performs the operation",
+    "Memory: access data memory if needed (load/store)",
+    "Writeback: store the result into the destination register"
+   ],
+   "legacyPracticeQuestionId": "cmuwsincb016ltcdy16hnq2hc"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Pipeline Hazards",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain, in your own words, the difference between a structural hazard and a data hazard.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "structural hazard: a resource conflict (a hardware unit needed by two instructions at once)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "data hazard: a dependency on a value not yet produced",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "both can force a stall but for different underlying reasons",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "structural hazard: a resource conflict (a hardware unit needed by two instructions at once)",
+    "data hazard: a dependency on a value not yet produced",
+    "both can force a stall but for different underlying reasons"
+   ],
+   "legacyPracticeQuestionId": "cmuwsincc016ntcdyhtfpzzyd"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Hazard Resolution",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how a pipeline stall (bubble) resolves a data hazard between two back-to-back dependent instructions.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "detect that the second instruction needs a value the first hasn't produced yet",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "delay (stall) the second instruction's progress through the pipeline by inserting idle cycles (bubbles)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "continue once the needed value becomes available",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "resume normal pipeline flow afterward",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "detect that the second instruction needs a value the first hasn't produced yet",
+    "delay (stall) the second instruction's progress through the pipeline by inserting idle cycles (bubbles)",
+    "continue once the needed value becomes available",
+    "resume normal pipeline flow afterward"
+   ],
+   "legacyPracticeQuestionId": "cmuwsincd016ptcdy50qf2p02"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Pipeline Stages",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Trace which pipeline stage each of 3 consecutive instructions (I1, I2, I3) would be in during clock cycle 3, assuming no hazards and a standard 5-stage pipeline starting I1 in cycle 1.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "I1 is in its 3rd stage (Execute) by cycle 3",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "I2 is in its 2nd stage (Decode) by cycle 3, having been fetched in cycle 2",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "I3 is in its 1st stage (Fetch) in cycle 3, entering the pipeline one cycle after I2",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this demonstrates how instructions overlap across stages in a pipeline",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "I1 is in its 3rd stage (Execute) by cycle 3",
+    "I2 is in its 2nd stage (Decode) by cycle 3, having been fetched in cycle 2",
+    "I3 is in its 1st stage (Fetch) in cycle 3, entering the pipeline one cycle after I2",
+    "this demonstrates how instructions overlap across stages in a pipeline"
+   ],
+   "legacyPracticeQuestionId": "cmuwsince016rtcdy3kscr582"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Hazard Resolution",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why data forwarding alone cannot resolve every data hazard, giving the load-use hazard as an example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "forwarding requires the needed value to be produced early enough (e.g. by the Execute stage) to be routed to a later instruction in time",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "a LOAD instruction's value is not available until the Memory stage completes, which can be too late for the immediately following dependent instruction",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "in that case a stall is still needed even with forwarding hardware present",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "forwarding requires the needed value to be produced early enough (e.g. by the Execute stage) to be routed to a later instruction in time",
+    "a LOAD instruction's value is not available until the Memory stage completes, which can be too late for the immediately following dependent instruction",
+    "in that case a stall is still needed even with forwarding hardware present"
+   ],
+   "legacyPracticeQuestionId": "cmuwsincn0175tcdyglvudkjm"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Branch Prediction",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the performance cost of branch misprediction in a pipelined processor and why deeper pipelines make this cost worse.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a misprediction requires flushing/squashing incorrectly fetched instructions from the pipeline",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the CPU must restart fetching from the correct path, wasting the cycles already spent on the wrong path",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "deeper pipelines mean more stages' worth of wrongly-fetched instructions must be discarded, increasing the misprediction penalty in cycles",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a misprediction requires flushing/squashing incorrectly fetched instructions from the pipeline",
+    "the CPU must restart fetching from the correct path, wasting the cycles already spent on the wrong path",
+    "deeper pipelines mean more stages' worth of wrongly-fetched instructions must be discarded, increasing the misprediction penalty in cycles"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinco0177tcdycy2iyq7h"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Pipeline Hazards",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given the instruction sequence: ADD R1, R2, R3 followed immediately by SUB R4, R1, R5, identify the hazard type and describe, step by step, how forwarding would resolve it in a standard 5-stage pipeline.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "this is a RAW data hazard: SUB needs R1, which ADD is about to compute",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "ADD computes R1's new value during its Execute stage",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "that result is forwarded directly from ADD's Execute (or Memory) stage output to SUB's Execute stage input",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "SUB uses the forwarded value instead of waiting for ADD's Writeback, avoiding a stall",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "this is a RAW data hazard: SUB needs R1, which ADD is about to compute",
+    "ADD computes R1's new value during its Execute stage",
+    "that result is forwarded directly from ADD's Execute (or Memory) stage output to SUB's Execute stage input",
+    "SUB uses the forwarded value instead of waiting for ADD's Writeback, avoiding a stall"
+   ],
+   "legacyPracticeQuestionId": "cmuwsincp0179tcdytgurff0c"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Branch Prediction",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, what a pipelined CPU does when it encounters a conditional branch instruction, assuming it uses dynamic branch prediction.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the CPU fetches the branch instruction and consults its branch predictor for a taken/not-taken guess and target",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the CPU speculatively continues fetching instructions along the predicted path",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "when the branch condition is finally resolved (later in the pipeline), the prediction is checked against the actual outcome",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if correct, execution continues normally; if incorrect, the speculatively fetched instructions are flushed and fetching restarts from the correct path",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the CPU fetches the branch instruction and consults its branch predictor for a taken/not-taken guess and target",
+    "the CPU speculatively continues fetching instructions along the predicted path",
+    "when the branch condition is finally resolved (later in the pipeline), the prediction is checked against the actual outcome",
+    "if correct, execution continues normally; if incorrect, the speculatively fetched instructions are flushed and fetching restarts from the correct path"
+   ],
+   "legacyPracticeQuestionId": "cmuwsincr017btcdyjpej91ay"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Hazard Resolution",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how reservation stations (used in Tomasulo's algorithm) combined with register renaming allow out-of-order execution while still producing correct results.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "each instruction is dispatched to a reservation station that waits for its operands to become available (via tag matching/forwarding)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "register renaming removes false WAR/WAW dependencies by mapping architectural registers to distinct physical registers/tags",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "instructions execute once their actual operands are ready, regardless of program order, as long as true RAW dependencies are respected",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "results are still committed/retired in a way that preserves correct program semantics (e.g. in-order commit)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "each instruction is dispatched to a reservation station that waits for its operands to become available (via tag matching/forwarding)",
+    "register renaming removes false WAR/WAW dependencies by mapping architectural registers to distinct physical registers/tags",
+    "instructions execute once their actual operands are ready, regardless of program order, as long as true RAW dependencies are respected",
+    "results are still committed/retired in a way that preserves correct program semantics (e.g. in-order commit)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsind0017ptcdyrb06ldu9"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Branch Prediction",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a 'branch target buffer' alone is not sufficient and why direction prediction (taken/not-taken) is also needed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the BTB supplies a likely target address but does not by itself tell the CPU whether the branch will actually be taken",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "direction predictors (e.g. saturating counters) estimate whether the branch condition will be true or false",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "both pieces together let the CPU decide both whether to redirect fetch and to where",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the BTB supplies a likely target address but does not by itself tell the CPU whether the branch will actually be taken",
+    "direction predictors (e.g. saturating counters) estimate whether the branch condition will be true or false",
+    "both pieces together let the CPU decide both whether to redirect fetch and to where"
+   ],
+   "legacyPracticeQuestionId": "cmuwsind1017rtcdyn5dyi718"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Pipeline Hazards",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A 5-stage pipelined CPU has no forwarding hardware at all. Given the sequence ADD R1,R2,R3 then SUB R4,R1,R5, describe step by step exactly how many stall cycles are needed and why, assuming results are only available after Writeback.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "without forwarding, SUB must wait until ADD's result is actually written to the register file in Writeback before SUB can read R1 correctly",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "this requires inserting stall cycles (bubbles) equal to the gap between when ADD produces the result and when it becomes visible via Writeback",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "typically this means multiple stall cycles compared to zero stalls if forwarding existed",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "without forwarding, SUB must wait until ADD's result is actually written to the register file in Writeback before SUB can read R1 correctly",
+    "this requires inserting stall cycles (bubbles) equal to the gap between when ADD produces the result and when it becomes visible via Writeback",
+    "typically this means multiple stall cycles compared to zero stalls if forwarding existed"
+   ],
+   "legacyPracticeQuestionId": "cmuwsind3017ttcdyezy0wqq9"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1o00n5tcdyte1rox4r",
+   "topicName": "Pipelining",
+   "subtopic": "Branch Prediction",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design, in words, a strategy combining static branch prediction (e.g. predict backward branches taken, forward branches not taken) with dynamic prediction (e.g. a 2-bit counter table) for a new pipeline, and explain when each would be used.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "use static prediction heuristics (e.g. loop-closing backward branches are usually taken) for branches not yet seen before (cold start, no history)",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "once a branch has executed at least once, switch to dynamic prediction using its recorded history in a prediction table (e.g. 2-bit saturating counters)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this hybrid approach avoids the cold-start weakness of pure dynamic prediction while still adapting to actual runtime behavior over time",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "use static prediction heuristics (e.g. loop-closing backward branches are usually taken) for branches not yet seen before (cold start, no history)",
+    "once a branch has executed at least once, switch to dynamic prediction using its recorded history in a prediction table (e.g. 2-bit saturating counters)",
+    "this hybrid approach avoids the cold-start weakness of pure dynamic prediction while still adapting to actual runtime behavior over time"
+   ],
+   "legacyPracticeQuestionId": "cmuwsind5017vtcdysls2jds1"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Performance Metrics",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Define CPI (Cycles Per Instruction) and explain how it relates to overall execution time.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "CPI is the average number of clock cycles needed per instruction",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "a lower CPI generally means faster execution for the same instruction count and clock rate",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "it is one of the three factors (with instruction count and clock cycle time) in the execution time formula",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "CPI is the average number of clock cycles needed per instruction",
+    "a lower CPI generally means faster execution for the same instruction count and clock rate",
+    "it is one of the three factors (with instruction count and clock cycle time) in the execution time formula"
+   ],
+   "legacyPracticeQuestionId": "cmuwsindi0189tcdy8ltdr3ew"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Flynn's Taxonomy",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "List the four classifications in Flynn's taxonomy and briefly describe each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "SISD: single instruction stream, single data stream (traditional sequential processor)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "SIMD: a single instruction stream applied to multiple data streams (e.g. GPUs, vector processors)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "MISD: multiple instruction streams on a single data stream (rare, specialized)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "MIMD: multiple independent instruction streams on multiple data streams (multicore/multiprocessor systems)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "SISD: single instruction stream, single data stream (traditional sequential processor)",
+    "SIMD: a single instruction stream applied to multiple data streams (e.g. GPUs, vector processors)",
+    "MISD: multiple instruction streams on a single data stream (rare, specialized)",
+    "MIMD: multiple independent instruction streams on multiple data streams (multicore/multiprocessor systems)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsindk018btcdyw47e17qq"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Performance Metrics",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A program executes 1,000,000 instructions with an average CPI of 2, on a CPU with a clock cycle time of 0.5 nanoseconds. Calculate the total CPU execution time.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "apply the formula: time = instruction count x CPI x clock cycle time",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "multiply 1,000,000 x 2 = 2,000,000 cycles",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "multiply 2,000,000 cycles x 0.5 ns = 1,000,000 ns (1 millisecond)",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "apply the formula: time = instruction count x CPI x clock cycle time",
+    "multiply 1,000,000 x 2 = 2,000,000 cycles",
+    "multiply 2,000,000 cycles x 0.5 ns = 1,000,000 ns (1 millisecond)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsindm018dtcdyqnuo1bfz"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Parallel Processing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how splitting a task across 4 processor cores could reduce total completion time, and name one factor that could prevent an ideal 4x speedup.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "divide the workload into 4 roughly equal independent parts, one per core",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "each core works on its portion simultaneously",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "ideally this could approach 4x faster total completion than 1 core",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "limiting factor: any serial/non-parallelizable portion of the work, or communication/synchronization overhead between cores, as described by Amdahl's Law",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "divide the workload into 4 roughly equal independent parts, one per core",
+    "each core works on its portion simultaneously",
+    "ideally this could approach 4x faster total completion than 1 core",
+    "limiting factor: any serial/non-parallelizable portion of the work, or communication/synchronization overhead between cores, as described by Amdahl's Law"
+   ],
+   "legacyPracticeQuestionId": "cmuwsindn018ftcdyk5t9gy3c"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Amdahl's Law",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain, using Amdahl's Law, why optimizing a part of a program that already takes very little execution time yields little overall benefit, even if you make that part infinitely fast.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "speedup is bounded by 1/(f + (1-f)/S) where f is the fraction NOT improved",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "if the targeted part is a tiny fraction of total time, even an infinite speedup on it leaves overall speedup close to 1/f, bounded mostly by the untouched majority",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this illustrates that optimization effort should target the fraction that dominates total execution time",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "speedup is bounded by 1/(f + (1-f)/S) where f is the fraction NOT improved",
+    "if the targeted part is a tiny fraction of total time, even an infinite speedup on it leaves overall speedup close to 1/f, bounded mostly by the untouched majority",
+    "this illustrates that optimization effort should target the fraction that dominates total execution time"
+   ],
+   "legacyPracticeQuestionId": "cmuwsine1018ttcdy4w393bsx"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Flynn's Taxonomy",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why MISD (Multiple Instruction, Single Data) is considered a rare or mostly theoretical category in Flynn's taxonomy, with few practical real-world examples compared to SIMD and MIMD.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "MISD requires multiple different instruction streams to operate on the exact same single data stream, which has limited practical use cases",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "most parallel workloads naturally fit SIMD (same operation, many data items) or MIMD (independent tasks) patterns instead",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "some fault-tolerant/redundant computation systems are cited as rare MISD-like examples",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "MISD requires multiple different instruction streams to operate on the exact same single data stream, which has limited practical use cases",
+    "most parallel workloads naturally fit SIMD (same operation, many data items) or MIMD (independent tasks) patterns instead",
+    "some fault-tolerant/redundant computation systems are cited as rare MISD-like examples"
+   ],
+   "legacyPracticeQuestionId": "cmuwsine2018vtcdy739vzudl"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Performance Metrics",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Two CPUs run the same program. CPU A: 2 billion instructions, CPI 1.5, clock cycle time 0.4 ns. CPU B: 2.5 billion instructions, CPI 1.0, clock cycle time 0.4 ns. Calculate the execution time of each and determine which CPU is faster.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "apply time = instruction count x CPI x clock cycle time to each CPU separately",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "CPU A: 2,000,000,000 x 1.5 x 0.4ns = 1.2 seconds",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "CPU B: 2,500,000,000 x 1.0 x 0.4ns = 1.0 second",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "conclude CPU B is faster despite executing more instructions, because its lower CPI more than compensates",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "apply time = instruction count x CPI x clock cycle time to each CPU separately",
+    "CPU A: 2,000,000,000 x 1.5 x 0.4ns = 1.2 seconds",
+    "CPU B: 2,500,000,000 x 1.0 x 0.4ns = 1.0 second",
+    "conclude CPU B is faster despite executing more instructions, because its lower CPI more than compensates"
+   ],
+   "legacyPracticeQuestionId": "cmuwsine4018xtcdyfz9nx3lu"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Parallel Processing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how 'weak scaling' differs from 'strong scaling' when evaluating a parallel program's performance as more processors are added.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "strong scaling: fixed total problem size, more processors should reduce time (ideally proportional speedup)",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "weak scaling: problem size grows proportionally with the number of processors, so each processor keeps roughly the same amount of work, aiming to keep total time roughly constant",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "both reveal different aspects of how well an algorithm/system parallelizes, depending on whether the use case needs faster results on the same data or the ability to tackle bigger data in similar time",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "strong scaling: fixed total problem size, more processors should reduce time (ideally proportional speedup)",
+    "weak scaling: problem size grows proportionally with the number of processors, so each processor keeps roughly the same amount of work, aiming to keep total time roughly constant",
+    "both reveal different aspects of how well an algorithm/system parallelizes, depending on whether the use case needs faster results on the same data or the ability to tackle bigger data in similar time"
+   ],
+   "legacyPracticeQuestionId": "cmuwsine5018ztcdy5od6qm47"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Amdahl's Law",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the key assumption Amdahl's Law makes about problem size, and describe how Gustafson's Law challenges that assumption.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Amdahl's Law assumes the total problem size (and thus the serial fraction) stays fixed as processors are added",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "Gustafson's Law instead assumes the problem size scales with the number of processors, so users tackle proportionally larger problems rather than solving the same fixed problem faster",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this reframing can yield a more optimistic, near-linear scalability picture for problems that naturally grow with available compute",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "Amdahl's Law assumes the total problem size (and thus the serial fraction) stays fixed as processors are added",
+    "Gustafson's Law instead assumes the problem size scales with the number of processors, so users tackle proportionally larger problems rather than solving the same fixed problem faster",
+    "this reframing can yield a more optimistic, near-linear scalability picture for problems that naturally grow with available compute"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinek019dtcdypg5p73dv"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Performance Metrics",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why instruction count alone is an unreliable performance predictor when comparing two different ISAs running the same high-level program.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "different ISAs (e.g. RISC vs CISC) can require very different numbers of machine instructions to accomplish the same high-level task",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a CISC machine might execute fewer, more complex instructions while a RISC machine executes more, simpler ones",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "actual performance also depends on CPI and clock cycle time, not instruction count in isolation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a true comparison requires the full execution-time formula or measured wall-clock time",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "different ISAs (e.g. RISC vs CISC) can require very different numbers of machine instructions to accomplish the same high-level task",
+    "a CISC machine might execute fewer, more complex instructions while a RISC machine executes more, simpler ones",
+    "actual performance also depends on CPI and clock cycle time, not instruction count in isolation",
+    "a true comparison requires the full execution-time formula or measured wall-clock time"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinel019ftcdyo2kp6i92"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Amdahl's Law",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A program's execution is 30% serial and 70% parallelizable. Using Amdahl's Law, calculate the speedup achieved with 4 processors (assume the parallel portion is perfectly divided among the 4 processors), and explain whether increasing to 8 processors would be worth it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "apply Amdahl's Law formula: speedup = 1/(f + (1-f)/N)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "with N=4: speedup = 1/(0.3+0.175) which is approximately 2.11x",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "with N=8: speedup = 1/(0.3+0.0875) which is approximately 2.58x",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the gain from 4 to 8 processors is modest, illustrating diminishing returns as the fixed 30% serial portion increasingly dominates",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "apply Amdahl's Law formula: speedup = 1/(f + (1-f)/N)",
+    "with N=4: speedup = 1/(0.3+0.175) which is approximately 2.11x",
+    "with N=8: speedup = 1/(0.3+0.0875) which is approximately 2.58x",
+    "the gain from 4 to 8 processors is modest, illustrating diminishing returns as the fixed 30% serial portion increasingly dominates"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinem019htcdy0ghi0te4"
+  },
+  {
+   "courseId": "cmuwsin1f00mntcdy8m2zph7v",
+   "courseCode": "CA",
+   "topicId": "cmuwsin1p00n7tcdy0nygvae4",
+   "topicName": "Performance and Parallelism",
+   "subtopic": "Parallel Processing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A team is deciding between optimizing a program's serial bottleneck versus buying more processor cores to parallelize the remaining work. Using the concepts of Amdahl's Law, describe step by step how you would analyze which investment gives a better return.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "first measure/profile the current serial fraction f and parallel fraction (1-f) of the workload",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "compute the theoretical maximum speedup from parallelizing further (bounded by 1/f as processors approach infinity) to see the ceiling on that approach",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "estimate how much reducing f itself (optimizing the serial part) would raise that ceiling, since the serial fraction is often the dominant long-term limiter",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "compare the realistic, cost-adjusted gains of each option to decide where to invest",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "first measure/profile the current serial fraction f and parallel fraction (1-f) of the workload",
+    "compute the theoretical maximum speedup from parallelizing further (bounded by 1/f as processors approach infinity) to see the ceiling on that approach",
+    "estimate how much reducing f itself (optimizing the serial part) would raise that ceiling, since the serial fraction is often the dominant long-term limiter",
+    "compare the realistic, cost-adjusted gains of each option to decide where to invest"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinen019jtcdyc0xssy3v"
+  }
+ ]
+}

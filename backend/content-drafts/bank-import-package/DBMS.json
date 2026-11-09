@@ -1,0 +1,4405 @@
+{
+ "status": "UNVERIFIED_DRAFTS",
+ "course": "DBMS",
+ "count": 120,
+ "items": [
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "DBMS vs File System",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "What is data redundancy, and why is minimizing it important in a database system?",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "duplicate storage of the same data in multiple places",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "wastes storage space",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "can cause inconsistency if copies are updated differently",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "DBMS reduces it through centralized, shared data",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "duplicate storage of the same data in multiple places",
+    "wastes storage space",
+    "can cause inconsistency if copies are updated differently",
+    "DBMS reduces it through centralized, shared data"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinjl01ietcdym6ivoxpg"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "Database Languages",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between DDL and DML statements, giving one example SQL statement of each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "DDL defines/alters schema structure",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "example: CREATE TABLE or ALTER TABLE",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "DML manipulates stored data",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example: SELECT, INSERT, UPDATE, or DELETE",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "DDL defines/alters schema structure",
+    "example: CREATE TABLE or ALTER TABLE",
+    "DML manipulates stored data",
+    "example: SELECT, INSERT, UPDATE, or DELETE"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinjn01igtcdyu0ra70l2"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "DBMS vs File System",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "List three specific problems caused by a traditional file-based system that a DBMS is designed to solve, briefly explaining each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "data redundancy and inconsistency across files",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "difficulty accessing data without a query language",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "data isolation from scattering data across multiple incompatible files",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "lack of concurrent access control",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "weak integrity or security enforcement",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "data redundancy and inconsistency across files",
+    "difficulty accessing data without a query language",
+    "data isolation from scattering data across multiple incompatible files",
+    "lack of concurrent access control",
+    "weak integrity or security enforcement"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinjo01iitcdyzu2imrz9"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "Data Models & Users",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe the role of a Database Administrator (DBA) and contrast it with the role of a typical end user of a database application.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "DBA manages schema design, security, and performance",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "DBA grants/revokes access privileges",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "end users interact through application programs or queries",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "end users generally cannot alter the schema",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "DBA manages schema design, security, and performance",
+    "DBA grants/revokes access privileges",
+    "end users interact through application programs or queries",
+    "end users generally cannot alter the schema"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinjp01iktcdyowzccfeq"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "Three-Schema Architecture",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how the three-schema architecture (external, conceptual, internal) helps achieve data independence.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "separates user views from the logical schema",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "separates the logical schema from physical storage",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "changes at one level do not ripple through to the others",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "supports both logical and physical independence",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "separates user views from the logical schema",
+    "separates the logical schema from physical storage",
+    "changes at one level do not ripple through to the others",
+    "supports both logical and physical independence"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinjy01iytcdybbkefdr5"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "Data Models & Users",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Name and briefly describe two distinct types of database end users.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "naive/parametric users who interact via fixed forms or applications",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "application programmers who write programs that access the database",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "sophisticated users who write ad-hoc queries directly",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the DBA who administers the whole system",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "naive/parametric users who interact via fixed forms or applications",
+    "application programmers who write programs that access the database",
+    "sophisticated users who write ad-hoc queries directly",
+    "the DBA who administers the whole system"
+   ],
+   "legacyPracticeQuestionId": "cmuwsink001j0tcdyxjj0uz02"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "Three-Schema Architecture",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A university adds a new \"Scholarships\" table to its database's conceptual schema. Using the concept of data independence, explain why the existing student-portal application code that only queries \"Students\" and \"Courses\" should keep working unchanged.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "this is an instance of logical data independence",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "adding new, unrelated entities does not affect existing external views",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "existing application queries reference tables that were not modified",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "schema growth is isolated from unrelated application code",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "this is an instance of logical data independence",
+    "adding new, unrelated entities does not affect existing external views",
+    "existing application queries reference tables that were not modified",
+    "schema growth is isolated from unrelated application code"
+   ],
+   "legacyPracticeQuestionId": "cmuwsink201j2tcdy7d7phx85"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "Database Languages",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Classify each of the following SQL statements as DDL, DML, or DCL, and justify each classification: ALTER TABLE, DELETE FROM, REVOKE.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "ALTER TABLE is DDL because it modifies table structure",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "DELETE FROM is DML because it manipulates/removes data rows",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "REVOKE is DCL because it controls access privileges",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "ALTER TABLE is DDL because it modifies table structure",
+    "DELETE FROM is DML because it manipulates/removes data rows",
+    "REVOKE is DCL because it controls access privileges"
+   ],
+   "legacyPracticeQuestionId": "cmuwsink401j4tcdys5hffnm9"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "Three-Schema Architecture",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe a scenario in which physical data independence would fail to fully shield the conceptual schema from a storage-level change.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an application that bypasses the DBMS and directly reads physical files",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "a storage reorganization that changes an underlying data type exposed logically",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "relying on physical ordering that the conceptual schema does not guarantee",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an application that bypasses the DBMS and directly reads physical files",
+    "a storage reorganization that changes an underlying data type exposed logically",
+    "relying on physical ordering that the conceptual schema does not guarantee"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinkf01jitcdy5vpybq9x"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "DBMS vs File System",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Discuss why concurrent-access anomalies are more easily prevented in a DBMS than in a traditional file-processing system.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "DBMS provides built-in concurrency-control mechanisms such as locking",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "file systems lack any transaction or locking support",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a DBMS ensures isolation between simultaneous transactions",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this prevents lost updates and inconsistent reads",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "DBMS provides built-in concurrency-control mechanisms such as locking",
+    "file systems lack any transaction or locking support",
+    "a DBMS ensures isolation between simultaneous transactions",
+    "this prevents lost updates and inconsistent reads"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinkg01jktcdyc6fewqmp"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "DBMS vs File System",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A company stores customer data in three separate flat files maintained by different departments, each using a slightly different format for \"customer name.\" Explain step by step how migrating to a DBMS with one conceptual schema resolves this inconsistency, and name the three-schema concept that still lets each department keep a tailored view afterward.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a single integrated conceptual schema removes duplicate, inconsistently formatted copies",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "centrally defining the customer entity enforces one consistent format",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "external schemas/views let each department see a tailored subset or presentation",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "redundancy is reduced while department-specific presentation is preserved",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a single integrated conceptual schema removes duplicate, inconsistently formatted copies",
+    "centrally defining the customer entity enforces one consistent format",
+    "external schemas/views let each department see a tailored subset or presentation",
+    "redundancy is reduced while department-specific presentation is preserved"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinki01jmtcdy41bp3mf0"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01butcdyl11zo2ol",
+   "topicName": "Database Fundamentals",
+   "subtopic": "Three-Schema Architecture",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, with an example, how adding a new index to a table to speed up queries demonstrates physical data independence, including what does and does not need to change as a result.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the index is part of the internal/physical schema",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the conceptual schema (tables and columns) remains unchanged",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "application queries and external views remain unchanged",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "only internal storage/access-path structures are modified",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the index is part of the internal/physical schema",
+    "the conceptual schema (tables and columns) remains unchanged",
+    "application queries and external views remain unchanged",
+    "only internal storage/access-path structures are modified"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinkk01jotcdy2tgvc2qa"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Entities and Attributes",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between an entity type and an entity instance, with an example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "entity type is the general category/template (e.g., Student)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "entity instance is one specific occurrence (e.g., a particular student)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "entity type defines attributes shared by all instances",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example given correctly",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "entity type is the general category/template (e.g., Student)",
+    "entity instance is one specific occurrence (e.g., a particular student)",
+    "entity type defines attributes shared by all instances",
+    "example given correctly"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinky01k2tcdy2e5280im"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Relationships and Cardinality",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "What does \"cardinality\" describe in an ER relationship, and name the three common types.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "cardinality describes the number of entity instances that can participate in a relationship",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "one-to-one (1:1)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "one-to-many (1:N)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "many-to-many (M:N)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "cardinality describes the number of entity instances that can participate in a relationship",
+    "one-to-one (1:1)",
+    "one-to-many (1:N)",
+    "many-to-many (M:N)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinl201k4tcdyl9x8d0fe"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Entities and Attributes",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "For a \"Book\" entity in a library database, list at least four reasonable attributes and identify which one would make the best primary key.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "reasonable attributes such as Title, Author, ISBN, PublicationYear",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "ISBN identified as suitable primary key because it uniquely identifies a book edition",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "justification that other attributes like Title are not guaranteed unique",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "reasonable attributes such as Title, Author, ISBN, PublicationYear",
+    "ISBN identified as suitable primary key because it uniquely identifies a book edition",
+    "justification that other attributes like Title are not guaranteed unique"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinl501k6tcdy4zw4r6fr"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Relationships and Cardinality",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, with a short example, a many-to-many (M:N) relationship between two entities, explaining why a simple foreign key on either entity cannot represent it directly.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "example such as Student and Course with an Enrolls relationship",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "each student can take many courses and each course has many students",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "a single foreign key on either side cannot capture multiple associations",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "typically requires an associative/junction table",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "example such as Student and Course with an Enrolls relationship",
+    "each student can take many courses and each course has many students",
+    "a single foreign key on either side cannot capture multiple associations",
+    "typically requires an associative/junction table"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinl601k8tcdyumgz6sti"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Keys in ER Model",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a \"composite key\" is in the ER model and give an example scenario where one is needed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a composite key is made up of two or more attributes combined to uniquely identify an instance",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "needed when no single attribute is unique on its own",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "example such as combining CourseID and Semester to identify a course offering",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a composite key is made up of two or more attributes combined to uniquely identify an instance",
+    "needed when no single attribute is unique on its own",
+    "example such as combining CourseID and Semester to identify a course offering"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinlf01kmtcdy0490i0f6"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Relationships and Cardinality",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe the difference between total participation and partial participation, with one example of each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "total participation: every instance must participate in the relationship",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "example: every Employee must work in some Department",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "partial participation: some instances may not participate",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example: not every Employee manages a Department",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "total participation: every instance must participate in the relationship",
+    "example: every Employee must work in some Department",
+    "partial participation: some instances may not participate",
+    "example: not every Employee manages a Department"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinlg01kotcdyov3loj6o"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Generalization & Specialization",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A company's Employee entity needs to be specialized into \"Manager\" and \"Technician\" subclasses, each with distinct attributes, while some employees may not fall into either subclass. Describe how you would model this using specialization and participation, and name this type of specialization.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define Manager and Technician as subclasses of Employee",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "each subclass has attributes specific to its role",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "since some employees fit neither subclass, this is partial (not total) specialization",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "subclasses are disjoint if an employee cannot be both",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "define Manager and Technician as subclasses of Employee",
+    "each subclass has attributes specific to its role",
+    "since some employees fit neither subclass, this is partial (not total) specialization",
+    "subclasses are disjoint if an employee cannot be both"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinlh01kqtcdykbodzvq5"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Keys in ER Model",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A weak entity \"Dependent\" (of an Employee) is identified by the combination of the owner Employee's key and the Dependent's own \"Name\" attribute. Explain what this attribute combination is called and how it differs from a normal composite primary key.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "this combination is the weak entity's identifying key, combining the owner's primary key with a partial key",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "the Dependent's own Name is only a partial key, not unique by itself",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "differs from a normal composite key because the weak entity cannot exist without its owner entity",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "this combination is the weak entity's identifying key, combining the owner's primary key with a partial key",
+    "the Dependent's own Name is only a partial key, not unique by itself",
+    "differs from a normal composite key because the weak entity cannot exist without its owner entity"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinlj01kstcdyz1vicqve"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Keys in ER Model",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a weak entity's identifying relationship must have total participation on the weak entity's side.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "every weak entity instance must be related to an owner entity to exist",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "without total participation the weak entity could exist without an identifying owner",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this reflects the weak entity's existence dependency",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "every weak entity instance must be related to an owner entity to exist",
+    "without total participation the weak entity could exist without an identifying owner",
+    "this reflects the weak entity's existence dependency"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinlq01l6tcdyetzxf8re"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Generalization & Specialization",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Contrast the \"overlapping\" and \"disjoint\" constraints in specialization using a concrete example for each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "disjoint: an entity instance belongs to at most one subclass",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "example Employee as either Hourly or Salaried but not both",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "overlapping: an entity instance may belong to more than one subclass",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example a Person who is both a Student and an Employee",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "disjoint: an entity instance belongs to at most one subclass",
+    "example Employee as either Hourly or Salaried but not both",
+    "overlapping: an entity instance may belong to more than one subclass",
+    "example a Person who is both a Student and an Employee"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinlr01l8tcdyubs320yd"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Relationships and Cardinality",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A hospital models Doctor, Patient, and Appointment. Explain whether \"Appointment\" should be modeled as an entity or as a plain M:N relationship between Doctor and Patient, considering that an appointment also needs attributes like Date, Time, and Room, and that a doctor and patient pair could have multiple separate appointments over time.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a plain M:N relationship cannot have multiple separate instances between the same pair with different attribute values each time cleanly",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "Appointment should be modeled as its own entity (sometimes aggregated from the relationship) with its own key",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this lets each appointment have distinct Date/Time/Room and be uniquely identified even between the same Doctor and Patient",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "a plain M:N relationship cannot have multiple separate instances between the same pair with different attribute values each time cleanly",
+    "Appointment should be modeled as its own entity (sometimes aggregated from the relationship) with its own key",
+    "this lets each appointment have distinct Date/Time/Room and be uniquely identified even between the same Doctor and Patient"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinls01latcdyp41ltw75"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfn01bwtcdyl0wpgin4",
+   "topicName": "ER Model",
+   "subtopic": "Generalization & Specialization",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a specialization for a Vehicle entity into Car and Truck subclasses where every vehicle must be exactly one of the two types. State the participation and disjointness constraints that apply, and justify your choice using the scenario.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "total participation because every vehicle must belong to one of the subclasses",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "disjoint constraint because a vehicle cannot be both a Car and a Truck simultaneously",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this combination is called mandatory/total disjoint specialization",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "justification tied to the scenario that every vehicle is exactly one type",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "total participation because every vehicle must belong to one of the subclasses",
+    "disjoint constraint because a vehicle cannot be both a Car and a Truck simultaneously",
+    "this combination is called mandatory/total disjoint specialization",
+    "justification tied to the scenario that every vehicle is exactly one type"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinlt01lctcdyhpa9ae4e"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Relational Model Basics",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Define the terms \"relation schema\" and \"relation instance,\" explaining how they differ.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "relation schema is the structure/definition (name + attributes)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "relation instance is the actual set of tuples at a given time",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the schema is relatively static while the instance changes as data changes",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "relation schema is the structure/definition (name + attributes)",
+    "relation instance is the actual set of tuples at a given time",
+    "the schema is relatively static while the instance changes as data changes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinm101lqtcdy69ij3z8l"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Keys",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a \"candidate key\" is and how it relates to the primary key.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a candidate key is a minimal set of attributes that can uniquely identify tuples",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "a relation can have more than one candidate key",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the primary key is the candidate key chosen to be the main identifier",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a candidate key is a minimal set of attributes that can uniquely identify tuples",
+    "a relation can have more than one candidate key",
+    "the primary key is the candidate key chosen to be the main identifier"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinm201lstcdy10ry9qpz"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Relational Model Basics",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given a relation Student(StudentID, Name, Major, GPA), identify the degree (number of attributes) of this relation and explain what a tuple in this relation would look like.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "degree is 4 because there are 4 attributes",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "a tuple is one row with specific values for StudentID, Name, Major, and GPA",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "example tuple given with consistent data types",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "degree is 4 because there are 4 attributes",
+    "a tuple is one row with specific values for StudentID, Name, Major, and GPA",
+    "example tuple given with consistent data types"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinm301lutcdyb4xo7tz8"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Keys",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "For a relation Enrollment(StudentID, CourseID, Semester, Grade), explain why neither StudentID alone nor CourseID alone can serve as the primary key, and propose a suitable primary key.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "StudentID alone repeats for a student enrolled in multiple courses",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "CourseID alone repeats for a course with multiple students",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "a composite key such as (StudentID, CourseID, Semester) is needed to uniquely identify each enrollment",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "StudentID alone repeats for a student enrolled in multiple courses",
+    "CourseID alone repeats for a course with multiple students",
+    "a composite key such as (StudentID, CourseID, Semester) is needed to uniquely identify each enrollment"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinm401lwtcdyznq4dznr"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Integrity Constraints",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between entity integrity and referential integrity, with one example of each being violated.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "entity integrity: primary key cannot be NULL",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "violated by inserting a row with NULL primary key",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "referential integrity: foreign key must match an existing referenced key or be NULL",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "violated by referencing a non-existent key",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "entity integrity: primary key cannot be NULL",
+    "violated by inserting a row with NULL primary key",
+    "referential integrity: foreign key must match an existing referenced key or be NULL",
+    "violated by referencing a non-existent key"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinmf01matcdy90yxecz9"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Keys",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what \"ON DELETE CASCADE\" means for a foreign key constraint, and when it might be appropriate to use.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "automatically deletes dependent rows when the referenced row is deleted",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "maintains referential integrity automatically",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "appropriate when dependent rows have no meaning without the parent, such as OrderItems when an Order is deleted",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "automatically deletes dependent rows when the referenced row is deleted",
+    "maintains referential integrity automatically",
+    "appropriate when dependent rows have no meaning without the parent, such as OrderItems when an Order is deleted"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinmg01mctcdyxtbpli5h"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Integrity Constraints",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A relation Employee(EmpID, Name, DeptID) has a foreign key DeptID referencing Department(DeptID). Describe what happens, step by step, if someone attempts to insert an Employee row with DeptID = 99 when no department 99 exists, assuming referential integrity is enforced.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the DBMS checks the foreign key constraint before allowing the insert",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "since DeptID 99 does not exist in Department, the insert is rejected",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this prevents a dangling/invalid reference from being created",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "the DBMS checks the foreign key constraint before allowing the insert",
+    "since DeptID 99 does not exist in Department, the insert is rejected",
+    "this prevents a dangling/invalid reference from being created"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinmi01metcdylmanxsbc"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Keys",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A relation Book(ISBN, Title, PublisherID) needs a foreign key to Publisher(PublisherID). Describe the steps needed to properly define this relationship, and explain what constraint ensures no Book can reference a nonexistent publisher.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "PublisherID in Book is declared as a foreign key referencing Publisher's primary key",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "the DBMS enforces referential integrity automatically on insert/update",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this prevents Books from pointing to Publishers that do not exist",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "PublisherID in Book is declared as a foreign key referencing Publisher's primary key",
+    "the DBMS enforces referential integrity automatically on insert/update",
+    "this prevents Books from pointing to Publishers that do not exist"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinmk01mgtcdy514haxu7"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Integrity Constraints",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the tradeoff between using ON DELETE CASCADE versus ON DELETE RESTRICT for a foreign key, including a scenario where each would be the safer choice.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "CASCADE automatically deletes dependent rows, risking unintended data loss",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "RESTRICT blocks the delete if dependents exist, forcing explicit handling",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "CASCADE is safer for dependent data with no independent meaning",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "RESTRICT is safer when accidental mass deletion must be prevented",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "CASCADE automatically deletes dependent rows, risking unintended data loss",
+    "RESTRICT blocks the delete if dependents exist, forcing explicit handling",
+    "CASCADE is safer for dependent data with no independent meaning",
+    "RESTRICT is safer when accidental mass deletion must be prevented"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinmv01mutcdye8s0ifbm"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Keys",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a relation can have multiple candidate keys but only one primary key, and what happens to the unchosen candidate keys.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "multiple minimal unique attribute sets can exist simultaneously",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "only one is designated as the primary key by the designer",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the remaining candidate keys are often still enforced as unique constraints (alternate keys)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "multiple minimal unique attribute sets can exist simultaneously",
+    "only one is designated as the primary key by the designer",
+    "the remaining candidate keys are often still enforced as unique constraints (alternate keys)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinmw01mwtcdy5qxxubw3"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Integrity Constraints",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design the key and constraint structure for a relation StudentCourse(StudentID, CourseID, Grade) that records grades, where StudentID references Student and CourseID references Course. Specify the primary key, the foreign keys, and explain which integrity constraints would be violated by (a) inserting a row with a CourseID that doesn't exist, and (b) inserting a duplicate (StudentID, CourseID) pair.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "primary key is composite (StudentID, CourseID)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "foreign keys reference Student and Course primary keys respectively",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "case (a) violates referential integrity",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "case (b) violates entity integrity/uniqueness of the primary key",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "primary key is composite (StudentID, CourseID)",
+    "foreign keys reference Student and Course primary keys respectively",
+    "case (a) violates referential integrity",
+    "case (b) violates entity integrity/uniqueness of the primary key"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinmx01mytcdyyhc3c4sp"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfo01bytcdywqo52u89",
+   "topicName": "Relational Model",
+   "subtopic": "Keys",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A library database has Book(ISBN, Title) and Loan(LoanID, ISBN, BorrowerID, DueDate). Explain, step by step, the referential integrity implications of deleting a Book row that has existing Loan rows referencing it, and describe two different policies the database could apply to handle this safely.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "deleting a referenced Book would create dangling Loan references if unhandled",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "RESTRICT policy would prevent the delete while loans still reference it",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "CASCADE policy would delete the dependent Loan rows automatically",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "SET NULL policy could null out the ISBN reference instead, if allowed",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "deleting a referenced Book would create dangling Loan references if unhandled",
+    "RESTRICT policy would prevent the delete while loans still reference it",
+    "CASCADE policy would delete the dependent Loan rows automatically",
+    "SET NULL policy could null out the ISBN reference instead, if allowed"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinmy01n0tcdyowml2qlo"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "SELECT Queries",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the purpose of the ORDER BY clause and whether results are sorted ascending or descending by default.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "ORDER BY sorts the final result set by one or more columns",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "ascending order (ASC) is the default",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "DESC can be specified for descending order",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "ORDER BY sorts the final result set by one or more columns",
+    "ascending order (ASC) is the default",
+    "DESC can be specified for descending order"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinn601netcdynctn1nlh"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "Aggregate Functions & GROUP BY",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what the GROUP BY clause does and why it is typically used together with aggregate functions.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "GROUP BY groups rows sharing the same values in specified columns",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "aggregate functions (SUM, COUNT, AVG, etc.) are then computed per group rather than over the whole table",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "each group collapses to a single output row",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "GROUP BY groups rows sharing the same values in specified columns",
+    "aggregate functions (SUM, COUNT, AVG, etc.) are then computed per group rather than over the whole table",
+    "each group collapses to a single output row"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinn701ngtcdytqg44a2h"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "SELECT Queries",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Write a SQL query to select the Name and Salary of all employees from a table Employee(EmpID, Name, Department, Salary) who work in the 'Sales' department, sorted by Salary in descending order.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "SELECT Name, Salary",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "FROM Employee",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "WHERE Department = 'Sales'",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "ORDER BY Salary DESC",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "SELECT Name, Salary",
+    "FROM Employee",
+    "WHERE Department = 'Sales'",
+    "ORDER BY Salary DESC"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinn801nitcdyuf5qw5y7"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "JOIN Operations",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given Student(StudentID, Name) and Enrollment(StudentID, CourseID), write a query to list every student's Name along with the CourseID of courses they are enrolled in, using an explicit JOIN.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "SELECT Student.Name, Enrollment.CourseID",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "FROM Student JOIN Enrollment",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "ON Student.StudentID = Enrollment.StudentID",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "SELECT Student.Name, Enrollment.CourseID",
+    "FROM Student JOIN Enrollment",
+    "ON Student.StudentID = Enrollment.StudentID"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinn901nktcdy2ewwu8mt"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "Subqueries",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a correlated subquery and a non-correlated (independent) subquery.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a correlated subquery references a column from the outer query",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "it is re-evaluated for each outer row",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a non-correlated subquery stands alone and can be evaluated once independently of the outer query",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a correlated subquery references a column from the outer query",
+    "it is re-evaluated for each outer row",
+    "a non-correlated subquery stands alone and can be evaluated once independently of the outer query"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinni01nytcdyaqeu9fht"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "JOIN Operations",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why an INNER JOIN might unintentionally exclude valid rows that a business question actually needs, and how an OUTER JOIN could fix this.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "INNER JOIN drops rows with no match on either side",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "this can hide rows that should still appear, e.g., customers with no orders yet",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a LEFT/RIGHT/FULL OUTER JOIN preserves the unmatched rows with NULLs instead of dropping them",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "INNER JOIN drops rows with no match on either side",
+    "this can hide rows that should still appear, e.g., customers with no orders yet",
+    "a LEFT/RIGHT/FULL OUTER JOIN preserves the unmatched rows with NULLs instead of dropping them"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinnj01o0tcdygrgn6ay8"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "Aggregate Functions & GROUP BY",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given Orders(OrderID, CustomerID, Amount), write a query to find each CustomerID and their total Amount spent, but only include customers whose total spending exceeds 1000.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "SELECT CustomerID, SUM(Amount)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "FROM Orders",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "GROUP BY CustomerID",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "HAVING SUM(Amount) > 1000",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "SELECT CustomerID, SUM(Amount)",
+    "FROM Orders",
+    "GROUP BY CustomerID",
+    "HAVING SUM(Amount) > 1000"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinnl01o2tcdyapzh433k"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "Subqueries",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given Employee(EmpID, Name, Salary, DeptID), write a query using a subquery to find the names of employees who earn more than the average salary across the whole company.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "SELECT Name",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "FROM Employee",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "WHERE Salary > (SELECT AVG(Salary) FROM Employee)",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "SELECT Name",
+    "FROM Employee",
+    "WHERE Salary > (SELECT AVG(Salary) FROM Employee)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinnm01o4tcdyuz9jcbi6"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "Aggregate Functions & GROUP BY",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why including a non-aggregated, non-grouped column in the SELECT list of a GROUP BY query is problematic, using an example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the value of that column is ambiguous because multiple rows within a group could have different values for it",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the database would not know which row's value to return for that column",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "standard SQL disallows this; only grouped columns or aggregates are valid",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the value of that column is ambiguous because multiple rows within a group could have different values for it",
+    "the database would not know which row's value to return for that column",
+    "standard SQL disallows this; only grouped columns or aggregates are valid"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinns01oitcdy095ffqwe"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "Subqueries",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Compare the performance implications of a correlated subquery versus rewriting the same logic as a JOIN, in general terms.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a correlated subquery may be re-executed once per outer row, which can be inefficient for large outer result sets",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "an equivalent JOIN can often let the optimizer process the whole operation more efficiently in one pass",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "not all correlated subqueries can be trivially rewritten as joins, especially with EXISTS/NOT EXISTS semantics",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a correlated subquery may be re-executed once per outer row, which can be inefficient for large outer result sets",
+    "an equivalent JOIN can often let the optimizer process the whole operation more efficiently in one pass",
+    "not all correlated subqueries can be trivially rewritten as joins, especially with EXISTS/NOT EXISTS semantics"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinnt01oktcdywpnsrch9"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "JOIN Operations",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given Student(StudentID, Name), Enrollment(StudentID, CourseID), and Course(CourseID, CourseName), write a query that lists every student's Name along with the CourseName of every course they are enrolled in, including students who are not enrolled in any course (showing NULL for CourseName in that case).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "use LEFT OUTER JOIN from Student to Enrollment",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "then join Enrollment to Course (also typically LEFT OUTER JOIN to preserve unmatched students)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "SELECT Student.Name, Course.CourseName",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "students with no enrollment show NULL for CourseName",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "use LEFT OUTER JOIN from Student to Enrollment",
+    "then join Enrollment to Course (also typically LEFT OUTER JOIN to preserve unmatched students)",
+    "SELECT Student.Name, Course.CourseName",
+    "students with no enrollment show NULL for CourseName"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinnu01omtcdye3z7qedx"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfp01c0tcdy3wmoyo1w",
+   "topicName": "SQL",
+   "subtopic": "Subqueries",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given Employee(EmpID, Name, DeptID, Salary), write a query to find, for each department, the employee(s) who earn the maximum salary within that department, explaining your approach using a subquery.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "correlated subquery comparing each employee's salary to MAX(Salary) for employees in the same DeptID",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "or alternatively compute per-department max salaries in a derived table/subquery and join back",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "result includes employees whose Salary equals their department's maximum",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "correlated subquery comparing each employee's salary to MAX(Salary) for employees in the same DeptID",
+    "or alternatively compute per-department max salaries in a derived table/subquery and join back",
+    "result includes employees whose Salary equals their department's maximum"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinnu01ootcdyaeo62520"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Basic Operators",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between the Selection (σ) and Projection (π) operators in relational algebra.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "selection filters rows based on a condition",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "projection chooses a subset of columns",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "selection operates horizontally on tuples, projection operates vertically on attributes",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "selection filters rows based on a condition",
+    "projection chooses a subset of columns",
+    "selection operates horizontally on tuples, projection operates vertically on attributes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsino301p2tcdyzanbhss7"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Set Operators",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "What does \"union-compatible\" (or \"type-compatible\") mean for two relations, and why is it required for union, intersection, and set difference?",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the relations must have the same number of attributes",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "corresponding attributes must have compatible domains",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "without compatibility, combining tuples would produce meaningless or malformed results",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the relations must have the same number of attributes",
+    "corresponding attributes must have compatible domains",
+    "without compatibility, combining tuples would produce meaningless or malformed results"
+   ],
+   "legacyPracticeQuestionId": "cmuwsino401p4tcdy9bhvsz21"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Basic Operators",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given a relation Employee(EmpID, Name, Department, Salary), write a relational algebra expression to retrieve the Name and Salary of employees in the 'IT' department.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "π Name, Salary (σ Department='IT' (Employee))",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "selection applied first with condition Department='IT'",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "projection then restricts to Name and Salary columns",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "π Name, Salary (σ Department='IT' (Employee))",
+    "selection applied first with condition Department='IT'",
+    "projection then restricts to Name and Salary columns"
+   ],
+   "legacyPracticeQuestionId": "cmuwsino501p6tcdy8n490z1a"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Set Operators",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given two relations CurrentStudents(StudentID) and GraduatedStudents(StudentID) with the same schema, write a relational algebra expression to find students who are currently enrolled but have NOT graduated.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "CurrentStudents − GraduatedStudents",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "uses the set difference operator",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "result contains StudentIDs present in CurrentStudents but absent from GraduatedStudents",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "CurrentStudents − GraduatedStudents",
+    "uses the set difference operator",
+    "result contains StudentIDs present in CurrentStudents but absent from GraduatedStudents"
+   ],
+   "legacyPracticeQuestionId": "cmuwsino601p8tcdysvtrjn39"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Join Operations",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a natural join can be expressed in terms of the more primitive Cartesian product, selection, and projection operators.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "take the Cartesian product of the two relations",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "apply selection to enforce equality on the common attribute(s)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "apply projection to remove the duplicate copy of the common attribute(s)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "take the Cartesian product of the two relations",
+    "apply selection to enforce equality on the common attribute(s)",
+    "apply projection to remove the duplicate copy of the common attribute(s)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinod01pmtcdyi8fu99xi"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Set Operators",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why the Cartesian product operator does not require the two relations to be union-compatible, unlike union or set difference.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Cartesian product combines attributes from both relations into a wider schema rather than merging rows of the same schema",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "union/difference require matching schemas because they compare and combine rows of the same type",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "Cartesian product has no such restriction since it just pairs every tuple combination",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "Cartesian product combines attributes from both relations into a wider schema rather than merging rows of the same schema",
+    "union/difference require matching schemas because they compare and combine rows of the same type",
+    "Cartesian product has no such restriction since it just pairs every tuple combination"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinod01potcdy32jso6am"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Join Operations",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given Enrollment(StudentID, CourseID) and Course(CourseID, CourseName), write a relational algebra expression (using natural join and projection) to list the StudentID and CourseName for every enrollment.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "π StudentID, CourseName (Enrollment ⋈ Course)",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "natural join matches on the common CourseID attribute",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "projection restricts the final output to StudentID and CourseName",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "π StudentID, CourseName (Enrollment ⋈ Course)",
+    "natural join matches on the common CourseID attribute",
+    "projection restricts the final output to StudentID and CourseName"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinoe01pqtcdy4pf968fk"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Set Operators",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given two relations ActiveEmployees(EmpID) and OnLeaveEmployees(EmpID) with the same schema, write relational algebra expressions to find (a) employees who are both active and on leave, and (b) all employees who are either active or on leave.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "(a) ActiveEmployees ∩ OnLeaveEmployees",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "(b) ActiveEmployees ∪ OnLeaveEmployees",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "both operators require union-compatible relations",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "(a) ActiveEmployees ∩ OnLeaveEmployees",
+    "(b) ActiveEmployees ∪ OnLeaveEmployees",
+    "both operators require union-compatible relations"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinof01pstcdybalhv0ze"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Join Operations",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why evaluating σθ(R × S) directly (computing the full Cartesian product first, then filtering) is typically much less efficient than using an equivalent join algorithm, even though they are logically equivalent.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the full Cartesian product can be enormous (|R| times |S| tuples) before any filtering happens",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "most of those combined tuples are discarded by the selection condition",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a direct join algorithm can avoid materializing the full product by filtering as it combines tuples",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the full Cartesian product can be enormous (|R| times |S| tuples) before any filtering happens",
+    "most of those combined tuples are discarded by the selection condition",
+    "a direct join algorithm can avoid materializing the full product by filtering as it combines tuples"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinom01q6tcdywui7veem"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Basic Operators",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the concept of \"relational algebra expression equivalence\" and why a query optimizer relies on it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "different algebra expressions can produce the same result despite different operator sequences/orderings",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the optimizer rewrites a query into an equivalent but more efficient expression",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "equivalence rules (e.g., commutativity of join, selection pushdown) justify these rewrites without changing the result",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "different algebra expressions can produce the same result despite different operator sequences/orderings",
+    "the optimizer rewrites a query into an equivalent but more efficient expression",
+    "equivalence rules (e.g., commutativity of join, selection pushdown) justify these rewrites without changing the result"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinon01q8tcdy3l0cgkp6"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Join Operations",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given Enrolled(StudentID, CourseID) and AllCSCourses(CourseID) listing every required CS course, write a relational algebra expression using Division to find the StudentIDs of students enrolled in every CS course.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Enrolled ÷ AllCSCourses",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "division finds StudentID values paired with every CourseID appearing in AllCSCourses",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "result represents students who satisfy the \"enrolled in all\" requirement",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "Enrolled ÷ AllCSCourses",
+    "division finds StudentID values paired with every CourseID appearing in AllCSCourses",
+    "result represents students who satisfy the \"enrolled in all\" requirement"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinoo01qatcdy20edl5sn"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfq01c2tcdypcbauaqs",
+   "topicName": "Relational Algebra",
+   "subtopic": "Set Operators",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given Supplier(SID, Name), Part(PID, Name), and Supplies(SID, PID) recording which supplier supplies which part, write a relational algebra expression to find the names of suppliers who supply NO parts at all.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start from π SID (Supplier) minus π SID (Supplies) to find SIDs with no supply record",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "join that result back with Supplier to recover Name",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "alternatively expressed as Supplier ⋈ (π SID (Supplier) − π SID (Supplies))",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "start from π SID (Supplier) minus π SID (Supplies) to find SIDs with no supply record",
+    "join that result back with Supplier to recover Name",
+    "alternatively expressed as Supplier ⋈ (π SID (Supplier) − π SID (Supplies))"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinop01qctcdyluysgnfs"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "FD Basics & Notation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a functional dependency represents in terms of real-world data constraints, using an example such as StudentID → Name.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a functional dependency expresses that one attribute's value uniquely determines another's",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "example: given a specific StudentID, there is exactly one corresponding Name",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "it is a constraint the data must always satisfy, not just something observed once",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a functional dependency expresses that one attribute's value uniquely determines another's",
+    "example: given a specific StudentID, there is exactly one corresponding Name",
+    "it is a constraint the data must always satisfy, not just something observed once"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinow01qqtcdyd8djcsf1"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "Armstrong's Axioms & Closure",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "List and briefly describe Armstrong's three basic axioms/rules for functional dependencies (reflexivity, augmentation, transitivity).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "reflexivity: Y subset of X implies X → Y",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "augmentation: X → Y implies XZ → YZ for any Z",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "transitivity: X → Y and Y → Z implies X → Z",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "reflexivity: Y subset of X implies X → Y",
+    "augmentation: X → Y implies XZ → YZ for any Z",
+    "transitivity: X → Y and Y → Z implies X → Z"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinox01qstcdyqs11mdaq"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "FD Basics & Notation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given a relation Invoice(InvoiceID, CustomerID, CustomerName, Date), identify which functional dependencies likely hold, assuming each invoice belongs to exactly one customer and each customer has one name.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "InvoiceID → CustomerID, Date",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "CustomerID → CustomerName",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "transitively InvoiceID → CustomerName",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "InvoiceID → CustomerID, Date",
+    "CustomerID → CustomerName",
+    "transitively InvoiceID → CustomerName"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinoy01qutcdy30m3947j"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "Keys from FDs",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "For relation R(A, B, C) with functional dependency A → B, C (A determines both B and C), and no other attribute determines A, explain why A is the only candidate key.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "A alone determines all other attributes (B and C)",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "no proper subset of A is smaller since A is a single attribute",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "no other attribute or combination determines A, so A is minimal and sufficient, making it the sole candidate key",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "A alone determines all other attributes (B and C)",
+    "no proper subset of A is smaller since A is a single attribute",
+    "no other attribute or combination determines A, so A is minimal and sufficient, making it the sole candidate key"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinoz01qwtcdy3gdjhcqo"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "Keys from FDs",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the algorithm, at a high level, for computing the closure (X+) of an attribute set X given a set of functional dependencies.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start with X+ = X",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "repeatedly find any FD whose left-hand side is now a subset of X+ and add its right-hand side to X+",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "stop when no more attributes can be added",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "start with X+ = X",
+    "repeatedly find any FD whose left-hand side is now a subset of X+ and add its right-hand side to X+",
+    "stop when no more attributes can be added"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinp801ratcdyco0e1n1m"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "FD Basics & Notation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a \"full functional dependency\" and a \"partial functional dependency,\" using a composite key example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "full dependency requires the entire composite key to determine the attribute",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "partial dependency means a proper subset of the composite key is already sufficient",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "example such as (StudentID, CourseID) → Grade being full, but (StudentID, CourseID) → StudentName being partial since StudentID alone suffices",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "full dependency requires the entire composite key to determine the attribute",
+    "partial dependency means a proper subset of the composite key is already sufficient",
+    "example such as (StudentID, CourseID) → Grade being full, but (StudentID, CourseID) → StudentName being partial since StudentID alone suffices"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinp901rctcdybrgrwf55"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "Keys from FDs",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given relation R(A, B, C, D) with functional dependencies {A → B, B → C, A → D}, compute the closure A+ and determine whether A is a candidate key.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "A+ starts as {A}, then B is added via A → B",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "then C is added via B → C since B is now in the closure",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "D is added via A → D",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "A+ = {A, B, C, D}, the full attribute set, so A is a candidate key since no smaller set could outperform a single attribute",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "A+ starts as {A}, then B is added via A → B",
+    "then C is added via B → C since B is now in the closure",
+    "D is added via A → D",
+    "A+ = {A, B, C, D}, the full attribute set, so A is a candidate key since no smaller set could outperform a single attribute"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpa01retcdyulhmza9l"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "Armstrong's Axioms & Closure",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given the functional dependencies X → Y and Y → Z, use Armstrong's axioms to formally prove that X → Z holds (state which rule justifies each step).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start with X → Y and Y → Z as given",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "apply the transitivity rule directly to derive X → Z",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "alternatively show via augmentation (X → Y implies XY → YZ... ) combined with decomposition, but transitivity is the direct justification",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "start with X → Y and Y → Z as given",
+    "apply the transitivity rule directly to derive X → Z",
+    "alternatively show via augmentation (X → Y implies XY → YZ... ) combined with decomposition, but transitivity is the direct justification"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpb01rgtcdyb22hhtu1"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "FD Basics & Notation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the three conditions a set of functional dependencies must satisfy to be considered a valid minimal cover.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "every FD has a single attribute on the right-hand side",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "no FD has an extraneous attribute on its left-hand side",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "no FD in the set is redundant (removable without changing the overall closure)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "every FD has a single attribute on the right-hand side",
+    "no FD has an extraneous attribute on its left-hand side",
+    "no FD in the set is redundant (removable without changing the overall closure)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpj01rutcdy2159tmz6"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "Keys from FDs",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why computing candidate keys directly from a large set of functional dependencies can require checking multiple attribute combinations, and describe a general strategy to narrow down the search.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "attributes appearing only on the right-hand side of every FD can be excluded from candidate keys",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "attributes appearing only on the left-hand side (or in no FD) are likely essential and should be included",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "start from essential/likely attributes and test their closure before trying larger combinations",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "attributes appearing only on the right-hand side of every FD can be excluded from candidate keys",
+    "attributes appearing only on the left-hand side (or in no FD) are likely essential and should be included",
+    "start from essential/likely attributes and test their closure before trying larger combinations"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpl01rwtcdy3cubogxj"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "Armstrong's Axioms & Closure",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given R(A, B, C, D) with FDs F = {A → B, BC → D}, determine whether the FD AC → D is implied by F. Show your reasoning using closure computation.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compute (AC)+: start with {A, C}",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "A → B adds B, giving {A, B, C}",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "BC → D now applies since B and C are both present, adding D, giving {A, B, C, D}",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "since D is in (AC)+, AC → D is implied by F",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "compute (AC)+: start with {A, C}",
+    "A → B adds B, giving {A, B, C}",
+    "BC → D now applies since B and C are both present, adding D, giving {A, B, C, D}",
+    "since D is in (AC)+, AC → D is implied by F"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpm01rytcdy8v03cbhq"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c4tcdyvyg2mgay",
+   "topicName": "Functional Dependencies",
+   "subtopic": "FD Basics & Notation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given relation R(A, B, C, D, E) with FDs F = {A → B, A → C, CD → E, B → D, E → A}, find a minimal cover for F, explaining each simplification step (e.g., decomposition, removing extraneous attributes, removing redundant FDs).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "decompose multi-attribute right-hand sides where applicable (A → B and A → C are already single-attribute)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "check each FD for extraneous left-hand attributes using closure tests",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "check for redundant FDs by testing if removing one changes the overall closure",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "resulting minimal cover removes any dependency derivable from the others",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "decompose multi-attribute right-hand sides where applicable (A → B and A → C are already single-attribute)",
+    "check each FD for extraneous left-hand attributes using closure tests",
+    "check for redundant FDs by testing if removing one changes the overall closure",
+    "resulting minimal cover removes any dependency derivable from the others"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpn01s0tcdy4alu402t"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "1NF",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what an \"update anomaly\" is in an unnormalized or poorly normalized table, with an example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an update anomaly occurs when redundant copies of the same fact must all be updated consistently",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "failing to update every copy leaves inconsistent data",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "example such as a department name repeated in every employee row needing updates everywhere if it changes",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an update anomaly occurs when redundant copies of the same fact must all be updated consistently",
+    "failing to update every copy leaves inconsistent data",
+    "example such as a department name repeated in every employee row needing updates everywhere if it changes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpv01setcdybz5b5t3u"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "2NF",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a \"partial dependency\" is and why eliminating it is the goal of moving a relation into 2NF.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a partial dependency is when a non-prime attribute depends on only part of a composite key",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "2NF requires every non-prime attribute to depend on the full key",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "eliminating partial dependencies removes a source of redundancy and update anomalies",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a partial dependency is when a non-prime attribute depends on only part of a composite key",
+    "2NF requires every non-prime attribute to depend on the full key",
+    "eliminating partial dependencies removes a source of redundancy and update anomalies"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpw01sgtcdyvg02qbza"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "1NF",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given a relation Student(StudentID, Name, Courses) where Courses stores a list like \"Math101, CS201\" in one field, describe how to convert this relation into 1NF.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "split the multivalued Courses attribute into separate rows or a separate relation",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "resulting relation such as StudentCourse(StudentID, CourseID) with one course per row",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "each attribute now holds a single atomic value",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "split the multivalued Courses attribute into separate rows or a separate relation",
+    "resulting relation such as StudentCourse(StudentID, CourseID) with one course per row",
+    "each attribute now holds a single atomic value"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpx01sitcdy5ky269qr"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "3NF",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given relation Employee(EmpID, DeptID, DeptName) where DeptID → DeptName (DeptName depends transitively on EmpID through DeptID), describe the decomposition needed to bring this relation to 3NF.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "split into Employee(EmpID, DeptID) and Department(DeptID, DeptName)",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "this removes the transitive dependency of DeptName on EmpID",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "DeptName is now stored once per department instead of repeated per employee",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "split into Employee(EmpID, DeptID) and Department(DeptID, DeptName)",
+    "this removes the transitive dependency of DeptName on EmpID",
+    "DeptName is now stored once per department instead of repeated per employee"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinpy01sktcdycck15bwk"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "3NF",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the practical tradeoff database designers often accept by normalizing only to 3NF rather than always pushing to BCNF.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "3NF is usually dependency-preserving and lossless simultaneously",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "BCNF decomposition can sometimes fail to preserve all original functional dependencies",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "designers may accept the rare anomaly exception of 3NF to retain dependency preservation",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "3NF is usually dependency-preserving and lossless simultaneously",
+    "BCNF decomposition can sometimes fail to preserve all original functional dependencies",
+    "designers may accept the rare anomaly exception of 3NF to retain dependency preservation"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinq601sytcdy87oo8ept"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "BCNF",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe the general algorithm for decomposing a relation that violates BCNF into BCNF-compliant relations.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "find a functional dependency X → Y that violates BCNF (X is not a superkey)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "split the relation into two: one with attributes X and Y, another with X and the remaining attributes",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "repeat recursively on each resulting relation until all are in BCNF",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "find a functional dependency X → Y that violates BCNF (X is not a superkey)",
+    "split the relation into two: one with attributes X and Y, another with X and the remaining attributes",
+    "repeat recursively on each resulting relation until all are in BCNF"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinq701t0tcdy824bpro2"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "2NF",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given relation OrderDetail(OrderID, ProductID, ProductName, Quantity) with primary key (OrderID, ProductID), and ProductName depending only on ProductID, decompose this relation into 2NF, listing the resulting relations and their keys.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Product(ProductID, ProductName) with ProductID as primary key",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "OrderDetail(OrderID, ProductID, Quantity) with composite primary key (OrderID, ProductID)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this removes the partial dependency of ProductName on just ProductID",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "Product(ProductID, ProductName) with ProductID as primary key",
+    "OrderDetail(OrderID, ProductID, Quantity) with composite primary key (OrderID, ProductID)",
+    "this removes the partial dependency of ProductName on just ProductID"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinq801t2tcdy8frefxza"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "3NF",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given relation Book(ISBN, Title, PublisherID, PublisherName, PublisherCity) where ISBN → PublisherID and PublisherID → PublisherName, PublisherCity, decompose this relation into 3NF.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Publisher(PublisherID, PublisherName, PublisherCity) with PublisherID as primary key",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "Book(ISBN, Title, PublisherID) with ISBN as primary key and PublisherID as foreign key",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this removes the transitive dependency of PublisherName/PublisherCity on ISBN",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "Publisher(PublisherID, PublisherName, PublisherCity) with PublisherID as primary key",
+    "Book(ISBN, Title, PublisherID) with ISBN as primary key and PublisherID as foreign key",
+    "this removes the transitive dependency of PublisherName/PublisherCity on ISBN"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinq901t4tcdyi9f43zle"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "BCNF",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain, using the overlapping-candidate-keys scenario, why it is sometimes impossible to achieve both BCNF and full dependency preservation simultaneously.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "overlapping candidate keys can create a functional dependency whose determinant is not a superkey",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "decomposing to enforce that every determinant becomes a superkey can split the attributes of that FD across different relations",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "checking the original FD then requires a join across the decomposed relations, meaning it is not locally enforceable/preserved",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "overlapping candidate keys can create a functional dependency whose determinant is not a superkey",
+    "decomposing to enforce that every determinant becomes a superkey can split the attributes of that FD across different relations",
+    "checking the original FD then requires a join across the decomposed relations, meaning it is not locally enforceable/preserved"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinqk01titcdyn0vphr0h"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "3NF",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Discuss why many real-world database designs deliberately stop at 3NF instead of pursuing BCNF, considering practical engineering tradeoffs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "3NF already eliminates the vast majority of redundancy and anomalies in practice",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "BCNF decomposition can break dependency preservation, making constraint enforcement harder",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the rare remaining anomaly risk in 3NF is often judged acceptable against the cost of losing dependency preservation",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "3NF already eliminates the vast majority of redundancy and anomalies in practice",
+    "BCNF decomposition can break dependency preservation, making constraint enforcement harder",
+    "the rare remaining anomaly risk in 3NF is often judged acceptable against the cost of losing dependency preservation"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinql01tktcdy6rbicqxc"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "BCNF",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given relation R(A, B, C, D) with functional dependencies {A → BC, C → D}, determine the candidate key(s), check whether R is in BCNF, and if not, decompose it into BCNF-compliant relations.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compute A+: A → BC gives {A,B,C}, then C → D adds D, so A+ = {A,B,C,D}, meaning A is a candidate key",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "check C → D: compute C+ which is only {C, D}, not the full relation, so C is not a superkey, violating BCNF",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "decompose into R1(C, D) and R2(A, B, C), both now satisfying BCNF",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "compute A+: A → BC gives {A,B,C}, then C → D adds D, so A+ = {A,B,C,D}, meaning A is a candidate key",
+    "check C → D: compute C+ which is only {C, D}, not the full relation, so C is not a superkey, violating BCNF",
+    "decompose into R1(C, D) and R2(A, B, C), both now satisfying BCNF"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinqm01tmtcdy69y21xxj"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfr01c6tcdyoly421ox",
+   "topicName": "Normalization",
+   "subtopic": "3NF",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given relation Project(ProjectID, ManagerID, ManagerName, ManagerPhone) where ProjectID → ManagerID and ManagerID → ManagerName, ManagerPhone, identify all functional dependency violations relevant to 3NF, and perform the decomposition, stating the final relations, their keys, and how referential integrity between them is maintained.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify the transitive dependency of ManagerName/ManagerPhone on ProjectID through ManagerID",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "decompose into Manager(ManagerID, ManagerName, ManagerPhone) with ManagerID as primary key",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "decompose into Project(ProjectID, ManagerID) with ManagerID as a foreign key referencing Manager",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "referential integrity enforced via the foreign key constraint on ManagerID",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "identify the transitive dependency of ManagerName/ManagerPhone on ProjectID through ManagerID",
+    "decompose into Manager(ManagerID, ManagerName, ManagerPhone) with ManagerID as primary key",
+    "decompose into Project(ProjectID, ManagerID) with ManagerID as a foreign key referencing Manager",
+    "referential integrity enforced via the foreign key constraint on ManagerID"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinqn01totcdy14zkzsey"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "ACID Properties",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the Atomicity property using a bank transfer example involving a withdrawal from one account and a deposit into another.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "atomicity requires both the withdrawal and the deposit to succeed together, or neither happens",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "if the system crashes after the withdrawal but before the deposit, the whole transaction must be rolled back",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this prevents money from disappearing or being duplicated",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "atomicity requires both the withdrawal and the deposit to succeed together, or neither happens",
+    "if the system crashes after the withdrawal but before the deposit, the whole transaction must be rolled back",
+    "this prevents money from disappearing or being duplicated"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinqx01u2tcdyuypoum51"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "Transaction States",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe the typical sequence of states a successful transaction passes through, from start to finish.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Active (executing operations)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "Partially Committed (finished operations, not yet durably recorded)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "Committed (changes made permanent)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "Active (executing operations)",
+    "Partially Committed (finished operations, not yet durably recorded)",
+    "Committed (changes made permanent)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinqy01u4tcdypghltjz6"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "ACID Properties",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, what should happen (in terms of ACID properties) if a transaction transferring funds between two accounts fails halfway through, after debiting the source account but before crediting the destination account.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the DBMS must detect the failure and abort the transaction",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "atomicity requires rolling back the partial debit",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the source account balance is restored to its original value, leaving the database consistent",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "the DBMS must detect the failure and abort the transaction",
+    "atomicity requires rolling back the partial debit",
+    "the source account balance is restored to its original value, leaving the database consistent"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinqz01u6tcdyt653ocqz"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "Transaction States",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Draw out (in words) the transaction state diagram, describing each transition: Active to Partially Committed, Partially Committed to Committed, and Active to Failed to Aborted.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Active transitions to Partially Committed after the final operation executes",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "Partially Committed transitions to Committed once changes are durably recorded",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "Active can transition to Failed on error, which then transitions to Aborted after rollback",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "Active transitions to Partially Committed after the final operation executes",
+    "Partially Committed transitions to Committed once changes are durably recorded",
+    "Active can transition to Failed on error, which then transitions to Aborted after rollback"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinr001u8tcdyzo3nu7pk"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "Schedules & Recovery",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a serial schedule and a serializable schedule, and why serializability is the more practically useful property.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a serial schedule has literally no interleaving between transactions",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "a serializable schedule may interleave operations but is equivalent in effect to some serial schedule",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "serializability allows concurrency (better performance) while preserving the correctness guarantee of serial execution",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a serial schedule has literally no interleaving between transactions",
+    "a serializable schedule may interleave operations but is equivalent in effect to some serial schedule",
+    "serializability allows concurrency (better performance) while preserving the correctness guarantee of serial execution"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinra01umtcdyjc2jrys2"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "ACID Properties",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why Consistency as an ACID property is partly the responsibility of the application/transaction logic, not solely the DBMS.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the DBMS enforces declared constraints (keys, checks, foreign keys)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "but business-rule consistency (e.g., transferring the correct amount) depends on the transaction's own logic being written correctly",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a DBMS cannot know all application-level invariants beyond what is explicitly declared",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the DBMS enforces declared constraints (keys, checks, foreign keys)",
+    "but business-rule consistency (e.g., transferring the correct amount) depends on the transaction's own logic being written correctly",
+    "a DBMS cannot know all application-level invariants beyond what is explicitly declared"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinrd01uotcdystwmitq7"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "Schedules & Recovery",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given two transactions T1 (reads A, writes A) and T2 (reads A, writes A) executing concurrently, write out one possible interleaved schedule and determine whether it could be serializable, explaining your reasoning informally.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "example interleaving such as T1-read(A), T2-read(A), T1-write(A), T2-write(A)",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "checking whether this interleaving produces the same result as some serial order (T1 then T2, or T2 then T1)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "reasoning about whether the final value of A matches a serial execution's outcome",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "example interleaving such as T1-read(A), T2-read(A), T1-write(A), T2-write(A)",
+    "checking whether this interleaving produces the same result as some serial order (T1 then T2, or T2 then T1)",
+    "reasoning about whether the final value of A matches a serial execution's outcome"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinrf01uqtcdyjh5kv71j"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "ACID Properties",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A transaction updates three different tables as part of one logical unit of work (e.g., decrementing stock, creating an order, and logging the sale). Explain, step by step, how the DBMS ensures atomicity if the system crashes after the second update but before the third.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the DBMS detects the incomplete transaction upon recovery",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "using the transaction log, it rolls back the first two updates since the third never completed",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this restores the database to its state before the transaction began, preserving atomicity",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "the DBMS detects the incomplete transaction upon recovery",
+    "using the transaction log, it rolls back the first two updates since the third never completed",
+    "this restores the database to its state before the transaction began, preserving atomicity"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinrh01ustcdy9g6xfrhl"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "Schedules & Recovery",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Compare \"cascadeless\" and \"strict\" schedules, explaining what additional guarantee strictness provides over cascadelessness.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "cascadeless schedules only prevent reads of uncommitted data",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "strict schedules additionally prevent writes from overwriting uncommitted data",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "strictness simplifies undo recovery since prior committed values can be directly restored",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "cascadeless schedules only prevent reads of uncommitted data",
+    "strict schedules additionally prevent writes from overwriting uncommitted data",
+    "strictness simplifies undo recovery since prior committed values can be directly restored"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinrw01v6tcdy2gundlyj"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "ACID Properties",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why Isolation is often implemented with configurable \"isolation levels\" rather than a single fixed guarantee, and name one tradeoff involved.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "stricter isolation levels (e.g., SERIALIZABLE) prevent more anomalies but reduce concurrency/performance",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "weaker isolation levels (e.g., READ COMMITTED) allow more concurrency but permit certain anomalies like non-repeatable reads",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "applications choose a level balancing correctness needs against throughput",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "stricter isolation levels (e.g., SERIALIZABLE) prevent more anomalies but reduce concurrency/performance",
+    "weaker isolation levels (e.g., READ COMMITTED) allow more concurrency but permit certain anomalies like non-repeatable reads",
+    "applications choose a level balancing correctness needs against throughput"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinry01v8tcdy33v8t45p"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "Schedules & Recovery",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given transactions T1: write(A), write(B) and T2: read(A), read(B), construct an interleaved schedule where T2 reads A after T1 writes it but reads B before T1 writes it. Explain why this schedule is NOT serializable.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "example schedule: T1-write(A), T2-read(A), T2-read(B), T1-write(B)",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "T2 effectively sees a mix of a pre-T1 value of B and a post-T1 value of A",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this inconsistent mixed view cannot correspond to either T1-before-T2 or T2-before-T1 serial order, so it is not serializable",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "example schedule: T1-write(A), T2-read(A), T2-read(B), T1-write(B)",
+    "T2 effectively sees a mix of a pre-T1 value of B and a post-T1 value of A",
+    "this inconsistent mixed view cannot correspond to either T1-before-T2 or T2-before-T1 serial order, so it is not serializable"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinrz01vatcdysw1baqod"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01c8tcdyz1dhlje5",
+   "topicName": "Transactions",
+   "subtopic": "ACID Properties",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a recovery procedure outline using write-ahead logging (WAL) for a system that crashes mid-operation. Describe what information must be in the log before a transaction commits, and how UNDO/REDO passes use that log during restart.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "WAL requires that log records describing a change be written to stable storage before the corresponding data page is written (the WAL rule)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "at commit, a commit log record is written",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "on restart, a REDO pass reapplies changes for committed transactions found in the log",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "an UNDO pass reverses changes for transactions that were active/uncommitted at crash time",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "WAL requires that log records describing a change be written to stable storage before the corresponding data page is written (the WAL rule)",
+    "at commit, a commit log record is written",
+    "on restart, a REDO pass reapplies changes for committed transactions found in the log",
+    "an UNDO pass reverses changes for transactions that were active/uncommitted at crash time"
+   ],
+   "legacyPracticeQuestionId": "cmuwsins101vctcdyqw0f8qxl"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Locking Protocols",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a shared lock and an exclusive lock, and state which operations each permits.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "shared lock permits reading",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "shared lock allows multiple holders simultaneously",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "exclusive lock permits reading and writing",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "exclusive lock allows only one holder at a time, excluding all others",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "shared lock permits reading",
+    "shared lock allows multiple holders simultaneously",
+    "exclusive lock permits reading and writing",
+    "exclusive lock allows only one holder at a time, excluding all others"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinsb01vqtcdytadbiseo"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Deadlock Handling",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe what a deadlock is and give a simple two-transaction example illustrating how it can occur.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "deadlock is a circular wait where each transaction waits on a resource held by the other",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "example: T1 locks A and waits for B, T2 locks B and waits for A",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "neither transaction can proceed, so the cycle never resolves without intervention",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "deadlock is a circular wait where each transaction waits on a resource held by the other",
+    "example: T1 locks A and waits for B, T2 locks B and waits for A",
+    "neither transaction can proceed, so the cycle never resolves without intervention"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinsd01vstcdyz3pu9p2p"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Locking Protocols",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Transaction T1 wants to read and then update a row. Describe, step by step, the sequence of lock requests T1 would typically make under a basic locking protocol (assuming lock upgrade is required to go from shared to exclusive).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "T1 first requests a shared lock to read the row",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "T1 then requests an upgrade to an exclusive lock before writing",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "if the upgrade succeeds, T1 performs the write; otherwise it must wait or be rolled back",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "T1 first requests a shared lock to read the row",
+    "T1 then requests an upgrade to an exclusive lock before writing",
+    "if the upgrade succeeds, T1 performs the write; otherwise it must wait or be rolled back"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinse01vutcdynox57weg"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Deadlock Handling",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe two general strategies a DBMS can use to handle deadlocks: deadlock prevention and deadlock detection-and-recovery. Briefly explain the difference.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "prevention avoids deadlocks ahead of time, e.g., by ordering lock requests or using timeouts",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "detection-and-recovery allows deadlocks to occur but periodically checks for cycles",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "a wait-for graph can be used to find cycles",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "detection resolves a found deadlock by aborting a transaction to break the cycle",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "prevention avoids deadlocks ahead of time, e.g., by ordering lock requests or using timeouts",
+    "detection-and-recovery allows deadlocks to occur but periodically checks for cycles",
+    "a wait-for graph can be used to find cycles",
+    "detection resolves a found deadlock by aborting a transaction to break the cycle"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinsf01vwtcdy3y93rh5f"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Two-Phase Locking",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why Two-Phase Locking does NOT, by itself, prevent deadlocks, even though it guarantees serializability.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "2PL only controls the relative order of lock acquisition and release within each transaction, not which specific resources transactions wait for",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "two transactions can still each hold a lock the other needs and both be in their growing phase, creating a cycle",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "preventing deadlocks requires additional mechanisms like detection or prevention schemes on top of 2PL",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "2PL only controls the relative order of lock acquisition and release within each transaction, not which specific resources transactions wait for",
+    "two transactions can still each hold a lock the other needs and both be in their growing phase, creating a cycle",
+    "preventing deadlocks requires additional mechanisms like detection or prevention schemes on top of 2PL"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinso01watcdyhq42pf09"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Timestamp Ordering",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how timestamp ordering achieves serializability without using locks, contrasting this with the lock-based approach.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "each transaction gets a fixed timestamp representing its position in the serialization order",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "read/write rules reject operations that would violate this predetermined order",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "unlike locking, which uses blocking/waiting, timestamp ordering uses abort-and-restart when an ordering violation is detected",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "each transaction gets a fixed timestamp representing its position in the serialization order",
+    "read/write rules reject operations that would violate this predetermined order",
+    "unlike locking, which uses blocking/waiting, timestamp ordering uses abort-and-restart when an ordering violation is detected"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinsq01wctcdygzh18011"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Deadlock Handling",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given transactions T1 (holds lock on A, waiting for lock on B) and T2 (holds lock on B, waiting for lock on A), draw (describe in words) the wait-for graph and explain how the system would detect and resolve this deadlock.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "wait-for graph has edge T1 → T2 (T1 waits for B held by T2) and edge T2 → T1 (T2 waits for A held by T1)",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "this forms a cycle, indicating deadlock",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the system selects a victim transaction (e.g., T1 or T2) to abort and roll back, releasing its locks so the other can proceed",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "wait-for graph has edge T1 → T2 (T1 waits for B held by T2) and edge T2 → T1 (T2 waits for A held by T1)",
+    "this forms a cycle, indicating deadlock",
+    "the system selects a victim transaction (e.g., T1 or T2) to abort and roll back, releasing its locks so the other can proceed"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinss01wetcdyxp5f21sr"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Locking Protocols",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Transaction T1 executes: lock-S(A), read(A), lock-X(B), write(B), unlock(A), lock-X(C), write(C), unlock(B), unlock(C). Determine whether this sequence follows the Two-Phase Locking protocol, explaining your reasoning.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check whether any lock is acquired after a previous lock has already been released",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "T1 unlocks A, then later acquires lock-X(C), which is a new lock acquired after a release, violating 2PL",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "conclude that this sequence does NOT follow 2PL",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "check whether any lock is acquired after a previous lock has already been released",
+    "T1 unlocks A, then later acquires lock-X(C), which is a new lock acquired after a release, violating 2PL",
+    "conclude that this sequence does NOT follow 2PL"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinsu01wgtcdyjy1k5i3o"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Locking Protocols",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the purpose of \"intention locks\" in multiple-granularity locking, with an example of why they are needed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "intention locks signal that a transaction intends to lock a finer-granularity item below the current node",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "they let the system quickly detect granularity conflicts without checking every descendant node individually",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "example: an intention-exclusive lock on a table lets other transactions know not to lock the whole table while row-level locks are held below it",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "intention locks signal that a transaction intends to lock a finer-granularity item below the current node",
+    "they let the system quickly detect granularity conflicts without checking every descendant node individually",
+    "example: an intention-exclusive lock on a table lets other transactions know not to lock the whole table while row-level locks are held below it"
+   ],
+   "legacyPracticeQuestionId": "cmuwsint501wutcdyxsww1n5o"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Timestamp Ordering",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Compare timestamp ordering and Two-Phase Locking in terms of how each handles conflicts: blocking versus aborting.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "2PL generally makes a conflicting transaction wait (block) until a lock is released",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "timestamp ordering generally aborts and restarts a transaction that would violate the required serialization order rather than making it wait",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this means timestamp ordering avoids deadlock inherently, since there is no waiting-for-locks cycle, at the cost of potentially more aborts/restarts",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "2PL generally makes a conflicting transaction wait (block) until a lock is released",
+    "timestamp ordering generally aborts and restarts a transaction that would violate the required serialization order rather than making it wait",
+    "this means timestamp ordering avoids deadlock inherently, since there is no waiting-for-locks cycle, at the cost of potentially more aborts/restarts"
+   ],
+   "legacyPracticeQuestionId": "cmuwsint701wwtcdyjn4p230n"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Deadlock Handling",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Three transactions T1, T2, T3 have the following wait relationships: T1 waits for a lock held by T2, T2 waits for a lock held by T3, and T3 waits for a lock held by T1. Explain how this forms a deadlock, describe how a detection algorithm would identify it, and discuss one criterion the system might use to select which transaction to abort as the victim.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the wait-for graph has edges T1→T2, T2→T3, T3→T1, forming a three-node cycle",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "a cycle-detection algorithm (e.g., depth-first search for back edges) run on the wait-for graph identifies this cycle as a deadlock",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "victim selection criteria could include choosing the transaction with the least work done so far, or the youngest transaction, to minimize rollback cost",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "the wait-for graph has edges T1→T2, T2→T3, T3→T1, forming a three-node cycle",
+    "a cycle-detection algorithm (e.g., depth-first search for back edges) run on the wait-for graph identifies this cycle as a deadlock",
+    "victim selection criteria could include choosing the transaction with the least work done so far, or the youngest transaction, to minimize rollback cost"
+   ],
+   "legacyPracticeQuestionId": "cmuwsint901wytcdy2vae6457"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinfs01catcdyg29skoud",
+   "topicName": "Concurrency Control",
+   "subtopic": "Two-Phase Locking",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, with a worked scenario involving two transactions T1 and T2 both needing locks on items A and B in opposite orders, how Strict Two-Phase Locking prevents a non-serializable (inconsistent) outcome, even though it does not by itself prevent deadlock.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "T1 requests A then B; T2 requests B then A, creating a potential circular wait",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "under strict 2PL, whichever transaction gets its first lock will block the other from proceeding on the conflicting item, which could lead to one of them waiting indefinitely (deadlock) rather than producing an incorrect interleaved result",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this shows 2PL trades the risk of deadlock for the guarantee that any schedule that does complete is serializable",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "T1 requests A then B; T2 requests B then A, creating a potential circular wait",
+    "under strict 2PL, whichever transaction gets its first lock will block the other from proceeding on the conflicting item, which could lead to one of them waiting indefinitely (deadlock) rather than producing an incorrect interleaved result",
+    "this shows 2PL trades the risk of deadlock for the guarantee that any schedule that does complete is serializable"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinta01x0tcdyxovn5n4t"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "Index Basics",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the main tradeoff involved in adding more indexes to a table.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "indexes speed up read/search queries (SELECT)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "indexes add overhead to write operations (INSERT/UPDATE/DELETE) since the index must also be updated",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "indexes consume additional storage space",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "indexes speed up read/search queries (SELECT)",
+    "indexes add overhead to write operations (INSERT/UPDATE/DELETE) since the index must also be updated",
+    "indexes consume additional storage space"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinto01xetcdywdldlpqn"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "B+ Tree Index",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe why B+ trees are commonly used for database indexes rather than simple binary search trees.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "B+ trees are balanced and have a high branching factor (fanout), reducing the tree height and the number of disk accesses needed",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "B+ tree leaf nodes are linked, supporting efficient range queries and sequential scans",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "B+ trees are optimized for block-based disk I/O, unlike typical in-memory binary search trees",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "B+ trees are balanced and have a high branching factor (fanout), reducing the tree height and the number of disk accesses needed",
+    "B+ tree leaf nodes are linked, supporting efficient range queries and sequential scans",
+    "B+ trees are optimized for block-based disk I/O, unlike typical in-memory binary search trees"
+   ],
+   "legacyPracticeQuestionId": "cmuwsintp01xgtcdyfkp2zqh7"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "Index Basics",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A table Employee(EmpID, Name, DeptID, Salary) is frequently queried by exact EmpID lookups and also needs its rows physically ordered by EmpID for sequential processing. Decide whether EmpID should have a clustered or non-clustered index, and justify your choice.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "EmpID should likely have the clustered index since physical ordering by EmpID is explicitly needed",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "since EmpID is also the primary key and used for exact lookups, a clustered index serves lookups and ordering well",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "additional non-clustered indexes could still be added on DeptID or Salary if those are frequently queried",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "EmpID should likely have the clustered index since physical ordering by EmpID is explicitly needed",
+    "since EmpID is also the primary key and used for exact lookups, a clustered index serves lookups and ordering well",
+    "additional non-clustered indexes could still be added on DeptID or Salary if those are frequently queried"
+   ],
+   "legacyPracticeQuestionId": "cmuwsintr01xitcdy4zrsjlij"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "Hash Index",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, step by step, why a hash index would perform poorly for the query \"SELECT * FROM Orders WHERE OrderDate BETWEEN '2024-01-01' AND '2024-06-30'\" compared to a B+ tree index.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a hash index scatters key values across buckets based on hash value, destroying any ordering relationship between dates",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "finding a range therefore requires scanning many or all buckets, not a contiguous region",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "a B+ tree index keeps keys sorted, so a range query can traverse a contiguous sequence of leaf nodes efficiently",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "a hash index scatters key values across buckets based on hash value, destroying any ordering relationship between dates",
+    "finding a range therefore requires scanning many or all buckets, not a contiguous region",
+    "a B+ tree index keeps keys sorted, so a range query can traverse a contiguous sequence of leaf nodes efficiently"
+   ],
+   "legacyPracticeQuestionId": "cmuwsints01xktcdyrpgek4ej"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "Index Basics",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a dense index and a sparse index, including one constraint on when a sparse index can be used.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "dense index has one entry per record",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "sparse index has one entry per block, relying on the data being physically sorted by the index key",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "sparse index therefore can only be built on a clustering/sorted key, not on an arbitrary unsorted attribute",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "dense index has one entry per record",
+    "sparse index has one entry per block, relying on the data being physically sorted by the index key",
+    "sparse index therefore can only be built on a clustering/sorted key, not on an arbitrary unsorted attribute"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinu301xytcdylrurdbpy"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "Multilevel Index",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a multilevel index reduces the number of disk I/O operations needed to find a record, compared to a single flat sorted index on a very large file.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a flat index requiring binary search on a huge file can still need several disk block reads",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "a multilevel (tree-structured) index reduces this to roughly the height of the tree, which grows very slowly (logarithmically) as data grows",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "each level filters down to a much smaller range, similarly to how a B+ tree narrows the search",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a flat index requiring binary search on a huge file can still need several disk block reads",
+    "a multilevel (tree-structured) index reduces this to roughly the height of the tree, which grows very slowly (logarithmically) as data grows",
+    "each level filters down to a much smaller range, similarly to how a B+ tree narrows the search"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinu501y0tcdyy172he0x"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "B+ Tree Index",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how a search for a specific key value proceeds through a B+ tree index, from the root down to the data.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start at the root node and compare the search key against the separator keys to choose the correct child pointer",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "repeat this comparison-and-descent at each internal level until reaching a leaf node",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "scan the leaf node for the matching key and follow its associated pointer to the actual data record",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "start at the root node and compare the search key against the separator keys to choose the correct child pointer",
+    "repeat this comparison-and-descent at each internal level until reaching a leaf node",
+    "scan the leaf node for the matching key and follow its associated pointer to the actual data record"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinu701y2tcdyfwxqayqd"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "Hash Index",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, step by step, how a static hash index handles an equality search for key = 25, assuming a hash function h(key) = key mod 10.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compute h(25) = 25 mod 10 = 5",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "go directly to bucket 5",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "scan the (typically small) list of entries within bucket 5 to find the matching key, which is much faster than scanning the whole table",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "compute h(25) = 25 mod 10 = 5",
+    "go directly to bucket 5",
+    "scan the (typically small) list of entries within bucket 5 to find the matching key, which is much faster than scanning the whole table"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinua01y4tcdyf7komi0m"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "B+ Tree Index",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why B+ trees are particularly well-suited to disk-based (as opposed to purely in-memory) database storage.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "B+ tree node size is typically matched to the disk block/page size, so one node fits in one I/O operation",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "high fanout per node minimizes the number of disk I/Os (tree height) needed per search",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the linked leaf structure supports efficient sequential disk access for range scans",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "B+ tree node size is typically matched to the disk block/page size, so one node fits in one I/O operation",
+    "high fanout per node minimizes the number of disk I/Os (tree height) needed per search",
+    "the linked leaf structure supports efficient sequential disk access for range scans"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinuk01yitcdy7l2wibve"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "Hash Index",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the concept of \"bucket overflow\" in static hashing and why it is a key motivation for dynamic hashing schemes like extendible or linear hashing.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "bucket overflow occurs when more records hash to a bucket than it can hold, requiring overflow chains that slow down lookups",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "static hashing with a fixed number of buckets cannot adapt as data grows, worsening overflow over time",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "dynamic hashing schemes grow the structure incrementally to keep bucket occupancy and overflow manageable as data scales",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "bucket overflow occurs when more records hash to a bucket than it can hold, requiring overflow chains that slow down lookups",
+    "static hashing with a fixed number of buckets cannot adapt as data grows, worsening overflow over time",
+    "dynamic hashing schemes grow the structure incrementally to keep bucket occupancy and overflow manageable as data scales"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinul01yktcdylsblncwa"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "Index Basics",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A table Orders(OrderID, CustomerID, OrderDate, Status) has a clustered index on OrderID. Queries frequently filter by CustomerID and need OrderDate and Status without needing other columns. Design an appropriate non-clustered (covering) index to optimize this query, and explain how it avoids extra lookups.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "create a non-clustered index on CustomerID that includes (covers) OrderDate and Status as included/non-key columns",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "since the query only needs CustomerID, OrderDate, and Status, the index alone can satisfy it without visiting the base table/clustered index",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this is the covering index pattern, avoiding the extra row lookup step",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "create a non-clustered index on CustomerID that includes (covers) OrderDate and Status as included/non-key columns",
+    "since the query only needs CustomerID, OrderDate, and Status, the index alone can satisfy it without visiting the base table/clustered index",
+    "this is the covering index pattern, avoiding the extra row lookup step"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinum01ymtcdyjbj0dyrn"
+  },
+  {
+   "courseId": "cmuwsinfm01bstcdycokornk6",
+   "courseCode": "DBMS",
+   "topicId": "cmuwsinft01cctcdygpwb3pcd",
+   "topicName": "Indexing",
+   "subtopic": "B+ Tree Index",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step what happens when inserting a new key into a B+ tree leaf node that is already at maximum capacity, including how the change propagates to the parent, and under what condition the tree's overall height increases.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the leaf node splits into two leaves, dividing the keys (including the new one) roughly in half",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "a copy of the smallest key of the new right leaf (or an appropriate separator) is inserted into the parent node pointing to both leaves",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "if the parent is also full and must itself split, this process propagates upward",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the tree's height increases only if the split propagates all the way up through the root, requiring a new root to be created",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the leaf node splits into two leaves, dividing the keys (including the new one) roughly in half",
+    "a copy of the smallest key of the new right leaf (or an appropriate separator) is inserted into the parent node pointing to both leaves",
+    "if the parent is also full and must itself split, this process propagates upward",
+    "the tree's height increases only if the split propagates all the way up through the root, requiring a new root to be created"
+   ],
+   "legacyPracticeQuestionId": "cmuwsinun01yotcdyegntl3ph"
+  }
+ ]
+}

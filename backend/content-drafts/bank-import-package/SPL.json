@@ -1,0 +1,5347 @@
+{
+ "status": "UNVERIFIED_DRAFTS",
+ "course": "SPL",
+ "count": 120,
+ "items": [
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Type Casting",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between implicit type conversion and explicit type casting in C.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "implicit conversion performed automatically by the compiler",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "explicit casting performed deliberately by the programmer",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "implicit conversion follows standard promotion/conversion rules",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "explicit casting uses the (type) operator syntax; both can risk loss of data or precision",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "implicit conversion performed automatically by the compiler",
+    "explicit casting performed deliberately by the programmer",
+    "implicit conversion follows standard promotion/conversion rules",
+    "explicit casting uses the (type) operator syntax",
+    "both can risk loss of data or precision"
+   ],
+   "legacyPracticeQuestionId": "cmubatygc016e12f3fx4cd1e1"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Signed/Unsigned Modifiers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "What does it mean for an integer type to be \"unsigned\" in C?",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "cannot represent negative values",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "all bits used for magnitude, none for sign",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "doubles the maximum positive representable value compared to signed",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "wraps around using modulo arithmetic on overflow/underflow; declared using the unsigned keyword",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "cannot represent negative values",
+    "all bits used for magnitude, none for sign",
+    "doubles the maximum positive representable value compared to signed",
+    "wraps around using modulo arithmetic on overflow/underflow",
+    "declared using the unsigned keyword"
+   ],
+   "legacyPracticeQuestionId": "cmubatygd016g12f371mvjq9m"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Primitive Types",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would declare and initialize one variable of each of the four primitive C types: int, char, float, and double.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare an int with a whole-number literal",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "declare a char with a single-quoted character literal",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "declare a float using an f-suffixed literal",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "declare a double using a plain decimal literal",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "terminate each declaration with a semicolon",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare an int with a whole-number literal",
+    "declare a char with a single-quoted character literal",
+    "declare a float using an f-suffixed literal",
+    "declare a double using a plain decimal literal",
+    "terminate each declaration with a semicolon"
+   ],
+   "legacyPracticeQuestionId": "cmubatyge016i12f3dmho9jdw"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Type Sizes",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would use the sizeof operator to determine and print the byte size of int, char, and double on your system.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "apply sizeof to each type or a variable of that type",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "sizeof returns a value of type size_t",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "use printf with the %zu format specifier to print it",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "repeat for each of the three types separately",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "note that exact sizes can vary across platforms and compilers",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "apply sizeof to each type or a variable of that type",
+    "sizeof returns a value of type size_t",
+    "use printf with the %zu format specifier to print it",
+    "repeat for each of the three types separately",
+    "note that exact sizes can vary across platforms and compilers"
+   ],
+   "legacyPracticeQuestionId": "cmubatygf016k12f3xt3usybc"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Type Casting",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why casting a double to an int can result in loss of data, and give an example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "truncation of the fractional part",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "possible overflow if the value exceeds the int range",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "conversion truncates toward zero rather than rounding",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example such as (int)3.99 evaluating to 3; data loss occurs silently with no warning or error",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "truncation of the fractional part",
+    "possible overflow if the value exceeds the int range",
+    "conversion truncates toward zero rather than rounding",
+    "example such as (int)3.99 evaluating to 3",
+    "data loss occurs silently with no warning or error"
+   ],
+   "legacyPracticeQuestionId": "cmubatygr016y12f3s8dddpqw"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Signed/Unsigned Modifiers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what happens when a negative signed integer is assigned to an unsigned integer variable in C.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "value is converted using modulo 2^n arithmetic",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "result wraps around to a large positive value",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this is defined behavior per the standard for unsigned types",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example: -1 assigned to unsigned int becomes UINT_MAX; no error or warning is generated by the compiler",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "value is converted using modulo 2^n arithmetic",
+    "result wraps around to a large positive value",
+    "this is defined behavior per the standard for unsigned types",
+    "example: -1 assigned to unsigned int becomes UINT_MAX",
+    "no error or warning is generated by the compiler"
+   ],
+   "legacyPracticeQuestionId": "cmubatygs017012f34k7g45ut"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Type Sizes",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would write a program to compare the sizes (in bytes) of char, short, int, long, and long long using sizeof, and explain what the output tells you about their ranges.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "apply sizeof to each of the five types",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "print each result using the %zu format specifier",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "recognize that a larger byte size implies a larger representable range",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "note that exact sizes may vary by platform and compiler",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "relate byte size to number of bits and therefore value range",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "apply sizeof to each of the five types",
+    "print each result using the %zu format specifier",
+    "recognize that a larger byte size implies a larger representable range",
+    "note that exact sizes may vary by platform and compiler",
+    "relate byte size to number of bits and therefore value range"
+   ],
+   "legacyPracticeQuestionId": "cmubatygu017212f3cscr16c3"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Type Casting",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would safely convert a user-entered string of digits into an integer value, addressing type casting and potential parsing issues.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "read the input as a string or char array",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "use a function such as strtol to parse it instead of atoi",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "check strtol's endptr to detect invalid trailing characters",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "validate that the parsed value fits in the target type's range",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "handle the error case where the input is not a valid number",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "read the input as a string or char array",
+    "use a function such as strtol to parse it instead of atoi",
+    "check strtol's endptr to detect invalid trailing characters",
+    "validate that the parsed value fits in the target type's range",
+    "handle the error case where the input is not a valid number"
+   ],
+   "legacyPracticeQuestionId": "cmubatygv017412f3v5ssm0y1"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Type Casting",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why converting an out-of-range floating-point value to an integer type in C is undefined behavior, unlike converting an out-of-range value to an unsigned integer type.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "float-to-int conversion outside the representable range is undefined behavior per the standard",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "unsigned integer overflow/out-of-range conversion is defined via modulo 2^n",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the two conversions follow different standard rules despite both being 'out of range'",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example: casting a huge double value to int has no defined result; importance of range-checking a value before casting it",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "float-to-int conversion outside the representable range is undefined behavior per the standard",
+    "unsigned integer overflow/out-of-range conversion is defined via modulo 2^n",
+    "the two conversions follow different standard rules despite both being 'out of range'",
+    "example: casting a huge double value to int has no defined result",
+    "importance of range-checking a value before casting it"
+   ],
+   "legacyPracticeQuestionId": "cmubatyh4017i12f371zzf2ua"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Signed/Unsigned Modifiers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between implementation-defined and undefined behavior in the context of signed integer type conversions in C, with an example of each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "implementation-defined means the behavior is fixed and documented per compiler, though it may vary between compilers",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "undefined behavior means the standard gives no guarantee at all about the outcome",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "narrowing an out-of-range signed conversion (e.g., int to short) is implementation-defined",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "signed integer arithmetic overflow (e.g., INT_MAX + 1) is undefined behavior; contrasting these two categories with concrete examples",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "implementation-defined means the behavior is fixed and documented per compiler, though it may vary between compilers",
+    "undefined behavior means the standard gives no guarantee at all about the outcome",
+    "narrowing an out-of-range signed conversion (e.g., int to short) is implementation-defined",
+    "signed integer arithmetic overflow (e.g., INT_MAX + 1) is undefined behavior",
+    "contrasting these two categories with concrete examples"
+   ],
+   "legacyPracticeQuestionId": "cmubatyh7017k12f3xcnxj5sg"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Type Sizes",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how struct padding and alignment can cause sizeof(struct) to differ from the sum of its members' sizes, and how you would reorder struct members to minimize this padding.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "each member must be aligned according to its own alignment requirement",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the compiler inserts padding bytes between members as needed",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "trailing padding may be added so the whole struct's size satisfies its own alignment",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "reordering members from largest to smallest alignment requirement reduces padding",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "use sizeof on the struct to verify the actual size achieved",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "each member must be aligned according to its own alignment requirement",
+    "the compiler inserts padding bytes between members as needed",
+    "trailing padding may be added so the whole struct's size satisfies its own alignment",
+    "reordering members from largest to smallest alignment requirement reduces padding",
+    "use sizeof on the struct to verify the actual size achieved"
+   ],
+   "legacyPracticeQuestionId": "cmubatyh8017m12f3aixk8x8l"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmq001412f3d8jo2m5c",
+   "topicName": "Data Types",
+   "subtopic": "Signed/Unsigned Modifiers",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would detect that a signed integer addition is about to overflow before performing it, without relying on undefined behavior.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "recognize that checking after the fact is unsafe since the overflow itself is undefined behavior",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "compare the operands against INT_MAX and INT_MIN before adding them",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "example: if b>0 and a>INT_MAX-b then the addition would overflow",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "alternatively perform the computation in a wider type such as long long",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "mention compiler builtins as another practical alternative",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "recognize that checking after the fact is unsafe since the overflow itself is undefined behavior",
+    "compare the operands against INT_MAX and INT_MIN before adding them",
+    "example: if b>0 and a>INT_MAX-b then the addition would overflow",
+    "alternatively perform the computation in a wider type such as long long",
+    "mention compiler builtins as another practical alternative"
+   ],
+   "legacyPracticeQuestionId": "cmubatyh9017o12f3ec9a9hkn"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Declaration",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a pointer variable is and what kind of value it stores.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a pointer stores a memory address",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "it points to the location of another variable",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "declared using the * symbol in its type",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "distinct from storing the value itself; its size is typically fixed regardless of the pointed-to type",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a pointer stores a memory address",
+    "it points to the location of another variable",
+    "declared using the * symbol in its type",
+    "distinct from storing the value itself",
+    "its size is typically fixed regardless of the pointed-to type"
+   ],
+   "legacyPracticeQuestionId": "cmubatyhg018212f3wt53nqb7"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Null Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why it is good practice to initialize a pointer to NULL when it is not immediately assigned a valid address.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "uninitialized pointers hold garbage addresses",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "dereferencing a garbage pointer is undefined behavior",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "NULL can be reliably checked with an if statement before use",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "prevents accidental use of invalid memory; clarifies that the pointer intentionally points to nothing yet",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "uninitialized pointers hold garbage addresses",
+    "dereferencing a garbage pointer is undefined behavior",
+    "NULL can be reliably checked with an if statement before use",
+    "prevents accidental use of invalid memory",
+    "clarifies that the pointer intentionally points to nothing yet"
+   ],
+   "legacyPracticeQuestionId": "cmubatyhh018412f32odxuyzg"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Declaration",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would declare an integer variable, declare a pointer to that integer, and assign the pointer to point to the variable.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare and initialize the target int variable",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "declare a pointer variable with a matching type and the * symbol",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "use the & operator to obtain the address of the int",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "assign that address to the pointer variable",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "follow the standard int *p = &x; pattern",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare and initialize the target int variable",
+    "declare a pointer variable with a matching type and the * symbol",
+    "use the & operator to obtain the address of the int",
+    "assign that address to the pointer variable",
+    "follow the standard int *p = &x; pattern"
+   ],
+   "legacyPracticeQuestionId": "cmubatyhi018612f33w7rj48n"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Address-of Operator",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would use the address-of operator to print both the value and the memory address of a variable.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare and initialize a variable",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "apply & to obtain its address",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "use printf with %d for the value and %p for the address",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "cast the pointer to void* before printing with %p for portability",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "observe that the printed address appears as a hexadecimal-like value",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare and initialize a variable",
+    "apply & to obtain its address",
+    "use printf with %d for the value and %p for the address",
+    "cast the pointer to void* before printing with %p for portability",
+    "observe that the printed address appears as a hexadecimal-like value"
+   ],
+   "legacyPracticeQuestionId": "cmubatyhj018812f33h4k37p9"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Pointer Arithmetic",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how pointer arithmetic differs depending on the pointed-to type, using int* and char* as examples.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "increment moves the pointer by sizeof(pointed-to type) bytes",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a char* advances by 1 byte per increment",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "an int* advances by sizeof(int) bytes per increment",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the compiler uses the pointer's type information to compute the correct offset; the same p+1 syntax has a different byte effect depending on type",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "increment moves the pointer by sizeof(pointed-to type) bytes",
+    "a char* advances by 1 byte per increment",
+    "an int* advances by sizeof(int) bytes per increment",
+    "the compiler uses the pointer's type information to compute the correct offset",
+    "the same p+1 syntax has a different byte effect depending on type"
+   ],
+   "legacyPracticeQuestionId": "cmubatyhr018m12f3w5e845ck"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Null Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a NULL pointer and an uninitialized (wild) pointer.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a NULL pointer is explicitly set to represent no valid address",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "an uninitialized pointer holds an indeterminate garbage value",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "dereferencing either is generally unsafe or undefined behavior",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a NULL pointer can be reliably detected with a comparison; a wild pointer's target address is unpredictable and not detectable this way",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a NULL pointer is explicitly set to represent no valid address",
+    "an uninitialized pointer holds an indeterminate garbage value",
+    "dereferencing either is generally unsafe or undefined behavior",
+    "a NULL pointer can be reliably detected with a comparison",
+    "a wild pointer's target address is unpredictable and not detectable this way"
+   ],
+   "legacyPracticeQuestionId": "cmubatyhs018o12f3ergs11vy"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Pointer Arithmetic",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use a pointer to iterate through and print all elements of an integer array, using pointer arithmetic instead of array indexing.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "initialize a pointer to the first array element",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "use a loop that increments the pointer each iteration",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "dereference the pointer to access the current element",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "stop when the pointer reaches the address past the last element",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "recognize that dereferencing p after i increments is equivalent to *(p+i)",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "initialize a pointer to the first array element",
+    "use a loop that increments the pointer each iteration",
+    "dereference the pointer to access the current element",
+    "stop when the pointer reaches the address past the last element",
+    "recognize that dereferencing p after i increments is equivalent to *(p+i)"
+   ],
+   "legacyPracticeQuestionId": "cmubatyht018q12f3sk3iilub"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Address-of Operator",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would use a pointer parameter in a function to modify a variable's value in the caller, using the address-of operator.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare the function parameter as a pointer type",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the caller passes the variable's address using the & operator",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "the function dereferences the pointer to modify the value",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the change persists in the caller's variable after the function returns",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "contrast this with pass-by-value, where changes would not persist",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare the function parameter as a pointer type",
+    "the caller passes the variable's address using the & operator",
+    "the function dereferences the pointer to modify the value",
+    "the change persists in the caller's variable after the function returns",
+    "contrast this with pass-by-value, where changes would not persist"
+   ],
+   "legacyPracticeQuestionId": "cmubatyhu018s12f3ifo67eez"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Pointer Arithmetic",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why pointer arithmetic that goes beyond one-past-the-end of an array is undefined behavior, and why this matters for writing loop termination conditions.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the standard only guarantees validity up to one element past the last element",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "going further loses any guarantee that the resulting address is meaningful or safe",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "undefined behavior may crash or silently corrupt data unpredictably",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "loop conditions should be written to stop exactly at the one-past-end pointer; this is a common pitfall in manually computed loop bounds",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the standard only guarantees validity up to one element past the last element",
+    "going further loses any guarantee that the resulting address is meaningful or safe",
+    "undefined behavior may crash or silently corrupt data unpredictably",
+    "loop conditions should be written to stop exactly at the one-past-end pointer",
+    "this is a common pitfall in manually computed loop bounds"
+   ],
+   "legacyPracticeQuestionId": "cmubatyi2019612f3gtknzuz4"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Null Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a NULL pointer and a dangling pointer, and why both are dangerous to dereference.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a NULL pointer intentionally points to no valid address",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a dangling pointer points to memory that has already been freed or gone out of scope",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "both cause undefined behavior when dereferenced",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a NULL pointer can be detected reliably via comparison to NULL; a dangling pointer is not directly detectable this way and can silently corrupt memory since its address still looks valid",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a NULL pointer intentionally points to no valid address",
+    "a dangling pointer points to memory that has already been freed or gone out of scope",
+    "both cause undefined behavior when dereferenced",
+    "a NULL pointer can be detected reliably via comparison to NULL",
+    "a dangling pointer is not directly detectable this way and can silently corrupt memory since its address still looks valid"
+   ],
+   "legacyPracticeQuestionId": "cmubatyi4019812f3n6eudix6"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Pointer Arithmetic",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would implement pointer-based array traversal that avoids reading out of bounds, explaining how you would compute and check the end boundary using pointer arithmetic.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compute an end pointer as the array's base address plus the number of elements",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "use a pointer variable that starts at the base address",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "use a loop condition comparing the current pointer against the end pointer with <",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "increment the pointer by one element each iteration",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "never dereference the end pointer itself",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "compute an end pointer as the array's base address plus the number of elements",
+    "use a pointer variable that starts at the base address",
+    "use a loop condition comparing the current pointer against the end pointer with <",
+    "increment the pointer by one element each iteration",
+    "never dereference the end pointer itself"
+   ],
+   "legacyPracticeQuestionId": "cmubatyi6019a12f3kkkuttgt"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxms001612f3duuatvk5",
+   "topicName": "Pointers",
+   "subtopic": "Declaration",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how a pointer-to-pointer (int **pp) could be used to allow a function to modify a pointer's own value (not just the pointed-to value) in the caller, and why a single-level pointer isn't sufficient for this.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a single pointer parameter is passed by value, so modifying it inside the function does not affect the caller's pointer",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the function instead needs the address of the caller's pointer itself",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "declare the function parameter as a pointer-to-pointer",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "dereference once inside the function to access or modify the pointer value",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "example use case: reallocating memory and updating the caller's pointer inside a helper function",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a single pointer parameter is passed by value, so modifying it inside the function does not affect the caller's pointer",
+    "the function instead needs the address of the caller's pointer itself",
+    "declare the function parameter as a pointer-to-pointer",
+    "dereference once inside the function to access or modify the pointer value",
+    "example use case: reallocating memory and updating the caller's pointer inside a helper function"
+   ],
+   "legacyPracticeQuestionId": "cmubatyi7019c12f3x6lycc8q"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Dereference Operator",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what \"dereferencing\" a pointer means and what symbol is used to do it in C.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "dereferencing accesses the value at the pointed-to address",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "uses the unary * operator",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the pointer must point to valid memory for this to be safe",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "can be used to read or write the target value; different from the * used when declaring a pointer",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "dereferencing accesses the value at the pointed-to address",
+    "uses the unary * operator",
+    "the pointer must point to valid memory for this to be safe",
+    "can be used to read or write the target value",
+    "different from the * used when declaring a pointer"
+   ],
+   "legacyPracticeQuestionId": "cmubatyih019q12f33ewd43ll"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Common Errors",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe two common mistakes beginners make when dereferencing pointers in C.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "dereferencing an uninitialized pointer",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "dereferencing a NULL pointer",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "dereferencing a pointer after its memory has been freed",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "forgetting to initialize a pointer before use; confusing the pointer variable itself with the value it points to",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "dereferencing an uninitialized pointer",
+    "dereferencing a NULL pointer",
+    "dereferencing a pointer after its memory has been freed",
+    "forgetting to initialize a pointer before use",
+    "confusing the pointer variable itself with the value it points to"
+   ],
+   "legacyPracticeQuestionId": "cmubatyii019s12f3womck4p8"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Dereference Operator",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would declare a pointer, point it to a variable, and then use dereferencing to both read and modify that variable's value.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare and initialize the target variable",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "declare a pointer and assign it the variable's address using &",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "use *pointer to read the current value",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "use *pointer = newValue to modify it",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "verify the change by printing the original variable",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare and initialize the target variable",
+    "declare a pointer and assign it the variable's address using &",
+    "use *pointer to read the current value",
+    "use *pointer = newValue to modify it",
+    "verify the change by printing the original variable"
+   ],
+   "legacyPracticeQuestionId": "cmubatyij019u12f3owga7kkc"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Function Pointers",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would declare a function pointer and use it to call a simple function indirectly.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare a pointer type matching the function's return type and parameters",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "assign the function's name (which decays to its address) to the pointer",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "call through the pointer using (*fp)(args) or fp(args) syntax",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "ensure the function's signature matches the pointer's declared type",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "demonstrate with a small example function",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare a pointer type matching the function's return type and parameters",
+    "assign the function's name (which decays to its address) to the pointer",
+    "call through the pointer using (*fp)(args) or fp(args) syntax",
+    "ensure the function's signature matches the pointer's declared type",
+    "demonstrate with a small example function"
+   ],
+   "legacyPracticeQuestionId": "cmubatyil019w12f3p6356elt"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Pointer-to-Pointer",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain a practical scenario where a pointer-to-pointer (double pointer) is useful in C, such as modifying a pointer inside a function.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a function needs to change the caller's pointer itself, not just the pointed-to value",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the address of the pointer is passed as int**",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "used in dynamic 2D array allocation patterns",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "used in functions that modify the head pointer of a linked list; a single-level pointer parameter cannot update the caller's own pointer variable",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a function needs to change the caller's pointer itself, not just the pointed-to value",
+    "the address of the pointer is passed as int**",
+    "used in dynamic 2D array allocation patterns",
+    "used in functions that modify the head pointer of a linked list",
+    "a single-level pointer parameter cannot update the caller's own pointer variable"
+   ],
+   "legacyPracticeQuestionId": "cmubatyit01aa12f3qh1guhvm"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Common Errors",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why dereferencing an uninitialized pointer is considered undefined behavior rather than a guaranteed crash.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an uninitialized pointer holds an indeterminate/garbage address",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "that address may point to seemingly valid memory unpredictably",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the actual outcome depends on whatever happens to be at that address",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the bug may sometimes appear to work, masking its presence; the standard makes no guarantee at all about the outcome",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an uninitialized pointer holds an indeterminate/garbage address",
+    "that address may point to seemingly valid memory unpredictably",
+    "the actual outcome depends on whatever happens to be at that address",
+    "the bug may sometimes appear to work, masking its presence",
+    "the standard makes no guarantee at all about the outcome"
+   ],
+   "legacyPracticeQuestionId": "cmubatyiu01ac12f3eq8w0s3z"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Function Pointers",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would build a simple array of function pointers to dispatch between multiple operations (such as add and subtract) based on an index or operator character.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define functions that all share a matching signature",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "declare an array of the corresponding function pointer type",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "initialize the array elements with the addresses of the functions",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "index into the array to select the desired function",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "call the selected function through the chosen array element",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "define functions that all share a matching signature",
+    "declare an array of the corresponding function pointer type",
+    "initialize the array elements with the addresses of the functions",
+    "index into the array to select the desired function",
+    "call the selected function through the chosen array element"
+   ],
+   "legacyPracticeQuestionId": "cmubatyiw01ae12f37zbhe1wo"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Pointer-to-Pointer",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would write a function that takes a pointer-to-pointer parameter to reassign the caller's pointer to point to a newly allocated block of memory.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare the function parameter as a pointer-to-pointer",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the caller passes the address of its own pointer variable",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "inside the function, dereference once to reach the actual pointer",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "assign a newly allocated address to *paramPointer",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "the caller's original pointer reflects the change once the function returns",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare the function parameter as a pointer-to-pointer",
+    "the caller passes the address of its own pointer variable",
+    "inside the function, dereference once to reach the actual pointer",
+    "assign a newly allocated address to *paramPointer",
+    "the caller's original pointer reflects the change once the function returns"
+   ],
+   "legacyPracticeQuestionId": "cmubatyix01ag12f388d1p1tz"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Common Errors",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why dereferencing a dangling pointer can sometimes \"appear to work\" without an immediate crash, and why relying on this behavior is dangerous.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "freed memory may not be immediately reclaimed or overwritten by the OS or allocator",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the memory's contents may temporarily still look valid",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the behavior is undefined and not guaranteed to be consistent",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "future allocations can reuse and overwrite that same memory unpredictably; bugs can surface intermittently and be difficult to reproduce",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "freed memory may not be immediately reclaimed or overwritten by the OS or allocator",
+    "the memory's contents may temporarily still look valid",
+    "the behavior is undefined and not guaranteed to be consistent",
+    "future allocations can reuse and overwrite that same memory unpredictably",
+    "bugs can surface intermittently and be difficult to reproduce"
+   ],
+   "legacyPracticeQuestionId": "cmubatyj701au12f3fwoal1q9"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Function Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how function pointers enable polymorphic-like behavior in C despite the language lacking built-in object-oriented features.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a function pointer stores the address of a function to be called indirectly",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "different functions sharing the same signature can be swapped in at runtime",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a common pattern uses function pointers inside structs to simulate a virtual method table",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "enables callbacks and pluggable behavior, such as qsort's comparator parameter; decouples the calling code from any one specific fixed function",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a function pointer stores the address of a function to be called indirectly",
+    "different functions sharing the same signature can be swapped in at runtime",
+    "a common pattern uses function pointers inside structs to simulate a virtual method table",
+    "enables callbacks and pluggable behavior, such as qsort's comparator parameter",
+    "decouples the calling code from any one specific fixed function"
+   ],
+   "legacyPracticeQuestionId": "cmubatyj801aw12f30tq4z8tv"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Pointer-to-Pointer",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step, using pointer-to-pointer reasoning, how you would implement a function that safely frees a dynamically allocated variable and also sets the caller's pointer to NULL to prevent it from becoming a dangling pointer.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the function takes an int** parameter representing the address of the pointer",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "dereference once inside the function to obtain the actual pointer value",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "call free() on that pointer value",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "set *pp = NULL after freeing so the caller's pointer becomes NULL",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "the caller passes &pointer when invoking this helper function",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the function takes an int** parameter representing the address of the pointer",
+    "dereference once inside the function to obtain the actual pointer value",
+    "call free() on that pointer value",
+    "set *pp = NULL after freeing so the caller's pointer becomes NULL",
+    "the caller passes &pointer when invoking this helper function"
+   ],
+   "legacyPracticeQuestionId": "cmubatyja01ay12f33iveicqt"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001812f3lv2ma5gn",
+   "topicName": "Dereferencing",
+   "subtopic": "Function Pointers",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how the standard library function qsort() uses a function pointer parameter, and how you would define a compatible comparison function for sorting an array of integers.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "qsort accepts a pointer to a comparison function as one of its parameters",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the comparison function takes two const void* parameters",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "cast the void* arguments back to int* inside the comparator",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "return a negative, zero, or positive value based on the relative order of the two elements",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "this design allows qsort to sort arrays of any element type generically",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "qsort accepts a pointer to a comparison function as one of its parameters",
+    "the comparison function takes two const void* parameters",
+    "cast the void* arguments back to int* inside the comparator",
+    "return a negative, zero, or positive value based on the relative order of the two elements",
+    "this design allows qsort to sort arrays of any element type generically"
+   ],
+   "legacyPracticeQuestionId": "cmubatyjb01b012f3n31k965j"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Array Decay",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what \"array decay\" means in C, giving an example of when it occurs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an array name converts to a pointer to its first element",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "occurs when the array is used in most ordinary expressions",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "happens notably when an array is passed as a function argument",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "does not occur when the array is the operand of sizeof or unary &; results in loss of the original array's size information after decay",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an array name converts to a pointer to its first element",
+    "occurs when the array is used in most ordinary expressions",
+    "happens notably when an array is passed as a function argument",
+    "does not occur when the array is the operand of sizeof or unary &",
+    "results in loss of the original array's size information after decay"
+   ],
+   "legacyPracticeQuestionId": "cmubatyjk01be12f34gb2evgm"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Pointer vs Array",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe one key difference between an array variable and a pointer variable in C, even though they can often be used with similar syntax.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an array's size is fixed at declaration and known to the compiler",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a pointer can be reassigned to point elsewhere",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "sizeof gives different results for an array versus a pointer",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "an array name is not itself a reassignable (modifiable) lvalue; a pointer occupies its own separate storage to hold an address, unlike the array",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an array's size is fixed at declaration and known to the compiler",
+    "a pointer can be reassigned to point elsewhere",
+    "sizeof gives different results for an array versus a pointer",
+    "an array name is not itself a reassignable (modifiable) lvalue",
+    "a pointer occupies its own separate storage to hold an address, unlike the array"
+   ],
+   "legacyPracticeQuestionId": "cmubatyjl01bg12f3pzfi3yij"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Pointer Indexing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would access and print all elements of a one-dimensional integer array using a pointer and pointer indexing syntax p[i] instead of arr[i].",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "assign the array name to a pointer variable",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "loop from index 0 to length minus 1",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "access each element with p[i] syntax",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "print each element inside the loop",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "recognize p[i] is equivalent to *(p+i)",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "assign the array name to a pointer variable",
+    "loop from index 0 to length minus 1",
+    "access each element with p[i] syntax",
+    "print each element inside the loop",
+    "recognize p[i] is equivalent to *(p+i)"
+   ],
+   "legacyPracticeQuestionId": "cmubatyjm01bi12f35nhkqiml"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Multi-dimensional Arrays",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would declare and initialize a 2D array representing a 3x3 grid of integers, and access a specific element.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare the array with two dimension sizes in brackets",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "initialize it using nested braces, one per row",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "access an element using arr[row][col] syntax",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "understand that rows are stored contiguously in row-major order",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "use nested for loops to traverse all elements",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare the array with two dimension sizes in brackets",
+    "initialize it using nested braces, one per row",
+    "access an element using arr[row][col] syntax",
+    "understand that rows are stored contiguously in row-major order",
+    "use nested for loops to traverse all elements"
+   ],
+   "legacyPracticeQuestionId": "cmubatyjo01bk12f3ezzyehr8"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Pointer vs Array",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why arr = p; is invalid when arr is declared as an array but valid when both p and another variable are pointers, and what this reveals about the difference between arrays and pointers.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an array name is not a modifiable lvalue",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "an array's address is fixed at declaration and cannot be reassigned",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a pointer is a variable that can be reassigned to a new address",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this distinguishes an array's identity from a pointer variable's identity; despite similar indexing syntax, arrays and pointers are different underlying kinds of entities",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an array name is not a modifiable lvalue",
+    "an array's address is fixed at declaration and cannot be reassigned",
+    "a pointer is a variable that can be reassigned to a new address",
+    "this distinguishes an array's identity from a pointer variable's identity",
+    "despite similar indexing syntax, arrays and pointers are different underlying kinds of entities"
+   ],
+   "legacyPracticeQuestionId": "cmubatyjw01by12f3rb9zndd0"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Multi-dimensional Arrays",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a 2D array like int arr[3][4] is stored in memory and how the compiler computes the address of arr[i][j].",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "stored in row-major order, contiguous row by row",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "address computed as base + (i * number_of_columns + j) * sizeof(element)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the row size (number of columns) must be known to perform this calculation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "explains why only the leading dimension can be omitted in function parameters; the contiguous layout enables pointer arithmetic across the whole array",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "stored in row-major order, contiguous row by row",
+    "address computed as base + (i * number_of_columns + j) * sizeof(element)",
+    "the row size (number of columns) must be known to perform this calculation",
+    "explains why only the leading dimension can be omitted in function parameters",
+    "the contiguous layout enables pointer arithmetic across the whole array"
+   ],
+   "legacyPracticeQuestionId": "cmubatyjx01c012f3xtwh6prz"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Array Decay",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step what happens to array size information when you pass an array to a function, and how you would work around the resulting limitation to safely process the array inside the function.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the array decays to a pointer when passed as an argument",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "sizeof on the parameter would give the pointer's size, not the array's size",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "pass the array's length as a separate explicit parameter",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "use that passed length to bound loops inside the function",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "document or otherwise ensure the caller provides the correct length",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the array decays to a pointer when passed as an argument",
+    "sizeof on the parameter would give the pointer's size, not the array's size",
+    "pass the array's length as a separate explicit parameter",
+    "use that passed length to bound loops inside the function",
+    "document or otherwise ensure the caller provides the correct length"
+   ],
+   "legacyPracticeQuestionId": "cmubatyjz01c212f3bz0h2bcw"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Pointer Indexing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would traverse a 2D array using a single pointer and manual index math instead of double bracket notation.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "treat the 2D array as one flat contiguous block in memory",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "compute the linear index as row * numColumns + col",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "use a pointer to the first element, such as &arr[0][0]",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "dereference the pointer plus the computed offset to access an element",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "loop over rows and columns while recomputing the offset each time",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "treat the 2D array as one flat contiguous block in memory",
+    "compute the linear index as row * numColumns + col",
+    "use a pointer to the first element, such as &arr[0][0]",
+    "dereference the pointer plus the computed offset to access an element",
+    "loop over rows and columns while recomputing the offset each time"
+   ],
+   "legacyPracticeQuestionId": "cmubatyk001c412f3p7xomp8e"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Array Decay",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the two documented exceptions where an array name does NOT decay to a pointer in C, and why these exceptions exist.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "sizeof applied to the array name itself",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "unary & applied to the array name itself",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "these operators require full array type and size information",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "decay would otherwise lose necessary size information for these operators; the exceptions preserve access to the array's true size and type",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "sizeof applied to the array name itself",
+    "unary & applied to the array name itself",
+    "these operators require full array type and size information",
+    "decay would otherwise lose necessary size information for these operators",
+    "the exceptions preserve access to the array's true size and type"
+   ],
+   "legacyPracticeQuestionId": "cmubatyk701ci12f307qhguba"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Pointer vs Array",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why treating an array and a pointer as fully interchangeable can lead to subtle bugs, even though arr[i] and p[i] often look identical in code.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an array has fixed storage duration and a size tied to its declaration",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a pointer is an independent variable holding an address that can change",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "sizeof gives different results for an array versus a pointer to similar data",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "an array cannot be reassigned while a pointer can, affecting refactoring safety; decay only happens in certain contexts, causing inconsistent behavior across those contexts",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an array has fixed storage duration and a size tied to its declaration",
+    "a pointer is an independent variable holding an address that can change",
+    "sizeof gives different results for an array versus a pointer to similar data",
+    "an array cannot be reassigned while a pointer can, affecting refactoring safety",
+    "decay only happens in certain contexts, causing inconsistent behavior across those contexts"
+   ],
+   "legacyPracticeQuestionId": "cmubatyk801ck12f3wgukp3hk"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Multi-dimensional Arrays",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would properly allocate, use, and free a truly dynamic 2D array using a single contiguous block of memory (rather than an array of separately malloc'd row pointers), including how you would compute element access.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "allocate one contiguous block sized rows*cols*sizeof(element)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "use a single pointer referring to the whole block",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "compute an element's address manually as base + (row*cols+col)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "access elements via pointer arithmetic instead of double bracket indexing",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "free the single block with one free() call, avoiding the multiple-malloc leak risk",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "allocate one contiguous block sized rows*cols*sizeof(element)",
+    "use a single pointer referring to the whole block",
+    "compute an element's address manually as base + (row*cols+col)",
+    "access elements via pointer arithmetic instead of double bracket indexing",
+    "free the single block with one free() call, avoiding the multiple-malloc leak risk"
+   ],
+   "legacyPracticeQuestionId": "cmubatyk901cm12f3wa4xzvcf"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmt001a12f3fiepuugp",
+   "topicName": "Arrays & Pointers",
+   "subtopic": "Multi-dimensional Arrays",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would write a function to sum all elements of a statically declared 2D array int arr[ROWS][COLS] by passing it to a function, addressing how the function parameter type must be declared given array decay rules.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the function parameter must specify the column dimension explicitly, e.g., int arr[][COLS]",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "only the leading (row) dimension may be omitted because of decay",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "the compiler needs the column count to compute the row stride for pointer arithmetic",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "use nested loops iterating over rows and columns to sum the elements",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "note the alternative of passing a pointer to the whole array type, int (*arr)[COLS]",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the function parameter must specify the column dimension explicitly, e.g., int arr[][COLS]",
+    "only the leading (row) dimension may be omitted because of decay",
+    "the compiler needs the column count to compute the row stride for pointer arithmetic",
+    "use nested loops iterating over rows and columns to sum the elements",
+    "note the alternative of passing a pointer to the whole array type, int (*arr)[COLS]"
+   ],
+   "legacyPracticeQuestionId": "cmubatyka01co12f3prqsqrpp"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "malloc/calloc",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between malloc() and calloc() in terms of memory initialization and arguments.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "malloc takes a single size argument",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "calloc takes two arguments: element count and element size",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "calloc zero-initializes the allocated memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "malloc leaves the memory contents uninitialized (garbage); both return a pointer to the heap block, or NULL on failure",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "malloc takes a single size argument",
+    "calloc takes two arguments: element count and element size",
+    "calloc zero-initializes the allocated memory",
+    "malloc leaves the memory contents uninitialized (garbage)",
+    "both return a pointer to the heap block, or NULL on failure"
+   ],
+   "legacyPracticeQuestionId": "cmubatykj01d212f32jt7pu84"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "Heap vs Stack",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the basic difference between stack memory and heap memory in terms of how they are managed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "stack memory is automatically managed, tied to function calls and returns",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "heap memory is manually managed by the programmer using malloc/free",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "stack allocation is typically much faster than heap allocation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "heap memory persists until it is explicitly freed; stack memory has a limited size and can overflow",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "stack memory is automatically managed, tied to function calls and returns",
+    "heap memory is manually managed by the programmer using malloc/free",
+    "stack allocation is typically much faster than heap allocation",
+    "heap memory persists until it is explicitly freed",
+    "stack memory has a limited size and can overflow"
+   ],
+   "legacyPracticeQuestionId": "cmubatykk01d412f3lbyw1gej"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "malloc/calloc",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would allocate memory on the heap for a single integer using malloc, check if the allocation succeeded, and then use it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "call malloc with sizeof(int) as the argument",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "store the returned pointer in an int* variable",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "check whether the pointer is NULL before using it",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "dereference the pointer to assign or read a value",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "free the memory when it is no longer needed",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "call malloc with sizeof(int) as the argument",
+    "store the returned pointer in an int* variable",
+    "check whether the pointer is NULL before using it",
+    "dereference the pointer to assign or read a value",
+    "free the memory when it is no longer needed"
+   ],
+   "legacyPracticeQuestionId": "cmubatykl01d612f34sx2n2uf"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "Allocation Errors",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step what you should do immediately after calling malloc() to safely handle the possibility that allocation failed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check the returned pointer against NULL",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "avoid dereferencing the pointer if it is NULL",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "handle the error case, such as printing a message and exiting or returning early",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "only proceed to use the memory once it is confirmed non-NULL",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "optionally inspect errno for more detail on the failure",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "check the returned pointer against NULL",
+    "avoid dereferencing the pointer if it is NULL",
+    "handle the error case, such as printing a message and exiting or returning early",
+    "only proceed to use the memory once it is confirmed non-NULL",
+    "optionally inspect errno for more detail on the failure"
+   ],
+   "legacyPracticeQuestionId": "cmubatykm01d812f3zsngldle"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "realloc",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why checking the return value of realloc() before replacing your original pointer is critical for avoiding memory leaks.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "realloc can return NULL on failure while leaving the original block intact",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "assigning the result directly to the original pointer loses the reference to the original block on failure",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a temporary pointer should be used to check success first",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "losing the only reference to allocated memory causes a memory leak; only replace the original pointer once success has been confirmed",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "realloc can return NULL on failure while leaving the original block intact",
+    "assigning the result directly to the original pointer loses the reference to the original block on failure",
+    "a temporary pointer should be used to check success first",
+    "losing the only reference to allocated memory causes a memory leak",
+    "only replace the original pointer once success has been confirmed"
+   ],
+   "legacyPracticeQuestionId": "cmubatyks01dm12f3uyeiaa5b"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "Heap vs Stack",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why local variables declared inside a function are stored on the stack and what happens to that memory when the function returns.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a stack frame is created on function call to hold local variables",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the frame is automatically removed (popped) when the function returns",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the memory is reclaimed and can be reused by subsequent calls",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "values become invalid to access after the function has returned; this explains why returning the address of a local variable is unsafe",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a stack frame is created on function call to hold local variables",
+    "the frame is automatically removed (popped) when the function returns",
+    "the memory is reclaimed and can be reused by subsequent calls",
+    "values become invalid to access after the function has returned",
+    "this explains why returning the address of a local variable is unsafe"
+   ],
+   "legacyPracticeQuestionId": "cmubatykt01do12f3wknnzqic"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "malloc/calloc",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use calloc to allocate memory for an array of 10 integers and verify each is initialized to zero.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "call calloc with a count of 10 and sizeof(int)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "store the result in an int* pointer and check for NULL",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "loop through the elements and print each value",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "confirm all values print as zero",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "free the memory afterward",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "call calloc with a count of 10 and sizeof(int)",
+    "store the result in an int* pointer and check for NULL",
+    "loop through the elements and print each value",
+    "confirm all values print as zero",
+    "free the memory afterward"
+   ],
+   "legacyPracticeQuestionId": "cmubatykv01dq12f3jrc3wvp4"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "realloc",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would dynamically grow an array using realloc as more elements need to be added at runtime, handling potential failure safely.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start with an initial malloc'd array and track its current capacity",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "when the array is full, call realloc with an increased size into a temporary pointer",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "check the temporary pointer for NULL before committing the change",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if successful, assign the temporary pointer to the main pointer",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "if it failed, keep using the original block and report the error",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "start with an initial malloc'd array and track its current capacity",
+    "when the array is full, call realloc with an increased size into a temporary pointer",
+    "check the temporary pointer for NULL before committing the change",
+    "if successful, assign the temporary pointer to the main pointer",
+    "if it failed, keep using the original block and report the error"
+   ],
+   "legacyPracticeQuestionId": "cmubatykw01ds12f36tvudzmf"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "Allocation Errors",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why p = malloc(strlen(s)); followed by strcpy(p, s); is a subtle bug, and how you would fix it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "strlen returns the length excluding the null terminator",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "strcpy copies the null terminator too, requiring one extra byte",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the allocated buffer ends up too small by exactly one byte",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the fix is to allocate strlen(s) + 1 bytes; writing past the allocated buffer is undefined behavior / a buffer overflow",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "strlen returns the length excluding the null terminator",
+    "strcpy copies the null terminator too, requiring one extra byte",
+    "the allocated buffer ends up too small by exactly one byte",
+    "the fix is to allocate strlen(s) + 1 bytes",
+    "writing past the allocated buffer is undefined behavior / a buffer overflow"
+   ],
+   "legacyPracticeQuestionId": "cmubatyl301e612f3frappv1t"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "realloc",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why it's important to preserve the original pointer when calling realloc, describing what could go wrong if you write p = realloc(p, newSize); directly and realloc fails.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "if realloc fails it returns NULL while the original block remains allocated",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "directly overwriting p with NULL loses the address of the original block",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the original memory becomes unreachable, causing a memory leak",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the correct approach uses a separate temporary pointer variable; only reassign p to the temporary result after confirming success",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "if realloc fails it returns NULL while the original block remains allocated",
+    "directly overwriting p with NULL loses the address of the original block",
+    "the original memory becomes unreachable, causing a memory leak",
+    "the correct approach uses a separate temporary pointer variable",
+    "only reassign p to the temporary result after confirming success"
+   ],
+   "legacyPracticeQuestionId": "cmubatyl501e812f3dn4c9egf"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "Heap vs Stack",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would explain, to a beginner, why storing a pointer to a local (stack-allocated) variable and returning it from a function is unsafe, and what the safer heap-based alternative looks like.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the local variable's stack frame is reclaimed when the function returns",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the returned pointer becomes dangling, referring to invalid or reused stack memory",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "using it afterward is undefined behavior",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the safer alternative is to malloc memory that outlives the function call",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "the caller becomes responsible for eventually freeing that heap-allocated memory",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the local variable's stack frame is reclaimed when the function returns",
+    "the returned pointer becomes dangling, referring to invalid or reused stack memory",
+    "using it afterward is undefined behavior",
+    "the safer alternative is to malloc memory that outlives the function call",
+    "the caller becomes responsible for eventually freeing that heap-allocated memory"
+   ],
+   "legacyPracticeQuestionId": "cmubatyl501ea12f3xf3drwnk"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmu001c12f38rj5i8u5",
+   "topicName": "Dynamic Memory",
+   "subtopic": "malloc/calloc",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step the difference in what ends up in memory when using malloc versus calloc to allocate an array of 5 integers, and describe a scenario where using malloc without manual initialization could cause a bug.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "malloc leaves the allocated bytes with indeterminate garbage values",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "calloc explicitly zero-initializes all allocated bytes",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "reading a malloc'd value before writing to it is undefined behavior",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "example bug: summing a malloc'd but never-initialized array gives an unpredictable, wrong result",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "calloc trades a small performance cost for the safety of guaranteed zero-initialization",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "malloc leaves the allocated bytes with indeterminate garbage values",
+    "calloc explicitly zero-initializes all allocated bytes",
+    "reading a malloc'd value before writing to it is undefined behavior",
+    "example bug: summing a malloc'd but never-initialized array gives an unpredictable, wrong result",
+    "calloc trades a small performance cost for the safety of guaranteed zero-initialization"
+   ],
+   "legacyPracticeQuestionId": "cmubatyl601ec12f3ciyu4f5i"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Memory Leaks",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what causes a memory leak in a C program and why it is a problem for long-running programs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "allocated memory is not freed after it is no longer needed",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the reference to the memory is lost, e.g. the pointer is reassigned or goes out of scope",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the memory remains reserved and unusable for the rest of the program's life",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "long-running programs accumulate leaked memory over time; the program can eventually exhaust available memory",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "allocated memory is not freed after it is no longer needed",
+    "the reference to the memory is lost, e.g. the pointer is reassigned or goes out of scope",
+    "the memory remains reserved and unusable for the rest of the program's life",
+    "long-running programs accumulate leaked memory over time",
+    "the program can eventually exhaust available memory"
+   ],
+   "legacyPracticeQuestionId": "cmubatylh01eq12f370m8t3xq"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Dangling Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a dangling pointer is and give a simple example of how one is created.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a pointer still holds the address of memory that has been freed",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the memory is freed but the pointer itself is not set to NULL",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "example: p is malloc'd, then freed, but p still holds the old address",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "using or dereferencing it afterward is undefined behavior; different from a NULL pointer because it still looks like a valid address",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a pointer still holds the address of memory that has been freed",
+    "the memory is freed but the pointer itself is not set to NULL",
+    "example: p is malloc'd, then freed, but p still holds the old address",
+    "using or dereferencing it afterward is undefined behavior",
+    "different from a NULL pointer because it still looks like a valid address"
+   ],
+   "legacyPracticeQuestionId": "cmubatylj01es12f3wkywpt8t"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "free()",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would allocate memory with malloc, use it, and then properly free it to avoid a memory leak.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "allocate memory with malloc and check for NULL",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "use the allocated memory for its intended purpose",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "call free() with the same pointer once it is no longer needed",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "avoid using the pointer after it has been freed",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "optionally set the pointer to NULL after freeing it",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "allocate memory with malloc and check for NULL",
+    "use the allocated memory for its intended purpose",
+    "call free() with the same pointer once it is no longer needed",
+    "avoid using the pointer after it has been freed",
+    "optionally set the pointer to NULL after freeing it"
+   ],
+   "legacyPracticeQuestionId": "cmubatylj01eu12f3w3b6ezd4"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Double-Free",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how a double-free bug could occur in a program with two pointers referencing the same allocated block, and how you would prevent it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "two pointer variables are assigned the same allocated address",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "free() is called through one of the pointers",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "free() is mistakenly called again through the second pointer",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "prevention: set both pointers to NULL after freeing one, or track ownership clearly",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "free() should only ever be called once per allocated block",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "two pointer variables are assigned the same allocated address",
+    "free() is called through one of the pointers",
+    "free() is mistakenly called again through the second pointer",
+    "prevention: set both pointers to NULL after freeing one, or track ownership clearly",
+    "free() should only ever be called once per allocated block"
+   ],
+   "legacyPracticeQuestionId": "cmubatylk01ew12f329aatbjs"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Double-Free",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why setting a pointer to NULL immediately after calling free() on it helps prevent double-free bugs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "free(NULL) is explicitly safe and does nothing",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "an accidental second free call becomes harmless if the pointer is NULL",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "it prevents the pointer from remaining dangling to already-freed memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "it doesn't fix cases involving multiple separate pointer variables to the same block; it is a good defensive programming habit, though not a complete solution on its own",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "free(NULL) is explicitly safe and does nothing",
+    "an accidental second free call becomes harmless if the pointer is NULL",
+    "it prevents the pointer from remaining dangling to already-freed memory",
+    "it doesn't fix cases involving multiple separate pointer variables to the same block",
+    "it is a good defensive programming habit, though not a complete solution on its own"
+   ],
+   "legacyPracticeQuestionId": "cmubatyls01fa12f3m14h8h6k"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Memory Leaks",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how losing the only reference to a dynamically allocated block (without calling free first) leads to a memory leak, using an example involving pointer reassignment.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a pointer variable is reassigned to a new address before the old memory is freed",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the original allocated block becomes unreachable since no pointer refers to it",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the memory can no longer be freed since there is no reference to pass to free()",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the memory remains reserved until the program exits; example: p = malloc(...); then p = malloc(...); again without freeing the first block first",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a pointer variable is reassigned to a new address before the old memory is freed",
+    "the original allocated block becomes unreachable since no pointer refers to it",
+    "the memory can no longer be freed since there is no reference to pass to free()",
+    "the memory remains reserved until the program exits",
+    "example: p = malloc(...); then p = malloc(...); again without freeing the first block first"
+   ],
+   "legacyPracticeQuestionId": "cmubatylu01fc12f3qv2uxf56"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Dangling Pointers",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a function that takes a pointer-to-pointer so it can free memory and simultaneously nullify the caller's pointer, avoiding a dangling pointer being left in the caller.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the function accepts an int** representing the address of the pointer",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "dereference once to get the actual pointer, then call free on it",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "set *pp = NULL after freeing",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the caller passes &pointer when invoking the function",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "the caller's original pointer now safely reflects NULL, avoiding accidental reuse",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the function accepts an int** representing the address of the pointer",
+    "dereference once to get the actual pointer, then call free on it",
+    "set *pp = NULL after freeing",
+    "the caller passes &pointer when invoking the function",
+    "the caller's original pointer now safely reflects NULL, avoiding accidental reuse"
+   ],
+   "legacyPracticeQuestionId": "cmubatylv01fe12f3j7p7z02p"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Memory Leaks",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would audit a small program for memory leaks by tracking every malloc/calloc/realloc call and matching it to a corresponding free call.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "list every allocation call site in the code",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "for each allocation, trace the pointer's lifetime through the program",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "confirm exactly one free() call exists for each successful allocation on every code path",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "check error and early-return paths also free allocated memory",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "watch for pointer reassignment that could orphan a block before it is freed",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "list every allocation call site in the code",
+    "for each allocation, trace the pointer's lifetime through the program",
+    "confirm exactly one free() call exists for each successful allocation on every code path",
+    "check error and early-return paths also free allocated memory",
+    "watch for pointer reassignment that could orphan a block before it is freed"
+   ],
+   "legacyPracticeQuestionId": "cmubatylw01fg12f3s334b0pw"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Dangling Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain, using the alias example int *q = p; before free(p);, why nulling p after freeing does not fully solve the dangling pointer problem in programs with multiple aliases to the same memory.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "multiple pointer variables can reference the same allocated block",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "nulling one alias (p) has no effect on other aliases (q)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "q remains dangling and can still be dereferenced unsafely",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "fully solving this requires tracking or nulling every alias, or using a different ownership discipline; illustrates the general aliasing problem inherent to manual memory management",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "multiple pointer variables can reference the same allocated block",
+    "nulling one alias (p) has no effect on other aliases (q)",
+    "q remains dangling and can still be dereferenced unsafely",
+    "fully solving this requires tracking or nulling every alias, or using a different ownership discipline",
+    "illustrates the general aliasing problem inherent to manual memory management"
+   ],
+   "legacyPracticeQuestionId": "cmubatym301fu12f37dtgrv2j"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Memory Leaks",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why memory leaks are especially insidious bugs to diagnose, given that they usually don't cause an immediate visible failure.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the program continues running apparently normally right after a leak occurs",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the effects only become visible after memory usage grows significantly over time",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "specialized tools such as leak detectors or profilers are usually needed to identify them reliably",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a leak may only manifest under sustained, long-running production use rather than in quick tests; the root cause (a specific allocation site) can be far removed in the code from where the failure is eventually observed",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the program continues running apparently normally right after a leak occurs",
+    "the effects only become visible after memory usage grows significantly over time",
+    "specialized tools such as leak detectors or profilers are usually needed to identify them reliably",
+    "a leak may only manifest under sustained, long-running production use rather than in quick tests",
+    "the root cause (a specific allocation site) can be far removed in the code from where the failure is eventually observed"
+   ],
+   "legacyPracticeQuestionId": "cmubatym401fw12f3hdasomnz"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Double-Free",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a small custom memory-tracking wrapper around malloc/free (conceptually, in pseudocode/explanation) to help detect dangling pointer usage and double frees during development.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "wrap malloc to record each allocation's address and status in a tracking table",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "wrap free to check the table before releasing, marking the block as freed instead of only calling the real free",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "detect a double-free by checking whether a block is already marked freed before freeing it again",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "optionally overwrite (poison) freed memory contents to help detect stale reads",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "report or log any freed-block reuse or repeated free attempts for debugging",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "wrap malloc to record each allocation's address and status in a tracking table",
+    "wrap free to check the table before releasing, marking the block as freed instead of only calling the real free",
+    "detect a double-free by checking whether a block is already marked freed before freeing it again",
+    "optionally overwrite (poison) freed memory contents to help detect stale reads",
+    "report or log any freed-block reuse or repeated free attempts for debugging"
+   ],
+   "legacyPracticeQuestionId": "cmubatym501fy12f3b00q3afi"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001e12f3g6xl6xq8",
+   "topicName": "Deallocation",
+   "subtopic": "Dangling Pointers",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step the ownership discipline you would follow in a program with multiple pointers referencing the same allocated block, to ensure free() is called exactly once and no dangling pointers remain.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "designate a single clear owner responsible for freeing the memory",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "treat other pointers as non-owning references that must never call free themselves",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "have the owner set its pointer to NULL immediately after freeing",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "ensure non-owning pointers are not dereferenced after the owner frees the memory, requiring coordination",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "document or enforce the ownership rule clearly in the code's structure or comments",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "designate a single clear owner responsible for freeing the memory",
+    "treat other pointers as non-owning references that must never call free themselves",
+    "have the owner set its pointer to NULL immediately after freeing",
+    "ensure non-owning pointers are not dereferenced after the owner frees the memory, requiring coordination",
+    "document or enforce the ownership rule clearly in the code's structure or comments"
+   ],
+   "legacyPracticeQuestionId": "cmubatym601g012f3vo1zaxm3"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "Null Termination",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why the null terminator is essential for C strings, and what could go wrong without it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the null terminator marks where the string's content ends",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "string functions rely on it to know where to stop processing",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "without it, functions may read past the intended memory (a buffer over-read)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "strings are just char arrays with this convention, with no separately stored length; a missing terminator leads to undefined behavior in string operations",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the null terminator marks where the string's content ends",
+    "string functions rely on it to know where to stop processing",
+    "without it, functions may read past the intended memory (a buffer over-read)",
+    "strings are just char arrays with this convention, with no separately stored length",
+    "a missing terminator leads to undefined behavior in string operations"
+   ],
+   "legacyPracticeQuestionId": "cmubatyme01ge12f3fhekua4m"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "Char Arrays vs Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between declaring a string as a char array (e.g., char s[] = \"hi\";) versus a char pointer to a string literal (e.g., char *s = \"hi\";).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a char array creates a modifiable local copy of the characters",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a char pointer typically points to a read-only string literal stored elsewhere",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "modifying the contents through the pointer to a literal is undefined behavior",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the array's size is fixed at declaration based on its initializer; the pointer can be reassigned later to point to a different string",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a char array creates a modifiable local copy of the characters",
+    "a char pointer typically points to a read-only string literal stored elsewhere",
+    "modifying the contents through the pointer to a literal is undefined behavior",
+    "the array's size is fixed at declaration based on its initializer",
+    "the pointer can be reassigned later to point to a different string"
+   ],
+   "legacyPracticeQuestionId": "cmubatymf01gg12f3anqtilf5"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "String Functions",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use strlen, strcpy, and strcmp together to copy one string into a buffer and then verify the copy matches the original.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "use strlen to determine the source string's length if needed for sizing",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "declare a destination buffer large enough to include the null terminator",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "use strcpy to copy the source string into the destination buffer",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "use strcmp to compare destination and source, expecting 0 for equality",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "ensure the buffer size prevents overflow during the copy",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "use strlen to determine the source string's length if needed for sizing",
+    "declare a destination buffer large enough to include the null terminator",
+    "use strcpy to copy the source string into the destination buffer",
+    "use strcmp to compare destination and source, expecting 0 for equality",
+    "ensure the buffer size prevents overflow during the copy"
+   ],
+   "legacyPracticeQuestionId": "cmubatymg01gi12f33nowcsnz"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "Null Termination",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would manually count the length of a null-terminated string without using strlen, by walking through the array with a pointer or index.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start a counter or pointer at the beginning of the string",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "loop, incrementing the counter or pointer while the current character is not '\\0'",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "stop the loop upon reaching the null terminator",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "report the final count as the string's length",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "understand that this count excludes the terminator itself",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "start a counter or pointer at the beginning of the string",
+    "loop, incrementing the counter or pointer while the current character is not '\\0'",
+    "stop the loop upon reaching the null terminator",
+    "report the final count as the string's length",
+    "understand that this count excludes the terminator itself"
+   ],
+   "legacyPracticeQuestionId": "cmubatymh01gk12f3owmegvig"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "String Functions",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why using strcpy without verifying the destination buffer is large enough is considered risky, and what safer alternative exists.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "strcpy performs no bounds checking on the destination size",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "copying a string longer than the buffer causes a buffer overflow (undefined behavior)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "strncpy or manually checking lengths can be safer alternatives",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "strncpy still requires care since it may not null-terminate the result; the responsibility falls on the programmer to ensure the buffer is large enough",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "strcpy performs no bounds checking on the destination size",
+    "copying a string longer than the buffer causes a buffer overflow (undefined behavior)",
+    "strncpy or manually checking lengths can be safer alternatives",
+    "strncpy still requires care since it may not null-terminate the result",
+    "the responsibility falls on the programmer to ensure the buffer is large enough"
+   ],
+   "legacyPracticeQuestionId": "cmubatymo01gy12f3p10hvmno"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "Char Arrays vs Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why attempting to modify a string literal through a char pointer (e.g., char *s = \"text\"; s[0]='X';) is undefined behavior, while modifying a char array initialized with the same text is safe.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "string literals are often stored in a read-only memory section",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a char pointer to a literal points directly into that read-only storage",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a char array copies the literal's characters into its own writable local storage",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "writing through the pointer attempts to modify read-only memory; this distinction is a common source of subtle C bugs",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "string literals are often stored in a read-only memory section",
+    "a char pointer to a literal points directly into that read-only storage",
+    "a char array copies the literal's characters into its own writable local storage",
+    "writing through the pointer attempts to modify read-only memory",
+    "this distinction is a common source of subtle C bugs"
+   ],
+   "legacyPracticeQuestionId": "cmubatymp01h012f3zxqkn20x"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "String Manipulation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would reverse a null-terminated string in place using a char array, without using any library reversal function.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "find the string's length by locating the null terminator",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "use two indices, one at the start and one at the last character before the terminator",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "swap the characters at the two indices",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "move the indices toward the center after each swap",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "stop when the indices meet or cross",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "find the string's length by locating the null terminator",
+    "use two indices, one at the start and one at the last character before the terminator",
+    "swap the characters at the two indices",
+    "move the indices toward the center after each swap",
+    "stop when the indices meet or cross"
+   ],
+   "legacyPracticeQuestionId": "cmubatymq01h212f3fiuklj5p"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "Null Termination",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would check whether two strings are equal by manually comparing them character by character, relying on the null terminator to know when to stop.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "loop through both strings simultaneously",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "compare the characters at the same position for equality",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "stop early and report unequal if a mismatch is found",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "continue until reaching the null terminator on one or both strings",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "if both reach the null terminator simultaneously without mismatch, the strings are equal",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "loop through both strings simultaneously",
+    "compare the characters at the same position for equality",
+    "stop early and report unequal if a mismatch is found",
+    "continue until reaching the null terminator on one or both strings",
+    "if both reach the null terminator simultaneously without mismatch, the strings are equal"
+   ],
+   "legacyPracticeQuestionId": "cmubatymr01h412f37ys7tnsd"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "Char Arrays vs Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why returning a pointer to a local char array from a function is a dangling pointer bug, and contrast it with returning a pointer to heap-allocated (malloc'd) string data, which is safe.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a local array lives in the function's stack frame",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the stack frame is reclaimed or invalidated once the function returns",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the returned pointer refers to now-invalid memory, a dangling pointer",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "heap-allocated memory persists until explicitly freed, independent of the function returning; a safe alternative is to malloc a buffer, copy the string into it, and return that pointer instead",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a local array lives in the function's stack frame",
+    "the stack frame is reclaimed or invalidated once the function returns",
+    "the returned pointer refers to now-invalid memory, a dangling pointer",
+    "heap-allocated memory persists until explicitly freed, independent of the function returning",
+    "a safe alternative is to malloc a buffer, copy the string into it, and return that pointer instead"
+   ],
+   "legacyPracticeQuestionId": "cmubatymz01hi12f3q7yu0cqs"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "String Manipulation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the security/safety risk of unbounded string-copying functions (like strcpy or gets) when handling untrusted input, and how bounded alternatives mitigate it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "unbounded functions copy until they hit a null terminator regardless of destination size",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "attacker-controlled or unexpectedly long input can overflow the destination buffer",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a buffer overflow can corrupt adjacent memory, including sensitive control data (a security risk)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "bounded alternatives like fgets or strncpy take an explicit maximum length parameter; careful handling of null-termination is still required even with bounded functions",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "unbounded functions copy until they hit a null terminator regardless of destination size",
+    "attacker-controlled or unexpectedly long input can overflow the destination buffer",
+    "a buffer overflow can corrupt adjacent memory, including sensitive control data (a security risk)",
+    "bounded alternatives like fgets or strncpy take an explicit maximum length parameter",
+    "careful handling of null-termination is still required even with bounded functions"
+   ],
+   "legacyPracticeQuestionId": "cmubatyn001hk12f3c2q91c1e"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "Char Arrays vs Pointers",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would write a function that duplicates a null-terminated string onto the heap (similar to the non-standard strdup), correctly accounting for the null terminator in the allocation size.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compute the source string's length using strlen",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "allocate strlen(src) + 1 bytes to include room for the null terminator",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "check the malloc result for NULL before proceeding",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "copy the characters (and terminator) into the new buffer, e.g., with strcpy or a manual loop",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "return the new pointer, noting the caller is responsible for eventually freeing it",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "compute the source string's length using strlen",
+    "allocate strlen(src) + 1 bytes to include room for the null terminator",
+    "check the malloc result for NULL before proceeding",
+    "copy the characters (and terminator) into the new buffer, e.g., with strcpy or a manual loop",
+    "return the new pointer, noting the caller is responsible for eventually freeing it"
+   ],
+   "legacyPracticeQuestionId": "cmubatyn101hm12f3m4vmsplm"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmv001g12f33tbvirum",
+   "topicName": "Strings",
+   "subtopic": "String Functions",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would safely use strncpy to copy a string into a fixed-size buffer while guaranteeing the result is always null-terminated, even if the source is too long.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "call strncpy with the destination, source, and the buffer size minus one as the limit",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "recognize strncpy may not null-terminate if the source is too long",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "explicitly set the last byte of the destination buffer to '\\0' after the call",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this guarantees termination even in the truncation case",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "verify the resulting string's length afterward as needed",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "call strncpy with the destination, source, and the buffer size minus one as the limit",
+    "recognize strncpy may not null-terminate if the source is too long",
+    "explicitly set the last byte of the destination buffer to '\\0' after the call",
+    "this guarantees termination even in the truncation case",
+    "verify the resulting string's length afterward as needed"
+   ],
+   "legacyPracticeQuestionId": "cmubatyn201ho12f37nvs3m3n"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Struct Definition",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a struct is in C and why it is useful for organizing related data.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a struct groups multiple variables of possibly different types under one name",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "each variable inside is called a member or field",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "allows representing a single logical record, such as a point or a person",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "members are accessed individually using the dot or arrow operator; different from an array, which holds elements of a single type",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a struct groups multiple variables of possibly different types under one name",
+    "each variable inside is called a member or field",
+    "allows representing a single logical record, such as a point or a person",
+    "members are accessed individually using the dot or arrow operator",
+    "different from an array, which holds elements of a single type"
+   ],
+   "legacyPracticeQuestionId": "cmubatyn901i212f37rlg9ip5"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Struct Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between accessing a struct member using the dot (.) operator versus the arrow (->) operator.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the dot operator is used when you have a struct variable directly",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the arrow operator is used when you have a pointer to a struct",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the arrow operator is shorthand for dereferencing the pointer and then using dot",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "(*ptr).member is equivalent to ptr->member; using the wrong operator for the variable's kind is a compile-time error",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the dot operator is used when you have a struct variable directly",
+    "the arrow operator is used when you have a pointer to a struct",
+    "the arrow operator is shorthand for dereferencing the pointer and then using dot",
+    "(*ptr).member is equivalent to ptr->member",
+    "using the wrong operator for the variable's kind is a compile-time error"
+   ],
+   "legacyPracticeQuestionId": "cmubatyna01i412f39f9lmn0m"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Struct Definition",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would define a struct representing a Student with a name and an age, then declare and initialize a variable of that struct type.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "use the struct keyword followed by a tag name and member declarations in braces",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "include appropriate member types, such as a char array for name and an int for age",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "declare a variable of the struct type",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "initialize the members, either via an initializer list or individual assignment",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "access the members afterward to verify the values",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "use the struct keyword followed by a tag name and member declarations in braces",
+    "include appropriate member types, such as a char array for name and an int for age",
+    "declare a variable of the struct type",
+    "initialize the members, either via an initializer list or individual assignment",
+    "access the members afterward to verify the values"
+   ],
+   "legacyPracticeQuestionId": "cmubatynb01i612f3qbb47nab"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Struct Pointers",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would declare a pointer to a struct, allocate memory for it dynamically, and set its members using the arrow operator.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare a struct pointer variable",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "use malloc with sizeof(struct Type) to allocate memory",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "check the pointer for NULL after allocation",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "use the arrow operator to set each member's value",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "free the allocated memory when it is no longer needed",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare a struct pointer variable",
+    "use malloc with sizeof(struct Type) to allocate memory",
+    "check the pointer for NULL after allocation",
+    "use the arrow operator to set each member's value",
+    "free the allocated memory when it is no longer needed"
+   ],
+   "legacyPracticeQuestionId": "cmubatync01i812f3uizhj2i0"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Struct Definition",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what struct padding is and why sizeof a struct might not equal the sum of the sizeof of its individual members.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the compiler inserts padding bytes to satisfy each member's alignment requirement",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "padding may appear between members or at the end of the struct",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "alignment ensures faster (or valid) memory access on many architectures",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "as a result, sizeof(struct) can be larger than the sum of the member sizes; member ordering can affect how much padding is actually needed",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the compiler inserts padding bytes to satisfy each member's alignment requirement",
+    "padding may appear between members or at the end of the struct",
+    "alignment ensures faster (or valid) memory access on many architectures",
+    "as a result, sizeof(struct) can be larger than the sum of the member sizes",
+    "member ordering can affect how much padding is actually needed"
+   ],
+   "legacyPracticeQuestionId": "cmubatynk01im12f3617fy1ko"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Nested Structures",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how nested structures allow you to model hierarchical or composite data, using an example like a Person struct containing an Address struct.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "one struct type is used as a member type inside another struct",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "this allows grouping related sub-data logically, such as address fields within a person",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "nested members are accessed by chaining the member-access operator",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the nested struct member gets its own memory embedded within the outer struct; this promotes reuse of a struct type across multiple containing structs",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "one struct type is used as a member type inside another struct",
+    "this allows grouping related sub-data logically, such as address fields within a person",
+    "nested members are accessed by chaining the member-access operator",
+    "the nested struct member gets its own memory embedded within the outer struct",
+    "this promotes reuse of a struct type across multiple containing structs"
+   ],
+   "legacyPracticeQuestionId": "cmubatynl01io12f3uz1bksqz"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Struct Pointers",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would write a function that takes a pointer to a struct as a parameter and modifies one of its members, explaining why passing a pointer (rather than the struct by value) is necessary for the change to be visible to the caller.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare the function parameter as a pointer to the struct type",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "note that passing by value would copy the whole struct, so changes would not affect the caller's original",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "the caller passes the address of its struct variable using &",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the function uses the arrow operator to modify the member through the pointer",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "the change persists in the caller's struct after the function returns because the operation acted on the original memory",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare the function parameter as a pointer to the struct type",
+    "note that passing by value would copy the whole struct, so changes would not affect the caller's original",
+    "the caller passes the address of its struct variable using &",
+    "the function uses the arrow operator to modify the member through the pointer",
+    "the change persists in the caller's struct after the function returns because the operation acted on the original memory"
+   ],
+   "legacyPracticeQuestionId": "cmubatynm01iq12f3vt58k0y7"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Struct Definition",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would design a struct to represent a simple 2D point and write a function that computes and returns the distance between two such points.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define a struct with x and y numeric members",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "declare two struct variables representing the two points",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "have the function take two struct parameters (or pointers) as input",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "apply the distance formula using the differences of the members and a square root function",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "return the computed distance as a floating-point value",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "define a struct with x and y numeric members",
+    "declare two struct variables representing the two points",
+    "have the function take two struct parameters (or pointers) as input",
+    "apply the distance formula using the differences of the members and a square root function",
+    "return the computed distance as a floating-point value"
+   ],
+   "legacyPracticeQuestionId": "cmubatynn01is12f3j41gsf2g"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Member Access",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why struct assignment (e.g., p2 = p1;) performs only a \"shallow\" copy, and what problem this can cause if one of the struct's members is itself a pointer to dynamically allocated memory.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "assignment copies each member's value, including any pointer members",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "copying a pointer member duplicates the address, not the pointed-to data",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "both structs end up with pointers referencing the same heap block",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "freeing that memory through one struct leaves the other with a dangling pointer; a true independent copy would require manually deep-copying the pointed-to data",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "assignment copies each member's value, including any pointer members",
+    "copying a pointer member duplicates the address, not the pointed-to data",
+    "both structs end up with pointers referencing the same heap block",
+    "freeing that memory through one struct leaves the other with a dangling pointer",
+    "a true independent copy would require manually deep-copying the pointed-to data"
+   ],
+   "legacyPracticeQuestionId": "cmubatynu01j612f3ezspkryz"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Struct Pointers",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why dereferencing (accessing a member through) a struct pointer that is still NULL, before it has been assigned valid allocated memory, is undefined behavior and how you would prevent it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a NULL struct pointer does not point to any valid struct instance",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "member access via -> requires computing an offset from the pointer's address",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "operating on address zero (or near it) causes undefined behavior, often a crash",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "prevention: check the pointer for NULL after malloc before dereferencing it; always ensure a struct pointer is properly allocated or assigned before member access",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a NULL struct pointer does not point to any valid struct instance",
+    "member access via -> requires computing an offset from the pointer's address",
+    "operating on address zero (or near it) causes undefined behavior, often a crash",
+    "prevention: check the pointer for NULL after malloc before dereferencing it",
+    "always ensure a struct pointer is properly allocated or assigned before member access"
+   ],
+   "legacyPracticeQuestionId": "cmubatynw01j812f373veljsz"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Struct Definition",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would reorder the members of a struct containing a char, a double, and a short to minimize padding, explaining the reasoning based on alignment requirements.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify each member's alignment requirement, generally tied to its size",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "place the largest/most strictly aligned member (the double) first",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "group the smaller members (char, short) together afterward to fill remaining space efficiently",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "verify the improvement by comparing sizeof before and after reordering",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "recognize that trailing padding may still occur to align the whole struct's size",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "identify each member's alignment requirement, generally tied to its size",
+    "place the largest/most strictly aligned member (the double) first",
+    "group the smaller members (char, short) together afterward to fill remaining space efficiently",
+    "verify the improvement by comparing sizeof before and after reordering",
+    "recognize that trailing padding may still occur to align the whole struct's size"
+   ],
+   "legacyPracticeQuestionId": "cmubatynx01ja12f3yu42czc6"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmw001i12f31769fd68",
+   "topicName": "Structures",
+   "subtopic": "Nested Structures",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would design and traverse a nested struct hierarchy representing a Company containing a Department struct, which itself contains an Employee struct array, accessing a specific employee's field.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define the innermost struct (Employee) with its fields first",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "define the Department struct containing an array (or pointer) of Employee",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "define the Company struct containing Department member(s)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "chain dot operators (or array indexing) through each level to reach the target field",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "consider using pointers for large nested structures to avoid excessive copying",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "define the innermost struct (Employee) with its fields first",
+    "define the Department struct containing an array (or pointer) of Employee",
+    "define the Company struct containing Department member(s)",
+    "chain dot operators (or array indexing) through each level to reach the target field",
+    "consider using pointers for large nested structures to avoid excessive copying"
+   ],
+   "legacyPracticeQuestionId": "cmubatyny01jc12f3p203zfb0"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "static",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a static local variable differs from an ordinary (auto) local variable in terms of value persistence across function calls.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "an auto local variable is reinitialized/recreated on each function call",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a static local variable retains its value from the previous call",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a static variable is initialized only once, at program startup",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a static local variable still has function-local scope, visible only inside that function; this is useful for counters or state that must persist between calls",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "an auto local variable is reinitialized/recreated on each function call",
+    "a static local variable retains its value from the previous call",
+    "a static variable is initialized only once, at program startup",
+    "a static local variable still has function-local scope, visible only inside that function",
+    "this is useful for counters or state that must persist between calls"
+   ],
+   "legacyPracticeQuestionId": "cmubatyo601jq12f3kjyyy2g2"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "extern",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what problem the extern keyword solves when a variable needs to be shared across multiple source files.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the variable is defined (allocated) in exactly one source file",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "extern declares that the variable exists elsewhere without redefining it",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this allows multiple files to refer to the same single variable",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "it prevents duplicate-definition linker errors; it is commonly paired with declarations placed in a shared header file",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the variable is defined (allocated) in exactly one source file",
+    "extern declares that the variable exists elsewhere without redefining it",
+    "this allows multiple files to refer to the same single variable",
+    "it prevents duplicate-definition linker errors",
+    "it is commonly paired with declarations placed in a shared header file"
+   ],
+   "legacyPracticeQuestionId": "cmubatyo701js12f3yrx4vdoa"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "auto",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would demonstrate the limited scope and lifetime of an ordinary local variable by declaring one inside a function, modifying it, and showing it resets each time the function is called.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare a local variable with an initial value inside the function",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "increment or modify the variable during the function call",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "call the function multiple times in a loop",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "observe the printed value resetting to the initial value each call",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "recognize this happens because auto variables are recreated fresh on each invocation",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare a local variable with an initial value inside the function",
+    "increment or modify the variable during the function call",
+    "call the function multiple times in a loop",
+    "observe the printed value resetting to the initial value each call",
+    "recognize this happens because auto variables are recreated fresh on each invocation"
+   ],
+   "legacyPracticeQuestionId": "cmubatyo801ju12f3stnrafle"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "static",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would use a static local variable inside a function to count how many times that function has been called.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare the variable with the static keyword and an initial value",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "increment the variable each time the function executes",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "recognize that because it is static, its value is preserved between calls",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "print or return the current count from the function",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "call the function multiple times to observe the increasing count",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare the variable with the static keyword and an initial value",
+    "increment the variable each time the function executes",
+    "recognize that because it is static, its value is preserved between calls",
+    "print or return the current count from the function",
+    "call the function multiple times to observe the increasing count"
+   ],
+   "legacyPracticeQuestionId": "cmubatyo901jw12f3b6hkmovf"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "static",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between how static affects a local variable inside a function versus how it affects a global variable or function at file scope.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a static local variable persists its value across calls but remains function-scoped",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a static global variable or function instead restricts linkage to the file (internal linkage)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "local static affects lifetime/persistence, while file-scope static affects visibility/linkage",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "both uses share the same keyword but address different problems; static at file scope helps avoid naming collisions across files (a form of encapsulation)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a static local variable persists its value across calls but remains function-scoped",
+    "a static global variable or function instead restricts linkage to the file (internal linkage)",
+    "local static affects lifetime/persistence, while file-scope static affects visibility/linkage",
+    "both uses share the same keyword but address different problems",
+    "static at file scope helps avoid naming collisions across files (a form of encapsulation)"
+   ],
+   "legacyPracticeQuestionId": "cmubatyoi01ka12f3r43madd9"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "register",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why the register storage class historically restricted certain operations, such as taking a variable's address with &, and how this connects to its intended purpose.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "register variables were meant to be candidates for storage directly in CPU registers",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "registers don't have conventional memory addresses like RAM locations do",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "allowing & would undermine or contradict the register placement hint",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the standard forbids applying & to a variable declared register; modern compilers may still enforce this rule even if they ignore the placement hint itself",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "register variables were meant to be candidates for storage directly in CPU registers",
+    "registers don't have conventional memory addresses like RAM locations do",
+    "allowing & would undermine or contradict the register placement hint",
+    "the standard forbids applying & to a variable declared register",
+    "modern compilers may still enforce this rule even if they ignore the placement hint itself"
+   ],
+   "legacyPracticeQuestionId": "cmubatyoj01kc12f32pkttz9j"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "extern",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would split a program across two source files so that a global variable is defined once and shared using extern, including what goes in a header file.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define the variable (with storage, possibly initialized) in one .c file",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "declare it with extern in a header file, without allocating storage there",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "include that header in any .c file that needs to use the variable",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "let the linker resolve all extern references to the single definition",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "avoid defining the variable (without extern) in more than one place to prevent conflicts",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "define the variable (with storage, possibly initialized) in one .c file",
+    "declare it with extern in a header file, without allocating storage there",
+    "include that header in any .c file that needs to use the variable",
+    "let the linker resolve all extern references to the single definition",
+    "avoid defining the variable (without extern) in more than one place to prevent conflicts"
+   ],
+   "legacyPracticeQuestionId": "cmubatyol01ke12f3wrrvdjtd"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "static",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step the practical difference in behavior you would observe if you changed a static local counter variable in a function to an ordinary (auto) local variable, by tracing several function calls.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a static variable's value carries over and accumulates across calls",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "an auto variable resets to its initial value on every call",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "tracing calls would show the static counter incrementing continuously",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "tracing calls would show the auto counter never increasing past its first increment each time",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "this demonstrates the practical effect of the differing variable lifetimes",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a static variable's value carries over and accumulates across calls",
+    "an auto variable resets to its initial value on every call",
+    "tracing calls would show the static counter incrementing continuously",
+    "tracing calls would show the auto counter never increasing past its first increment each time",
+    "this demonstrates the practical effect of the differing variable lifetimes"
+   ],
+   "legacyPracticeQuestionId": "cmubatyom01kg12f37781xi7w"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "static",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how combining static's internal linkage effect with modular file organization supports encapsulation/information-hiding in C, even though C lacks classes or access modifiers.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "static at file scope restricts a variable or function's visibility to that translation unit",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "other files cannot directly reference it since it lacks external linkage",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this mimics private members by hiding implementation details",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a public interface is instead exposed via non-static functions declared in a header; this reduces naming collisions and unintended coupling between files",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "static at file scope restricts a variable or function's visibility to that translation unit",
+    "other files cannot directly reference it since it lacks external linkage",
+    "this mimics private members by hiding implementation details",
+    "a public interface is instead exposed via non-static functions declared in a header",
+    "this reduces naming collisions and unintended coupling between files"
+   ],
+   "legacyPracticeQuestionId": "cmubatyou01ku12f3ktv9b85c"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "auto",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the relationship between storage class (auto vs static) and stack usage in recursive functions, and why this matters for avoiding stack overflow.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "auto local variables get a new copy allocated on the stack for each recursive call",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "deep recursion multiplies the per-call stack usage, risking stack overflow",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "static local variables are allocated once regardless of recursion depth",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "using static variables shared across recursive calls changes program semantics, so it is not simply equivalent to auto; the choice of storage class is a real memory-safety and correctness tradeoff in recursive code",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "auto local variables get a new copy allocated on the stack for each recursive call",
+    "deep recursion multiplies the per-call stack usage, risking stack overflow",
+    "static local variables are allocated once regardless of recursion depth",
+    "using static variables shared across recursive calls changes program semantics, so it is not simply equivalent to auto",
+    "the choice of storage class is a real memory-safety and correctness tradeoff in recursive code"
+   ],
+   "legacyPracticeQuestionId": "cmubatyov01kw12f3730n7x0u"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "register",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would decide, given a variable that is heavily used inside a tight performance-critical loop, whether declaring it register is likely to help on a modern compiler, and what you would check instead to actually improve performance.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "recognize register is only a hint and modern optimizers often ignore it in favor of their own register allocation",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "understand that the constraint of not taking its address (&) still applies if used",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "instead focus on compiler optimization flags and reviewing generated assembly or profiling data",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "consider algorithmic improvements as more impactful than a storage-class hint",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "verify any actual performance impact through measurement rather than assumption",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "recognize register is only a hint and modern optimizers often ignore it in favor of their own register allocation",
+    "understand that the constraint of not taking its address (&) still applies if used",
+    "instead focus on compiler optimization flags and reviewing generated assembly or profiling data",
+    "consider algorithmic improvements as more impactful than a storage-class hint",
+    "verify any actual performance impact through measurement rather than assumption"
+   ],
+   "legacyPracticeQuestionId": "cmubatyow01ky12f3ibg1c5sq"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmx001k12f3b4t9wv79",
+   "topicName": "Storage Classes",
+   "subtopic": "extern",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would refactor a multi-file C program that currently has a global variable duplicated (separately defined) in two different .c files by mistake, into a correct single-definition-with-extern design.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify and remove the duplicate definition, keeping only one true definition with storage",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "add extern declarations without initializers in the other files, or in a shared header",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "include the shared header in all files that need access to the variable",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "ensure the declared type matches exactly across all extern declarations",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "recompile and confirm the linker no longer reports multiple-definition or unresolved-symbol errors",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "identify and remove the duplicate definition, keeping only one true definition with storage",
+    "add extern declarations without initializers in the other files, or in a shared header",
+    "include the shared header in all files that need access to the variable",
+    "ensure the declared type matches exactly across all extern declarations",
+    "recompile and confirm the linker no longer reports multiple-definition or unresolved-symbol errors"
+   ],
+   "legacyPracticeQuestionId": "cmubatyox01l012f37o25xe23"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Stack Frames",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what information is typically stored in a function's stack frame when it is called.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "local variables declared within the function",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the function's parameters/arguments",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the return address to resume the caller after the function finishes",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "possibly saved register values; the frame is created on call and destroyed on return",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "local variables declared within the function",
+    "the function's parameters/arguments",
+    "the return address to resume the caller after the function finishes",
+    "possibly saved register values",
+    "the frame is created on call and destroyed on return"
+   ],
+   "legacyPracticeQuestionId": "cmubatyp501le12f3me90eujb"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Stack Overflow",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what causes a stack overflow and describe one common programming mistake that leads to it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the call stack has a limited, finite size",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "each function call consumes additional stack space for its frame",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "excessive/unbounded recursion is a common cause",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "recursion without a properly reachable base case leads to unbounded frame growth; overflow can also occur from allocating very large local arrays",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the call stack has a limited, finite size",
+    "each function call consumes additional stack space for its frame",
+    "excessive/unbounded recursion is a common cause",
+    "recursion without a properly reachable base case leads to unbounded frame growth",
+    "overflow can also occur from allocating very large local arrays"
+   ],
+   "legacyPracticeQuestionId": "cmubatyp601lg12f3eatlxcuq"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Function Calls",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step what happens on the call stack when function A calls function B, which then returns back to A.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "A's stack frame already exists, holding A's locals and state",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "calling B pushes a new stack frame for B on top of A's",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "B's frame holds its own locals, parameters, and the return address back into A",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "when B returns, B's frame is popped off the stack",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "execution resumes in A using the saved return address, with A's original frame intact",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "A's stack frame already exists, holding A's locals and state",
+    "calling B pushes a new stack frame for B on top of A's",
+    "B's frame holds its own locals, parameters, and the return address back into A",
+    "when B returns, B's frame is popped off the stack",
+    "execution resumes in A using the saved return address, with A's original frame intact"
+   ],
+   "legacyPracticeQuestionId": "cmubatyp701li12f3jg6al6dg"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Recursion and the Stack",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step, using a simple example like calculating factorial, how recursive function calls build up frames on the call stack and how they are removed as calls return.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "each recursive call pushes a new stack frame with its own local variables/parameters",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "frames accumulate until the base case is reached",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "the base case stops further recursive calls",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "once the base case returns, frames are popped one by one back up the call chain",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "the final result is combined as each frame returns to its caller",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "each recursive call pushes a new stack frame with its own local variables/parameters",
+    "frames accumulate until the base case is reached",
+    "the base case stops further recursive calls",
+    "once the base case returns, frames are popped one by one back up the call chain",
+    "the final result is combined as each frame returns to its caller"
+   ],
+   "legacyPracticeQuestionId": "cmubatyp801lk12f3tftfpoum"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Recursion and the Stack",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why every recursive function must have at least one base case, and what happens if the base case is missing or unreachable.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a base case is a condition where the function stops calling itself",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "without it, recursive calls continue indefinitely, or until some external limit is hit",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "each call still pushes a new stack frame, consuming stack space",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a missing or unreachable base case eventually causes a stack overflow; the base case is essential for both correctness and program termination",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a base case is a condition where the function stops calling itself",
+    "without it, recursive calls continue indefinitely, or until some external limit is hit",
+    "each call still pushes a new stack frame, consuming stack space",
+    "a missing or unreachable base case eventually causes a stack overflow",
+    "the base case is essential for both correctness and program termination"
+   ],
+   "legacyPracticeQuestionId": "cmubatypf01ly12f3fy2whbup"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Function Calls",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why C's default pass-by-value calling convention means a function generally cannot modify the caller's original variable directly, and how pointers are used to work around this.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "function parameters receive copies of the argument values",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "modifications to the copy don't propagate back to the caller's variable",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "passing a pointer (the variable's address) allows the function to dereference and modify the original",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the pointer itself is still passed by value, but it points to the caller's actual memory; this technique is the standard C idiom for implementing out-parameters",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "function parameters receive copies of the argument values",
+    "modifications to the copy don't propagate back to the caller's variable",
+    "passing a pointer (the variable's address) allows the function to dereference and modify the original",
+    "the pointer itself is still passed by value, but it points to the caller's actual memory",
+    "this technique is the standard C idiom for implementing out-parameters"
+   ],
+   "legacyPracticeQuestionId": "cmubatypg01m012f3j5ezqm1v"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Stack Frames",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would trace the sequence of stack frame creation and destruction for three chained function calls: main() calls f1(), f1() calls f2(), and f2() calls f3(), which then all return.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "main's frame is created first and persists throughout",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "f1's frame is pushed on top when called from main",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "f2's frame is pushed on top of f1's when called from f1",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "f3's frame is pushed on top of f2's, representing the deepest point",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "frames pop off in reverse order: f3, then f2, then f1, returning control back to main last",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "main's frame is created first and persists throughout",
+    "f1's frame is pushed on top when called from main",
+    "f2's frame is pushed on top of f1's when called from f1",
+    "f3's frame is pushed on top of f2's, representing the deepest point",
+    "frames pop off in reverse order: f3, then f2, then f1, returning control back to main last"
+   ],
+   "legacyPracticeQuestionId": "cmubatypi01m212f31p6c02yx"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Stack Overflow",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would estimate whether a given recursive function is at risk of stack overflow for a particular input size, considering stack frame size and recursion depth.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "estimate the approximate size of one stack frame (locals plus overhead)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "determine the maximum recursion depth for the given input",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "multiply the frame size by the maximum depth to estimate total stack usage",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "compare that estimate against the typical/known stack size limit for the environment",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "consider converting to an iterative approach if the estimate is too close to or exceeds the limit",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "estimate the approximate size of one stack frame (locals plus overhead)",
+    "determine the maximum recursion depth for the given input",
+    "multiply the frame size by the maximum depth to estimate total stack usage",
+    "compare that estimate against the typical/known stack size limit for the environment",
+    "consider converting to an iterative approach if the estimate is too close to or exceeds the limit"
+   ],
+   "legacyPracticeQuestionId": "cmubatypj01m412f30xaz0kun"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Recursion and the Stack",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what tail-call optimization is, why it can allow certain recursive functions to run without growing the call stack, and why C programmers should not rely on it being applied portably.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "tail recursion is when the recursive call is the final action before the function returns",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "an optimizing compiler can reuse the current stack frame for the next call instead of pushing a new one",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this can prevent stack growth for otherwise deep recursion",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the C standard does not require or guarantee tail-call optimization; portability concerns mean code should not assume this optimization will always occur",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "tail recursion is when the recursive call is the final action before the function returns",
+    "an optimizing compiler can reuse the current stack frame for the next call instead of pushing a new one",
+    "this can prevent stack growth for otherwise deep recursion",
+    "the C standard does not require or guarantee tail-call optimization",
+    "portability concerns mean code should not assume this optimization will always occur"
+   ],
+   "legacyPracticeQuestionId": "cmubatypq01mi12f3q8gpzpc2"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Stack Overflow",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why the C standard does not strictly mandate a specific, uniform behavior when a stack overflow occurs, and what this means practically for programs that recurse too deeply.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "stack size and overflow handling are largely platform/OS/implementation concerns, not precisely specified by the C standard",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "behavior on overflow can range from a crash/segmentation fault to memory corruption depending on the environment",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a program should not rely on a guaranteed clean error message when this happens",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "practical mitigation includes bounding recursion depth or converting to an iterative approach; testing on one platform doesn't guarantee identical overflow behavior elsewhere",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "stack size and overflow handling are largely platform/OS/implementation concerns, not precisely specified by the C standard",
+    "behavior on overflow can range from a crash/segmentation fault to memory corruption depending on the environment",
+    "a program should not rely on a guaranteed clean error message when this happens",
+    "practical mitigation includes bounding recursion depth or converting to an iterative approach",
+    "testing on one platform doesn't guarantee identical overflow behavior elsewhere"
+   ],
+   "legacyPracticeQuestionId": "cmubatypr01mk12f316bl0s8j"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Recursion and the Stack",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would convert a simple recursive function (such as computing factorial or summing an array) into an equivalent iterative version to avoid the risk of stack overflow on large inputs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify the recursive function's base case and recursive step",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "introduce loop variable(s) to track state that would otherwise be held across recursive calls",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "use a loop construct to repeat the operation, updating state in place instead of making a new call",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "accumulate the result using local variables instead of relying on the call stack to hold partial results",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "confirm the loop terminates using the same condition that served as the base case",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "identify the recursive function's base case and recursive step",
+    "introduce loop variable(s) to track state that would otherwise be held across recursive calls",
+    "use a loop construct to repeat the operation, updating state in place instead of making a new call",
+    "accumulate the result using local variables instead of relying on the call stack to hold partial results",
+    "confirm the loop terminates using the same condition that served as the base case"
+   ],
+   "legacyPracticeQuestionId": "cmubatyps01mm12f3wohj3s1x"
+  },
+  {
+   "courseId": "cmubatxm0000212f3sm2u6nxr",
+   "courseCode": "SPL",
+   "topicId": "cmubatxmy001m12f3au33vjng",
+   "topicName": "Call Stack",
+   "subtopic": "Stack Frames",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step, using stack frame reasoning, why a function that takes a very large struct by value repeatedly inside a recursive call chain can exhaust stack space faster than an equivalent version that passes a pointer to the struct instead.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "passing by value copies the entire struct's contents into each new stack frame",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "recursive calls multiply this copy cost by the recursion depth, rapidly consuming stack space",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "passing a pointer only copies a small fixed-size address into each frame regardless of the struct's size",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the pointer approach dramatically reduces per-call stack frame size",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "this demonstrates a concrete memory-safety benefit of pass-by-pointer for large data in recursive contexts",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "passing by value copies the entire struct's contents into each new stack frame",
+    "recursive calls multiply this copy cost by the recursion depth, rapidly consuming stack space",
+    "passing a pointer only copies a small fixed-size address into each frame regardless of the struct's size",
+    "the pointer approach dramatically reduces per-call stack frame size",
+    "this demonstrates a concrete memory-safety benefit of pass-by-pointer for large data in recursive contexts"
+   ],
+   "legacyPracticeQuestionId": "cmubatypt01mo12f3niw6bm42"
+  }
+ ]
+}

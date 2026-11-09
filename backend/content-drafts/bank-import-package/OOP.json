@@ -1,0 +1,5557 @@
+{
+ "status": "UNVERIFIED_DRAFTS",
+ "course": "OOP",
+ "count": 120,
+ "items": [
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Data Hiding",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what data hiding means in object-oriented programming and why it is useful.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "restricting direct access to internal data",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "private fields",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "prevents external code from corrupting state",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "implementation details concealed; access only through defined methods",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "restricting direct access to internal data",
+    "private fields",
+    "prevents external code from corrupting state",
+    "implementation details concealed",
+    "access only through defined methods"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6d00pq12f32vva73bw"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Benefits",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "List and briefly explain two benefits that encapsulation provides to a software system.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "data protection/validation",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "reduced coupling between classes",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "easier maintenance",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "implementation can change without affecting other code; controlled access",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "data protection/validation",
+    "reduced coupling between classes",
+    "easier maintenance",
+    "implementation can change without affecting other code",
+    "controlled access"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6e00ps12f38enl301z"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Access Control",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how you would design a BankAccount class so that its balance field cannot be modified directly from outside the class, but can still be read and safely changed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare balance as private",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "provide a public getBalance method",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "provide public deposit/withdraw methods instead of a setter",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "validate amounts inside those methods",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "reject invalid changes such as negative deposits",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare balance as private",
+    "provide a public getBalance method",
+    "provide public deposit/withdraw methods instead of a setter",
+    "validate amounts inside those methods",
+    "reject invalid changes such as negative deposits"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6e00pu12f31v6arnb1"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Getters and Setters",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would add a getter and a setter for a private age field in a Person class, including basic validation in the setter.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare age as private int",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "public getAge returns age",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "public setAge(int) accepts new value",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "check age is non-negative before assigning",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "optionally reject unrealistic values",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare age as private int",
+    "public getAge returns age",
+    "public setAge(int) accepts new value",
+    "check age is non-negative before assigning",
+    "optionally reject unrealistic values"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6f00pw12f3fzbggvk7"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Access Control",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between restricting access at the field level versus the method level, and why fields are typically hidden while methods are exposed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "fields hold internal state",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "methods define controlled behavior",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "hiding fields prevents invalid direct changes",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "methods can validate/enforce invariants; public methods form the class's interface",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "fields hold internal state",
+    "methods define controlled behavior",
+    "hiding fields prevents invalid direct changes",
+    "methods can validate/enforce invariants",
+    "public methods form the class's interface"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6r00qa12f31k0k89zm"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Getters and Setters",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "A developer proposes generating a public getter and setter for every private field automatically. Explain why this is not always good encapsulation practice.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "defeats purpose of hiding data",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "setters without validation allow invalid state",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "not all fields need to be externally modifiable",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "exposes internal representation; reduces true information hiding",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "defeats purpose of hiding data",
+    "setters without validation allow invalid state",
+    "not all fields need to be externally modifiable",
+    "exposes internal representation",
+    "reduces true information hiding"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6t00qc12f37lq27d68"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Data Hiding",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would refactor a class that currently has all public fields into a properly encapsulated class, while preserving existing external behavior.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify which fields need external access",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "change field visibility to private",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "add getter methods where read access is needed",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "add validated setter methods where write access is needed",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "update external code to use the new methods",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "test that behavior is unchanged",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify which fields need external access",
+    "change field visibility to private",
+    "add getter methods where read access is needed",
+    "add validated setter methods where write access is needed",
+    "update external code to use the new methods",
+    "test that behavior is unchanged"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6u00qe12f3axwpqhlg"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Benefits",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, step by step, how encapsulation would help you swap out a class's internal data structure (for example from an array to a list) without affecting the rest of the application.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "internal representation is private",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "public method signatures stay the same",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "only method bodies change internally",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "external callers rely only on the interface",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "no changes needed in client code",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "test the class in isolation after the change",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "internal representation is private",
+    "public method signatures stay the same",
+    "only method bodies change internally",
+    "external callers rely only on the interface",
+    "no changes needed in client code",
+    "test the class in isolation after the change"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6v00qg12f331io9d2b"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Benefits",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why encapsulation is considered important for unit testing, particularly regarding how a class's internal state is manipulated.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "tests interact through public interface",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "internal state cannot be corrupted directly",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "behavior tested rather than implementation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "internal changes don't break tests; supports test isolation",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "tests interact through public interface",
+    "internal state cannot be corrupted directly",
+    "behavior tested rather than implementation",
+    "internal changes don't break tests",
+    "supports test isolation"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7600qu12f3rzw95sh4"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Access Control",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain a scenario where using protected instead of private for a field is justified, and what risk this introduces.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "subclasses need direct access for efficiency or extension",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "protected exposes field to all subclasses",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "risk of subclasses breaking invariants",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "less control than private; tradeoff between reuse and safety",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "subclasses need direct access for efficiency or extension",
+    "protected exposes field to all subclasses",
+    "risk of subclasses breaking invariants",
+    "less control than private",
+    "tradeoff between reuse and safety"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7700qw12f36tfj09r0"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Getters and Setters",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design getter and setter methods for a private email field so that the class's invariant (email must always be valid) is never violated, even through the setter.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "keep email field private",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "getter returns current value only",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "setter validates format before assigning",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "reject or throw on invalid input",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "never allow direct field assignment",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "optionally validate in constructor too",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "keep email field private",
+    "getter returns current value only",
+    "setter validates format before assigning",
+    "reject or throw on invalid input",
+    "never allow direct field assignment",
+    "optionally validate in constructor too"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7800qy12f3l8lj7cgg"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmi000k12f312o6tao7",
+   "topicName": "Encapsulation",
+   "subtopic": "Data Hiding",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would identify and fix a data hiding violation in an existing class where a getter exposes a private ArrayList directly to callers.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify getter returning internal mutable reference",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "determine callers can mutate original list",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "change getter to return unmodifiable view or copy",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "update internal methods to still mutate original safely",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "verify existing callers still function",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "add tests confirming external mutation no longer affects internal state",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify getter returning internal mutable reference",
+    "determine callers can mutate original list",
+    "change getter to return unmodifiable view or copy",
+    "update internal methods to still mutate original safely",
+    "verify existing callers still function",
+    "add tests confirming external mutation no longer affects internal state"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7900r012f3tukfviqe"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Scope Rules",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what scope means with respect to access modifiers, and rank private, default, protected, and public from most restrictive to least restrictive.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "scope means where a member can be accessed from",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "private most restrictive",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "default next (package)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "protected next (package plus subclasses); public least restrictive/accessible everywhere",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "scope means where a member can be accessed from",
+    "private most restrictive",
+    "default next (package)",
+    "protected next (package plus subclasses)",
+    "public least restrictive/accessible everywhere"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7f00re12f3yghm3gbu"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Best Practices",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why use the most restrictive access modifier that still works is considered a best practice.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "minimizes unintended external access",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "reduces coupling",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "protects internal implementation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "easier to change later; limits ways state can be misused",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "minimizes unintended external access",
+    "reduces coupling",
+    "protects internal implementation",
+    "easier to change later",
+    "limits ways state can be misused"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7g00rg12f3d84x9d0h"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Public/Private/Protected",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would decide which access modifier (public, private, or protected) to use for each member of a new Employee class.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify fields that store internal state -> private",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "identify methods meant for external use -> public",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "identify members subclasses need -> protected",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "start restrictive and loosen only if needed",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "document reasoning for each choice",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "identify fields that store internal state -> private",
+    "identify methods meant for external use -> public",
+    "identify members subclasses need -> protected",
+    "start restrictive and loosen only if needed",
+    "document reasoning for each choice"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7h00ri12f3apb40c4e"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Default (Package-Private)",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how default (package-private) access could be used to let classes within the same module cooperate while hiding details from outside code.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "group related classes in same package",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "omit access modifier for shared internal members",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "classes in same package can access them directly",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "classes outside package cannot access them",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "public API classes still expose public methods",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "group related classes in same package",
+    "omit access modifier for shared internal members",
+    "classes in same package can access them directly",
+    "classes outside package cannot access them",
+    "public API classes still expose public methods"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7i00rk12f3x4s79rmp"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Public/Private/Protected",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference in accessibility between protected and default (package-private) access, using an example involving a subclass in a different package.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "default limited to same package only",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "protected includes same package plus subclasses elsewhere",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "subclass in different package can access protected member via inheritance",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "subclass in different package cannot access default member; protected is broader than default",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "default limited to same package only",
+    "protected includes same package plus subclasses elsewhere",
+    "subclass in different package can access protected member via inheritance",
+    "subclass in different package cannot access default member",
+    "protected is broader than default"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7p00ry12f3pbt7xkvj"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Default (Package-Private)",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why exposing internal helper methods as public, instead of private, can create long-term maintenance problems for a class.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "public methods become part of the class's contract",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "external code may depend on them",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "harder to change or remove later",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "internal helpers should be private; increases coupling and reduces flexibility",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "public methods become part of the class's contract",
+    "external code may depend on them",
+    "harder to change or remove later",
+    "internal helpers should be private",
+    "increases coupling and reduces flexibility"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7q00s012f3zcurilot"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Scope Rules",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would determine the correct access modifier for a method that a subclass needs to override, but that unrelated external classes should not call directly.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify that subclasses need access -> rules out private",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "identify external classes should not call it -> rules out public",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "choose protected as the appropriate scope",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "verify subclass in different package can still access via protected",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "document intent for future maintainers",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "identify that subclasses need access -> rules out private",
+    "identify external classes should not call it -> rules out public",
+    "choose protected as the appropriate scope",
+    "verify subclass in different package can still access via protected",
+    "document intent for future maintainers"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7r00s212f3lpls2ola"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Best Practices",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how following the most restrictive access best practice would change the design of a class that was originally written with all public fields and methods.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "review each member's actual usage",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "change fields to private",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "change internal-only helper methods to private",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "keep only the true external interface public",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "use protected for members needed by subclasses",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "re-test external callers still function",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "review each member's actual usage",
+    "change fields to private",
+    "change internal-only helper methods to private",
+    "keep only the true external interface public",
+    "use protected for members needed by subclasses",
+    "re-test external callers still function"
+   ],
+   "legacyPracticeQuestionId": "cmubaty7s00s412f3t9ksr550"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Best Practices",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the design tradeoff a library author faces when deciding whether to make an internal implementation class public versus package-private, in terms of long-term API stability.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "public class becomes part of external API",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "external code may depend on it",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "harder to change/remove later",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "package-private hides it, preserving freedom to refactor; best practice to minimize public surface",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "public class becomes part of external API",
+    "external code may depend on it",
+    "harder to change/remove later",
+    "package-private hides it, preserving freedom to refactor",
+    "best practice to minimize public surface"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8200si12f3utda7y6h"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Public/Private/Protected",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain, with reference to cross-package inheritance, why protected access is more nuanced than simply private plus subclasses can see it everywhere.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "protected within same package behaves like default",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "protected across packages restricted to subclass access through subclass type reference",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "not full open access even to subclasses",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "access rules depend on reference type in cross-package case; more restrictive than blanket subclass visibility",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "protected within same package behaves like default",
+    "protected across packages restricted to subclass access through subclass type reference",
+    "not full open access even to subclasses",
+    "access rules depend on reference type in cross-package case",
+    "more restrictive than blanket subclass visibility"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8300sk12f3p6z7yori"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Default (Package-Private)",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would refactor a base class so that subclasses can override and extend a piece of internal behavior safely, without exposing that behavior to unrelated external classes.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify internal method needing subclass extension",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "change its access modifier from private to protected",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "keep unrelated public interface methods calling it internally",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "ensure external classes cannot call it directly",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "document that it is intended for subclass use",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "test subclass overrides behave correctly",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify internal method needing subclass extension",
+    "change its access modifier from private to protected",
+    "keep unrelated public interface methods calling it internally",
+    "ensure external classes cannot call it directly",
+    "document that it is intended for subclass use",
+    "test subclass overrides behave correctly"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8400sm12f317eh6zbc"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmj000m12f3jnkucrc8",
+   "topicName": "Access Modifiers",
+   "subtopic": "Scope Rules",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would design the access modifiers for a small library consisting of one public API class and several internal helper classes, so that internal implementation details remain hidden from library users.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "put all classes in one package",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "mark the API class public",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "mark helper classes package-private (default)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "mark helper class members no more open than needed",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "expose only the API class's methods as public",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "verify external code can use only the intended API",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "put all classes in one package",
+    "mark the API class public",
+    "mark helper classes package-private (default)",
+    "mark helper class members no more open than needed",
+    "expose only the API class's methods as public",
+    "verify external code can use only the intended API"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8500so12f3caab4jgg"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "Method Overriding",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what method overriding is and state one requirement the overriding method must satisfy relative to the overridden method.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "subclass redefines inherited method",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "same method signature/name and parameters",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "enables subclass-specific behavior",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "return type must be same or covariant; access cannot be more restrictive than parent version",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "subclass redefines inherited method",
+    "same method signature/name and parameters",
+    "enables subclass-specific behavior",
+    "return type must be same or covariant",
+    "access cannot be more restrictive than parent version"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8d00t212f3dtu9eij6"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "Class Hierarchies",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a class hierarchy is and why it is useful when modeling related real-world entities.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "parent-child relationships between classes",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "shared behavior placed in common ancestor",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "subclasses specialize/extend behavior",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "promotes code reuse; models is-a relationships",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "parent-child relationships between classes",
+    "shared behavior placed in common ancestor",
+    "subclasses specialize/extend behavior",
+    "promotes code reuse",
+    "models is-a relationships"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8e00t412f3trhnhrlh"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "Single Inheritance",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a single-inheritance class hierarchy for Vehicle, Car, and Truck, where Car and Truck share common behavior.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define Vehicle as base class with shared fields/methods",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "Car extends Vehicle",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "Truck extends Vehicle",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "place common behavior in Vehicle",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "add specialized behavior in Car and Truck",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "each subclass has exactly one direct parent",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "define Vehicle as base class with shared fields/methods",
+    "Car extends Vehicle",
+    "Truck extends Vehicle",
+    "place common behavior in Vehicle",
+    "add specialized behavior in Car and Truck",
+    "each subclass has exactly one direct parent"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8f00t612f3jesriojw"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "super/base Usage",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how a Dog class's constructor would use super() to properly initialize fields inherited from an Animal base class.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Dog constructor calls super(...) first",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "pass required parameters to Animal's constructor",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "Animal constructor initializes its own fields",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "Dog constructor then initializes Dog-specific fields",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "ensures base class state is valid before subclass runs",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "Dog constructor calls super(...) first",
+    "pass required parameters to Animal's constructor",
+    "Animal constructor initializes its own fields",
+    "Dog constructor then initializes Dog-specific fields",
+    "ensures base class state is valid before subclass runs"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8g00t812f36fne1lfk"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "Single Inheritance",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain a limitation of single inheritance and describe one common technique OOP languages use to work around it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a class can extend only one parent",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "cannot directly combine behavior from two unrelated classes",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "interfaces allow multiple contracts to be implemented",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "composition as an alternative to inheritance; mitigates single inheritance limitation",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a class can extend only one parent",
+    "cannot directly combine behavior from two unrelated classes",
+    "interfaces allow multiple contracts to be implemented",
+    "composition as an alternative to inheritance",
+    "mitigates single inheritance limitation"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8n00tm12f3if062fjp"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "super/base Usage",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why calling super() in a subclass constructor is important even when the subclass does not use any inherited fields directly.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "ensures superclass state is properly initialized",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "superclass may have internal invariants",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "skipping it can leave object in invalid state",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "constructors run top-down through hierarchy; subclass behavior may still depend indirectly on superclass setup",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "ensures superclass state is properly initialized",
+    "superclass may have internal invariants",
+    "skipping it can leave object in invalid state",
+    "constructors run top-down through hierarchy",
+    "subclass behavior may still depend indirectly on superclass setup"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8o00to12f36ypth0k7"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "Method Overriding",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would override a toString-style display method in a subclass so that it reuses the parent class's formatted output and adds extra subclass-specific information.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define method with same signature in subclass",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "call super.method() to get parent's output",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "append or combine subclass-specific fields",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "return the combined result",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "ensure signature matches exactly for true overriding",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "define method with same signature in subclass",
+    "call super.method() to get parent's output",
+    "append or combine subclass-specific fields",
+    "return the combined result",
+    "ensure signature matches exactly for true overriding"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8p00tq12f3u2b87ep1"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "Class Hierarchies",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would design a three-level class hierarchy (e.g., Shape -> Polygon -> Rectangle) so that common behavior is reused and each level adds appropriate specialization.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "place most general behavior in Shape",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "Polygon extends Shape and adds polygon-specific behavior",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "Rectangle extends Polygon and adds rectangle-specific behavior",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "each subclass inherits from exactly one parent",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "shared code stays at the highest appropriate level",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "avoid duplicating logic across levels",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "place most general behavior in Shape",
+    "Polygon extends Shape and adds polygon-specific behavior",
+    "Rectangle extends Polygon and adds rectangle-specific behavior",
+    "each subclass inherits from exactly one parent",
+    "shared code stays at the highest appropriate level",
+    "avoid duplicating logic across levels"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8p00ts12f3p0c2fbn7"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "Class Hierarchies",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain a real design risk of building very deep class hierarchies, and how favoring composition over inheritance can help address it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "deep hierarchies increase coupling between many levels",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "changes to base class ripple through descendants",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "fragile base class problem",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "composition allows combining behavior without deep chains; favor composition for flexibility",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "deep hierarchies increase coupling between many levels",
+    "changes to base class ripple through descendants",
+    "fragile base class problem",
+    "composition allows combining behavior without deep chains",
+    "favor composition for flexibility"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8x00u612f3bkme4q5g"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "Single Inheritance",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why single inheritance restricts code reuse in certain designs, and describe how interfaces or composition can complement it without violating single inheritance.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "class can extend only one superclass",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "cannot inherit implementation from two unrelated classes directly",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "interfaces let a class implement multiple contracts",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "composition lets a class reuse another class's behavior via a reference; preserves single inheritance while enabling multiple behavior sources",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "class can extend only one superclass",
+    "cannot inherit implementation from two unrelated classes directly",
+    "interfaces let a class implement multiple contracts",
+    "composition lets a class reuse another class's behavior via a reference",
+    "preserves single inheritance while enabling multiple behavior sources"
+   ],
+   "legacyPracticeQuestionId": "cmubaty8z00u812f3zmd1ou0n"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "super/base Usage",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use super() calls across a three-level hierarchy (GrandParent -> Parent -> Child) to make sure every level's fields are correctly initialized when a Child object is constructed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Child constructor calls super(...) first, invoking Parent constructor",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "Parent constructor calls super(...) first, invoking GrandParent constructor",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "GrandParent constructor initializes its own fields first",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "control returns to Parent constructor to initialize its fields",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "control returns to Child constructor to initialize its own fields",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "final object has all levels properly initialized in order",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "Child constructor calls super(...) first, invoking Parent constructor",
+    "Parent constructor calls super(...) first, invoking GrandParent constructor",
+    "GrandParent constructor initializes its own fields first",
+    "control returns to Parent constructor to initialize its fields",
+    "control returns to Child constructor to initialize its own fields",
+    "final object has all levels properly initialized in order"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9000ua12f3mm7je23b"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000o12f306dt95dx",
+   "topicName": "Inheritance",
+   "subtopic": "Method Overriding",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would identify that a class hierarchy has been designed incorrectly because a subclass cannot honor the behavioral contract of its parent (e.g., overriding a method to throw an error instead of performing the expected behavior), and how you would redesign it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "notice subclass override does not fulfill parent's expected behavior",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "recognize this breaks substitutability of subclass for parent",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "identify the offending method as not appropriate for all subclasses",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "move the method down to only the subclasses that support it, or use an interface",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "restructure hierarchy so parent only declares behavior all children can honor",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "verify all subclasses now behave consistently with the parent's contract",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "notice subclass override does not fulfill parent's expected behavior",
+    "recognize this breaks substitutability of subclass for parent",
+    "identify the offending method as not appropriate for all subclasses",
+    "move the method down to only the subclasses that support it, or use an interface",
+    "restructure hierarchy so parent only declares behavior all children can honor",
+    "verify all subclasses now behave consistently with the parent's contract"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9100uc12f35qs77juh"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Dynamic Dispatch",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what dynamic dispatch is and why it is necessary for runtime polymorphism to work correctly.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "method call resolved at runtime not compile time",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "based on actual object type, not reference type",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "enables overridden methods to execute correctly",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "required for polymorphic behavior through base references; virtual method lookup",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "method call resolved at runtime not compile time",
+    "based on actual object type, not reference type",
+    "enables overridden methods to execute correctly",
+    "required for polymorphic behavior through base references",
+    "virtual method lookup"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9800uq12f3jj2j99l5"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Interfaces and Polymorphism",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how programming to an interface (rather than a concrete class) enables polymorphism in a program.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "variables/parameters typed as interface",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "different implementing classes can be substituted",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "code calls interface methods without knowing concrete type",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "enables interchangeable implementations; supports flexible, extensible design",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "variables/parameters typed as interface",
+    "different implementing classes can be substituted",
+    "code calls interface methods without knowing concrete type",
+    "enables interchangeable implementations",
+    "supports flexible, extensible design"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9900us12f32vbchymz"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Compile-time Polymorphism",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use method overloading (compile-time polymorphism) to create an area() method that works for both circles (radius) and rectangles (width, height) using separate parameter lists.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define multiple area methods with same name",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "differentiate by parameter types/count",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "area(double radius) for circle",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "area(double width, double height) for rectangle",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "compiler picks correct version based on arguments used",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "define multiple area methods with same name",
+    "differentiate by parameter types/count",
+    "area(double radius) for circle",
+    "area(double width, double height) for rectangle",
+    "compiler picks correct version based on arguments used"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9b00uu12f3gjv7y5qj"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Runtime Polymorphism",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how runtime polymorphism would let a program call draw() on a list of different Shape objects (Circle, Square, Triangle) and have each draw correctly.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "each subclass overrides draw() with its own implementation",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "store objects in a list typed as Shape",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "loop through list calling shape.draw()",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "at runtime, actual object's overridden version executes",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "correct shape-specific behavior occurs without checking type manually",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "each subclass overrides draw() with its own implementation",
+    "store objects in a list typed as Shape",
+    "loop through list calling shape.draw()",
+    "at runtime, actual object's overridden version executes",
+    "correct shape-specific behavior occurs without checking type manually"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9c00uw12f308mhaiv2"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Compile-time Polymorphism",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the key difference between compile-time polymorphism (overloading) and runtime polymorphism (overriding) in terms of when the method to execute is determined.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "overloading resolved at compile time based on argument types/number",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "overriding resolved at runtime based on actual object type",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "overloading is same class, different signatures",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "overriding is subclass, same signature; different binding mechanisms (static vs dynamic)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "overloading resolved at compile time based on argument types/number",
+    "overriding resolved at runtime based on actual object type",
+    "overloading is same class, different signatures",
+    "overriding is subclass, same signature",
+    "different binding mechanisms (static vs dynamic)"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9m00va12f3cdyihcl4"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Runtime Polymorphism",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how runtime polymorphism allows a single line of code such as shape.getArea() to behave differently depending on the actual object referenced by shape.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "shape reference has a general/interface type",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "actual object can be any subclass/implementing class",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "overridden getArea() runs based on real object type",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "dynamic dispatch selects correct implementation at runtime; enables uniform code with varied behavior",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "shape reference has a general/interface type",
+    "actual object can be any subclass/implementing class",
+    "overridden getArea() runs based on real object type",
+    "dynamic dispatch selects correct implementation at runtime",
+    "enables uniform code with varied behavior"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9n00vc12f36qx8shem"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Dynamic Dispatch",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how dynamic dispatch works internally (conceptually) when a program calls an overridden method through a superclass reference, from the moment the call is made to the moment the correct method body executes.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "call is made using the reference's declared type at compile time",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "at runtime, the actual object's type is examined",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "runtime system looks up the overriding method for that actual type",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "method table/virtual mechanism locates the correct implementation",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "that implementation executes instead of the superclass's version",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "call is made using the reference's declared type at compile time",
+    "at runtime, the actual object's type is examined",
+    "runtime system looks up the overriding method for that actual type",
+    "method table/virtual mechanism locates the correct implementation",
+    "that implementation executes instead of the superclass's version"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9o00ve12f3df6mw4fg"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Interfaces and Polymorphism",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would design a payment processing system using an interface (Payable) so that new payment methods (credit card, PayPal, etc.) can be added later without modifying the existing processing code.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define a Payable interface with a pay() method",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "each payment type implements Payable with its own pay() logic",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "processing code accepts a Payable parameter/type",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "processing code calls pay() without knowing the concrete class",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "new payment classes just implement Payable to be supported",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "existing processing logic remains unchanged when adding new types",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "define a Payable interface with a pay() method",
+    "each payment type implements Payable with its own pay() logic",
+    "processing code accepts a Payable parameter/type",
+    "processing code calls pay() without knowing the concrete class",
+    "new payment classes just implement Payable to be supported",
+    "existing processing logic remains unchanged when adding new types"
+   ],
+   "legacyPracticeQuestionId": "cmubaty9q00vg12f38gutfc6m"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Interfaces and Polymorphism",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why relying on runtime polymorphism can make it harder to statically determine, just by reading a line of calling code, exactly which method implementation will run, and why this is usually considered an acceptable tradeoff.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "actual method determined by object's runtime type, not visible at call site",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "requires understanding object creation/assignment to know real type",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "tradeoff enables flexibility and extensibility",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "supports open/closed principle; acceptable because it enables maintainable, extensible design",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "actual method determined by object's runtime type, not visible at call site",
+    "requires understanding object creation/assignment to know real type",
+    "tradeoff enables flexibility and extensibility",
+    "supports open/closed principle",
+    "acceptable because it enables maintainable, extensible design"
+   ],
+   "legacyPracticeQuestionId": "cmubatya000vu12f3tlz3bdkt"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Compile-time Polymorphism",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why compile-time polymorphism (overloading) cannot achieve the same flexibility as runtime polymorphism when processing a heterogeneous collection of related objects (e.g., a list of different Shape subclasses).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "overload resolution happens at compile time based on static/reference type",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a collection's elements are typically accessed via a common supertype reference",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "compiler cannot know actual subtype at compile time for overload selection",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "runtime polymorphism/overriding resolves based on actual object type at runtime; overloading unsuitable for collections of mixed subtypes",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "overload resolution happens at compile time based on static/reference type",
+    "a collection's elements are typically accessed via a common supertype reference",
+    "compiler cannot know actual subtype at compile time for overload selection",
+    "runtime polymorphism/overriding resolves based on actual object type at runtime",
+    "overloading unsuitable for collections of mixed subtypes"
+   ],
+   "legacyPracticeQuestionId": "cmubatya000vw12f39n5ioxxh"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Runtime Polymorphism",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would explain, to another developer, why calling an overridden method through a superclass-typed variable at runtime invokes the subclass version, tracing through compilation and execution.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "at compile time, compiler checks method exists on declared/reference type",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "compiler does not fix which implementation will run for overridden virtual methods",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "at runtime, object's actual type is examined",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "dynamic dispatch mechanism locates subclass's overriding implementation",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "that implementation executes instead of superclass's",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "result: behavior depends on actual object, not reference type",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "at compile time, compiler checks method exists on declared/reference type",
+    "compiler does not fix which implementation will run for overridden virtual methods",
+    "at runtime, object's actual type is examined",
+    "dynamic dispatch mechanism locates subclass's overriding implementation",
+    "that implementation executes instead of superclass's",
+    "result: behavior depends on actual object, not reference type"
+   ],
+   "legacyPracticeQuestionId": "cmubatya100vy12f3x3r2m6kd"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmk000q12f312xln26s",
+   "topicName": "Polymorphism",
+   "subtopic": "Dynamic Dispatch",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would redesign a system that currently uses a long if-else chain checking object types (using instanceof-style checks) to decide behavior, converting it into a design that relies on interface-based polymorphism and dynamic dispatch instead.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify the common behavior varying by type in the if-else chain",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "define an interface or abstract method representing that behavior",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "have each concrete class implement its own version of the behavior",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "replace type-checking calls with a direct polymorphic method call",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "let dynamic dispatch select correct implementation at runtime",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "remove the manual type-checking logic entirely",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify the common behavior varying by type in the if-else chain",
+    "define an interface or abstract method representing that behavior",
+    "have each concrete class implement its own version of the behavior",
+    "replace type-checking calls with a direct polymorphic method call",
+    "let dynamic dispatch select correct implementation at runtime",
+    "remove the manual type-checking logic entirely"
+   ],
+   "legacyPracticeQuestionId": "cmubatya200w012f3xq0p8g61"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Constructor Overloading",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what constructor overloading is and give one reason a class might use multiple overloaded constructors.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "multiple constructors with different parameter lists",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "allows creating objects in different ways",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "some fields can have default values via fewer-parameter constructor",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "provides flexibility to callers; each constructor initializes object differently",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "multiple constructors with different parameter lists",
+    "allows creating objects in different ways",
+    "some fields can have default values via fewer-parameter constructor",
+    "provides flexibility to callers",
+    "each constructor initializes object differently"
+   ],
+   "legacyPracticeQuestionId": "cmubatyab00we12f3w5p16nch"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Ambiguity Resolution",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what causes ambiguity when calling an overloaded method, and how it is typically resolved (or why it causes a compile error).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "multiple overloads equally match the call",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "compiler cannot pick single best match",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "often happens with type promotion/conversion overlaps",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "results in compile-time ambiguity error; resolved by explicit casting or redesigning parameters",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "multiple overloads equally match the call",
+    "compiler cannot pick single best match",
+    "often happens with type promotion/conversion overlaps",
+    "results in compile-time ambiguity error",
+    "resolved by explicit casting or redesigning parameters"
+   ],
+   "legacyPracticeQuestionId": "cmubatyac00wg12f3cbzyks72"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Method Signatures",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design overloaded print() methods to handle printing an int, a String, and a double, based on their distinct method signatures.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define print(int x)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "define print(String s)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "define print(double d)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "each has same name but different parameter type",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "compiler selects matching overload based on argument type at call site",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "define print(int x)",
+    "define print(String s)",
+    "define print(double d)",
+    "each has same name but different parameter type",
+    "compiler selects matching overload based on argument type at call site"
+   ],
+   "legacyPracticeQuestionId": "cmubatyad00wi12f30lmliafn"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Return Type Rules",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step why attempting to overload two methods that differ only by return type would fail, and how you would fix the design.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "same name and same parameter list considered identical signature",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "return type is not part of the signature",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "compiler cannot distinguish the two methods",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "causes a compile-time duplicate method error",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "fix by renaming one method or changing its parameters",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "same name and same parameter list considered identical signature",
+    "return type is not part of the signature",
+    "compiler cannot distinguish the two methods",
+    "causes a compile-time duplicate method error",
+    "fix by renaming one method or changing its parameters"
+   ],
+   "legacyPracticeQuestionId": "cmubatyae00wk12f3ovew77t8"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Method Signatures",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why two overloaded methods must differ in their parameter list (not just return type or access modifier) to be considered distinct signatures.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "signature defined by name plus parameter types/order/count",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "return type and access modifiers excluded from signature",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "identical parameter lists mean identical signatures regardless of other differences",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "compiler cannot distinguish calls otherwise; causes duplicate declaration errors if violated",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "signature defined by name plus parameter types/order/count",
+    "return type and access modifiers excluded from signature",
+    "identical parameter lists mean identical signatures regardless of other differences",
+    "compiler cannot distinguish calls otherwise",
+    "causes duplicate declaration errors if violated"
+   ],
+   "legacyPracticeQuestionId": "cmubatyan00wy12f39zbg5bjg"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Constructor Overloading",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how constructor chaining using this(...) among overloaded constructors helps reduce code duplication, using an example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "one constructor calls another overloaded constructor via this(...)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "shared initialization logic written once in one constructor",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "other constructors supply default or additional values",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "avoids repeating the same field-assignment code; example: Box(int size) calling Box(size, defaultLabel)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "one constructor calls another overloaded constructor via this(...)",
+    "shared initialization logic written once in one constructor",
+    "other constructors supply default or additional values",
+    "avoids repeating the same field-assignment code",
+    "example: Box(int size) calling Box(size, defaultLabel)"
+   ],
+   "legacyPracticeQuestionId": "cmubatyap00x012f3h0ltnfnd"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Ambiguity Resolution",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a set of overloaded constructors for a Rectangle class that allows creating a square (one side length), a rectangle (width and height), and a rectangle with a named label, minimizing duplicated code.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define Rectangle(double side) for square case",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "define Rectangle(double width, double height) as the main constructor",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "have Rectangle(double side) call this(side, side)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "define Rectangle(double width, double height, String label) as another overload",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "have simpler constructors delegate to the most complete constructor via this(...)",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "each constructor has a distinct parameter list",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "define Rectangle(double side) for square case",
+    "define Rectangle(double width, double height) as the main constructor",
+    "have Rectangle(double side) call this(side, side)",
+    "define Rectangle(double width, double height, String label) as another overload",
+    "have simpler constructors delegate to the most complete constructor via this(...)",
+    "each constructor has a distinct parameter list"
+   ],
+   "legacyPracticeQuestionId": "cmubatyaq00x212f32zmzvbmc"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Return Type Rules",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would resolve an ambiguous overloaded method call in a class that has process(int, double) and process(double, int), when a caller writes process(5, 5).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "recognize both overloads require one implicit int-to-double conversion",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "identify compiler cannot determine a single best match",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "resolve by explicitly casting one or both arguments (e.g., process(5, 5.0))",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "or resolve by renaming methods to remove ambiguity",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "or restructure parameter types to avoid the overlap",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "verify the call now unambiguously matches one overload",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "recognize both overloads require one implicit int-to-double conversion",
+    "identify compiler cannot determine a single best match",
+    "resolve by explicitly casting one or both arguments (e.g., process(5, 5.0))",
+    "or resolve by renaming methods to remove ambiguity",
+    "or restructure parameter types to avoid the overlap",
+    "verify the call now unambiguously matches one overload"
+   ],
+   "legacyPracticeQuestionId": "cmubatyas00x412f3r1ikgswa"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Ambiguity Resolution",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why using a single master constructor that all other overloaded constructors delegate to (via this(...)) is considered better design than duplicating validation logic across every constructor.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "centralizes validation/initialization in one place",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "avoids duplicated logic across constructors",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "reduces risk of inconsistent validation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "easier to maintain when validation rules change; all object creation paths guaranteed to pass through it",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "centralizes validation/initialization in one place",
+    "avoids duplicated logic across constructors",
+    "reduces risk of inconsistent validation",
+    "easier to maintain when validation rules change",
+    "all object creation paths guaranteed to pass through it"
+   ],
+   "legacyPracticeQuestionId": "cmubatyb100xi12f30plpw571"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Method Signatures",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why method signature alone (not including return type) determines whether two methods overload each other, and describe a scenario where this rule could surprise a programmer coming from a language that allows return-type-only differences.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "signature is name plus parameter types/order",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "return type excluded from signature comparison",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "two methods differing only in return type are treated as duplicate declarations",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "causes compile error rather than valid overload; surprises programmers expecting return-type overloading to work",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "signature is name plus parameter types/order",
+    "return type excluded from signature comparison",
+    "two methods differing only in return type are treated as duplicate declarations",
+    "causes compile error rather than valid overload",
+    "surprises programmers expecting return-type overloading to work"
+   ],
+   "legacyPracticeQuestionId": "cmubatyb300xk12f3nayj8hcq"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Constructor Overloading",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a family of overloaded constructors for an Employee class (name only; name and salary; name, salary, and department) using constructor chaining, ensuring validation happens in exactly one place.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify the most complete constructor (name, salary, department) as the master",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "have it perform all validation",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "simpler constructors call this(...) supplying default values for missing parameters",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "e.g., Employee(name) calls this(name, defaultSalary, defaultDept)",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "e.g., Employee(name, salary) calls this(name, salary, defaultDept)",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "ensures every construction path passes through validation exactly once",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify the most complete constructor (name, salary, department) as the master",
+    "have it perform all validation",
+    "simpler constructors call this(...) supplying default values for missing parameters",
+    "e.g., Employee(name) calls this(name, defaultSalary, defaultDept)",
+    "e.g., Employee(name, salary) calls this(name, salary, defaultDept)",
+    "ensures every construction path passes through validation exactly once"
+   ],
+   "legacyPracticeQuestionId": "cmubatyb500xm12f3n7l2040o"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxml000s12f3zkd9bw94",
+   "topicName": "Overloading",
+   "subtopic": "Ambiguity Resolution",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would diagnose and fix a reported ambiguous method call compiler error for an overloaded method set including process(int, long) and process(long, int), when called as process(5, 5).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "read compiler error identifying the ambiguous call site",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "list candidate overloads: process(int,long) and process(long,int)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "recognize both require exactly one widening conversion for the given int literals",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "understand neither overload is more specific than the other",
+     "marks": 0.5
+    },
+    {
+     "id": "c5",
+     "text": "resolve by explicit casting, e.g., process(5, 5L) or process(5L, 5)",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "or redesign the overloads to avoid symmetric ambiguity",
+     "marks": 0.5
+    },
+    {
+     "id": "c7",
+     "text": "re-verify the call compiles unambiguously",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "read compiler error identifying the ambiguous call site",
+    "list candidate overloads: process(int,long) and process(long,int)",
+    "recognize both require exactly one widening conversion for the given int literals",
+    "understand neither overload is more specific than the other",
+    "resolve by explicit casting, e.g., process(5, 5L) or process(5L, 5)",
+    "or redesign the overloads to avoid symmetric ambiguity",
+    "re-verify the call compiles unambiguously"
+   ],
+   "legacyPracticeQuestionId": "cmubatyb700xo12f3xare56bh"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Abstract Class vs Interface",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain one key difference between an abstract class and an interface in a Java/C++-style language, in terms of state and constructors.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "abstract class can have instance fields/state",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "abstract class can have constructors",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "traditional interface cannot hold instance state or constructors",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "abstract class supports partial implementation; interface primarily defines a contract",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "abstract class can have instance fields/state",
+    "abstract class can have constructors",
+    "traditional interface cannot hold instance state or constructors",
+    "abstract class supports partial implementation",
+    "interface primarily defines a contract"
+   ],
+   "legacyPracticeQuestionId": "cmubatybh00y212f3zaj6ehqx"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Use Cases",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe a realistic use case for an abstract class, explaining what shared behavior it would provide and what it would leave to subclasses.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "common fields/behavior shared across related subclasses",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "some methods implemented in abstract class",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "some methods left abstract for subclass-specific behavior",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example like Shape with common properties and abstract area(); enforces subclasses implement required behavior",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "common fields/behavior shared across related subclasses",
+    "some methods implemented in abstract class",
+    "some methods left abstract for subclass-specific behavior",
+    "example like Shape with common properties and abstract area()",
+    "enforces subclasses implement required behavior"
+   ],
+   "legacyPracticeQuestionId": "cmubatybi00y412f3lqymrgyt"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Abstract Methods",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design an abstract Shape class with a concrete method describe() and an abstract method calculateArea(), to be extended by Circle and Square.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare Shape as abstract class",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "define concrete describe() method with shared logic",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "declare abstract calculateArea() with no body",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "Circle extends Shape and implements calculateArea()",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "Square extends Shape and implements calculateArea()",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "describe() can call calculateArea() polymorphically",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "declare Shape as abstract class",
+    "define concrete describe() method with shared logic",
+    "declare abstract calculateArea() with no body",
+    "Circle extends Shape and implements calculateArea()",
+    "Square extends Shape and implements calculateArea()",
+    "describe() can call calculateArea() polymorphically"
+   ],
+   "legacyPracticeQuestionId": "cmubatybk00y612f3h6hean8k"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Instantiation Rules",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step what happens (and why) if a subclass of an abstract class fails to implement one of its abstract methods.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "subclass inherits the abstract method without implementation",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "subclass itself remains abstract unless it implements all abstract methods",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "attempting to instantiate such a subclass causes a compile error",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "must either implement the method or declare subclass abstract too",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "only fully-implemented concrete classes can be instantiated",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "subclass inherits the abstract method without implementation",
+    "subclass itself remains abstract unless it implements all abstract methods",
+    "attempting to instantiate such a subclass causes a compile error",
+    "must either implement the method or declare subclass abstract too",
+    "only fully-implemented concrete classes can be instantiated"
+   ],
+   "legacyPracticeQuestionId": "cmubatybl00y812f3u4kt8j2m"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Abstract Methods",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a class containing at least one abstract method must itself be declared abstract, connecting this rule to the purpose of abstract methods.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "abstract method has no implementation",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "instantiating the class would allow calling a method with no body",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "language enforces class-level abstract declaration to prevent this",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "ensures object creation only happens once all methods are implemented; protects against incomplete/unusable objects",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "abstract method has no implementation",
+    "instantiating the class would allow calling a method with no body",
+    "language enforces class-level abstract declaration to prevent this",
+    "ensures object creation only happens once all methods are implemented",
+    "protects against incomplete/unusable objects"
+   ],
+   "legacyPracticeQuestionId": "cmubatybv00ym12f3z5fz9n1c"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Instantiation Rules",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why it is valid for an abstract class to have a constructor even though the class itself cannot be instantiated directly.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "constructor initializes shared fields for subclasses",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "invoked indirectly via subclass constructor's super() call",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "runs as part of creating a concrete subclass instance",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "ensures common state is set up consistently; abstract class never instantiated on its own, only through subclasses",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "constructor initializes shared fields for subclasses",
+    "invoked indirectly via subclass constructor's super() call",
+    "runs as part of creating a concrete subclass instance",
+    "ensures common state is set up consistently",
+    "abstract class never instantiated on its own, only through subclasses"
+   ],
+   "legacyPracticeQuestionId": "cmubatybx00yo12f3rjq9r03k"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Abstract Class vs Interface",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would decide whether to model a set of related employee types (Manager, Engineer, Intern) using an abstract class versus a plain interface, given that they share some default behavior (like a formatted ID) but each needs its own calculateBonus() logic.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify shared state/behavior across types (formatted ID)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "recognize abstract class supports shared fields/constructors/implemented methods",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "recognize each subclass needs unique calculateBonus() logic",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "declare calculateBonus() abstract in the shared abstract class",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "implement it individually in Manager, Engineer, Intern",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "choose abstract class due to need for shared state, not just a contract",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify shared state/behavior across types (formatted ID)",
+    "recognize abstract class supports shared fields/constructors/implemented methods",
+    "recognize each subclass needs unique calculateBonus() logic",
+    "declare calculateBonus() abstract in the shared abstract class",
+    "implement it individually in Manager, Engineer, Intern",
+    "choose abstract class due to need for shared state, not just a contract"
+   ],
+   "legacyPracticeQuestionId": "cmubatyby00yq12f386bycrx0"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Use Cases",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would design an abstract DatabaseConnection class providing a concrete connect()/disconnect() workflow but requiring subclasses to implement an abstract executeQuery() method, and why this fits an abstract class use case.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define abstract class DatabaseConnection with shared connect()/disconnect() logic",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "declare abstract executeQuery() with no implementation",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "subclasses like MySQLConnection, PostgresConnection implement executeQuery()",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "shared workflow avoids code duplication",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "forces every subclass to supply database-specific query execution",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "fits use case since state (connection details) and shared code exist together",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "define abstract class DatabaseConnection with shared connect()/disconnect() logic",
+    "declare abstract executeQuery() with no implementation",
+    "subclasses like MySQLConnection, PostgresConnection implement executeQuery()",
+    "shared workflow avoids code duplication",
+    "forces every subclass to supply database-specific query execution",
+    "fits use case since state (connection details) and shared code exist together"
+   ],
+   "legacyPracticeQuestionId": "cmubatybz00ys12f3f23wjtdu"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Use Cases",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain a design scenario where using an interface instead of an abstract class is clearly preferable, and justify why based on OOP language rules around inheritance.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "unrelated classes need a shared capability",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "single inheritance limits a class to one abstract class parent",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a class can implement multiple interfaces",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "interface avoids forcing unrelated classes into one hierarchy; example like Flyable across Bird and Airplane",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "unrelated classes need a shared capability",
+    "single inheritance limits a class to one abstract class parent",
+    "a class can implement multiple interfaces",
+    "interface avoids forcing unrelated classes into one hierarchy",
+    "example like Flyable across Bird and Airplane"
+   ],
+   "legacyPracticeQuestionId": "cmubatyc900z612f3furgxrja"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Abstract Methods",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why it is safe for a concrete (non-abstract) method defined inside an abstract class to call one of that same class's abstract methods, even though the abstract method has no body in the abstract class itself.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "concrete method only executes once a real object exists",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "real object must come from a concrete subclass",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "that subclass has supplied a real implementation of the abstract method",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "dynamic dispatch routes the call to that implementation at runtime; abstract method is a placeholder guaranteed to be filled in by then",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "concrete method only executes once a real object exists",
+    "real object must come from a concrete subclass",
+    "that subclass has supplied a real implementation of the abstract method",
+    "dynamic dispatch routes the call to that implementation at runtime",
+    "abstract method is a placeholder guaranteed to be filled in by then"
+   ],
+   "legacyPracticeQuestionId": "cmubatyca00z812f3up4ah7wb"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Instantiation Rules",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a caching system where AbstractCache is an abstract class providing shared eviction-policy scaffolding and state (like a size limit field and constructor), while requiring subclasses to implement an abstract store(key, value) method, and explain why an interface alone would not suffice here.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare AbstractCache as abstract with a size-limit field and constructor",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "implement shared eviction/scaffolding logic concretely",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "declare abstract store(key, value) for subclasses to implement",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "LRUCache, FIFOCache extend AbstractCache and implement store()",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "note interface alone cannot hold the shared size-limit state or constructor logic",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "abstract class chosen because of need for shared state plus enforced contract",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "declare AbstractCache as abstract with a size-limit field and constructor",
+    "implement shared eviction/scaffolding logic concretely",
+    "declare abstract store(key, value) for subclasses to implement",
+    "LRUCache, FIFOCache extend AbstractCache and implement store()",
+    "note interface alone cannot hold the shared size-limit state or constructor logic",
+    "abstract class chosen because of need for shared state plus enforced contract"
+   ],
+   "legacyPracticeQuestionId": "cmubatycb00za12f3n29fgyid"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmm000u12f3qyx37b1r",
+   "topicName": "Abstract Classes",
+   "subtopic": "Abstract Class vs Interface",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would refactor a codebase where a base class was made abstract purely to prevent instantiation, but its abstract method has no logical way for most subclasses to meaningfully implement it, into a cleaner design.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify the abstract method subclasses struggle to implement meaningfully",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "recognize this signals the method doesn't belong on all subclasses",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "consider splitting into a narrower interface implemented only by capable subclasses",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "move base class's remaining shared behavior into a properly scoped abstract class or plain superclass",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "keep instantiation prevention only if genuinely incomplete state remains",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "verify each subclass now only implements methods it can meaningfully support",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify the abstract method subclasses struggle to implement meaningfully",
+    "recognize this signals the method doesn't belong on all subclasses",
+    "consider splitting into a narrower interface implemented only by capable subclasses",
+    "move base class's remaining shared behavior into a properly scoped abstract class or plain superclass",
+    "keep instantiation prevention only if genuinely incomplete state remains",
+    "verify each subclass now only implements methods it can meaningfully support"
+   ],
+   "legacyPracticeQuestionId": "cmubatycc00zc12f33faku8q3"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Default Methods",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a default method in an interface is and why it was introduced (what problem it helps solve).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "method in interface with a provided implementation",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "implementing classes need not override it",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "helps add new methods to existing interfaces without breaking implementers",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "avoids forcing every implementing class to add new method; backward compatibility for interface evolution",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "method in interface with a provided implementation",
+    "implementing classes need not override it",
+    "helps add new methods to existing interfaces without breaking implementers",
+    "avoids forcing every implementing class to add new method",
+    "backward compatibility for interface evolution"
+   ],
+   "legacyPracticeQuestionId": "cmubatycm00zq12f35fozz71s"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Implementation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what it means for a class to implement an interface, including what the compiler checks.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "class declares it implements the interface",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "class must provide concrete bodies for all abstract interface methods",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "compiler verifies all required methods are implemented",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "class can then be used as the interface type; establishes an is-a capability relationship",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "class declares it implements the interface",
+    "class must provide concrete bodies for all abstract interface methods",
+    "compiler verifies all required methods are implemented",
+    "class can then be used as the interface type",
+    "establishes an is-a capability relationship"
+   ],
+   "legacyPracticeQuestionId": "cmubatycn00zs12f3y6ie0o7b"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Contract Definition",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would define a Comparable-style interface with a compareTo() method and have two different classes (Money and Distance) each implement it in their own way.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define interface with method signature compareTo(other)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "Money class implements interface, defines compareTo() comparing monetary values",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "Distance class implements interface, defines compareTo() comparing distance values",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "each class provides its own logic for the same method contract",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "both classes can now be treated as the interface type",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "define interface with method signature compareTo(other)",
+    "Money class implements interface, defines compareTo() comparing monetary values",
+    "Distance class implements interface, defines compareTo() comparing distance values",
+    "each class provides its own logic for the same method contract",
+    "both classes can now be treated as the interface type"
+   ],
+   "legacyPracticeQuestionId": "cmubatyco00zu12f3o86i7chj"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Multiple Inheritance via Interfaces",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how a class could implement two separate interfaces, Printable and Serializable, to gain both capabilities without using multiple class inheritance.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "class declares implements Printable, Serializable",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "class provides implementation for each interface's abstract methods",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "class gains both a print-like capability and a serialize-like capability",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "no multiple class inheritance needed, since only interfaces are combined",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "class remains limited to a single class extension if any",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "class declares implements Printable, Serializable",
+    "class provides implementation for each interface's abstract methods",
+    "class gains both a print-like capability and a serialize-like capability",
+    "no multiple class inheritance needed, since only interfaces are combined",
+    "class remains limited to a single class extension if any"
+   ],
+   "legacyPracticeQuestionId": "cmubatycp00zw12f3r9cctjd1"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Contract Definition",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how an interface acts as a contract between a class and the code that uses it, using an example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "interface declares required methods without implementation",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "implementing class agrees to provide those methods",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "calling code relies only on the interface's declared methods",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "enables interchangeable use of different implementing classes; example like Payable requiring pay() method",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "interface declares required methods without implementation",
+    "implementing class agrees to provide those methods",
+    "calling code relies only on the interface's declared methods",
+    "enables interchangeable use of different implementing classes",
+    "example like Payable requiring pay() method"
+   ],
+   "legacyPracticeQuestionId": "cmubatycz010a12f3rjrss88i"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Multiple Inheritance via Interfaces",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how implementing multiple interfaces lets a class gain multiple unrelated capabilities, and why this differs from true multiple class inheritance.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "class can implement several interfaces at once",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "each interface contributes a distinct capability/contract",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "class still extends at most one superclass",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "interfaces don't bring along instance state/implementation the way multiple class inheritance would; avoids diamond-inheritance-style implementation conflicts",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "class can implement several interfaces at once",
+    "each interface contributes a distinct capability/contract",
+    "class still extends at most one superclass",
+    "interfaces don't bring along instance state/implementation the way multiple class inheritance would",
+    "avoids diamond-inheritance-style implementation conflicts"
+   ],
+   "legacyPracticeQuestionId": "cmubatyd0010c12f3nydgem1h"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Default Methods",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use a default method in an interface to add new shared behavior (e.g., a summarize() method) to an existing interface implemented by many classes, without breaking those existing implementing classes.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "add summarize() to the interface as a default method with a working implementation",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "existing implementing classes automatically inherit this default behavior",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "classes are not required to implement summarize() themselves",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "classes needing custom behavior can override the default",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "existing code continues to compile without modification",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "add summarize() to the interface as a default method with a working implementation",
+    "existing implementing classes automatically inherit this default behavior",
+    "classes are not required to implement summarize() themselves",
+    "classes needing custom behavior can override the default",
+    "existing code continues to compile without modification"
+   ],
+   "legacyPracticeQuestionId": "cmubatyd1010e12f3x9ie7bi8"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Implementation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would implement an interface Shape (with method getArea()) in two classes, Circle and Square, and then write a method that accepts a Shape parameter to print any shape's area.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define interface Shape with abstract getArea()",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "Circle implements Shape, calculates area from radius",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "Square implements Shape, calculates area from side length",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "write method like printArea(Shape s) that calls s.getArea()",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "method works polymorphically for any Shape implementer",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "call printArea() with both Circle and Square instances",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "define interface Shape with abstract getArea()",
+    "Circle implements Shape, calculates area from radius",
+    "Square implements Shape, calculates area from side length",
+    "write method like printArea(Shape s) that calls s.getArea()",
+    "method works polymorphically for any Shape implementer",
+    "call printArea() with both Circle and Square instances"
+   ],
+   "legacyPracticeQuestionId": "cmubatyd2010g12f358m3agsa"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Default Methods",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the diamond problem as it could arise with default methods when a class implements two interfaces with conflicting default implementations of the same method, and how languages like Java require it to be resolved.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "two interfaces provide default methods with same signature",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "ambiguity about which implementation the class should use",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "language does not pick automatically",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "compiler forces class to explicitly override the method; class can call InterfaceName.super.method() to reuse a specific one",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "two interfaces provide default methods with same signature",
+    "ambiguity about which implementation the class should use",
+    "language does not pick automatically",
+    "compiler forces class to explicitly override the method",
+    "class can call InterfaceName.super.method() to reuse a specific one"
+   ],
+   "legacyPracticeQuestionId": "cmubatyd9010u12f3vodhe09b"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Contract Definition",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why an interface is described as defining what a class can do rather than how, and why this distinction matters for designing flexible, decoupled systems.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "interface specifies method signatures/contract only",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "implementation details left to the implementing class",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "calling code depends only on the contract, not internal details",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "allows swapping implementations without affecting callers; supports loose coupling and easier testing/extension",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "interface specifies method signatures/contract only",
+    "implementation details left to the implementing class",
+    "calling code depends only on the contract, not internal details",
+    "allows swapping implementations without affecting callers",
+    "supports loose coupling and easier testing/extension"
+   ],
+   "legacyPracticeQuestionId": "cmubatyda010w12f3zttwc73a"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Multiple Inheritance via Interfaces",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a plugin system where the core application only depends on a Plugin interface (with methods like initialize() and execute()), allowing third-party developers to add new plugins without modifying the core application, and explain the role multiple interface implementation plays if a plugin also needs to be Comparable.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define Plugin interface with initialize() and execute()",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "core application stores/uses objects typed as Plugin",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "third-party classes implement Plugin with their own logic",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "core application never needs modification to support new plugins",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "a plugin class can also implement Comparable simultaneously for ordering",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "multiple interface implementation lets one class fulfill both contracts independently",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "define Plugin interface with initialize() and execute()",
+    "core application stores/uses objects typed as Plugin",
+    "third-party classes implement Plugin with their own logic",
+    "core application never needs modification to support new plugins",
+    "a plugin class can also implement Comparable simultaneously for ordering",
+    "multiple interface implementation lets one class fulfill both contracts independently"
+   ],
+   "legacyPracticeQuestionId": "cmubatydb010y12f3ye3lawil"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmn000w12f3iycmbsjz",
+   "topicName": "Interfaces",
+   "subtopic": "Implementation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would resolve a compile error caused by a class implementing two interfaces, Auditable and Loggable, that both declare a default method record() with different bodies, while preserving both behaviors under different method names.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify the conflicting default method record() from both interfaces",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "override record() explicitly in the implementing class",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "inside the override, call Auditable.super.record() and Loggable.super.record() as needed, or invoke via distinctly named wrapper methods",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "optionally expose auditRecord() and logRecord() wrapper methods calling each interface's version explicitly",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "ensure the class now compiles without ambiguity",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "verify both original behaviors remain accessible",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify the conflicting default method record() from both interfaces",
+    "override record() explicitly in the implementing class",
+    "inside the override, call Auditable.super.record() and Loggable.super.record() as needed, or invoke via distinctly named wrapper methods",
+    "optionally expose auditRecord() and logRecord() wrapper methods calling each interface's version explicitly",
+    "ensure the class now compiles without ambiguity",
+    "verify both original behaviors remain accessible"
+   ],
+   "legacyPracticeQuestionId": "cmubatydc011012f3d0cjcnza"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "Constructor Chaining",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what constructor chaining is and give one reason it is useful within a single class that has multiple overloaded constructors.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "one constructor invokes another via this(...)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "avoids duplicating initialization code",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "simpler constructors delegate to more complete ones",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "centralizes core initialization logic; supplies default values for missing parameters",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "one constructor invokes another via this(...)",
+    "avoids duplicating initialization code",
+    "simpler constructors delegate to more complete ones",
+    "centralizes core initialization logic",
+    "supplies default values for missing parameters"
+   ],
+   "legacyPracticeQuestionId": "cmubatydj011e12f39a0kuegv"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "this/super Calls",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between using this(...) and super(...) inside a constructor.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "this(...) calls another constructor in the same class",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "super(...) calls a constructor in the immediate superclass",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "only one of them can be used as the first statement in a constructor",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this(...) for same-class chaining; super(...) for initializing inherited state",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "this(...) calls another constructor in the same class",
+    "super(...) calls a constructor in the immediate superclass",
+    "only one of them can be used as the first statement in a constructor",
+    "this(...) for same-class chaining",
+    "super(...) for initializing inherited state"
+   ],
+   "legacyPracticeQuestionId": "cmubatydk011g12f35nudi2yb"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "Default Constructors",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step what happens when you create an object of a class that defines no explicit constructors, in terms of what the compiler provides.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compiler detects no explicit constructor defined",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "compiler automatically generates a public no-argument default constructor",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "default constructor initializes fields to default values (e.g., 0, null, false)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "object can then be created with new ClassName()",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "if any explicit constructor is defined, the automatic default is not provided",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "compiler detects no explicit constructor defined",
+    "compiler automatically generates a public no-argument default constructor",
+    "default constructor initializes fields to default values (e.g., 0, null, false)",
+    "object can then be created with new ClassName()",
+    "if any explicit constructor is defined, the automatic default is not provided"
+   ],
+   "legacyPracticeQuestionId": "cmubatydl011i12f3j2pgi7ep"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "Parameterized Constructors",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would design a parameterized constructor for a Book class that takes title and author and assigns them to the object's fields.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare constructor Book(String title, String author)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "inside, assign parameter values to instance fields (e.g., this.title = title)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "handle potential naming conflicts between parameters and fields using this",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "object created via new Book(title, author) has fields properly initialized",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "no default constructor is auto-generated once this one is defined explicitly",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare constructor Book(String title, String author)",
+    "inside, assign parameter values to instance fields (e.g., this.title = title)",
+    "handle potential naming conflicts between parameters and fields using this",
+    "object created via new Book(title, author) has fields properly initialized",
+    "no default constructor is auto-generated once this one is defined explicitly"
+   ],
+   "legacyPracticeQuestionId": "cmubatydm011k12f3ddw3k3o1"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "Default Constructors",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why relying on the compiler-generated default constructor can be risky once a class has fields that require specific valid initial values.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "default constructor sets fields to default values like 0/null/false",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "these defaults may not represent valid object state",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "object could be created in an invalid or incomplete state",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "explicit parameterized constructors let you enforce required values; reduces reliance on implicit, unchecked initialization",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "default constructor sets fields to default values like 0/null/false",
+    "these defaults may not represent valid object state",
+    "object could be created in an invalid or incomplete state",
+    "explicit parameterized constructors let you enforce required values",
+    "reduces reliance on implicit, unchecked initialization"
+   ],
+   "legacyPracticeQuestionId": "cmubatydt011y12f3rjh40w1i"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "Constructor Chaining",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how this(...) is used for constructor chaining within a single class, and describe a rule about where it must appear in the constructor body.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "this(...) calls another constructor defined in the same class",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "used to reuse initialization logic between overloaded constructors",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "must be the first statement in the calling constructor",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "cannot be combined with super() call in the same constructor; helps avoid duplicated field-assignment code",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "this(...) calls another constructor defined in the same class",
+    "used to reuse initialization logic between overloaded constructors",
+    "must be the first statement in the calling constructor",
+    "cannot be combined with super() call in the same constructor",
+    "helps avoid duplicated field-assignment code"
+   ],
+   "legacyPracticeQuestionId": "cmubatydu012012f3qo8ek6g7"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "Constructor Chaining",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design constructor chaining for a Vehicle class with three overloaded constructors (no-arg, model-only, model-and-year), so only one constructor contains the actual initialization logic.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "designate Vehicle(String model, int year) as the primary constructor with full logic",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "Vehicle(String model) calls this(model, defaultYear)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "Vehicle() calls this(defaultModel, defaultYear) or chains to the model-only constructor",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "each this(...) call is the first statement in its constructor",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "all initialization ultimately routes through the primary constructor",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "designate Vehicle(String model, int year) as the primary constructor with full logic",
+    "Vehicle(String model) calls this(model, defaultYear)",
+    "Vehicle() calls this(defaultModel, defaultYear) or chains to the model-only constructor",
+    "each this(...) call is the first statement in its constructor",
+    "all initialization ultimately routes through the primary constructor"
+   ],
+   "legacyPracticeQuestionId": "cmubatydv012212f3gc6z55a8"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "this/super Calls",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how this and super calls interact when constructing an object of a subclass Manager that extends Employee, where Manager's constructor takes name, salary, and teamSize.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Manager(name, salary, teamSize) constructor begins execution",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "as first statement, it calls super(name, salary) to invoke Employee's constructor",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "Employee constructor initializes name and salary fields",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "control returns to Manager constructor",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "Manager constructor then initializes its own teamSize field using this.teamSize = teamSize",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "object now has both inherited and subclass-specific fields set",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "Manager(name, salary, teamSize) constructor begins execution",
+    "as first statement, it calls super(name, salary) to invoke Employee's constructor",
+    "Employee constructor initializes name and salary fields",
+    "control returns to Manager constructor",
+    "Manager constructor then initializes its own teamSize field using this.teamSize = teamSize",
+    "object now has both inherited and subclass-specific fields set"
+   ],
+   "legacyPracticeQuestionId": "cmubatydx012412f3rqv3tl2s"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "Constructor Chaining",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a telescoping set of overloaded constructors that each duplicate validation logic independently (instead of chaining via this(...)) is considered a maintenance risk, using a concrete example of what could go wrong.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "validation logic repeated in multiple constructors",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "future rule change requires updating every constructor individually",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "easy to miss updating one constructor, causing inconsistent validation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "chaining via this(...) centralizes the rule in one place; example: adding a new required check but forgetting one overload",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "validation logic repeated in multiple constructors",
+    "future rule change requires updating every constructor individually",
+    "easy to miss updating one constructor, causing inconsistent validation",
+    "chaining via this(...) centralizes the rule in one place",
+    "example: adding a new required check but forgetting one overload"
+   ],
+   "legacyPracticeQuestionId": "cmubatye4012i12f3opkjkv7y"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "this/super Calls",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why calling an overridable instance method from within a constructor (either the object's own constructor or indirectly through super()) is considered a design hazard in OOP.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "constructor may run before subclass fields are initialized",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "overriding subclass version may execute during base construction",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "subclass override may rely on fields not yet set",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "can produce inconsistent or buggy behavior; best practice is avoiding overridable calls during construction",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "constructor may run before subclass fields are initialized",
+    "overriding subclass version may execute during base construction",
+    "subclass override may rely on fields not yet set",
+    "can produce inconsistent or buggy behavior",
+    "best practice is avoiding overridable calls during construction"
+   ],
+   "legacyPracticeQuestionId": "cmubatye5012k12f33703g9aq"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "this/super Calls",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a three-level constructor chain (Person -> Employee -> Manager) using super(...) calls, ensuring each level only initializes its own fields, and explain what would go wrong if Manager's constructor tried to directly set Person's private fields instead of calling super(...).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Manager constructor calls super(...) passing employee-relevant args to Employee",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "Employee constructor calls super(...) passing person-relevant args to Person",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "Person constructor initializes its own private fields",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "each level initializes only its own new fields after its super call returns",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "directly setting Person's private fields from Manager would fail to compile due to access restrictions and bypasses proper initialization/validation logic in Person's constructor",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "Manager constructor calls super(...) passing employee-relevant args to Employee",
+    "Employee constructor calls super(...) passing person-relevant args to Person",
+    "Person constructor initializes its own private fields",
+    "each level initializes only its own new fields after its super call returns",
+    "directly setting Person's private fields from Manager would fail to compile due to access restrictions and bypasses proper initialization/validation logic in Person's constructor"
+   ],
+   "legacyPracticeQuestionId": "cmubatye6012m12f3qtxlw9c0"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmo000y12f3hc7g49i7",
+   "topicName": "Constructors",
+   "subtopic": "Constructor Chaining",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would refactor a class with five overloaded constructors, each independently duplicating the same three validation checks, into a design using constructor chaining with a single master constructor, and how you would verify the refactor preserved behavior.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify common validation logic duplicated across all five constructors",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "choose or create the most complete constructor as the master",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "move all validation logic into that master constructor only",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "modify the other four constructors to call this(...) with appropriate default/derived arguments as their first statement",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "remove duplicated validation code from the other constructors",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "test each of the five constructors to confirm identical behavior to before the refactor",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify common validation logic duplicated across all five constructors",
+    "choose or create the most complete constructor as the master",
+    "move all validation logic into that master constructor only",
+    "modify the other four constructors to call this(...) with appropriate default/derived arguments as their first statement",
+    "remove duplicated validation code from the other constructors",
+    "test each of the five constructors to confirm identical behavior to before the refactor"
+   ],
+   "legacyPracticeQuestionId": "cmubatye7012o12f3sa9lke0a"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Class-level vs Instance-level",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a static (class-level) field and an instance-level field, using an example of each in a class like Student.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "static field shared across all instances of the class",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "instance field has separate copy per object",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "example: static field like schoolName shared by all Students",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example: instance field like studentId unique per Student; changing static field affects value seen by all instances",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "static field shared across all instances of the class",
+    "instance field has separate copy per object",
+    "example: static field like schoolName shared by all Students",
+    "example: instance field like studentId unique per Student",
+    "changing static field affects value seen by all instances"
+   ],
+   "legacyPracticeQuestionId": "cmubatyef013212f3vwubl8j8"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Static Initialization",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain when static initialization of a class's static fields occurs relative to object creation.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "static fields initialized when class is loaded",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "happens once, independent of how many objects are created",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "occurs before first use of the class or first instance creation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "not repeated for each new object; static initializer blocks run at this time too",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "static fields initialized when class is loaded",
+    "happens once, independent of how many objects are created",
+    "occurs before first use of the class or first instance creation",
+    "not repeated for each new object",
+    "static initializer blocks run at this time too"
+   ],
+   "legacyPracticeQuestionId": "cmubatyeg013412f334f5vmvw"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Static Variables",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use a static field to count the total number of objects created from a class.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare a static int field like instanceCount initialized to 0",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "increment instanceCount inside every constructor",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "each object creation increases the shared static field by one",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "provide a static (or instance) method to retrieve current count",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "count reflects total objects across the whole class, not per-object",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare a static int field like instanceCount initialized to 0",
+    "increment instanceCount inside every constructor",
+    "each object creation increases the shared static field by one",
+    "provide a static (or instance) method to retrieve current count",
+    "count reflects total objects across the whole class, not per-object"
+   ],
+   "legacyPracticeQuestionId": "cmubatyeh013612f3qsb95qs2"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Static Methods",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would design a static utility method, such as a static method to calculate the square of a number, that can be called without creating an object.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare method with static keyword",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "method takes needed parameters (e.g., a number)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "method performs calculation using only its parameters/local variables",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "method is called via ClassName.methodName(...) without instantiation",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "no instance state is required or accessed",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "declare method with static keyword",
+    "method takes needed parameters (e.g., a number)",
+    "method performs calculation using only its parameters/local variables",
+    "method is called via ClassName.methodName(...) without instantiation",
+    "no instance state is required or accessed"
+   ],
+   "legacyPracticeQuestionId": "cmubatyei013812f3nsz8z3h5"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Static Variables",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a static method cannot directly use this to refer to an object, and how this relates to the class-level nature of static members.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "static methods belong to the class, not a specific instance",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "no implicit object reference exists in a static context",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this refers to the calling instance, which static methods lack",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "static methods can only work with static members or parameters/local variables directly; reflects the class-level vs instance-level distinction",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "static methods belong to the class, not a specific instance",
+    "no implicit object reference exists in a static context",
+    "this refers to the calling instance, which static methods lack",
+    "static methods can only work with static members or parameters/local variables directly",
+    "reflects the class-level vs instance-level distinction"
+   ],
+   "legacyPracticeQuestionId": "cmubatyep013m12f3hrraj3zd"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Class-level vs Instance-level",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain a practical scenario where a static field is appropriate to use (shared state across all instances) versus a scenario where it would be inappropriate (state that should differ per object).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "appropriate: shared counter, shared configuration, constant shared value",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "inappropriate: per-object data like a person's name or balance",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "static field would incorrectly force all instances to share one value",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "instance fields needed when state must vary per object; choosing wrong one causes bugs (shared state overwritten unexpectedly)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "appropriate: shared counter, shared configuration, constant shared value",
+    "inappropriate: per-object data like a person's name or balance",
+    "static field would incorrectly force all instances to share one value",
+    "instance fields needed when state must vary per object",
+    "choosing wrong one causes bugs (shared state overwritten unexpectedly)"
+   ],
+   "legacyPracticeQuestionId": "cmubatyeq013o12f3p49u2n7v"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Class-level vs Instance-level",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would explain, with an example, why changing a static field through one object reference affects the value seen through all other object references of that class.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "static field has exactly one copy shared by the class",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "all instances reference that same single copy, not separate copies",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "changing it via obj1.staticField = x actually modifies the shared class-level copy",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "obj2.staticField then reflects the same new value",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "demonstrates static fields are class-level, not instance-level",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "static field has exactly one copy shared by the class",
+    "all instances reference that same single copy, not separate copies",
+    "changing it via obj1.staticField = x actually modifies the shared class-level copy",
+    "obj2.staticField then reflects the same new value",
+    "demonstrates static fields are class-level, not instance-level"
+   ],
+   "legacyPracticeQuestionId": "cmubatyer013q12f3aet1bdrx"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Static Initialization",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how static initialization order works when a class has multiple static fields and a static initializer block, in terms of what runs first.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "static fields and static initializer blocks execute in the order they appear in the source code",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "execution happens once, when the class is first loaded",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "fields declared with initial values are assigned in textual order",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "static initializer blocks run at their position relative to static field declarations",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "all of this completes before any instance of the class is created or static members are first used",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "static fields and static initializer blocks execute in the order they appear in the source code",
+    "execution happens once, when the class is first loaded",
+    "fields declared with initial values are assigned in textual order",
+    "static initializer blocks run at their position relative to static field declarations",
+    "all of this completes before any instance of the class is created or static members are first used"
+   ],
+   "legacyPracticeQuestionId": "cmubatyes013s12f3ecsp0stu"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Static Variables",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a static mutable field shared across all instances of a class can create hidden coupling between unrelated parts of a large codebase, and suggest a safer alternative design when shared state is genuinely needed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "static mutable state accessible/modifiable from anywhere with class access",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "changes by one part of code silently affect all other users",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "hard to trace source of unexpected value changes",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "reduces testability and predictability; safer alternative: pass shared state explicitly or encapsulate access with controlled methods",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "static mutable state accessible/modifiable from anywhere with class access",
+    "changes by one part of code silently affect all other users",
+    "hard to trace source of unexpected value changes",
+    "reduces testability and predictability",
+    "safer alternative: pass shared state explicitly or encapsulate access with controlled methods"
+   ],
+   "legacyPracticeQuestionId": "cmubatyez014612f3t6yr8q71"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Class-level vs Instance-level",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a static field being hidden by a subclass redeclaring it with the same name, versus the subclass simply inheriting and sharing the superclass's static field, and why this distinction matters.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "inherited (non-redeclared) static field is the exact same shared copy for super and subclass",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "redeclaring the field in the subclass creates a separate, independent static field that only hides the parent's",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "static fields are not polymorphic/overridden the way instance methods are",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "which case applies changes whether changes are shared or isolated; matters for correctly predicting program behavior across the hierarchy",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "inherited (non-redeclared) static field is the exact same shared copy for super and subclass",
+    "redeclaring the field in the subclass creates a separate, independent static field that only hides the parent's",
+    "static fields are not polymorphic/overridden the way instance methods are",
+    "which case applies changes whether changes are shared or isolated",
+    "matters for correctly predicting program behavior across the hierarchy"
+   ],
+   "legacyPracticeQuestionId": "cmubatyf0014812f3o5u2ds8c"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Static Initialization",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would safely implement a thread-safe singleton class using a static field, addressing the risk of multiple threads creating multiple instances.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "declare a private static field to hold the single instance, initially unset",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "declare a private constructor to prevent external instantiation",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "provide a public static accessor method that creates the instance only if it does not yet exist",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "synchronize or otherwise guard the creation check to prevent race conditions between threads",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "subsequent calls return the already-created shared instance",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "verify only one instance is ever created even under concurrent access",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "declare a private static field to hold the single instance, initially unset",
+    "declare a private constructor to prevent external instantiation",
+    "provide a public static accessor method that creates the instance only if it does not yet exist",
+    "synchronize or otherwise guard the creation check to prevent race conditions between threads",
+    "subsequent calls return the already-created shared instance",
+    "verify only one instance is ever created even under concurrent access"
+   ],
+   "legacyPracticeQuestionId": "cmubatyf1014a12f3jp1gyejo"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmp001012f3stb4j16d",
+   "topicName": "Static Members",
+   "subtopic": "Static Variables",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would diagnose a bug where a static List field, shared across all instances of a class, is unexpectedly growing/changing due to code in an unrelated part of the program, and how you would redesign the class to fix it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify that the field is static and thus shared across all instances/callers",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "search all code locations that access or modify the static list",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "recognize any of them can mutate the single shared list unexpectedly",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "redesign by making the field instance-level instead if state should not be shared",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "or if shared state is truly needed, encapsulate it behind controlled static methods with validation",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "verify unrelated code can no longer directly mutate the list without going through controlled access",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "identify that the field is static and thus shared across all instances/callers",
+    "search all code locations that access or modify the static list",
+    "recognize any of them can mutate the single shared list unexpectedly",
+    "redesign by making the field instance-level instead if state should not be shared",
+    "or if shared state is truly needed, encapsulate it behind controlled static methods with validation",
+    "verify unrelated code can no longer directly mutate the list without going through controlled access"
+   ],
+   "legacyPracticeQuestionId": "cmubatyf3014c12f3s085jo8f"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Custom Exceptions",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a program might define a custom exception class (e.g., InsufficientFundsException) instead of just using a generic built-in exception.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "custom exception names the specific error condition clearly",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "allows catch blocks to handle that specific case distinctly",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "can carry extra application-specific data about the error",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "improves code readability and error handling precision; extends existing exception class (e.g., Exception or RuntimeException)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "custom exception names the specific error condition clearly",
+    "allows catch blocks to handle that specific case distinctly",
+    "can carry extra application-specific data about the error",
+    "improves code readability and error handling precision",
+    "extends existing exception class (e.g., Exception or RuntimeException)"
+   ],
+   "legacyPracticeQuestionId": "cmubatyfc014q12f3vfrzs5or"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Finally Block",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what the finally block is typically used for, and why code placed there is considered reliable to execute.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "used for cleanup like closing files/connections/releasing resources",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "executes whether or not an exception was thrown",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "executes whether or not the exception was caught",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "runs after try/catch completes, before control leaves the structure; ensures cleanup code isn't skipped due to an exception",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "used for cleanup like closing files/connections/releasing resources",
+    "executes whether or not an exception was thrown",
+    "executes whether or not the exception was caught",
+    "runs after try/catch completes, before control leaves the structure",
+    "ensures cleanup code isn't skipped due to an exception"
+   ],
+   "legacyPracticeQuestionId": "cmubatyfd014s12f3x1g5aae0"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Try/Catch",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use try/catch to safely attempt dividing two numbers where the divisor might be zero, and handle the resulting exception gracefully.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "place the division operation inside a try block",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "catch the specific exception type (e.g., ArithmeticException) in a catch block",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "inside catch, handle the error, e.g., print a message or use a default value",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "program continues running instead of crashing",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "normal flow resumes after the try/catch",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "place the division operation inside a try block",
+    "catch the specific exception type (e.g., ArithmeticException) in a catch block",
+    "inside catch, handle the error, e.g., print a message or use a default value",
+    "program continues running instead of crashing",
+    "normal flow resumes after the try/catch"
+   ],
+   "legacyPracticeQuestionId": "cmubatyfe014u12f3vrqosvvp"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Throw/Throws",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would use throw to raise an exception when a method receives an invalid negative argument where only non-negative values are allowed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check the argument's value at the start of the method",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "if the value is invalid (negative), construct a new exception object",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "use throw to raise that exception immediately",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "method execution stops at that point, unless caught by a calling try/catch",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "calling code must handle or declare the exception as appropriate",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "check the argument's value at the start of the method",
+    "if the value is invalid (negative), construct a new exception object",
+    "use throw to raise that exception immediately",
+    "method execution stops at that point, unless caught by a calling try/catch",
+    "calling code must handle or declare the exception as appropriate"
+   ],
+   "legacyPracticeQuestionId": "cmubatyff014w12f3u0xwcppw"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Try/Catch",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why catch blocks should generally be ordered from most specific exception type to least specific (most general) when multiple catch blocks are used for one try block.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "catch blocks checked in order from top to bottom",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "first matching catch block handles the exception",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a general type earlier would catch exceptions meant for a more specific handler",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "more specific catch blocks become unreachable if placed after a general one; some languages enforce this ordering as a compile error",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "catch blocks checked in order from top to bottom",
+    "first matching catch block handles the exception",
+    "a general type earlier would catch exceptions meant for a more specific handler",
+    "more specific catch blocks become unreachable if placed after a general one",
+    "some languages enforce this ordering as a compile error"
+   ],
+   "legacyPracticeQuestionId": "cmubatyfo015a12f3jvnqy2l2"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Throw/Throws",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why declaring throws on a method is different from actually handling the exception with try/catch, and what obligation it places on the method's callers.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "throws declares a method may propagate an exception without handling it",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "actual handling is deferred to the caller",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "caller must catch it or also declare throws to pass it further up",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "differs from try/catch which handles the exception locally; part of a language's checked exception contract",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "throws declares a method may propagate an exception without handling it",
+    "actual handling is deferred to the caller",
+    "caller must catch it or also declare throws to pass it further up",
+    "differs from try/catch which handles the exception locally",
+    "part of a language's checked exception contract"
+   ],
+   "legacyPracticeQuestionId": "cmubatyfq015c12f3hqja4hga"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Custom Exceptions",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a custom exception class hierarchy for a banking application with a base BankingException and subclasses InsufficientFundsException and InvalidAccountException.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "define BankingException extending a base Exception class",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "define InsufficientFundsException extending BankingException",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "define InvalidAccountException extending BankingException",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "throw the specific subclass exception at the appropriate error location in code",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "allow catch blocks to catch specific subclasses or the general BankingException as needed",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "each subclass can carry additional relevant fields/context",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "define BankingException extending a base Exception class",
+    "define InsufficientFundsException extending BankingException",
+    "define InvalidAccountException extending BankingException",
+    "throw the specific subclass exception at the appropriate error location in code",
+    "allow catch blocks to catch specific subclasses or the general BankingException as needed",
+    "each subclass can carry additional relevant fields/context"
+   ],
+   "legacyPracticeQuestionId": "cmubatyfr015e12f3df9jzdzq"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Finally Block",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how a try/catch/finally block would behave when reading a file, including what happens if an exception occurs during reading and how finally ensures the file is closed regardless.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "try block opens and attempts to read the file",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "if an exception occurs (e.g., file not found), control jumps to matching catch block",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "catch block handles the error, such as logging or reporting it",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "finally block runs afterward regardless of whether an exception occurred",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "finally block closes the file resource to prevent a resource leak",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "execution continues normally after the finally block completes",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "try block opens and attempts to read the file",
+    "if an exception occurs (e.g., file not found), control jumps to matching catch block",
+    "catch block handles the error, such as logging or reporting it",
+    "finally block runs afterward regardless of whether an exception occurred",
+    "finally block closes the file resource to prevent a resource leak",
+    "execution continues normally after the finally block completes"
+   ],
+   "legacyPracticeQuestionId": "cmubatyfs015g12f3r5z1ixq0"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Finally Block",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why using return inside a finally block is considered a hazardous practice, specifically regarding what happens to an exception that was thrown in the try block.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a return in finally can suppress/override a pending exception from try or catch",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the exception is silently discarded instead of propagating",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "caller never learns the error occurred",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "produces confusing, hard-to-debug behavior; best practice: avoid control-flow statements like return in finally",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a return in finally can suppress/override a pending exception from try or catch",
+    "the exception is silently discarded instead of propagating",
+    "caller never learns the error occurred",
+    "produces confusing, hard-to-debug behavior",
+    "best practice: avoid control-flow statements like return in finally"
+   ],
+   "legacyPracticeQuestionId": "cmubatyg2015u12f3l9xewnxd"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Try/Catch",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the design reasoning behind ordering catch blocks from most specific to most general exception types, and describe what would conceptually go wrong (even if the language doesn't enforce it) if a general handler is checked first.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "catch blocks evaluated in written order",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "first assignable-type match is used",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a general exception type would match subclass exceptions too",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "specific catch block would never be reached / dead code; loses the ability to handle specific exception types distinctly",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "catch blocks evaluated in written order",
+    "first assignable-type match is used",
+    "a general exception type would match subclass exceptions too",
+    "specific catch block would never be reached / dead code",
+    "loses the ability to handle specific exception types distinctly"
+   ],
+   "legacyPracticeQuestionId": "cmubatyg3015w12f35g6px8um"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Throw/Throws",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design exception handling for a method that reads and parses a configuration file, ensuring: specific errors (file missing vs invalid format) are distinguished, resources are always cleaned up, and unexpected errors are not silently hidden.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "wrap file access and parsing logic in a try block",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "catch FileNotFoundException specifically to report a missing file",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "catch a parsing-specific exception (e.g., custom InvalidConfigException) separately for format errors",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "order catch blocks from most specific to most general",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "use finally (or try-with-resources) to ensure the file handle is closed regardless of outcome",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "avoid empty catch blocks; log or rethrow unexpected exceptions rather than silently ignoring them",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "wrap file access and parsing logic in a try block",
+    "catch FileNotFoundException specifically to report a missing file",
+    "catch a parsing-specific exception (e.g., custom InvalidConfigException) separately for format errors",
+    "order catch blocks from most specific to most general",
+    "use finally (or try-with-resources) to ensure the file handle is closed regardless of outcome",
+    "avoid empty catch blocks; log or rethrow unexpected exceptions rather than silently ignoring them"
+   ],
+   "legacyPracticeQuestionId": "cmubatyg4015y12f33nceb60m"
+  },
+  {
+   "courseId": "cmubatxlz000112f3h6w4hr0i",
+   "courseCode": "OOP",
+   "topicId": "cmubatxmq001212f3na5g76b0",
+   "topicName": "Exception Handling",
+   "subtopic": "Custom Exceptions",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain step by step how you would decide, when designing a new custom exception for a library, whether it should be a checked exception (extending Exception) or an unchecked exception (extending RuntimeException), using the nature of the error condition to justify the choice.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "determine if the error represents a recoverable condition the caller can reasonably anticipate and handle",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "if recoverable and expected (e.g., invalid user input, missing external resource), lean toward checked exception requiring explicit handling",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "determine if the error instead represents a programming bug or invariant violation (e.g., illegal internal state)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if so, lean toward unchecked/runtime exception since forcing every caller to handle it would be excessive",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "consider the impact on API usability: too many checked exceptions can burden callers with boilerplate",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "finalize the choice and document the exception's intended meaning for library users",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "determine if the error represents a recoverable condition the caller can reasonably anticipate and handle",
+    "if recoverable and expected (e.g., invalid user input, missing external resource), lean toward checked exception requiring explicit handling",
+    "determine if the error instead represents a programming bug or invariant violation (e.g., illegal internal state)",
+    "if so, lean toward unchecked/runtime exception since forcing every caller to handle it would be excessive",
+    "consider the impact on API usability: too many checked exceptions can burden callers with boilerplate",
+    "finalize the choice and document the exception's intended meaning for library users"
+   ],
+   "legacyPracticeQuestionId": "cmubatyg5016012f3lt1rinhc"
+  }
+ ]
+}

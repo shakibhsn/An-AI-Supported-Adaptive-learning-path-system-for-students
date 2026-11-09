@@ -1,0 +1,157 @@
+{
+  "status": "UNVERIFIED DRAFT - file only. Not imported, not verified, not published. Enter through the Developer Question Bank; a different reviewer must verify each item.",
+  "course": "DSA",
+  "topic": "Arrays",
+  "outline": "Wk5: Arrays: Memory Mapping, 1D Array, 2D Array (Row-major, Column-Major)",
+  "questions": [
+    {
+      "id": "ARR-PS-01", "questionType": "PROBLEM_SOLVING", "subtopic": "Memory mapping", "difficulty": "MEDIUM", "marks": 5, "expectedMinutes": 8,
+      "stem": "An array int A[50] is stored from base address 2000; each int occupies 4 bytes and indexing starts at 0.\n(a) Write the address formula for A[i] and compute the address of A[23].\n(b) The same 50 elements are instead declared with indices 1..50 (lower bound 1) from the same base address. Compute the address of A[23] in this case and explain the difference.",
+      "modelAnswer": "(a) addr(A[i]) = base + (i - lb) x size = 2000 + 23 x 4 = 2092. (b) With lower bound 1: 2000 + (23 - 1) x 4 = 2088. The element with index 23 is the 23rd element when indexing starts at 1, one position earlier in memory.",
+      "workedSolution": "(a) 23 x 4 = 92; 2000 + 92 = 2092. (b) (23 - 1) x 4 = 88; 2000 + 88 = 2088; difference 4 bytes = one element.",
+      "check": { "a": 2092, "b": 2088 },
+      "rubric": [ { "id": "c1", "text": "address formula base + (i - lower bound) x element size", "marks": 2 }, { "id": "c2", "text": "address of A[23] with lower bound 0 is 2092", "marks": 1 }, { "id": "c3", "text": "lower bound 1 gives 2088 with explanation of the one-element shift", "marks": 2 } ]
+    },
+    {
+      "id": "ARR-PS-02", "questionType": "PROBLEM_SOLVING", "subtopic": "2-D arrays (row-major, column-major)", "difficulty": "HARD", "marks": 10, "expectedMinutes": 18,
+      "stem": "float M[10][15] (rows 0..9, columns 0..14) is stored from base address 5000; each float occupies 4 bytes.\n(a) Give the row-major address formula and the address of M[6][11].\n(b) Give the column-major address formula and the address of M[6][11].\n(c) In row-major order, which element is stored immediately after M[6][14]? Justify.",
+      "modelAnswer": "(a) Row-major: base + (i x C + j) x size = 5000 + (6 x 15 + 11) x 4 = 5000 + 101 x 4 = 5404. (b) Column-major: base + (j x R + i) x size = 5000 + (11 x 10 + 6) x 4 = 5000 + 116 x 4 = 5464. (c) M[7][0]: row 6 ends at column 14, and row-major stores the next row immediately after.",
+      "workedSolution": "R = 10, C = 15. (a) 6 x 15 = 90; 90 + 11 = 101; 101 x 4 = 404; 5404. (b) 11 x 10 = 110; 110 + 6 = 116; 116 x 4 = 464; 5464. (c) M[6][14] has offset 6 x 15 + 14 = 104; offset 105 = 7 x 15 + 0 -> M[7][0].",
+      "check": { "rowMajor": 5404, "colMajor": 5464 },
+      "rubric": [ { "id": "c1", "text": "row-major formula base + (i x columns + j) x size", "marks": 2 }, { "id": "c2", "text": "row-major address 5404", "marks": 2 }, { "id": "c3", "text": "column-major formula base + (j x rows + i) x size", "marks": 2 }, { "id": "c4", "text": "column-major address 5464", "marks": 2 }, { "id": "c5", "text": "next element is M[7][0] because the next row follows in row-major order", "marks": 2 } ]
+    },
+    {
+      "id": "ARR-PS-03", "questionType": "PROBLEM_SOLVING", "subtopic": "2-D arrays (row-major, column-major)", "difficulty": "HARD", "marks": 10, "expectedMinutes": 18,
+      "stem": "An array A[-2..5][3..9] of 2-byte elements is stored from base address 1200.\n(a) How many rows, columns and bytes does it occupy?\n(b) Compute the address of A[1][6] in column-major order.\n(c) Compute the address of A[1][6] in row-major order.\nShow the general formulas you use (with lower bounds).",
+      "modelAnswer": "(a) Rows 5 - (-2) + 1 = 8, columns 9 - 3 + 1 = 7, size 8 x 7 x 2 = 112 bytes. (b) Column-major: base + ((j - lc) x R + (i - lr)) x size = 1200 + ((6 - 3) x 8 + (1 + 2)) x 2 = 1200 + 27 x 2 = 1254. (c) Row-major: base + ((i - lr) x C + (j - lc)) x size = 1200 + (3 x 7 + 3) x 2 = 1200 + 24 x 2 = 1248.",
+      "workedSolution": "lr = -2, lc = 3, R = 8, C = 7. i - lr = 3, j - lc = 3. Column-major offset 3 x 8 + 3 = 27 -> 54 bytes -> 1254. Row-major offset 3 x 7 + 3 = 24 -> 48 bytes -> 1248.",
+      "check": { "rows": 8, "cols": 7, "bytes": 112, "colMajor": 1254, "rowMajor": 1248 },
+      "rubric": [ { "id": "c1", "text": "8 rows, 7 columns, 112 bytes", "marks": 2 }, { "id": "c2", "text": "column-major formula with lower bounds", "marks": 2 }, { "id": "c3", "text": "column-major address 1254", "marks": 2 }, { "id": "c4", "text": "row-major formula with lower bounds", "marks": 2 }, { "id": "c5", "text": "row-major address 1248", "marks": 2 } ]
+    },
+    {
+      "id": "ARR-PS-04", "questionType": "PROBLEM_SOLVING", "subtopic": "Traversal", "difficulty": "MEDIUM", "marks": 5, "expectedMinutes": 9,
+      "stem": "Write pseudocode that finds the second largest DISTINCT value of an integer array A[0..n-1] in a single pass, using O(1) extra space. State what it returns when no such value exists, and its time complexity.",
+      "modelAnswer": "first = second = -infinity; for each x in A: if x > first then second = first, first = x; else if x < first and x > second then second = x. If second is still -infinity (n < 2 or all values equal) report 'no second largest'. One pass: O(n) time, O(1) space.",
+      "workedSolution": "Example A = [5, 9, 9, 3]: first=5; 9>5 -> second=5, first=9; 9 equals first -> ignored; 3<second -> ignored; result 5.",
+      "rubric": [ { "id": "c1", "text": "tracks largest and second largest in two variables updated in one pass", "marks": 2 }, { "id": "c2", "text": "ignores values equal to the largest (distinct)", "marks": 1 }, { "id": "c3", "text": "handles fewer than two distinct values", "marks": 1 }, { "id": "c4", "text": "O(n) time and O(1) space", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-PS-05", "questionType": "PROBLEM_SOLVING", "subtopic": "Traversal", "difficulty": "HARD", "marks": 10, "expectedMinutes": 18,
+      "stem": "A = [3, -1, 4, 1, -5, 9, 2] (indices 0..6).\n(a) Build the prefix-sum array P where P[i] = A[0] + ... + A[i].\n(b) Using only P, compute sum(A[2..5]) and sum(A[0..3]).\n(c) For q range-sum queries on an array of n elements, compare the total cost with and without the prefix array.",
+      "modelAnswer": "(a) P = [3, 2, 6, 7, 2, 11, 13]. (b) sum(A[2..5]) = P[5] - P[1] = 11 - 2 = 9; sum(A[0..3]) = P[3] = 7. (c) Without P each query scans up to n elements: O(n x q). With P: O(n) to build plus O(1) per query = O(n + q).",
+      "workedSolution": "Running sums: 3, 3-1=2, 2+4=6, 6+1=7, 7-5=2, 2+9=11, 11+2=13. Check (b): 4 + 1 - 5 + 9 = 9 and 3 - 1 + 4 + 1 = 7.",
+      "check": { "P": [3, 2, 6, 7, 2, 11, 13], "sum2to5": 9, "sum0to3": 7 },
+      "rubric": [ { "id": "c1", "text": "prefix array 3, 2, 6, 7, 2, 11, 13", "marks": 3 }, { "id": "c2", "text": "sum(A[2..5]) = P[5] - P[1] = 9", "marks": 2 }, { "id": "c3", "text": "sum(A[0..3]) = P[3] = 7", "marks": 1 }, { "id": "c4", "text": "O(n x q) without prefix sums versus O(n + q) with them", "marks": 3 }, { "id": "c5", "text": "correct handling of the left boundary (P[l-1], or P[r] when l = 0)", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-PS-06", "questionType": "PROBLEM_SOLVING", "subtopic": "Searching", "difficulty": "MEDIUM", "marks": 5, "expectedMinutes": 9,
+      "stem": "Trace iterative binary search (mid = floor((low + high) / 2)) for key 57 in the sorted array\n[4, 8, 15, 16, 23, 42, 57, 61, 70, 88] (indices 0..9).\nShow low, high and mid at every step, the index returned and the number of key comparisons with array elements.",
+      "modelAnswer": "low=0, high=9, mid=4 (23 < 57) -> low=5; mid=7 (61 > 57) -> high=6; mid=5 (42 < 57) -> low=6; mid=6 (57 = 57) found at index 6. 4 elements compared (23, 61, 42, 57).",
+      "workedSolution": "(0+9)/2 = 4; (5+9)/2 = 7; (5+6)/2 = 5; (6+6)/2 = 6.",
+      "check": { "mids": [4, 7, 5, 6], "index": 6, "comparisons": 4 },
+      "rubric": [ { "id": "c1", "text": "correct low, high and mid sequence 4, 7, 5, 6", "marks": 3 }, { "id": "c2", "text": "found at index 6", "marks": 1 }, { "id": "c3", "text": "4 comparisons", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-PS-07", "questionType": "PROBLEM_SOLVING", "subtopic": "Searching", "difficulty": "HARD", "marks": 10, "expectedMinutes": 18,
+      "stem": "(a) Give the worst-case number of element comparisons of linear search and of binary search for n = 1000, and of binary search for n = 1,000,000.\n(b) For a successful linear search where the key is equally likely to be at any of the n positions, derive the expected number of comparisons and evaluate it for n = 1000.\n(c) An unsorted array of 1,000,000 records will be searched k times. Explain, with costs, when sorting once and then using binary search is better than repeated linear search.",
+      "modelAnswer": "(a) Linear: 1000. Binary: floor(log2 1000) + 1 = 9 + 1 = 10; for 10^6: floor(log2 10^6) + 1 = 19 + 1 = 20. (b) (1 + 2 + ... + n) / n = (n + 1) / 2 = 500.5. (c) Repeated linear: about k x n. Sort then search: about n log2 n + k log2 n (about 2 x 10^7 + 20k). Sorting pays off once k x 10^6 exceeds about 2 x 10^7, i.e. for more than roughly 20 searches; for one or two searches linear search is cheaper and needs no sorted order.",
+      "workedSolution": "2^9 = 512 <= 1000 < 1024 = 2^10 -> floor(log2 1000) = 9. 2^19 = 524288 <= 10^6 < 2^20 -> 19. Sum 1..n = n(n+1)/2.",
+      "check": { "linear": 1000, "binary1000": 10, "binary1e6": 20, "expectedLinear": 500.5 },
+      "rubric": [ { "id": "c1", "text": "linear worst case 1000", "marks": 1 }, { "id": "c2", "text": "binary worst case 10 for n = 1000", "marks": 2 }, { "id": "c3", "text": "binary worst case 20 for n = 1,000,000", "marks": 2 }, { "id": "c4", "text": "expected comparisons (n + 1) / 2 = 500.5 with derivation", "marks": 2 }, { "id": "c5", "text": "trade-off: sorting cost n log n against k x n, break-even about 20 searches; linear better for few searches", "marks": 3 } ]
+    },
+    {
+      "id": "ARR-PS-08", "questionType": "PROBLEM_SOLVING", "subtopic": "Insertion", "difficulty": "MEDIUM", "marks": 5, "expectedMinutes": 8,
+      "stem": "An array of capacity 10 holds the sorted values [5, 9, 12, 20, 31] (n = 5). Insert 15 so that the array stays sorted.\nShow the array after insertion, how many elements were shifted, and the worst-case number of shifts for inserting into a sorted array of n elements.",
+      "modelAnswer": "Shift 31 and 20 one place right, place 15 at index 3: [5, 9, 12, 15, 20, 31]; 2 shifts. Worst case (new smallest value) shifts all n elements: O(n).",
+      "workedSolution": "Scan from the end: 31 > 15 shift, 20 > 15 shift, 12 < 15 stop; insert at index 3.",
+      "check": { "result": [5, 9, 12, 15, 20, 31], "shifts": 2 },
+      "rubric": [ { "id": "c1", "text": "result 5, 9, 12, 15, 20, 31", "marks": 2 }, { "id": "c2", "text": "2 elements shifted", "marks": 1 }, { "id": "c3", "text": "worst case n shifts (O(n)) when inserting at the front", "marks": 2 } ]
+    },
+    {
+      "id": "ARR-PS-09", "questionType": "PROBLEM_SOLVING", "subtopic": "Insertion", "difficulty": "HARD", "marks": 10, "expectedMinutes": 18,
+      "stem": "A dynamic array starts with capacity 1 and doubles its capacity whenever an append finds it full (all existing elements are copied to the new storage).\nAfter 17 appends:\n(a) how many resizes happened and what is the final capacity?\n(b) how many element copies were made in total?\n(c) Show that the amortized cost of one append is O(1).",
+      "modelAnswer": "(a) Resizes on the 2nd, 3rd, 5th, 9th and 17th appends: 5 resizes; capacity 1 -> 2 -> 4 -> 8 -> 16 -> 32. (b) Copies 1 + 2 + 4 + 8 + 16 = 31. (c) For n appends the copies are 1 + 2 + ... + 2^k < 2n, plus n writes: total < 3n, so the amortized cost per append is O(1).",
+      "workedSolution": "Resize happens when size equals capacity before the append: sizes 1, 2, 4, 8, 16.",
+      "check": { "resizes": 5, "capacity": 32, "copies": 31 },
+      "rubric": [ { "id": "c1", "text": "5 resizes", "marks": 2 }, { "id": "c2", "text": "final capacity 32", "marks": 1 }, { "id": "c3", "text": "31 element copies (1 + 2 + 4 + 8 + 16)", "marks": 3 }, { "id": "c4", "text": "geometric sum below 2n so total work below 3n, amortized O(1)", "marks": 4 } ]
+    },
+    {
+      "id": "ARR-PS-10", "questionType": "PROBLEM_SOLVING", "subtopic": "Deletion", "difficulty": "MEDIUM", "marks": 5, "expectedMinutes": 8,
+      "stem": "Delete the element at index 2 from A = [7, 3, 9, 4, 8, 1] (n = 6) keeping the order of the others. Show the result and the number of shifts.\nThen describe an O(1) deletion when the order of elements does not matter, and show its result on the same array.",
+      "modelAnswer": "Order kept: [7, 3, 4, 8, 1], 3 shifts (4, 8, 1 move left). Order not needed: copy the last element into index 2 and reduce n: [7, 3, 1, 4, 8].",
+      "workedSolution": "Elements after index 2: 3 of them -> 3 shifts.",
+      "check": { "ordered": [7, 3, 4, 8, 1], "shifts": 3, "unordered": [7, 3, 1, 4, 8] },
+      "rubric": [ { "id": "c1", "text": "result 7, 3, 4, 8, 1", "marks": 2 }, { "id": "c2", "text": "3 shifts", "marks": 1 }, { "id": "c3", "text": "swap with last (or move last into the gap) gives O(1): 7, 3, 1, 4, 8", "marks": 2 } ]
+    },
+    {
+      "id": "ARR-PS-11", "questionType": "PROBLEM_SOLVING", "subtopic": "Deletion", "difficulty": "MEDIUM", "marks": 5, "expectedMinutes": 10,
+      "stem": "Write pseudocode that removes every occurrence of a value x from A[0..n-1] in place, keeps the order of the remaining elements, runs in O(n) and uses O(1) extra space. Trace it on A = [2, 7, 2, 2, 5, 7, 2] with x = 2 and give the new length.",
+      "modelAnswer": "w = 0; for r = 0 to n-1: if A[r] != x then A[w] = A[r]; w = w + 1. New length = w. Trace: kept 7, 5, 7 -> A[0..2] = [7, 5, 7], new length 3.",
+      "workedSolution": "r=1 (7) -> A[0]=7, w=1; r=4 (5) -> A[1]=5, w=2; r=5 (7) -> A[2]=7, w=3.",
+      "check": { "result": [7, 5, 7], "length": 3 },
+      "rubric": [ { "id": "c1", "text": "two-index (read / write) in-place algorithm that keeps order", "marks": 2 }, { "id": "c2", "text": "trace gives 7, 5, 7 with new length 3", "marks": 2 }, { "id": "c3", "text": "O(n) time and O(1) extra space", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-PS-12", "questionType": "PROBLEM_SOLVING", "subtopic": "1-D arrays", "difficulty": "MEDIUM", "marks": 5, "expectedMinutes": 9,
+      "stem": "Rotate A = [1, 2, 3, 4, 5, 6, 7] to the right by k = 3 using the reversal algorithm (reverse the whole array, then the first k elements, then the remaining n - k). Show the array after each step. What happens for k = 10, and what are the time and space costs?",
+      "modelAnswer": "Reverse all: [7, 6, 5, 4, 3, 2, 1]; reverse first 3: [5, 6, 7, 4, 3, 2, 1]; reverse the rest: [5, 6, 7, 1, 2, 3, 4]. k = 10 is first reduced to k mod 7 = 3, same result. O(n) time, O(1) extra space.",
+      "workedSolution": "Right rotation by 3 moves the last 3 elements (5, 6, 7) to the front.",
+      "check": { "result": [5, 6, 7, 1, 2, 3, 4], "kmod": 3 },
+      "rubric": [ { "id": "c1", "text": "the three reversal steps shown correctly", "marks": 2 }, { "id": "c2", "text": "final array 5, 6, 7, 1, 2, 3, 4", "marks": 1 }, { "id": "c3", "text": "k reduced modulo n (10 mod 7 = 3)", "marks": 1 }, { "id": "c4", "text": "O(n) time, O(1) space", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-PS-13", "questionType": "PROBLEM_SOLVING", "subtopic": "2-D arrays (row-major, column-major)", "difficulty": "MEDIUM", "marks": 5, "expectedMinutes": 9,
+      "stem": "Read (do not run) the C fragment and give the printed value. Then say in which order the loops visit the elements and why this order can be slower in C.\n```c\nint a[3][4] = {{1,2,3,4},{5,6,7,8},{9,10,11,12}};\nint s = 0;\nfor (int j = 0; j < 4; j++)\n  for (int i = 0; i < 3; i++)\n    if ((i + j) % 2 == 0) s += a[i][j];\nprintf(\"%d\", s);\n```",
+      "modelAnswer": "Cells with i + j even: a[0][0]=1, a[1][1]=6, a[2][0]=9, a[0][2]=3, a[1][3]=8, a[2][2]=11; s = 38, so it prints 38. The loops go column by column, but C stores arrays row-major, so consecutive accesses are 4 ints apart: poorer spatial locality / cache use than a row-wise loop.",
+      "workedSolution": "1 + 3 + 6 + 8 + 9 + 11 = 38.",
+      "check": { "output": 38 },
+      "rubric": [ { "id": "c1", "text": "identifies the six cells with i + j even", "marks": 2 }, { "id": "c2", "text": "output 38", "marks": 2 }, { "id": "c3", "text": "column-wise traversal against row-major storage hurts cache locality", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-PS-14", "questionType": "PROBLEM_SOLVING", "subtopic": "2-D arrays (row-major, column-major)", "difficulty": "HARD", "marks": 10, "expectedMinutes": 18,
+      "stem": "(a) Write pseudocode to transpose an n x n matrix in place.\n(b) Trace it on [[1,2,3],[4,5,6],[7,8,9]] and give the result.\n(c) How many swaps does it make for an n x n matrix (give the value for n = 3)?\n(d) Why can an m x n matrix (m != n) not be transposed in place with the same simple loop?",
+      "modelAnswer": "(a) for i = 0 to n-1: for j = i+1 to n-1: swap(M[i][j], M[j][i]). (b) [[1,4,7],[2,5,8],[3,6,9]]. (c) one swap per pair above the diagonal: n(n-1)/2 = 3 for n = 3. O(n^2) time, O(1) space. (d) The result has shape n x m: element positions move between rows of different length, so a simple pairwise swap does not map the storage; it needs a new array or a cycle-following permutation.",
+      "workedSolution": "Swaps: (0,1)<->(1,0): 2<->4; (0,2)<->(2,0): 3<->7; (1,2)<->(2,1): 6<->8.",
+      "check": { "result": [[1, 4, 7], [2, 5, 8], [3, 6, 9]], "swaps": 3 },
+      "rubric": [ { "id": "c1", "text": "swaps only above the diagonal (j > i)", "marks": 3 }, { "id": "c2", "text": "transposed matrix 1 4 7 / 2 5 8 / 3 6 9", "marks": 2 }, { "id": "c3", "text": "n(n-1)/2 swaps, 3 for n = 3", "marks": 2 }, { "id": "c4", "text": "O(n^2) time and O(1) extra space", "marks": 1 }, { "id": "c5", "text": "m x n case changes the shape so the simple swap does not work", "marks": 2 } ]
+    },
+    {
+      "id": "ARR-PS-15", "questionType": "PROBLEM_SOLVING", "subtopic": "Memory mapping", "difficulty": "MEDIUM", "marks": 5, "expectedMinutes": 10,
+      "stem": "A 6 x 7 matrix of 4-byte ints has 8 non-zero values. It can be stored densely or as triplets (row, column, value), each field a 4-byte int, plus one header triplet (rows, columns, count).\n(a) Compute the bytes needed by each representation.\n(b) Up to how many non-zero values does the triplet form use less memory than the dense form for this matrix size?",
+      "modelAnswer": "(a) Dense: 6 x 7 x 4 = 168 bytes. Triplets: (8 + 1) x 3 x 4 = 108 bytes. (b) 12 x (t + 1) < 168 -> t + 1 < 14 -> t <= 12 non-zero values.",
+      "workedSolution": "Each triplet = 3 x 4 = 12 bytes. 12 x 13 = 156 < 168; 12 x 14 = 168 is not smaller.",
+      "check": { "dense": 168, "triplet": 108, "breakEven": 12 },
+      "rubric": [ { "id": "c1", "text": "dense size 168 bytes", "marks": 1 }, { "id": "c2", "text": "triplet size 108 bytes including the header", "marks": 2 }, { "id": "c3", "text": "at most 12 non-zero values", "marks": 2 } ]
+    },
+    {
+      "id": "ARR-SA-01", "questionType": "SHORT_ANSWER", "subtopic": "Memory mapping", "difficulty": "MEDIUM", "marks": 2, "expectedMinutes": 3,
+      "stem": "Why can any element of an array be accessed in O(1) time?",
+      "modelAnswer": "The elements are stored contiguously with equal size, so the address of A[i] is computed directly as base + (i - lower bound) x size without visiting other elements.",
+      "rubric": [ { "id": "c1", "text": "contiguous storage of equal-size elements", "marks": 1 }, { "id": "c2", "text": "address computed directly from base, index and size", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-SA-02", "questionType": "SHORT_ANSWER", "subtopic": "2-D arrays (row-major, column-major)", "difficulty": "MEDIUM", "marks": 2, "expectedMinutes": 3,
+      "stem": "Distinguish row-major from column-major storage of a 2-D array and name one language that uses each.",
+      "modelAnswer": "Row-major stores each row contiguously, one row after another (C, C++, Java arrays of arrays per row); column-major stores each column contiguously (Fortran, MATLAB).",
+      "rubric": [ { "id": "c1", "text": "row-major stores rows contiguously, column-major stores columns contiguously", "marks": 1 }, { "id": "c2", "text": "correct example language for each (e.g. C and Fortran)", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-SA-03", "questionType": "SHORT_ANSWER", "subtopic": "Insertion", "difficulty": "MEDIUM", "marks": 2, "expectedMinutes": 3,
+      "stem": "Why is inserting at the front of an array O(n) while appending at the end (when space is free) is O(1)?",
+      "modelAnswer": "Inserting at the front requires shifting all n elements one place to make room; appending writes into the next free slot without moving anything.",
+      "rubric": [ { "id": "c1", "text": "front insertion shifts all n elements", "marks": 1 }, { "id": "c2", "text": "append writes the next free slot with no shifting", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-SA-04", "questionType": "SHORT_ANSWER", "subtopic": "Searching", "difficulty": "MEDIUM", "marks": 2, "expectedMinutes": 3,
+      "stem": "State the precondition for binary search on an array and its worst-case time complexity.",
+      "modelAnswer": "The array must be sorted (and allow random access by index). Worst case O(log n) comparisons.",
+      "rubric": [ { "id": "c1", "text": "array must be sorted (random access)", "marks": 1 }, { "id": "c2", "text": "O(log n) worst case", "marks": 1 } ]
+    },
+    {
+      "id": "ARR-SA-05", "questionType": "SHORT_ANSWER", "subtopic": "Deletion", "difficulty": "MEDIUM", "marks": 2, "expectedMinutes": 3,
+      "stem": "After deleting an element from the middle of an array while keeping order, what happens to the elements after it, and what must be updated besides the elements?",
+      "modelAnswer": "Every element after the deleted position shifts one place left (O(n) in the worst case), and the stored length / count of elements must be decreased by one.",
+      "rubric": [ { "id": "c1", "text": "later elements shift one place left", "marks": 1 }, { "id": "c2", "text": "length (element count) decreases by one", "marks": 1 } ]
+    }
+  ]
+}

@@ -1,0 +1,1950 @@
+{
+  "_status": "UNVERIFIED. DRAFT drafted by the AI assistant; NOT reviewed or approved by an instructor. Not loaded by the application; not VERIFIED; not PUBLISHED.",
+  "solutions": {
+    "Describe, step by step, what happens when a hardware device (e.g. a keyboard) raises an interrupt while the CPU is executing a user program.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Interrupts and Traps",
+      "topic": "OS Fundamentals",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "An interrupt lets hardware get the CPU's attention without the program polling. The CPU stops the current program at a safe point, runs kernel code to service the device, then resumes the program as if nothing happened.",
+      "steps": [
+        "The keyboard controller raises an interrupt signal; the CPU finishes the instruction it is executing and then checks the interrupt line.",
+        "The hardware (and then the kernel's entry code) saves the interrupted program's state: program counter, flags and registers, usually on the kernel stack.",
+        "The CPU switches to kernel mode and uses the interrupt number to look up the handler (ISR) in the interrupt vector table.",
+        "The ISR runs: it reads the key from the device, stores it in a buffer, acknowledges the device and may wake a process waiting for input.",
+        "The saved state is restored and a return-from-interrupt instruction switches back to user mode, so the program continues at the next instruction."
+      ],
+      "example": "While a text editor computes, you press 'A'. The ISR stores 'A' in the keyboard buffer, the editor later reads it, and the editor never noticed the pause.",
+      "markingCriteria": [
+        {
+          "criterion": "CPU finishes current instruction and checks for interrupts",
+          "marks": 1
+        },
+        {
+          "criterion": "current process state is saved",
+          "marks": 1
+        },
+        {
+          "criterion": "interrupt handler/ISR runs in kernel mode",
+          "marks": 1
+        },
+        {
+          "criterion": "the device is serviced",
+          "marks": 1
+        },
+        {
+          "criterion": "saved state is restored and execution resumes",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Compare monolithic and microkernel architectures, describing one advantage and one disadvantage of each.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Kernel Architecture",
+      "topic": "OS Fundamentals",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "The two designs differ in how much of the operating system runs inside the privileged kernel. That choice trades speed against isolation and simplicity of the trusted core.",
+      "steps": [
+        "Monolithic: scheduler, file system, drivers and networking all run in one kernel address space and call each other directly.",
+        "Monolithic advantage: calls are plain function calls, so it is fast with little communication overhead.",
+        "Monolithic disadvantage: a bug in any driver or service can crash or corrupt the whole kernel, and the large trusted code base is hard to verify.",
+        "Microkernel: only minimal functions (address spaces, scheduling, IPC) stay in the kernel; file systems, drivers and others run as user-space servers.",
+        "Microkernel advantage: a failing server can be restarted without crashing the system, and the small kernel is easier to secure.",
+        "Microkernel disadvantage: services talk by message passing across protection boundaries, which adds overhead and slows operations."
+      ],
+      "example": "Linux (monolithic) calls the disk driver directly; in a microkernel like MINIX 3 the same request becomes a message to a user-space driver.",
+      "markingCriteria": [
+        {
+          "criterion": "monolithic: all services share one kernel address space",
+          "marks": 2
+        },
+        {
+          "criterion": "monolithic: fast communication but weaker fault isolation",
+          "marks": 1
+        },
+        {
+          "criterion": "microkernel: services run as separate user-space servers",
+          "marks": 1
+        },
+        {
+          "criterion": "microkernel: better isolation but more message-passing overhead",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Trace through the steps that occur, from the user program's perspective and the kernel's perspective, when a program calls read() to read data from a file.": {
+      "status": "UNVERIFIED",
+      "subtopic": "System Calls",
+      "topic": "OS Fundamentals",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "A system call is the controlled doorway from user mode into the kernel. The program asks, the kernel checks and does the privileged work, and the result is returned.",
+      "steps": [
+        "The program calls read(fd, buffer, count), which is a library wrapper in the C library.",
+        "The wrapper places the system call number and the arguments in registers and executes a trap instruction (for example syscall/int).",
+        "The CPU switches to kernel mode and jumps to the system-call handler, which uses the call number to find the kernel's read routine.",
+        "The kernel validates the arguments: is fd open for reading, is the buffer in the process's own memory, is count sensible, are permissions correct.",
+        "The file system finds the data (from the page cache or by issuing disk I/O, blocking the process if needed) and copies the bytes into the user buffer.",
+        "The kernel puts the return value (bytes read or an error) in a register and returns to user mode; the wrapper returns it to the program."
+      ],
+      "example": "read(3, buf, 100) returns 100 after the kernel copies 100 bytes from the file into buf; read on a closed descriptor returns -1 with an error code.",
+      "markingCriteria": [
+        {
+          "criterion": "user program invokes the read() library wrapper",
+          "marks": 1
+        },
+        {
+          "criterion": "a trap instruction switches execution into kernel mode",
+          "marks": 1
+        },
+        {
+          "criterion": "the kernel validates arguments and performs the I/O",
+          "marks": 1
+        },
+        {
+          "criterion": "the result is copied back into user space",
+          "marks": 1
+        },
+        {
+          "criterion": "control returns to user mode and the program resumes",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe how a hardware timer interrupt is used by the operating system to prevent a user program stuck in an infinite loop from monopolizing the CPU indefinitely.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Dual-Mode Operation",
+      "topic": "OS Fundamentals",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Without a timer, a program that never makes a system call could keep the CPU forever. The timer guarantees the kernel regains control regardless of what the program does.",
+      "steps": [
+        "Before giving the CPU to a user process, the kernel programs the hardware timer to fire after a fixed interval (the time slice).",
+        "The user process runs in user mode and loops forever without calling the kernel.",
+        "When the interval expires, the timer raises an interrupt; the CPU is forced into kernel mode and runs the timer ISR.",
+        "The ISR saves the process state and calls the scheduler, which decides whether the process has used its slice.",
+        "The scheduler preempts the looping process and dispatches another ready process; the timer is reloaded for the new slice.",
+        "The looping process stays ready and keeps getting only its share, so it cannot monopolize the CPU."
+      ],
+      "example": "With a 10 ms slice, a process running while(1){} is interrupted every 10 ms and other programs still run.",
+      "markingCriteria": [
+        {
+          "criterion": "a hardware timer is set to interrupt periodically",
+          "marks": 2
+        },
+        {
+          "criterion": "the timer interrupt forces control back into the kernel regardless of what the user program is doing",
+          "marks": 1
+        },
+        {
+          "criterion": "the scheduler can then preempt the running process",
+          "marks": 1
+        },
+        {
+          "criterion": "this guarantees fair CPU sharing even in the presence of infinite loops",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, at a high level, how a microkernel-based OS would handle a user program's file-read request, given that the file system runs as a separate user-space server rather than inside the kernel.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Kernel Architecture",
+      "topic": "OS Fundamentals",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "In a microkernel the kernel does not understand files; it only moves messages between the application and the file-system server. That keeps the kernel small at the cost of extra message hops.",
+      "steps": [
+        "The application calls read(); the library turns it into a system call or IPC send addressed to the file-system server.",
+        "The kernel validates the call and delivers the message to the file-system server (a user-space process), switching to it.",
+        "The file-system server decides which blocks are needed and sends a message to the disk-driver server (another user-space process).",
+        "The driver performs the I/O and replies; the file-system server assembles the data and replies to the kernel/application.",
+        "The kernel relays the reply, copying data into the application's buffer, and resumes the application.",
+        "Compared with a monolithic kernel there are several extra IPC messages and context switches, so the request is slower but each server is isolated."
+      ],
+      "example": "A read of a file in MINIX 3 goes app -> FS server -> disk driver -> FS server -> app, using four or more messages.",
+      "markingCriteria": [
+        {
+          "criterion": "the user program makes a system call or IPC request to the kernel",
+          "marks": 1
+        },
+        {
+          "criterion": "the kernel forwards the request via message passing to the file-system server",
+          "marks": 1
+        },
+        {
+          "criterion": "the file-system server performs the operation and replies",
+          "marks": 1
+        },
+        {
+          "criterion": "the kernel relays the result back to the requesting program",
+          "marks": 1
+        },
+        {
+          "criterion": "this involves extra IPC hops compared to a monolithic design",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain, step by step, how the combination of the mode bit, privileged instructions, and timer interrupts together prevent a single malicious or buggy user process from permanently taking over the entire system.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Dual-Mode Operation",
+      "topic": "OS Fundamentals",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Three mechanisms cooperate: the mode bit separates trusted from untrusted code, privileged instructions are blocked in user mode, and the timer ensures the kernel always regains control.",
+      "steps": [
+        "User processes run with the mode bit set to user mode, so the CPU refuses privileged instructions (I/O, changing page tables, disabling interrupts, halting).",
+        "If a buggy or malicious process attempts one, the CPU raises a trap; control enters the kernel, which can terminate the process.",
+        "Memory protection (base/limit or paging) is itself changed only by privileged instructions, so a process cannot widen its own memory access.",
+        "The kernel arms the timer before dispatching a process; since a user process cannot disable the timer (privileged), the interrupt will happen.",
+        "When the timer fires, the kernel regains control even from an infinite loop and the scheduler preempts or kills the process.",
+        "Together these ensure the process cannot touch hardware directly, cannot escape its memory and cannot hold the CPU forever."
+      ],
+      "example": "A program executing 'disable interrupts' in user mode causes a trap and is killed; a program stuck in a loop is preempted at the next timer tick.",
+      "markingCriteria": [
+        {
+          "criterion": "the mode bit blocks direct execution of privileged instructions in user mode",
+          "marks": 2
+        },
+        {
+          "criterion": "illegal instruction attempts trap into the kernel",
+          "marks": 1
+        },
+        {
+          "criterion": "a timer interrupt guarantees periodic return to kernel control regardless of user code behavior",
+          "marks": 1
+        },
+        {
+          "criterion": "the scheduler can then forcibly preempt or terminate the offending process",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, what the operating system must do to perform a context switch from Process A to Process B.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Context Switching",
+      "topic": "Processes",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "A context switch stops one process and starts another by saving and restoring the CPU state. It is pure overhead because no user work is done while it happens.",
+      "steps": [
+        "A trigger occurs (timer interrupt, blocking I/O call or process exit) and control enters the kernel.",
+        "The kernel saves Process A's CPU state (program counter, registers, stack pointer, flags) into A's PCB and sets A's state (ready or waiting).",
+        "The scheduler picks the next process, here Process B, from the ready queue.",
+        "The kernel switches memory-management context to B (page-table base register; TLB flush or ASID change if needed).",
+        "The kernel loads B's saved registers and program counter from B's PCB and marks B as running.",
+        "Execution returns to user mode and resumes B exactly where it stopped."
+      ],
+      "example": "A is preempted at instruction 400; its PC=400 is stored in its PCB; B's saved PC=120 is loaded, and B continues at instruction 120.",
+      "markingCriteria": [
+        {
+          "criterion": "save Process A's state (registers, program counter) into its PCB",
+          "marks": 1
+        },
+        {
+          "criterion": "the scheduler selects Process B to run next",
+          "marks": 1
+        },
+        {
+          "criterion": "load Process B's saved state from its PCB",
+          "marks": 1
+        },
+        {
+          "criterion": "update memory management registers if needed",
+          "marks": 1
+        },
+        {
+          "criterion": "resume execution of Process B",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe the sequence of state transitions a process goes through from creation to termination in a typical multiprogrammed system, including one path involving an I/O wait.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Process States",
+      "topic": "Processes",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "A process moves among five states depending on events: admission, scheduling, I/O and completion. Only one process per CPU is running at a time.",
+      "steps": [
+        "New: the process is being created (PCB and memory set up).",
+        "New -> Ready: the OS admits it to the ready queue; it waits for a CPU.",
+        "Ready -> Running: the scheduler dispatches it.",
+        "I/O path: Running -> Waiting when it requests I/O (it cannot continue until the device finishes), and the CPU is given to another process.",
+        "Waiting -> Ready when the I/O completion interrupt arrives; it re-enters the ready queue (it does not run directly).",
+        "Running -> Ready may also happen on timer preemption; finally Running -> Terminated when it exits and its resources are reclaimed."
+      ],
+      "example": "new -> ready -> running -> waiting (disk read) -> ready -> running -> terminated.",
+      "markingCriteria": [
+        {
+          "criterion": "new -> ready",
+          "marks": 1
+        },
+        {
+          "criterion": "ready -> running (scheduled by the CPU scheduler)",
+          "marks": 1
+        },
+        {
+          "criterion": "running -> waiting (an I/O request is issued)",
+          "marks": 1
+        },
+        {
+          "criterion": "waiting -> ready (the I/O completes)",
+          "marks": 1
+        },
+        {
+          "criterion": "running -> terminated (the process finishes)",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A shell program needs to run a user-typed command (e.g. 'ls -l') as a separate program while the shell itself keeps running afterward. Describe, step by step, how fork() and exec() are used together to accomplish this.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Process Creation",
+      "topic": "Processes",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "fork() duplicates the shell, and exec() replaces the duplicate's program image. This lets the shell stay alive while the new program runs.",
+      "steps": [
+        "The shell reads the command 'ls -l' and calls fork(), creating a child that is a copy of the shell.",
+        "fork() returns 0 in the child and the child's PID in the parent, so each knows which role it has.",
+        "In the child, the shell code calls exec (for example execvp('ls', args)), which replaces the child's memory image with the ls program; if it fails the child exits with an error.",
+        "In the parent, the shell calls wait()/waitpid() on the child PID so it pauses until ls finishes (skipped for background jobs started with &).",
+        "When the child terminates, wait() returns with its exit status and the parent reaps the zombie.",
+        "The parent loop then prints the prompt and reads the next command."
+      ],
+      "example": "pid = fork(); if (pid == 0) execvp('ls', argv); else waitpid(pid, &status, 0);",
+      "markingCriteria": [
+        {
+          "criterion": "the shell calls fork() to create a child process",
+          "marks": 2
+        },
+        {
+          "criterion": "the child process calls exec() to load and run the ls program",
+          "marks": 1
+        },
+        {
+          "criterion": "the parent (shell) calls wait() to pause until the child finishes, if not run in the background",
+          "marks": 1
+        },
+        {
+          "criterion": "the parent continues running its own command loop afterward",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain how the operating system uses the PCB to support multiprogramming, describing what would go wrong if PCBs were not maintained correctly.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Process Control Block",
+      "topic": "Processes",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "The PCB is the kernel's record of everything it must remember about a process. Multiprogramming works only because a process can be paused and later resumed from exactly the same state.",
+      "steps": [
+        "The PCB stores identity (PID, parent), state (ready, running, waiting), saved CPU registers and program counter, scheduling data, memory-management information, open files and accounting data.",
+        "When the OS suspends a process, it writes the CPU state into that process's PCB; when it resumes it, it reads the state back.",
+        "The scheduler uses PCB fields (state, priority, queue pointers) to decide which process runs next and to manage the ready and wait queues.",
+        "If a PCB were wrong, a process could resume with another process's registers or page table, so it would compute wrong results, corrupt another process's memory or crash.",
+        "Lost or stale PCB entries could also leave processes unschedulable, leak resources, or let one process access another's files.",
+        "Therefore the OS must update the PCB atomically at every state change and context switch."
+      ],
+      "example": "If B's page-table pointer were copied from A's PCB by mistake, B would read and write A's memory after the switch.",
+      "markingCriteria": [
+        {
+          "criterion": "the PCB stores all information needed to suspend and later resume a process",
+          "marks": 2
+        },
+        {
+          "criterion": "the scheduler and context-switch mechanism rely on accurate PCB content",
+          "marks": 1
+        },
+        {
+          "criterion": "without correct PCBs, a process could resume with the wrong registers or memory mapping, causing corruption or crashes",
+          "marks": 1
+        },
+        {
+          "criterion": "accurate PCBs are needed to correctly switch among many processes",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Analyze why increasing the number of processes in a system increases the overall fraction of CPU time lost to context switching, and describe one scheduling-related strategy that can mitigate this overhead.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Context Switching",
+      "topic": "Processes",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Each context switch costs a roughly fixed amount of time with no useful work. More runnable processes means more switches per unit time, so a larger share of CPU time is overhead.",
+      "steps": [
+        "With round-robin or a similar preemptive policy, each of N processes gets the CPU in turn, so switches occur about once per quantum no matter what.",
+        "With more processes, each process waits longer between turns, and the cache and TLB contents of a process are more likely to be evicted by the others, making each switch effectively costlier.",
+        "Each switch costs a fixed time c; if the quantum is q, the overhead fraction is about c/(q + c), and the more processes there are the more of the CPU's life is spent in such switches rather than the work.",
+        "Mitigation: increase the time quantum so switches are less frequent (at the price of slower response for interactive processes).",
+        "Other mitigations: adjust the quantum dynamically (e.g. multilevel feedback queues give CPU-bound jobs longer quanta), batch work, or limit the degree of multiprogramming."
+      ],
+      "example": "With c = 1 ms and q = 4 ms overhead is 1/5 = 20%; raising q to 20 ms reduces it to about 4.8%.",
+      "markingCriteria": [
+        {
+          "criterion": "more processes means more frequent switching among them",
+          "marks": 2
+        },
+        {
+          "criterion": "each switch adds fixed overhead with no useful computation performed",
+          "marks": 1
+        },
+        {
+          "criterion": "using a larger time quantum reduces switch frequency but increases response-time tradeoffs",
+          "marks": 1
+        },
+        {
+          "criterion": "batching or adjusting quantum size can mitigate the overhead",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe how the operating system supports a process being moved between CPUs (CPU migration) in a multicore/multiprocessor system, in terms of PCB handling.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Process Control Block",
+      "topic": "Processes",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Because the PCB holds the complete resumable state, a process is not tied to a core. Migration is just 'save here, load there', with a performance (not correctness) cost.",
+      "steps": [
+        "The scheduler on core 1 decides the process should run elsewhere (load balancing or affinity change).",
+        "Core 1 saves the process's registers and program counter into its PCB and the PCB is moved to the ready queue of core 2 (or a global queue), protected by locks.",
+        "Core 2 selects the process and loads its state from the PCB into its own registers; the memory mapping (page table) is the same, so memory is unchanged.",
+        "Execution resumes, and the process is unaware which core runs it, so correctness is preserved.",
+        "Cost: the caches and TLB of core 2 do not contain the process's data, causing misses, which is why OSes prefer processor affinity and migrate only when imbalance justifies it."
+      ],
+      "example": "A process moves from core 0 to core 3; its PCB state is loaded on core 3, but its working set must be refetched into core 3's cache.",
+      "markingCriteria": [
+        {
+          "criterion": "the PCB contains all the state needed to resume execution independent of which core runs it",
+          "marks": 2
+        },
+        {
+          "criterion": "the OS saves the state on the original core",
+          "marks": 1
+        },
+        {
+          "criterion": "the state is then loaded onto a different core's registers",
+          "marks": 1
+        },
+        {
+          "criterion": "cache effects can still cause a performance cost despite correctness being preserved via the PCB",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe a realistic scenario, such as a web server, where using multiple threads improves performance, and explain which specific multithreading benefit(s) apply.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Multithreading Benefits",
+      "topic": "Threads",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Threads in one process share code, data and open files but run independently. A server benefits because many clients can be served at once.",
+      "steps": [
+        "Scenario: a web server accepts many client connections; for each request it creates a thread (or hands the request to a pool thread).",
+        "Responsiveness: while one thread waits for disk or network I/O, other threads keep serving other clients, so one slow request does not block the rest.",
+        "Resource sharing: all threads share the same cache, configuration and open files by default, so they can use them without inter-process communication.",
+        "Economy: creating a thread and switching between threads is cheaper than creating or switching processes.",
+        "Scalability: on a multicore machine different threads run in parallel on different cores, so throughput rises with the number of cores."
+      ],
+      "example": "A server with 100 clients and 8 cores serves them with a pool of threads; a slow client only blocks its own thread.",
+      "markingCriteria": [
+        {
+          "criterion": "a web server spawns a thread per client connection or uses a thread pool",
+          "marks": 2
+        },
+        {
+          "criterion": "responsiveness improves because other clients are not blocked by one slow request",
+          "marks": 1
+        },
+        {
+          "criterion": "scalability improves by using multiple cores to serve many clients",
+          "marks": 1
+        },
+        {
+          "criterion": "resource sharing lets threads share server data without IPC overhead",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain, step by step, how a thread pool handles an incoming burst of 100 short tasks when the pool only contains 10 worker threads, and why this is more efficient than creating 100 new threads.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Thread Pools and Scheduling",
+      "topic": "Threads",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "A thread pool creates workers once and reuses them. Tasks wait in a queue, which bounds concurrency and avoids repeated thread creation cost.",
+      "steps": [
+        "At startup the pool creates 10 worker threads, which wait on a shared task queue.",
+        "The burst of 100 tasks is submitted; each task is placed in the queue (the first 10 are picked up at once).",
+        "Each worker removes a task, runs it to completion, and goes back to the queue for the next one.",
+        "The remaining 90 tasks wait in the queue until a worker becomes free; no new thread is created.",
+        "When the queue is empty the workers block (idle) but stay alive, ready for the next burst.",
+        "Efficiency: 10 thread creations instead of 100, bounded memory and context-switching, and no risk of exhausting the system with too many threads."
+      ],
+      "example": "100 tasks of 5 ms on 10 workers finish in about 10 rounds of 5 ms = 50 ms with only 10 threads ever created.",
+      "markingCriteria": [
+        {
+          "criterion": "tasks are placed into a queue",
+          "marks": 2
+        },
+        {
+          "criterion": "the 10 worker threads pull and execute tasks from the queue",
+          "marks": 1
+        },
+        {
+          "criterion": "threads are reused instead of being destroyed and recreated per task",
+          "marks": 1
+        },
+        {
+          "criterion": "this avoids the overhead of 100 separate thread creations and destructions",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Compare the one-to-one, many-to-one, and many-to-many threading models in terms of achievable parallelism and cost of thread creation, and recommend which is best suited for a CPU-bound application on a multicore machine.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Threading Models",
+      "topic": "Threads",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "The models differ in how user threads map to kernel threads, which determines whether threads can run in parallel and how costly they are to create.",
+      "steps": [
+        "Many-to-one: many user threads map to one kernel thread; creation is cheap (managed in user space) but only one thread runs at a time and one blocking call blocks all of them, so there is no true parallelism.",
+        "One-to-one: each user thread has its own kernel thread; full parallelism on multiple cores and blocking calls do not stall the others, but each thread costs kernel resources, so there is a practical limit.",
+        "Many-to-many: many user threads multiplexed onto a smaller or equal number of kernel threads; gives parallelism with cheaper creation, but it is complex to implement.",
+        "Parallelism ranking: one-to-one and many-to-many allow parallelism, many-to-one does not; creation cost ranking: many-to-one cheapest, one-to-one most expensive.",
+        "Recommendation: for a CPU-bound application on a multicore machine use one-to-one (as Linux and Windows do) or many-to-many, because it must keep all cores busy."
+      ],
+      "example": "A matrix multiplication with 8 threads on 8 cores needs 8 kernel threads; many-to-one would run on a single core.",
+      "markingCriteria": [
+        {
+          "criterion": "many-to-one: cheap creation but no real parallelism due to a single kernel thread",
+          "marks": 2
+        },
+        {
+          "criterion": "one-to-one: full parallelism but higher creation/kernel overhead per thread",
+          "marks": 1
+        },
+        {
+          "criterion": "many-to-many: balances cheap creation with real parallelism via multiple kernel threads",
+          "marks": 1
+        },
+        {
+          "criterion": "recommend one-to-one or many-to-many for a CPU-bound workload on a multicore machine",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design, at a high level, a thread pool for a server that must handle variable load, sometimes very busy and sometimes idle, describing how it should size itself and manage incoming tasks.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Thread Pools and Scheduling",
+      "topic": "Threads",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "A good pool keeps a stable core of workers and adapts around it: grow under load up to a limit, shrink when idle.",
+      "steps": [
+        "Create a bounded task queue and a core number of persistent worker threads (for example about the number of CPU cores).",
+        "New tasks are placed in the queue; idle workers take tasks immediately.",
+        "If the queue grows beyond a threshold and the pool is below its maximum size, create extra workers temporarily; never exceed the maximum (to avoid memory and context-switch overload).",
+        "If the queue is full and the pool is at its maximum, apply a policy: block the submitter, reject the task, or run it in the caller.",
+        "When workers have been idle longer than a timeout, terminate the extra threads and shrink back to the core size.",
+        "Provide a clean shutdown that stops accepting tasks and lets the workers finish."
+      ],
+      "example": "core 4, max 16, queue 100, idle timeout 30 s: under heavy load the pool grows to 16 and after 30 quiet seconds returns to 4.",
+      "markingCriteria": [
+        {
+          "criterion": "maintain a queue of incoming tasks",
+          "marks": 2
+        },
+        {
+          "criterion": "keep a core set of persistent worker threads processing the queue",
+          "marks": 1
+        },
+        {
+          "criterion": "optionally grow the pool temporarily under heavy load, up to a maximum",
+          "marks": 1
+        },
+        {
+          "criterion": "shrink the pool back during idle periods to save resources",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A developer notices that a multithreaded application sometimes produces different, incorrect results on different runs with identical input. Diagnose the likely category of bug and describe how you would confirm and fix it.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Thread Basics",
+      "topic": "Threads",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Different results from identical input point to non-determinism, which in multithreaded code usually means a race condition on shared data.",
+      "steps": [
+        "Diagnosis: the likely bug is a race condition (also possible: a missing visibility guarantee or an ordering bug); thread timing varies from run to run, so the interleaving of unsynchronized accesses to shared data changes the result.",
+        "Look for shared variables updated by several threads without a lock, especially read-modify-write operations such as counter++.",
+        "Confirm by code review of shared state, by running the program many times or under stress with different thread counts, and by using tools such as ThreadSanitizer or Helgrind that detect data races.",
+        "Fix by protecting every access to the shared data with the same lock/mutex (or use atomic operations or thread-confined data).",
+        "Retest repeatedly and under load to confirm the results are now identical on every run."
+      ],
+      "example": "Two threads each run counter++ 100000 times; the result varies (for example 143207) until counter++ is placed inside a mutex, after which it is always 200000.",
+      "markingCriteria": [
+        {
+          "criterion": "likely a race condition from unsynchronized shared-data access",
+          "marks": 2
+        },
+        {
+          "criterion": "nondeterministic timing/interleaving explains the run-to-run differences",
+          "marks": 1
+        },
+        {
+          "criterion": "confirm via code review for unprotected shared variables, or via stress testing",
+          "marks": 1
+        },
+        {
+          "criterion": "fix by adding proper synchronization (locks/mutexes) around shared-data access",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design a strategy for a many-to-many threading implementation to decide when to allocate (or 'bind') an additional kernel thread to service a user-level thread that is about to make a blocking system call.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Threading Models",
+      "topic": "Threads",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "In many-to-many, a blocking system call can block the kernel thread that carries other user threads. The OS needs a way to add a kernel thread so the others keep running.",
+      "steps": [
+        "The user-level library or the kernel detects that user thread T is about to perform a blocking call (for example through scheduler activations: the kernel upcalls to the library when a thread blocks).",
+        "If T blocks, its kernel thread blocks too; the system provides another kernel thread (from a spare pool or newly created) so that the other runnable user threads can keep running.",
+        "The library schedules the remaining user threads on the new kernel thread; processor utilization stays high.",
+        "When T's call completes, an upcall tells the library; T becomes runnable again and the extra kernel thread is returned to the pool or terminated.",
+        "Limit the number of extra kernel threads (cap and idle timeout), as each one costs memory and scheduling overhead; add one only when blocked threads and runnable user threads exist."
+      ],
+      "example": "Four user threads share two kernel threads; when one reads a socket and blocks, a third kernel thread is bound so the other three user threads continue.",
+      "markingCriteria": [
+        {
+          "criterion": "detect that the user thread is about to perform a blocking call",
+          "marks": 2
+        },
+        {
+          "criterion": "temporarily increase the kernel-thread pool (e.g. via scheduler activations) so other runnable user threads are not starved",
+          "marks": 1
+        },
+        {
+          "criterion": "return the extra kernel thread to the pool once the blocking call completes",
+          "marks": 1
+        },
+        {
+          "criterion": "this balances parallelism against the cost of maintaining excess kernel threads",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given processes P1 (burst 5), P2 (burst 3), P3 (burst 1) arriving at time 0, trace Round Robin scheduling with quantum 2 and compute each process's waiting time.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Round Robin",
+      "topic": "CPU Scheduling",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Round Robin gives each process at most one quantum per turn, in queue order. Waiting time = turnaround - burst (all arrive at 0).",
+      "steps": [
+        "Queue: P1(5), P2(3), P3(1); quantum 2.",
+        "0-2: P1 runs (remaining 3); P1 goes to the back. 2-4: P2 runs (remaining 1). 4-5: P3 runs for 1 and finishes at 5.",
+        "5-7: P1 runs (remaining 1). 7-8: P2 runs for 1 and finishes at 8. 8-9: P1 runs for 1 and finishes at 9.",
+        "Gantt chart: P1(0-2) P2(2-4) P3(4-5) P1(5-7) P2(7-8) P1(8-9).",
+        "Completion times: P1 = 9, P2 = 8, P3 = 5; turnaround = completion (arrival 0); waiting = turnaround - burst.",
+        "Waiting: P1 = 9 - 5 = 4, P2 = 8 - 3 = 5, P3 = 5 - 1 = 4; average = 13/3 = 4.33."
+      ],
+      "example": "Check: P1 waits 2-5 and 7-8 = 3 + 1 = 4; P2 waits 0-2 and 4-7 = 2 + 3 = 5; P3 waits 0-4 = 4.",
+      "answer": "Waiting times: P1 = 4, P2 = 5, P3 = 4 (average 4.33).",
+      "markingCriteria": [
+        {
+          "criterion": "execution order P1(0-2), P2(2-4), P3(4-5), P1(5-7), P2(7-8), P1(8-9)",
+          "marks": 2
+        },
+        {
+          "criterion": "P1's waiting time accumulates while P2/P3 run between its turns",
+          "marks": 1
+        },
+        {
+          "criterion": "P2's and P3's waiting time similarly accumulates between their turns",
+          "marks": 1
+        },
+        {
+          "criterion": "correct quantum-based round-robin cycling through the ready queue",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe step by step how 'aging' can be added to a priority scheduling algorithm to prevent starvation of low-priority processes, including when and how priorities are adjusted.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Priority Scheduling",
+      "topic": "CPU Scheduling",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "In pure priority scheduling a steady stream of high-priority jobs can starve a low-priority job forever. Aging raises the priority of waiting processes so they eventually run.",
+      "steps": [
+        "Define an aging rule: for example, every 10 seconds a process waits in the ready queue, its priority number is improved by one level.",
+        "The kernel (a periodic timer or at each scheduling decision) scans the ready queue and raises the priority of every process that has waited.",
+        "When a process is dispatched, its priority is reset to its original base priority so it does not keep the advantage.",
+        "The scheduler still always picks the highest current priority, so high-priority jobs are favored in the short run.",
+        "A low-priority process waiting long enough eventually reaches the top priority and runs, so starvation is impossible."
+      ],
+      "example": "A process with priority 127 (lowest) improving by 1 every 15 minutes reaches priority 0 in about 32 hours at the latest, so it will run.",
+      "markingCriteria": [
+        {
+          "criterion": "periodically increase the priority of processes waiting in the ready queue",
+          "marks": 2
+        },
+        {
+          "criterion": "the longer a process waits, the higher its effective priority becomes",
+          "marks": 1
+        },
+        {
+          "criterion": "eventually even a low initial priority process reaches the top",
+          "marks": 1
+        },
+        {
+          "criterion": "this prevents indefinite starvation while still honoring priority in the short term",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given processes P1(arr=0,burst=8), P2(arr=1,burst=4), P3(arr=2,burst=9), P4(arr=3,burst=5), trace preemptive SJF (SRTF) and determine P2's waiting time.": {
+      "status": "UNVERIFIED",
+      "subtopic": "SJF",
+      "topic": "CPU Scheduling",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "SRTF always runs the process with the least remaining time and preempts when a new arrival has less remaining time than the running process.",
+      "steps": [
+        "t=0: only P1 is present (remaining 8); it runs.",
+        "t=1: P2 arrives with burst 4; P1 has remaining 7; 4 < 7, so P2 preempts P1.",
+        "t=2: P3 arrives (9) and t=3: P4 arrives (5); P2's remaining time is then 3 and 2, smaller than any other, so P2 keeps running.",
+        "P2 runs 1-5 and finishes at 5. Its waiting time = turnaround - burst = (5 - 1) - 4 = 0 (start 1 minus arrival 1).",
+        "For completeness: P4 (5) runs 5-10, P1 (7 left) runs 10-17 and P3 runs 17-26."
+      ],
+      "example": "Gantt: P1(0-1) P2(1-5) P4(5-10) P1(10-17) P3(17-26).",
+      "answer": "P2's waiting time is 0.",
+      "markingCriteria": [
+        {
+          "criterion": "SRTF preempts the running process if a new arrival has a shorter remaining time",
+          "marks": 2
+        },
+        {
+          "criterion": "P1 starts at time 0 but is preempted by P2 at time 1, since P2's remaining time (4) is less than P1's remaining time (7)",
+          "marks": 1
+        },
+        {
+          "criterion": "P2 then runs from 1 to 5 without further preemption, being the shortest remaining job",
+          "marks": 1
+        },
+        {
+          "criterion": "P2's waiting time equals its start time minus its arrival time, which is 1 - 1 = 0",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given P1(arr=0,burst=5), P2(arr=1,burst=3), P3(arr=2,burst=2) scheduled FCFS by arrival order, compute the completion time, turnaround time, and waiting time for each process.": {
+      "status": "UNVERIFIED",
+      "subtopic": "FCFS",
+      "topic": "CPU Scheduling",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "FCFS runs processes in arrival order without preemption. Turnaround = completion - arrival; waiting = turnaround - burst.",
+      "steps": [
+        "P1 arrives at 0 and runs 0-5: completion 5, turnaround 5 - 0 = 5, waiting 5 - 5 = 0.",
+        "P2 arrives at 1 and must wait until 5; it runs 5-8: completion 8, turnaround 8 - 1 = 7, waiting 7 - 3 = 4.",
+        "P3 arrives at 2, waits until 8, and runs 8-10: completion 10, turnaround 10 - 2 = 8, waiting 8 - 2 = 6.",
+        "Average waiting time = (0 + 4 + 6)/3 = 3.33; average turnaround = (5 + 7 + 8)/3 = 6.67."
+      ],
+      "example": "Gantt chart: P1(0-5) P2(5-8) P3(8-10).",
+      "answer": "P1: CT 5, TAT 5, WT 0; P2: CT 8, TAT 7, WT 4; P3: CT 10, TAT 8, WT 6.",
+      "markingCriteria": [
+        {
+          "criterion": "P1 runs 0-5: completion 5, turnaround 5, waiting 0",
+          "marks": 2
+        },
+        {
+          "criterion": "P2 waits for P1, runs 5-8: completion 8, turnaround 7, waiting 4",
+          "marks": 1
+        },
+        {
+          "criterion": "P3 waits for P1 and P2, runs 8-10: completion 10, turnaround 8, waiting 6",
+          "marks": 1
+        },
+        {
+          "criterion": "turnaround = completion - arrival; waiting = turnaround - burst",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given P1(arr=0,burst=7), P2(arr=2,burst=4), P3(arr=4,burst=1), P4(arr=5,burst=4), simulate preemptive SRTF scheduling and compute the average waiting time across all four processes.": {
+      "status": "UNVERIFIED",
+      "subtopic": "SJF",
+      "topic": "CPU Scheduling",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Track remaining times at every arrival: the process with the strictly smallest remaining time runs. Then waiting = completion - arrival - burst.",
+      "steps": [
+        "t=0: P1 runs (rem 7). t=2: P2 arrives (4) and P1 has 5 left, so P2 preempts P1.",
+        "t=4: P3 arrives (1) and P2 has 2 left; 1 < 2, so P3 preempts P2 and runs 4-5.",
+        "t=5: P4 arrives (4); candidates: P2 (2 left), P4 (4), P1 (5): P2 runs 5-7 and finishes at 7.",
+        "Next shortest: P4 runs 7-11, then P1 runs 11-16.",
+        "Gantt: P1(0-2) P2(2-4) P3(4-5) P2(5-7) P4(7-11) P1(11-16).",
+        "Completion: P1 16, P2 7, P3 5, P4 11. Turnaround = completion - arrival: 16, 5, 1, 6. Waiting = turnaround - burst: 9, 1, 0, 2.",
+        "Average waiting time = (9 + 1 + 0 + 2)/4 = 12/4 = 3.0."
+      ],
+      "example": "P1 waited 2-11 = 9 time units, which is the largest because it has the longest remaining time.",
+      "answer": "Waiting times 9, 1, 0, 2; average = 3.0.",
+      "markingCriteria": [
+        {
+          "criterion": "track remaining burst time at every arrival event, preempting when another process has strictly less remaining time",
+          "marks": 2
+        },
+        {
+          "criterion": "determine the correct sequence of which process runs in each time interval",
+          "marks": 1
+        },
+        {
+          "criterion": "compute each process's completion time, then turnaround time, then waiting time",
+          "marks": 1
+        },
+        {
+          "criterion": "average the four waiting times correctly",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain how you would choose an appropriate time quantum for a time-sharing system with typical interactive CPU bursts of about 8ms, and justify your choice using the responsiveness/overhead tradeoff.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Round Robin",
+      "topic": "CPU Scheduling",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "The quantum balances responsiveness against context-switch overhead. Too small wastes time switching; too large makes Round Robin behave like FCFS.",
+      "steps": [
+        "Observe that typical interactive CPU bursts are about 8 ms; a good rule is that about 80% of bursts should finish within one quantum.",
+        "Pick a quantum slightly above the typical burst, for example 10-15 ms, so most interactive processes complete a burst without being preempted.",
+        "Check the overhead: if a context switch costs about 0.1 ms, a 10 ms quantum wastes about 1%; a 1 ms quantum would waste about 10% and cause many more switches.",
+        "Check responsiveness: with 10 ready processes and 10 ms quanta, the worst wait before getting the CPU is about 100 ms, which is acceptable for interactive use; a 100 ms quantum would raise it to 1 s.",
+        "Choose about 10-15 ms and make it tunable (or use multilevel feedback queues for CPU-bound jobs)."
+      ],
+      "example": "With a quantum of 12 ms, a process with an 8 ms burst finishes in one turn; a 3 ms quantum would split it into three turns and add two extra switches.",
+      "markingCriteria": [
+        {
+          "criterion": "the quantum should be comparable to or slightly larger than typical burst length, e.g. around 8-15ms, so most processes finish within one or two quanta",
+          "marks": 2
+        },
+        {
+          "criterion": "a much smaller quantum increases context-switch overhead disproportionately",
+          "marks": 1
+        },
+        {
+          "criterion": "a much larger quantum reduces responsiveness, approaching FCFS behavior",
+          "marks": 1
+        },
+        {
+          "criterion": "the chosen value should balance these two competing costs",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, using semaphore operations (wait/signal), how the mutual-exclusion semaphore and the empty/full counting semaphores work together to correctly solve the bounded-buffer producer-consumer problem.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Classical Problems",
+      "topic": "Synchronization",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "The producer-consumer buffer needs two kinds of coordination: counting free/full slots, and mutual exclusion while touching the buffer.",
+      "steps": [
+        "Declare semaphores: mutex = 1 (protects the buffer), empty = N (free slots), full = 0 (filled slots).",
+        "Producer: produce an item; wait(empty) (block if the buffer is full); wait(mutex); put the item in the buffer; signal(mutex); signal(full).",
+        "Consumer: wait(full) (block if the buffer is empty); wait(mutex); remove an item; signal(mutex); signal(empty); consume the item.",
+        "Order matters: wait on empty/full BEFORE mutex. If a producer took the mutex first and then blocked on empty, the consumer could never get the mutex and the system would deadlock.",
+        "empty + full always equals N, so the producer cannot overflow and the consumer cannot underflow."
+      ],
+      "example": "N = 5: with an empty buffer the consumer blocks in wait(full) until the producer does signal(full).",
+      "markingCriteria": [
+        {
+          "criterion": "a mutex semaphore protects the buffer's critical section, initialized to 1",
+          "marks": 2
+        },
+        {
+          "criterion": "an empty semaphore tracks free slots, initialized to the buffer size; the producer waits on it before producing",
+          "marks": 1
+        },
+        {
+          "criterion": "a full semaphore tracks filled slots, initialized to 0; the consumer waits on it before consuming",
+          "marks": 1
+        },
+        {
+          "criterion": "the producer signals full and the consumer signals empty after their operation, in the correct order relative to the mutex",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain, with a concrete example, how a race condition could corrupt a shared bank account balance if two threads concurrently execute 'balance = balance + amount' without any synchronization.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Critical Section",
+      "topic": "Synchronization",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "balance = balance + amount is really three steps (load, add, store). If two threads interleave, one update can overwrite the other.",
+      "steps": [
+        "Start with balance = 100; thread A adds 50 and thread B adds 30; the correct final value is 180.",
+        "A loads 100 into a register; before it stores, a context switch occurs and B loads 100 as well.",
+        "B computes 100 + 30 = 130 and stores 130; then A resumes, computes 100 + 50 = 150 and stores 150.",
+        "Final balance = 150, so B's deposit of 30 is lost: the read-modify-write was not atomic.",
+        "Fix: make the update a critical section protected by a mutex or semaphore (lock; balance = balance + amount; unlock) so only one thread executes it at a time."
+      ],
+      "example": "Interleaving A-load, B-load, B-store(130), A-store(150) loses 30; with a lock the result is always 180.",
+      "markingCriteria": [
+        {
+          "criterion": "the read-modify-write of balance is not atomic",
+          "marks": 2
+        },
+        {
+          "criterion": "both threads can read the same old balance value before either writes back",
+          "marks": 1
+        },
+        {
+          "criterion": "one update can be lost (overwritten) by the other",
+          "marks": 1
+        },
+        {
+          "criterion": "the fix is to wrap the operation in a critical section protected by a lock or semaphore",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design a solution to the dining philosophers problem that avoids deadlock, e.g. using resource ordering or a limit on simultaneous diners, and explain why your solution avoids the circular-wait condition.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Critical Section",
+      "topic": "Synchronization",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Deadlock needs circular wait: each philosopher holds one fork and waits for the next. A solution must prevent that cycle.",
+      "steps": [
+        "Model: 5 philosophers and 5 forks, each fork a mutex/semaphore; philosopher i needs forks i and (i+1) mod 5.",
+        "Solution 1 (resource ordering): number the forks 0-4 and always pick up the lower-numbered fork first; philosopher 4 therefore picks fork 0 before fork 4.",
+        "Why it works: waiting forms a chain that always goes from a lower to a higher fork number; a cycle would need a step back from a high to a low number, which never happens, so circular wait is impossible.",
+        "Solution 2 (limit diners): allow at most 4 philosophers to try eating at once (counting semaphore = 4); at least one of them can always get both forks, so there is progress.",
+        "Solution 3: pick up both forks atomically under one mutex or only if both are free; nobody holds one fork while waiting for the other (breaks hold-and-wait).",
+        "Either way, release both forks after eating."
+      ],
+      "example": "Philosopher 4 takes fork 0 then fork 4; philosopher 0 takes fork 0 then fork 1, so they cannot hold each other's forks in a circle.",
+      "markingCriteria": [
+        {
+          "criterion": "e.g. impose a strict ordering on acquiring forks, always picking up the lower-numbered fork first",
+          "marks": 2
+        },
+        {
+          "criterion": "or allow at most N-1 philosophers to attempt eating simultaneously",
+          "marks": 1
+        },
+        {
+          "criterion": "or use a single arbitrator/mutex for picking up both forks atomically",
+          "marks": 1
+        },
+        {
+          "criterion": "explanation of how the chosen approach breaks circular wait specifically",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Using pseudocode-style wait()/signal() operations, describe how you would implement a reader-writer lock allowing multiple concurrent readers but exclusive writers, including how you would track the number of active readers.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Semaphores",
+      "topic": "Synchronization",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "The readers-writers lock lets many readers in at once but gives a writer exclusive access. The first reader locks writers out and the last reader lets them in again.",
+      "steps": [
+        "Shared variables: semaphore rw_mutex = 1 (exclusive access to the data), semaphore mutex = 1 (protects read_count), int read_count = 0.",
+        "Writer: wait(rw_mutex); write the data; signal(rw_mutex).",
+        "Reader entry: wait(mutex); read_count++; if (read_count == 1) wait(rw_mutex); signal(mutex).",
+        "Reader reads the data; other readers can enter at the same time because they only increment read_count.",
+        "Reader exit: wait(mutex); read_count--; if (read_count == 0) signal(rw_mutex); signal(mutex).",
+        "This allows many concurrent readers and exclusive writers; note that this version can starve writers when readers keep arriving."
+      ],
+      "example": "Readers R1, R2 enter; R1 does wait(rw_mutex), R2 does not; a writer blocks until both leave and the last one does signal(rw_mutex).",
+      "markingCriteria": [
+        {
+          "criterion": "a read_count variable protected by its own mutex, used to track active readers",
+          "marks": 2
+        },
+        {
+          "criterion": "the first reader to arrive performs wait() on the resource semaphore, blocking writers; the last reader to leave performs signal()",
+          "marks": 1
+        },
+        {
+          "criterion": "writers perform wait()/signal() directly on the resource semaphore for exclusive access",
+          "marks": 1
+        },
+        {
+          "criterion": "readers do not block each other, only coordinate with writers via the resource semaphore",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A multithreaded inventory system has a bug where, under heavy concurrent load, item counts sometimes become negative. Diagnose the likely synchronization fault and describe the fix using the critical-section concepts covered.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Critical Section",
+      "topic": "Synchronization",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "A check-then-decrement is not atomic. Two threads can both see count > 0 and both decrement, taking the count below zero.",
+      "steps": [
+        "Likely cause: a race condition in code such as if (count > 0) { count = count - 1; } executed by several threads without a lock.",
+        "Example interleaving: count = 1; thread A checks count > 0 (true); thread B checks count > 0 (true); A decrements to 0; B decrements to -1.",
+        "Reproduce with a stress test using many threads buying the same item, and review where count is read and written.",
+        "Fix: make the check and the decrement one critical section: lock(m); if (count > 0) count--; else report 'out of stock'; unlock(m).",
+        "Mutual exclusion makes the sequence atomic, so the second thread sees count = 0 and refuses. Use the same lock everywhere count is accessed (or an atomic compare-and-swap)."
+      ],
+      "example": "With the lock, two buyers of the last item get one success and one 'out of stock' and the count stays 0.",
+      "markingCriteria": [
+        {
+          "criterion": "likely an unprotected (missing-lock) check-then-decrement sequence on the item count, i.e. a race condition",
+          "marks": 2
+        },
+        {
+          "criterion": "two threads can both pass a check that count > 0 before either decrements, causing the count to go negative",
+          "marks": 1
+        },
+        {
+          "criterion": "the fix is to wrap the check-and-decrement sequence in a single critical section protected by a mutex/semaphore",
+          "marks": 1
+        },
+        {
+          "criterion": "this ensures atomicity of the check-then-modify sequence",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design a semaphore-based solution for the dining philosophers problem that avoids deadlock by limiting at most 4 of 5 philosophers to attempt picking up forks simultaneously, and explain why this breaks a necessary deadlock condition.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Semaphores",
+      "topic": "Synchronization",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Allowing only 4 of 5 philosophers to compete for forks guarantees one of them can always get both forks, so the all-hold-one-fork deadlock cannot occur.",
+      "steps": [
+        "Declare semaphores: fork[0..4] each initialized to 1, and room = 4.",
+        "Philosopher i: think; wait(room); wait(fork[i]); wait(fork[(i+1) % 5]); eat; signal(fork[(i+1) % 5]); signal(fork[i]); signal(room).",
+        "Deadlock needs all 5 philosophers each holding one fork and waiting for the next; but at most 4 are inside the room at a time.",
+        "With 4 philosophers and 5 forks, by the pigeonhole principle at least one philosopher can obtain both forks, eat, and release them, letting others continue.",
+        "Therefore the circular-wait (hold-and-wait cycle) condition cannot become complete, so deadlock is impossible; no philosopher starves as long as semaphores are fair (FIFO)."
+      ],
+      "example": "If P0-P3 each hold their left fork, fork 4 is free, so P3 takes it (it needs fork 4 as its right fork), eats and releases.",
+      "markingCriteria": [
+        {
+          "criterion": "introduce a counting semaphore initialized to 4 (room for at most N-1 philosophers) that each philosopher must acquire before attempting to pick up forks",
+          "marks": 2
+        },
+        {
+          "criterion": "philosophers still pick up left/right fork semaphores individually after acquiring the room semaphore",
+          "marks": 1
+        },
+        {
+          "criterion": "this guarantees at least one philosopher cannot be stuck waiting, since not all 5 can hold a fork simultaneously",
+          "marks": 1
+        },
+        {
+          "criterion": "this breaks the conditions needed for the specific all-5-blocked circular deadlock scenario",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given a system with 3 processes and their maximum resource claims, available resources, and current allocations, describe step by step how the Banker's Algorithm decides whether to grant a new resource request.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Avoidance (Banker's Algorithm)",
+      "topic": "Deadlocks",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "The Banker's Algorithm grants a request only if the resulting state is still safe, meaning some order exists in which every process can finish.",
+      "steps": [
+        "Compute Need = Max - Allocation for each process.",
+        "Validate the request: it must be <= the process's Need (else it exceeds its declared maximum, an error) and <= Available (else the process must wait).",
+        "Pretend to grant: Available = Available - Request; Allocation = Allocation + Request; Need = Need - Request.",
+        "Run the safety algorithm: Work = Available; repeatedly find an unfinished process whose Need <= Work, add its Allocation to Work and mark it finished.",
+        "If all processes can finish, the state is safe: grant the request. If not, the state is unsafe: restore the old values and make the process wait."
+      ],
+      "example": "Available = (3,3,2); a process asks (1,0,2) within its Need; after tentative allocation Available = (2,3,0); if a safe order such as P1, P0, P2 exists, the request is granted.",
+      "markingCriteria": [
+        {
+          "criterion": "check the request does not exceed the process's declared maximum or the currently available resources",
+          "marks": 2
+        },
+        {
+          "criterion": "tentatively grant the request, pretending to allocate it",
+          "marks": 1
+        },
+        {
+          "criterion": "run the safety algorithm to check if a safe sequence still exists afterward",
+          "marks": 1
+        },
+        {
+          "criterion": "grant the request only if the resulting state is safe, otherwise make the process wait",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe two different strategies an operating system could use to recover once a deadlock has been detected, and discuss a drawback of each.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Detection and Recovery",
+      "topic": "Deadlocks",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "After detection the OS must break the cycle by removing at least one deadlocked process or taking back resources, each with a cost.",
+      "steps": [
+        "Strategy 1, process termination: abort all deadlocked processes (certain but costly) or abort one at a time until the cycle disappears (needs re-running detection after each abort).",
+        "Choose victims by priority, work done so far, resources held and how many more they need.",
+        "Drawback of termination: lost computation and possible inconsistent data (for example a half-updated file or database).",
+        "Strategy 2, resource preemption: take resources from some processes and give them to others until the deadlock is broken; the victim is rolled back to a safe state.",
+        "Drawback of preemption: rollback requires checkpoints and is complex, and the same process could be chosen repeatedly and starve, so a limit such as counting rollbacks is needed."
+      ],
+      "example": "Two processes hold a printer and a tape drive and each wants the other's; aborting one frees its device so the other can finish.",
+      "markingCriteria": [
+        {
+          "criterion": "process termination, aborting one or all deadlocked processes - drawback: lost work or data",
+          "marks": 2
+        },
+        {
+          "criterion": "resource preemption, taking resources from some processes and rolling them back - drawback: rollback complexity or repeated preemption of the same process",
+          "marks": 1
+        },
+        {
+          "criterion": "the choice of which process to target matters for fairness and cost",
+          "marks": 1
+        },
+        {
+          "criterion": "both strategies break the deadlock by removing a necessary condition for the stuck cycle",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "For each of the four necessary deadlock conditions, give one concrete real-system example of a prevention technique that negates it.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Necessary Conditions",
+      "topic": "Deadlocks",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Deadlock requires all four conditions at once, so negating any one prevents it. Each prevention technique has practical costs.",
+      "steps": [
+        "Mutual exclusion: make resources shareable where possible (read-only files, spooling a printer so many jobs can queue); some resources, such as a mutex or tape drive, are inherently non-shareable.",
+        "Hold and wait: require a process to request all resources at the start (or release everything before asking again); this lowers utilization and may cause starvation.",
+        "No preemption: if a process holding resources requests one that is unavailable, make it release what it holds (or preempt from a waiting process) and restart later; practical for CPU registers or memory, not for printers.",
+        "Circular wait: impose a global ordering on resource types and require requests in increasing order, for example lock ordering in a database or kernel.",
+        "Preventing any single condition is enough to make deadlock impossible."
+      ],
+      "example": "A database uses lock ordering by table id, which removes circular wait because no one can wait for a lower-numbered lock while holding a higher one.",
+      "markingCriteria": [
+        {
+          "criterion": "mutual exclusion: use shareable/read-only resources where possible, though not always feasible for all resources",
+          "marks": 2
+        },
+        {
+          "criterion": "hold and wait: require processes to request all resources upfront",
+          "marks": 1
+        },
+        {
+          "criterion": "no preemption: allow forced preemption of held resources with rollback",
+          "marks": 1
+        },
+        {
+          "criterion": "circular wait: impose a strict global resource ordering",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given Available = [3,3,2] and processes with Max and Allocation matrices typical of a Banker's Algorithm example, describe the procedure (not necessarily exact numbers) for computing the Need matrix and finding a safe sequence.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Avoidance (Banker's Algorithm)",
+      "topic": "Deadlocks",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "A safe state means there is an order in which each process can obtain its remaining needs and finish. The algorithm finds such a sequence step by step.",
+      "steps": [
+        "Compute Need[i][j] = Max[i][j] - Allocation[i][j] for every process i and resource j.",
+        "Set Work = Available and Finish[i] = false for all i.",
+        "Find a process i with Finish[i] = false and Need[i] <= Work (component-wise).",
+        "Pretend it runs to completion and releases its resources: Work = Work + Allocation[i]; Finish[i] = true; append i to the sequence.",
+        "Repeat until all processes are finished (the state is safe and the sequence is a safe sequence) or no such process exists (the state is unsafe)."
+      ],
+      "example": "With Work = (3,3,2), a process whose Need is (1,2,2) can run; after it finishes, Work grows by its Allocation, which may let the next process run.",
+      "markingCriteria": [
+        {
+          "criterion": "compute Need = Max - Allocation for each process",
+          "marks": 2
+        },
+        {
+          "criterion": "find a process whose Need can be satisfied by the current Available",
+          "marks": 1
+        },
+        {
+          "criterion": "simulate finishing that process by adding its Allocation back to Available",
+          "marks": 1
+        },
+        {
+          "criterion": "repeat until all processes are sequenced (safe) or no process can proceed (unsafe)",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A system is in a safe state with a known safe sequence. A new resource request arrives from a process that is part of that safe sequence. Explain the full procedure the Banker's Algorithm uses to decide whether to grant it, and what happens if granting it would make the state unsafe.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Avoidance (Banker's Algorithm)",
+      "topic": "Deadlocks",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Being part of the current safe sequence does not exempt a request from the check. The Banker's Algorithm re-tests safety with the request pretended to be granted.",
+      "steps": [
+        "Check the request: Request <= Need of that process (otherwise it exceeds its declared maximum, an error). Then check Request <= Available; if not, the process waits.",
+        "Tentatively allocate: Available = Available - Request; Allocation = Allocation + Request; Need = Need - Request.",
+        "Run the safety algorithm on the new state to search for a sequence in which all processes can finish.",
+        "If a safe sequence exists, the allocation becomes permanent and the process gets its resources.",
+        "If no safe sequence exists, the state would be unsafe: roll back Available, Allocation and Need to their old values and make the process wait until resources are released.",
+        "The old safe sequence is not enough because the request changes Available and the other processes' Needs."
+      ],
+      "example": "A request that leaves Available = (0,0,0) while every other process still needs something would be refused, even if currently safe.",
+      "markingCriteria": [
+        {
+          "criterion": "check that request <= process's Need and request <= Available, otherwise treat it as an error or make the process wait",
+          "marks": 2
+        },
+        {
+          "criterion": "tentatively update Available, Allocation, and Need as if the request were granted",
+          "marks": 1
+        },
+        {
+          "criterion": "run the safety algorithm on this tentative state to search for a safe sequence",
+          "marks": 1
+        },
+        {
+          "criterion": "if no safe sequence exists, i.e. unsafe, roll back the tentative allocation and make the process wait instead",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design a complete deadlock-prevention policy for a system with multiple resource types that combines negating hold-and-wait with negating circular-wait, and explain why combining two prevention techniques might still be preferable to relying on just one.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Necessary Conditions",
+      "topic": "Deadlocks",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Negating one condition is enough in theory, but each technique has costs. Combining two lets each be applied in a milder form.",
+      "steps": [
+        "Policy part 1 (hold and wait): a process must request in 'batches': it may ask for a set of related resources atomically at the start of each phase and must release them before requesting a new batch, rather than all resources for its lifetime.",
+        "Policy part 2 (circular wait): resource types are ranked globally (for example disk < printer < tape); within a batch or phase, further requests must be in increasing rank.",
+        "Together: the batch rule stops a process from holding resources while waiting for unrelated ones; the ranking rule orders what is taken inside a batch.",
+        "Mutual exclusion is kept for non-shareable resources; no preemption is used only where a resource's state can be saved.",
+        "Why combine: using only hold-and-wait negation (all resources up front) wastes resources held for long; using only ordering restricts program structure. Combining allows shorter holding times and fewer constraints.",
+        "Trade-off: more complex rules and programmer discipline versus better utilization and flexibility."
+      ],
+      "example": "A job requests (disk, printer) as one batch in rank order, finishes, releases both, and then requests (tape) as the next batch.",
+      "markingCriteria": [
+        {
+          "criterion": "require all resources requested upfront, negating hold-and-wait, or impose a global resource ranking, negating circular-wait",
+          "marks": 2
+        },
+        {
+          "criterion": "combining techniques can reduce the practical downsides of relying on just one approach, e.g. reducing how early resources must be held",
+          "marks": 1
+        },
+        {
+          "criterion": "negating just one condition is already sufficient in theory, but combining can improve utilization or flexibility in practice",
+          "marks": 1
+        },
+        {
+          "criterion": "tradeoffs include added policy complexity versus utilization benefits",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A system uses 32-bit logical addresses and a page size of 4 KB. Describe how a given logical address is split into a page number and an offset, and explain what each part is used for.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Paging",
+      "topic": "Memory Management",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "With paging, the address is divided into a page number and an offset. The page size decides how many low bits are the offset.",
+      "steps": [
+        "Page size 4 KB = 2^12 bytes, so the offset needs 12 bits (the low-order bits).",
+        "The remaining 32 - 12 = 20 high-order bits are the page number, so the logical space has 2^20 (about one million) pages.",
+        "The offset says which byte inside the page; it is not changed by translation.",
+        "The page number is used as an index into the page table, whose entry gives the frame number.",
+        "Physical address = frame number x 4096 + offset (frame number concatenated with the offset)."
+      ],
+      "example": "Logical address 0x00403ABC: page number = 0x00403 (the top 20 bits), offset = 0xABC (the low 12 bits).",
+      "markingCriteria": [
+        {
+          "criterion": "4 KB equals 2^12 bytes, so the offset needs 12 low-order bits of the address",
+          "marks": 2
+        },
+        {
+          "criterion": "the remaining 32 - 12 = 20 bits form the page number from the high-order bits",
+          "marks": 1
+        },
+        {
+          "criterion": "the offset identifies the exact byte within the selected page/frame",
+          "marks": 1
+        },
+        {
+          "criterion": "the page number is used to index into the page table to find the physical frame number",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, how first-fit, best-fit, and worst-fit differ when allocating a new process to a free memory partition, given a list of free blocks of varying sizes.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Contiguous Allocation",
+      "topic": "Memory Management",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "The three policies differ in which free hole is chosen for a new process. They trade speed against fragmentation.",
+      "steps": [
+        "Make a list of free blocks in memory order.",
+        "First-fit: scan from the start (or from the last position) and take the first block that is large enough; fast, tends to leave small fragments near the beginning.",
+        "Best-fit: scan the whole list and take the smallest block that is large enough; leaves the smallest leftover, but is slower and can produce many tiny unusable holes.",
+        "Worst-fit: scan the whole list and take the largest block; the leftover is large enough to be useful, but large blocks get used up quickly.",
+        "If the block is larger than needed the remainder stays as a new, smaller free block; if none fits, the process waits or compaction is needed.",
+        "In practice first-fit and best-fit are better than worst-fit in speed and utilization."
+      ],
+      "example": "Holes 100, 500, 200; request 150: first-fit takes 500, best-fit takes 200, worst-fit takes 500.",
+      "markingCriteria": [
+        {
+          "criterion": "first-fit scans free blocks in order and selects the first one large enough",
+          "marks": 2
+        },
+        {
+          "criterion": "best-fit scans all free blocks and selects the smallest one that is still large enough",
+          "marks": 1
+        },
+        {
+          "criterion": "worst-fit scans all free blocks and selects the largest available block",
+          "marks": 1
+        },
+        {
+          "criterion": "each approach has its own fragmentation/speed tradeoff worth discussing",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given a page size of 1 KB and a process with a page table mapping page 0 to frame 5, page 1 to frame 2, and page 2 to frame 9, explain how logical address 2300 (decimal) is translated to a physical address.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Paging",
+      "topic": "Memory Management",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Translation splits the logical address with division and modulo, then replaces the page number with the frame number from the page table.",
+      "steps": [
+        "Page size = 1 KB = 1024 bytes.",
+        "Page number = floor(2300 / 1024) = 2, because 2 x 1024 = 2048 <= 2300 < 3072.",
+        "Offset = 2300 mod 1024 = 2300 - 2048 = 252.",
+        "Look up page 2 in the page table: frame 9.",
+        "Physical address = 9 x 1024 + 252 = 9216 + 252 = 9468."
+      ],
+      "example": "If it had been page 0 (frame 5) the same offset would give 5 x 1024 + 252 = 5372.",
+      "answer": "Physical address 9468.",
+      "markingCriteria": [
+        {
+          "criterion": "page size is 1024 bytes, so page number = floor(2300/1024) = 2 and offset = 2300 mod 1024 = 252",
+          "marks": 2
+        },
+        {
+          "criterion": "look up page 2 in the page table to get frame number 9 per the given mapping",
+          "marks": 1
+        },
+        {
+          "criterion": "physical address = frame_number * page_size + offset = 9*1024 + 252 = 9468",
+          "marks": 1
+        },
+        {
+          "criterion": "this requires correct division/modulo reasoning for page number and offset",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given free memory blocks of sizes 100KB, 500KB, 200KB, 300KB, 600KB (in that order) and incoming process requests of 212KB, 417KB, and 112KB (in that order), determine which block each request is allocated to under first-fit, and separately under best-fit.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Contiguous Allocation",
+      "topic": "Memory Management",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "First-fit chooses the first hole that fits; best-fit chooses the smallest hole that fits. Remaining space after each allocation stays available.",
+      "steps": [
+        "Free blocks in order: 100, 500, 200, 300, 600 (KB). Requests: 212, 417, 112.",
+        "First-fit: 212 -> 500 (first block big enough; 288 left). 417 -> 600 (500 now has only 288; 600 is first that fits; 183 left). 112 -> 500 (its remaining 288 is the first with enough; 176 left).",
+        "Best-fit: 212 -> 300 (smallest block >= 212; 88 left). 417 -> 500 (smallest >= 417; 83 left). 112 -> 200 (smallest >= 112; 88 left).",
+        "Compare: first-fit leftovers are 176, 183 plus untouched 100, 200, 300; best-fit leftovers are 88, 83, 88, with 100 and 600 untouched.",
+        "Best-fit leaves the large 600 KB block intact (a request up to 600 could still be served) but creates small leftover pieces; first-fit left fewer large blocks."
+      ],
+      "example": "After best-fit, a fourth request of 500 KB can still be satisfied by the 600 KB block; after first-fit the biggest remaining hole is 300 KB.",
+      "answer": "First-fit: 212->500, 417->600, 112->500's remainder. Best-fit: 212->300, 417->500, 112->200.",
+      "markingCriteria": [
+        {
+          "criterion": "first-fit allocates 212KB to the 500KB block, 417KB to the 600KB block, and 112KB to whichever block still has enough remaining space scanned first",
+          "marks": 2
+        },
+        {
+          "criterion": "best-fit allocates 212KB to the 300KB block (closest fit), 417KB to the 500KB block, and 112KB to the 200KB block",
+          "marks": 1
+        },
+        {
+          "criterion": "the reasoning should show understanding of scanning order for first-fit versus closest-size selection for best-fit",
+          "marks": 1
+        },
+        {
+          "criterion": "best-fit tends to leave smaller leftover fragments than first-fit",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design a segmentation scheme for a process consisting of a code segment, a global data segment, and a stack segment, explaining what protection bits you would set for each segment and why.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Segmentation",
+      "topic": "Memory Management",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Segments match the program's logical parts, so protection can differ per segment. Each segment table entry holds base, limit and protection bits.",
+      "steps": [
+        "Create a segment table with three entries: code, global data, stack; each has base address, limit (length) and protection bits (R, W, X).",
+        "Code segment: read + execute, no write: stops the program (or an attacker) from modifying its own instructions and lets several processes share the same code safely.",
+        "Global data segment: read + write, no execute: data must be changeable but must not be run as code (prevents injected-data attacks).",
+        "Stack segment: read + write, no execute, marked to grow in the downward direction with a guard/limit so overflow is detected.",
+        "The hardware checks every access against limit and permission bits; a violation causes a trap (segmentation fault) to the OS.",
+        "This gives least privilege to each part."
+      ],
+      "example": "A buffer-overflow that tries to jump into the stack data faults because the stack segment lacks execute permission.",
+      "markingCriteria": [
+        {
+          "criterion": "code segment: read and execute, but not write, to prevent accidental or malicious code modification",
+          "marks": 2
+        },
+        {
+          "criterion": "data segment: read and write, but not execute, to prevent treating data as executable code",
+          "marks": 1
+        },
+        {
+          "criterion": "stack segment: read and write, grows dynamically, not execute",
+          "marks": 1
+        },
+        {
+          "criterion": "these protection bits enforce the principle of least privilege appropriate to each segment's purpose",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain, step by step, how a two-level page table would translate a logical address into a physical address, assuming the address splits into an outer page number, an inner page number, and an offset.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Paging",
+      "topic": "Memory Management",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "A two-level page table keeps the page table itself paged, so only the parts in use occupy memory. The address is divided into p1, p2 and offset d.",
+      "steps": [
+        "Split the logical address into outer page number p1, inner page number p2 and offset d.",
+        "Use p1 as an index into the outer page table (its base is in a register such as PTBR) to get the address of an inner page table; if the entry is invalid, a page fault or error occurs.",
+        "Use p2 as an index into that inner page table to get the frame number; if the entry is marked invalid, the page is not in memory and a page fault occurs.",
+        "Physical address = frame number x page size + d (the offset is copied unchanged).",
+        "Access memory at the physical address; the TLB caches the p1/p2 -> frame result so most accesses skip the table walk.",
+        "Cost: two extra memory references on a TLB miss (three in total with the data access) but far less memory for sparse address spaces."
+      ],
+      "example": "With 10-bit p1, 10-bit p2 and 12-bit offset, a 32-bit address uses at most 1024 inner tables of 1024 entries each, but only used ones are allocated.",
+      "markingCriteria": [
+        {
+          "criterion": "the outer page number indexes into the outer page table to find the address of the correct inner (second-level) page table",
+          "marks": 2
+        },
+        {
+          "criterion": "the inner page number indexes into that second-level page table to find the actual physical frame number",
+          "marks": 1
+        },
+        {
+          "criterion": "the offset is added to the frame's base address to get the exact physical address",
+          "marks": 1
+        },
+        {
+          "criterion": "if either level's entry is marked invalid, a page fault occurs instead of completing the translation",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain, step by step, the chain of events that leads a system into thrashing as the degree of multiprogramming is increased beyond the point of adequate frame availability.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Thrashing",
+      "topic": "Virtual Memory",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Thrashing occurs when processes spend more time paging than computing because there are too few frames for their working sets.",
+      "steps": [
+        "The OS sees low CPU utilization and raises the degree of multiprogramming by admitting more processes.",
+        "Memory is divided among more processes, so each has fewer frames than its working set needs.",
+        "Each process page-faults frequently; with global replacement it steals frames from others, who then fault too.",
+        "Processes wait on the paging disk, so the ready queue empties and CPU utilization falls even further.",
+        "A naive scheduler sees low utilization and admits even more processes, worsening the cycle: thrashing.",
+        "Remedy: limit multiprogramming, use the working-set or page-fault-frequency model, or add memory."
+      ],
+      "example": "With 100 frames and 5 processes needing 25 each everything is fine; with 10 processes each gets 10 frames and faults constantly.",
+      "markingCriteria": [
+        {
+          "criterion": "more processes are admitted without adding more frames",
+          "marks": 2
+        },
+        {
+          "criterion": "each process ends up with fewer frames than its working set needs",
+          "marks": 1
+        },
+        {
+          "criterion": "processes constantly page fault, evicting pages that other processes need, causing them to fault too",
+          "marks": 1
+        },
+        {
+          "criterion": "CPU utilization drops as more time is spent paging instead of computing, which can trigger admitting even more processes under a naive policy, worsening the cycle",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "For the page reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 with 4 available frames, trace FIFO page replacement and count the total number of page faults.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Page Replacement Algorithms",
+      "topic": "Virtual Memory",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "FIFO evicts the page that has been in memory the longest. With 4 frames this string gives 10 faults.",
+      "steps": [
+        "Frames start empty. 1, 2, 3, 4 each cause a fault (4 faults); frames = [1,2,3,4].",
+        "Next 1 is a hit and 2 is a hit.",
+        "5: fault, evict the oldest (1): frames = [2,3,4,5] (5 faults).",
+        "1: fault, evict 2: [3,4,5,1] (6). 2: fault, evict 3: [4,5,1,2] (7). 3: fault, evict 4: [5,1,2,3] (8). 4: fault, evict 5: [1,2,3,4] (9). 5: fault, evict 1: [2,3,4,5] (10).",
+        "Total number of page faults = 10 and the hits are only the two (the second 1 and 2)."
+      ],
+      "example": "Interesting: with 3 frames the same string gives 9 faults, fewer than with 4 frames: this is Belady's anomaly for FIFO.",
+      "answer": "10 page faults.",
+      "markingCriteria": [
+        {
+          "criterion": "track the FIFO queue of resident pages, evicting the oldest page on a fault once all 4 frames are full",
+          "marks": 2
+        },
+        {
+          "criterion": "faults occur on the initial fill of 1,2,3,4, then on 5 (evicting 1), 1 (evicting 2), 2 (evicting 3), 3 (evicting 4), 4 (evicting 5), and 5 (evicting 1)",
+          "marks": 1
+        },
+        {
+          "criterion": "the total fault count should follow from a careful trace with correct FIFO eviction order",
+          "marks": 1
+        },
+        {
+          "criterion": "hits occur only when a page is already resident at the time it is referenced",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "For the page reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2 with 3 frames, compare the number of page faults produced by FIFO versus LRU, and explain which performs better for this specific string.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Page Replacement Algorithms",
+      "topic": "Virtual Memory",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "LRU evicts the page unused for the longest time, which exploits temporal locality. For this string LRU gives fewer faults than FIFO.",
+      "steps": [
+        "FIFO with 3 frames: 7F 0F 1F 2F(evict 7) 0H 3F(evict 0) 0F(evict 1) 4F(evict 2) 2F(evict 3) 3F(evict 0) 0F(evict 4) 3H 2H: 10 faults.",
+        "LRU with 3 frames: 7F 0F 1F 2F(evict 7) 0H 3F(evict 1) 0H 4F(evict 2) 2F(evict 3) 3F(evict 0) 0F(evict 4) 3H 2H: 9 faults.",
+        "Compare: FIFO = 10 faults, LRU = 9 faults, so LRU is better by one fault on this string.",
+        "Reason: LRU keeps recently used pages (such as 0), while FIFO evicts 0 simply because it is old even though it is used again soon.",
+        "In general LRU is at least as good when the program has temporal locality; the optimal algorithm would give 7 faults."
+      ],
+      "example": "At the sixth reference (3), FIFO evicts 0 and then immediately faults on 0 again, whereas LRU keeps 0.",
+      "answer": "FIFO 10 faults, LRU 9 faults; LRU performs better.",
+      "markingCriteria": [
+        {
+          "criterion": "trace FIFO replacement for the string with 3 frames, counting faults",
+          "marks": 2
+        },
+        {
+          "criterion": "trace LRU replacement for the same string with 3 frames, counting faults",
+          "marks": 1
+        },
+        {
+          "criterion": "compare the two totals, noting LRU typically performs at least as well as FIFO, often better on strings with temporal locality",
+          "marks": 1
+        },
+        {
+          "criterion": "correctly identify which references are hits versus faults at each step for both algorithms",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A server is observed to have very high CPU utilization initially as load increases, but then utilization suddenly crashes as even more processes are added. Explain this observed curve in terms of thrashing, and propose a monitoring-based fix.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Thrashing",
+      "topic": "Virtual Memory",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "The curve is the classic thrashing graph: utilization rises with multiprogramming, then collapses once frames are insufficient.",
+      "steps": [
+        "At low load adding processes keeps the CPU busy when others wait for I/O, so utilization rises.",
+        "Past a critical degree of multiprogramming the total working sets exceed physical memory, so processes lose needed frames.",
+        "Page-fault rate explodes; processes spend their time waiting for the paging disk, so the CPU is idle: utilization crashes (thrashing).",
+        "Fix by monitoring: track page-fault rate (or working-set sizes) per process and system-wide paging activity and CPU utilization.",
+        "When the fault rate exceeds an upper threshold or the sum of working sets exceeds the available frames, suspend/swap out some processes (lower the multiprogramming level) and resume them when frames are available.",
+        "Also avoid admitting new processes while the fault rate is high; use local replacement to confine the damage."
+      ],
+      "example": "If total working-set demand is 120 frames and memory has 100, the OS swaps out one 30-frame process; the rest then run without faulting heavily.",
+      "markingCriteria": [
+        {
+          "criterion": "utilization initially rises as more processes fill idle CPU time, a form of good multiprogramming",
+          "marks": 2
+        },
+        {
+          "criterion": "beyond a critical point, processes lack enough frames, causing a thrashing cascade of excessive paging",
+          "marks": 1
+        },
+        {
+          "criterion": "utilization crashes because the CPU is mostly waiting on page-fault I/O instead of computing",
+          "marks": 1
+        },
+        {
+          "criterion": "the fix is to monitor page-fault rate/working sets and suspend or swap out some processes, reducing the multiprogramming degree, when thrashing is detected",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design a monitoring and mitigation policy, combining the working-set model and the page-fault-frequency approach, that an OS could use to detect and respond to thrashing in real time.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Thrashing",
+      "topic": "Virtual Memory",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "The working-set model decides how many frames a process needs; page-fault frequency (PFF) reacts quickly to the actual fault rate. Combined they detect and relieve thrashing.",
+      "steps": [
+        "Measure for each process the working set WSS_i (the distinct pages referenced in the last window of delta references) and its page-fault rate per time interval.",
+        "Compute total demand D = sum of WSS_i and compare it with the number of available frames m.",
+        "If D > m, the system is (or soon will be) thrashing: pick a victim process (lowest priority or youngest) and suspend/swap it out, freeing its frames.",
+        "If D <= m, give each process frames equal to its working set; admit or resume a process only when its working set fits in the free frames.",
+        "PFF control: set an upper and a lower fault-rate threshold; if a process exceeds the upper threshold, give it more frames; if it is below the lower threshold, take frames away.",
+        "If no free frames exist when a process needs more, suspend a process; resume suspended processes when the fault rates fall; log events so the thresholds can be tuned."
+      ],
+      "example": "Thresholds 2 and 10 faults/sec: a process at 15 faults/sec receives 2 more frames; one at 0.5 faults/sec gives up 1 frame.",
+      "markingCriteria": [
+        {
+          "criterion": "continuously track each process's working-set size and/or page-fault rate",
+          "marks": 2
+        },
+        {
+          "criterion": "define upper and lower threshold rates to detect when a process has too many or too few frames",
+          "marks": 1
+        },
+        {
+          "criterion": "reallocate frames among processes based on these signals, or reduce the multiprogramming degree by suspending a process if frames cannot be freed elsewhere",
+          "marks": 1
+        },
+        {
+          "criterion": "the goal is to keep every active process's fault rate within an acceptable band, avoiding the feedback loop that causes thrashing",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "For the page reference string 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6 with 3 frames, trace the Optimal (OPT) page replacement algorithm and count the page faults. Then explain why no other algorithm examined (FIFO, LRU) could produce fewer faults on this same string.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Page Replacement Algorithms",
+      "topic": "Virtual Memory",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "OPT evicts the page whose next use is farthest in the future. It needs future knowledge so it is a benchmark, and no algorithm can have fewer faults.",
+      "steps": [
+        "Reference string: 1 2 3 4 2 1 5 6 2 1 2 3 7 6 3 2 1 2 3 6; 3 frames.",
+        "1, 2, 3 fault (3). 4 faults: next uses are 2 (soon), 1 (soon), 3 (later), so evict 3: [1,2,4] (4 faults). 2 and 1 are hits.",
+        "5 faults: 4 is never used again, evict 4: [1,2,5] (5). 6 faults: 5 never used again, evict 5: [1,2,6] (6). 2, 1, 2 hit.",
+        "3 faults (position 12): next uses are 1 at position 17, 2 at 16 and 6 at 14, so evict 1: [2,6,3] (7). 7 faults (position 13): next uses are 2 at 16, 6 at 14 and 3 at 15, so evict 2: [6,3,7] (8). 6 and 3 hit.",
+        "2 faults: 7 is never used again, evict 7: [6,3,2] (9). 1 faults: next uses: 2 (17), 3 (19), 6 (20), evict 6: [3,2,1] (10). 2, 3 hit. 6 faults (11).",
+        "Total OPT faults = 11.",
+        "Why no algorithm can do better: at each fault OPT removes the page needed farthest in the future (or never), so it never causes a fault earlier than necessary. FIFO and LRU lack future knowledge and can only equal this count: FIFO gives 16 and LRU gives 15 on this string."
+      ],
+      "example": "Counts for this string with 3 frames: OPT 11, LRU 15, FIFO 16.",
+      "answer": "OPT = 11 page faults; OPT is optimal because it evicts the page whose next use is farthest away.",
+      "markingCriteria": [
+        {
+          "criterion": "at each fault, OPT looks ahead in the given string to evict the page that will not be needed for the longest time, or never again",
+          "marks": 2
+        },
+        {
+          "criterion": "a careful trace of the specific string is needed to determine the resulting fault count",
+          "marks": 1
+        },
+        {
+          "criterion": "OPT is proven to be optimal, the minimum possible faults, for any given reference string, since it uses perfect future knowledge",
+          "marks": 1
+        },
+        {
+          "criterion": "other algorithms, lacking future knowledge, can only match but never beat OPT's fault count",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, how the file system uses an inode to locate the 10th data block of a large file, assuming the inode contains direct pointers to the first several blocks and indirect pointers for the rest.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Inodes and Indexing",
+      "topic": "File Systems",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "An inode holds a few direct block pointers and pointers to index blocks, so small files are fast and large files are still possible.",
+      "steps": [
+        "Block numbering starts at 0 for the first data block, so the 10th block of the file is logical block 9 (or block 10 if counted from 1; the idea is the same).",
+        "The file system reads the inode (from its inode number) and checks if the logical block number is below the number of direct pointers (typically 12).",
+        "With 12 direct pointers, blocks 0-11 are reached directly: take direct pointer number 9 and read the data block at that disk address.",
+        "Only if the number were 12 or more would the system follow the single-indirect pointer: read that index block and use the entry (block number - 12) to get the data block address.",
+        "The data block is read (using the buffer cache if possible) and the bytes returned to the process."
+      ],
+      "example": "Logical block 9 is in direct[9]; logical block 20 would be in the indirect block entry 8 (20 - 12).",
+      "markingCriteria": [
+        {
+          "criterion": "check whether the 10th block is covered by the inode's direct pointers, a small number such as 12 in classic Unix inodes",
+          "marks": 2
+        },
+        {
+          "criterion": "if beyond the direct pointers, follow the single-indirect pointer to a block containing further pointers",
+          "marks": 1
+        },
+        {
+          "criterion": "use the appropriate entry in that indirect block to find the actual data block",
+          "marks": 1
+        },
+        {
+          "criterion": "this structure allows locating any block through at most a few pointer hops, without storing every pointer directly in the inode",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Compare the bit vector and linked-list approaches to free space management in terms of the space overhead each imposes and how quickly each can find a free block.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Free Space Management",
+      "topic": "File Systems",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Both track free disk blocks but differ in overhead and in how easily a free block (or a run of them) is found.",
+      "steps": [
+        "Bit vector: one bit per block (1 = free); space = number of blocks / 8 bytes, e.g. a 1 TB disk with 4 KB blocks has 2^28 blocks = 32 MB of bitmap.",
+        "Finding a free block: scan for the first 1-bit, which is quick with word-size operations, and the bitmap can be kept in memory; finding n contiguous free blocks is easy.",
+        "Linked list: each free block holds a pointer to the next free block, so the extra space is zero beyond the blocks themselves (the list lives in free blocks) but there is a list head pointer.",
+        "Finding one free block is O(1) (take the head), but walking the list to find contiguous space or to count free blocks is slow because each step reads a disk block.",
+        "Summary: bit vector costs fixed space but supports fast searching for contiguous free space; linked list costs almost no extra space but is slow to traverse."
+      ],
+      "example": "Allocating 8 contiguous blocks: a bit vector finds eight consecutive 1s quickly; a linked list may need many disk reads.",
+      "markingCriteria": [
+        {
+          "criterion": "a bit vector is compact, one bit per block, but a full scan may be needed to find a free block unless auxiliary structures are kept",
+          "marks": 2
+        },
+        {
+          "criterion": "a linked list has overhead of one pointer per free block, but finding a free block is typically a quick pop from the head of the free list",
+          "marks": 1
+        },
+        {
+          "criterion": "a bit vector supports finding contiguous runs of free blocks more easily than a plain linked list",
+          "marks": 1
+        },
+        {
+          "criterion": "there is a tradeoff between space efficiency and lookup speed between the two",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A video-editing application mostly performs large, sequential reads/writes of entire files, rarely seeking to arbitrary offsets. Recommend which file allocation method, contiguous, linked, or indexed, best suits this workload, and justify your choice.": {
+      "status": "UNVERIFIED",
+      "subtopic": "File Allocation Methods",
+      "topic": "File Systems",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "The workload is large, sequential and whole-file, so allocation that keeps blocks together gives the best throughput.",
+      "steps": [
+        "Contiguous allocation stores a file in adjacent blocks, so sequential reads need almost no seeks and run at disk speed.",
+        "Linked allocation also works for sequential access, but every block holds a pointer (less data per block), blocks may be scattered (more seeks), and a lost pointer breaks the chain.",
+        "Indexed allocation supports random access well, which this workload does not need, and needs an extra index block lookup.",
+        "Recommendation: contiguous allocation (or extents, a modern form of it), because the workload is sequential and benefits from the fewest seeks.",
+        "Drawbacks to accept: external fragmentation and difficulty growing a file; mitigate by pre-allocating the file size or using extents and periodic defragmentation."
+      ],
+      "example": "Reading a 4 GB video from contiguous extents takes one seek plus a long sequential transfer.",
+      "markingCriteria": [
+        {
+          "criterion": "contiguous allocation is well suited to sequential access patterns because blocks are adjacent, minimizing seek overhead",
+          "marks": 2
+        },
+        {
+          "criterion": "linked allocation is also reasonably fine for pure sequential access, with no random seeking needed, but has pointer overhead and poor growth behavior",
+          "marks": 1
+        },
+        {
+          "criterion": "indexed allocation adds an extra lookup step not strictly needed for pure sequential workloads",
+          "marks": 1
+        },
+        {
+          "criterion": "the justification should weigh contiguous allocation's sequential-access speed against its fragmentation/growth drawbacks for this specific use case",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design a directory structure for a university's shared file server supporting multiple departments, each with multiple users, where some files, such as shared course materials, need to be accessible from more than one department's directory. Explain which directory structure type you would use and why.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Directory Structures",
+      "topic": "File Systems",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "A tree gives clean organization but only one parent per file. Sharing across departments needs links, which makes the structure an acyclic graph.",
+      "steps": [
+        "Base layout: a tree with a root directory, one directory per department and a subdirectory per user, giving natural ownership and permissions.",
+        "Requirement: shared course materials must appear in more than one department directory; a pure tree allows only one parent, so the material would have to be copied (duplicates that go out of date).",
+        "Use an acyclic-graph directory: allow links (hard links or symbolic links) so one file or directory is reachable from several departments' directories without copying.",
+        "Prevent cycles: do not allow links to directories that would create a loop (or detect them); keep reference counts so a shared file is deleted only when the last link is removed.",
+        "Control access with permissions or ACLs per department and user, and handle dangling symbolic links."
+      ],
+      "example": "/CS/shared/DB-notes and /EEE/shared/DB-notes both point to the same files with link counts of 2.",
+      "markingCriteria": [
+        {
+          "criterion": "a tree-structured directory as the base organization, department -> user subdirectories",
+          "marks": 2
+        },
+        {
+          "criterion": "an acyclic-graph structure, supporting links/shared subdirectories, to let shared course materials appear under multiple department directories without duplicating the actual files",
+          "marks": 1
+        },
+        {
+          "criterion": "an explanation of why a strict tree alone cannot support this sharing requirement since it allows only one parent",
+          "marks": 1
+        },
+        {
+          "criterion": "care taken to avoid introducing cycles, which acyclic-graph structures must guard against",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A Unix-style inode has 12 direct pointers, 1 single-indirect pointer, 1 double-indirect pointer, and 1 triple-indirect pointer. Given a block size of 4 KB and a pointer size of 4 bytes, so each indirect block holds 1024 pointers, calculate the approximate maximum file size such a scheme can represent, showing your reasoning for each level's contribution.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Inodes and Indexing",
+      "topic": "File Systems",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "The maximum file size is the sum of the data reachable through each pointer level. Each level multiplies by 1024 pointers per indirect block.",
+      "steps": [
+        "Direct: 12 x 4 KB = 48 KB.",
+        "Single indirect: 1024 x 4 KB = 4 MB.",
+        "Double indirect: 1024 x 1024 x 4 KB = 4 GB.",
+        "Triple indirect: 1024 x 1024 x 1024 x 4 KB = 4 TB.",
+        "Total = 48 KB + 4 MB + 4 GB + 4 TB, which is about 4 TB plus a little (about 4.004 TB); the triple-indirect term dominates, the others are negligible."
+      ],
+      "example": "Number of data blocks = 12 + 1024 + 1,048,576 + 1,073,741,824 = 1,074,791,436 blocks of 4 KB.",
+      "answer": "About 4 TB (4 TB + 4 GB + 4 MB + 48 KB).",
+      "markingCriteria": [
+        {
+          "criterion": "direct: 12 blocks times 4KB equals 48 KB",
+          "marks": 2
+        },
+        {
+          "criterion": "single-indirect: 1024 pointers times 4KB equals 4 MB",
+          "marks": 1
+        },
+        {
+          "criterion": "double-indirect: 1024 times 1024 pointers times 4KB equals 4 GB",
+          "marks": 1
+        },
+        {
+          "criterion": "triple-indirect: 1024 times 1024 times 1024 pointers times 4KB equals 4 TB, and the total maximum size is approximately the sum of all four levels' contributions",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design a hybrid file allocation strategy for a general-purpose file system that must efficiently support both many small files, such as configuration files, and occasional very large files, such as video files, drawing on the strengths of the allocation methods discussed.": {
+      "status": "UNVERIFIED",
+      "subtopic": "File Allocation Methods",
+      "topic": "File Systems",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Real file systems use an indexed design with a mix of direct and indirect pointers so the common small file is cheap and large files still scale.",
+      "steps": [
+        "Use an inode (indexed allocation) per file, holding metadata and a fixed number of block pointers.",
+        "Put about 10-12 direct pointers in the inode: small files, the vast majority, are reached with no extra reads and tiny overhead.",
+        "Add a single-indirect, a double-indirect and optionally a triple-indirect pointer so large files can grow to terabytes while the inode stays small.",
+        "Optionally store very small files inside the inode and allocate large files in extents (contiguous runs) to reduce pointer counts and give good sequential speed.",
+        "Justification: pure contiguous allocation causes external fragmentation and growth problems; pure linked allocation has poor random access and wastes space on pointers; the hybrid index gives a quick access for small files, scalability for large ones and flexible growth."
+      ],
+      "example": "A 20 KB config file needs 5 direct pointers; a 2 GB video uses direct, single-indirect and double-indirect pointers.",
+      "markingCriteria": [
+        {
+          "criterion": "use an indexed/inode-based approach as the base, with a small number of direct pointers for small files to avoid indirection overhead",
+          "marks": 2
+        },
+        {
+          "criterion": "add single, double, and possibly triple-indirect pointers to scale up to very large files without enlarging every inode",
+          "marks": 1
+        },
+        {
+          "criterion": "this mirrors how real Unix-style file systems balance the common case of small files against the need to support large files",
+          "marks": 1
+        },
+        {
+          "criterion": "justify why pure contiguous or pure linked allocation alone would be a poorer general-purpose fit",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    }
+  }
+}

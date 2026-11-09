@@ -1,0 +1,4454 @@
+{
+ "status": "UNVERIFIED_DRAFTS",
+ "course": "OS",
+ "count": 108,
+ "items": [
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "System Calls",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a system call is and why user programs need to use one to perform operations like reading a file.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "interface to the kernel",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "requests a privileged operation",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "user mode cannot directly access hardware",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "examples like open/read/write",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "interface to the kernel",
+    "requests a privileged operation",
+    "user mode cannot directly access hardware",
+    "examples like open/read/write"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimsa0060tcdyp4rqgkqd"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "Dual-Mode Operation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why operating systems use a dual-mode (user mode / kernel mode) design.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "protects hardware and critical code",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "restricts privileged instructions to kernel mode",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "uses a mode bit",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "prevents user programs from directly damaging the system",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "protects hardware and critical code",
+    "restricts privileged instructions to kernel mode",
+    "uses a mode bit",
+    "prevents user programs from directly damaging the system"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimsc0062tcdy63k7aipa"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "Interrupts and Traps",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, what happens when a hardware device (e.g. a keyboard) raises an interrupt while the CPU is executing a user program.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "CPU finishes current instruction and checks for interrupts",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "current process state is saved",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "interrupt handler/ISR runs in kernel mode",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the device is serviced",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "saved state is restored and execution resumes",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "CPU finishes current instruction and checks for interrupts",
+    "current process state is saved",
+    "interrupt handler/ISR runs in kernel mode",
+    "the device is serviced",
+    "saved state is restored and execution resumes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimse0064tcdy4w6vgt60"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "Kernel Architecture",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Compare monolithic and microkernel architectures, describing one advantage and one disadvantage of each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "monolithic: all services share one kernel address space",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "monolithic: fast communication but weaker fault isolation",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "microkernel: services run as separate user-space servers",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "microkernel: better isolation but more message-passing overhead",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "monolithic: all services share one kernel address space",
+    "monolithic: fast communication but weaker fault isolation",
+    "microkernel: services run as separate user-space servers",
+    "microkernel: better isolation but more message-passing overhead"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimsf0066tcdy2bsdca50"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "Interrupts and Traps",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a trap and an interrupt, giving one example of each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "trap is software-generated and synchronous",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "example: system call or divide-by-zero",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "interrupt is hardware-generated and asynchronous",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example: I/O completion or timer expiry",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "trap is software-generated and synchronous",
+    "example: system call or divide-by-zero",
+    "interrupt is hardware-generated and asynchronous",
+    "example: I/O completion or timer expiry"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimsn006ktcdycaqym0a7"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "Kernel Architecture",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what it means for the kernel to run in 'privileged mode' and why this matters for system stability.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "kernel can execute restricted/privileged instructions",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "it controls hardware directly",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "user programs cannot bypass kernel-enforced protections",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this prevents accidental or malicious damage to the system",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "kernel can execute restricted/privileged instructions",
+    "it controls hardware directly",
+    "user programs cannot bypass kernel-enforced protections",
+    "this prevents accidental or malicious damage to the system"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimso006mtcdyozifi0xi"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "System Calls",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Trace through the steps that occur, from the user program's perspective and the kernel's perspective, when a program calls read() to read data from a file.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "user program invokes the read() library wrapper",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "a trap instruction switches execution into kernel mode",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "the kernel validates arguments and performs the I/O",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the result is copied back into user space",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "control returns to user mode and the program resumes",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "user program invokes the read() library wrapper",
+    "a trap instruction switches execution into kernel mode",
+    "the kernel validates arguments and performs the I/O",
+    "the result is copied back into user space",
+    "control returns to user mode and the program resumes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimso006otcdyzkbi6z4n"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "Dual-Mode Operation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe how a hardware timer interrupt is used by the operating system to prevent a user program stuck in an infinite loop from monopolizing the CPU indefinitely.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a hardware timer is set to interrupt periodically",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the timer interrupt forces control back into the kernel regardless of what the user program is doing",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the scheduler can then preempt the running process",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this guarantees fair CPU sharing even in the presence of infinite loops",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a hardware timer is set to interrupt periodically",
+    "the timer interrupt forces control back into the kernel regardless of what the user program is doing",
+    "the scheduler can then preempt the running process",
+    "this guarantees fair CPU sharing even in the presence of infinite loops"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimsp006qtcdyji3by1cz"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "Interrupts and Traps",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why handling an interrupt requires saving the interrupted process's context (registers, program counter) before running the interrupt handler.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the interrupted process must resume exactly where it left off",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the handler may use or modify CPU registers",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the saved context must be restored once the handler finishes",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this ensures the interruption is transparent to the interrupted process",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the interrupted process must resume exactly where it left off",
+    "the handler may use or modify CPU registers",
+    "the saved context must be restored once the handler finishes",
+    "this ensures the interruption is transparent to the interrupted process"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimsu0074tcdytvk8g63y"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "System Calls",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why an operating system validates the parameters passed to a system call, such as a file descriptor or a buffer pointer, before performing the requested operation.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "user-provided input cannot be trusted",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "an invalid pointer or descriptor could crash the kernel or corrupt memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the kernel runs with full privilege, so mistakes are especially dangerous",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "validation protects overall system stability and security",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "user-provided input cannot be trusted",
+    "an invalid pointer or descriptor could crash the kernel or corrupt memory",
+    "the kernel runs with full privilege, so mistakes are especially dangerous",
+    "validation protects overall system stability and security"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimsv0076tcdyma78luaa"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "Kernel Architecture",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, at a high level, how a microkernel-based OS would handle a user program's file-read request, given that the file system runs as a separate user-space server rather than inside the kernel.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the user program makes a system call or IPC request to the kernel",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the kernel forwards the request via message passing to the file-system server",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "the file-system server performs the operation and replies",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the kernel relays the result back to the requesting program",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "this involves extra IPC hops compared to a monolithic design",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the user program makes a system call or IPC request to the kernel",
+    "the kernel forwards the request via message passing to the file-system server",
+    "the file-system server performs the operation and replies",
+    "the kernel relays the result back to the requesting program",
+    "this involves extra IPC hops compared to a monolithic design"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimsw0078tcdyqgnpgoe4"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimn70002tcdyq5xlvp4z",
+   "topicName": "OS Fundamentals",
+   "subtopic": "Dual-Mode Operation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, step by step, how the combination of the mode bit, privileged instructions, and timer interrupts together prevent a single malicious or buggy user process from permanently taking over the entire system.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the mode bit blocks direct execution of privileged instructions in user mode",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "illegal instruction attempts trap into the kernel",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "a timer interrupt guarantees periodic return to kernel control regardless of user code behavior",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the scheduler can then forcibly preempt or terminate the offending process",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the mode bit blocks direct execution of privileged instructions in user mode",
+    "illegal instruction attempts trap into the kernel",
+    "a timer interrupt guarantees periodic return to kernel control regardless of user code behavior",
+    "the scheduler can then forcibly preempt or terminate the offending process"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimsx007atcdynbke5srq"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Process Control Block",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe at least four distinct pieces of information typically stored in a PCB and explain why each is needed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "process ID",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "process state",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "program counter / CPU registers",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "memory management information; scheduling information or list of open files",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "process ID",
+    "process state",
+    "program counter / CPU registers",
+    "memory management information",
+    "scheduling information or list of open files"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimt6007otcdynue3b9ax"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Process Creation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what happens, in terms of the parent and child processes, when fork() is called.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a new child process is created",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the child is a copy of the parent's address space/PCB",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "both processes continue execution after the fork call",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "they are distinguished by fork's return value",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a new child process is created",
+    "the child is a copy of the parent's address space/PCB",
+    "both processes continue execution after the fork call",
+    "they are distinguished by fork's return value"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimt7007qtcdyho9zvyqr"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Context Switching",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, what the operating system must do to perform a context switch from Process A to Process B.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "save Process A's state (registers, program counter) into its PCB",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the scheduler selects Process B to run next",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "load Process B's saved state from its PCB",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "update memory management registers if needed",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "resume execution of Process B",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "save Process A's state (registers, program counter) into its PCB",
+    "the scheduler selects Process B to run next",
+    "load Process B's saved state from its PCB",
+    "update memory management registers if needed",
+    "resume execution of Process B"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimt8007stcdyq323ci8y"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Process States",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe the sequence of state transitions a process goes through from creation to termination in a typical multiprogrammed system, including one path involving an I/O wait.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "new -> ready",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "ready -> running (scheduled by the CPU scheduler)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "running -> waiting (an I/O request is issued)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "waiting -> ready (the I/O completes)",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "running -> terminated (the process finishes)",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "new -> ready",
+    "ready -> running (scheduled by the CPU scheduler)",
+    "running -> waiting (an I/O request is issued)",
+    "waiting -> ready (the I/O completes)",
+    "running -> terminated (the process finishes)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimt9007utcdycjqtxpy8"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Context Switching",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why context switching is considered pure overhead and discuss one factor that affects how costly a context switch is.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "no useful computation is performed during the switch itself",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "time is lost to saving/restoring state",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "cost is affected by the amount of state involved, hardware support, or cache effects",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "no useful computation is performed during the switch itself",
+    "time is lost to saving/restoring state",
+    "cost is affected by the amount of state involved, hardware support, or cache effects"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimtr0088tcdyjg9veko8"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Process States",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the role of the 'waiting' (blocked) state and give an example of an event that would move a process into and then out of this state.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a process cannot proceed until some event occurs",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "example: an I/O request moves it to waiting",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "I/O completion moves it back to ready",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the CPU is not wasted idly waiting since another process can run meanwhile",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a process cannot proceed until some event occurs",
+    "example: an I/O request moves it to waiting",
+    "I/O completion moves it back to ready",
+    "the CPU is not wasted idly waiting since another process can run meanwhile"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimts008atcdytwldzpkh"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Process Creation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A shell program needs to run a user-typed command (e.g. 'ls -l') as a separate program while the shell itself keeps running afterward. Describe, step by step, how fork() and exec() are used together to accomplish this.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the shell calls fork() to create a child process",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the child process calls exec() to load and run the ls program",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the parent (shell) calls wait() to pause until the child finishes, if not run in the background",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the parent continues running its own command loop afterward",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the shell calls fork() to create a child process",
+    "the child process calls exec() to load and run the ls program",
+    "the parent (shell) calls wait() to pause until the child finishes, if not run in the background",
+    "the parent continues running its own command loop afterward"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimtt008ctcdydm80s5bq"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Process Control Block",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain how the operating system uses the PCB to support multiprogramming, describing what would go wrong if PCBs were not maintained correctly.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the PCB stores all information needed to suspend and later resume a process",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the scheduler and context-switch mechanism rely on accurate PCB content",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "without correct PCBs, a process could resume with the wrong registers or memory mapping, causing corruption or crashes",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "accurate PCBs are needed to correctly switch among many processes",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the PCB stores all information needed to suspend and later resume a process",
+    "the scheduler and context-switch mechanism rely on accurate PCB content",
+    "without correct PCBs, a process could resume with the wrong registers or memory mapping, causing corruption or crashes",
+    "accurate PCBs are needed to correctly switch among many processes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimtw008etcdy5ug9c3yn"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Process States",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the distinction between a process being 'suspended' (swapped out of memory entirely) versus simply being in the ordinary 'waiting' state, and why a system might need the suspended state.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a waiting process still resides in main memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a suspended process is swapped out to secondary storage",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "suspension frees main memory for other processes",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "useful when memory is scarce or a process is paused for a long time",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a waiting process still resides in main memory",
+    "a suspended process is swapped out to secondary storage",
+    "suspension frees main memory for other processes",
+    "useful when memory is scarce or a process is paused for a long time"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimu2008stcdyfcddpy8u"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Process Creation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why the fork-exec pattern, rather than a single combined system call, gives Unix-like shells flexibility, such as the ability to redirect a child's input/output before it starts running the new program.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "fork creates a separate process first",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the child can modify its own file descriptors/environment before calling exec",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "these changes only affect the child, not the parent shell",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "exec then loads the new program with those modifications already in place",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "fork creates a separate process first",
+    "the child can modify its own file descriptors/environment before calling exec",
+    "these changes only affect the child, not the parent shell",
+    "exec then loads the new program with those modifications already in place"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimu3008utcdyc4rcf3w0"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Context Switching",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Analyze why increasing the number of processes in a system increases the overall fraction of CPU time lost to context switching, and describe one scheduling-related strategy that can mitigate this overhead.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "more processes means more frequent switching among them",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "each switch adds fixed overhead with no useful computation performed",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "using a larger time quantum reduces switch frequency but increases response-time tradeoffs",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "batching or adjusting quantum size can mitigate the overhead",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "more processes means more frequent switching among them",
+    "each switch adds fixed overhead with no useful computation performed",
+    "using a larger time quantum reduces switch frequency but increases response-time tradeoffs",
+    "batching or adjusting quantum size can mitigate the overhead"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimu4008wtcdym5lu1gpg"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnq0004tcdyf5h3om5a",
+   "topicName": "Processes",
+   "subtopic": "Process Control Block",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe how the operating system supports a process being moved between CPUs (CPU migration) in a multicore/multiprocessor system, in terms of PCB handling.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the PCB contains all the state needed to resume execution independent of which core runs it",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the OS saves the state on the original core",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the state is then loaded onto a different core's registers",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "cache effects can still cause a performance cost despite correctness being preserved via the PCB",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the PCB contains all the state needed to resume execution independent of which core runs it",
+    "the OS saves the state on the original core",
+    "the state is then loaded onto a different core's registers",
+    "cache effects can still cause a performance cost despite correctness being preserved via the PCB"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimu4008ytcdyuy8k0eai"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Thread Basics",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what resources are private to an individual thread versus shared among all threads of the same process.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "private: stack, program counter, registers",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "shared: code, global/static data, open files",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "sharing allows cheap communication between threads",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "private parts allow each thread to execute independently",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "private: stack, program counter, registers",
+    "shared: code, global/static data, open files",
+    "sharing allows cheap communication between threads",
+    "private parts allow each thread to execute independently"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimua009ctcdy5vqs38r8"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Threading Models",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between user-level threads and kernel-level threads.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "user-level threads are managed by a library in user space",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the kernel is unaware of individual user-level threads",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "kernel-level threads are managed/scheduled directly by the OS",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "kernel-level threads can be scheduled on multiple cores independently",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "user-level threads are managed by a library in user space",
+    "the kernel is unaware of individual user-level threads",
+    "kernel-level threads are managed/scheduled directly by the OS",
+    "kernel-level threads can be scheduled on multiple cores independently"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimua009etcdy7ztgvzaa"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Multithreading Benefits",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe a realistic scenario, such as a web server, where using multiple threads improves performance, and explain which specific multithreading benefit(s) apply.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a web server spawns a thread per client connection or uses a thread pool",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "responsiveness improves because other clients are not blocked by one slow request",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "scalability improves by using multiple cores to serve many clients",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "resource sharing lets threads share server data without IPC overhead",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a web server spawns a thread per client connection or uses a thread pool",
+    "responsiveness improves because other clients are not blocked by one slow request",
+    "scalability improves by using multiple cores to serve many clients",
+    "resource sharing lets threads share server data without IPC overhead"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimub009gtcdykicjip6d"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Thread Pools and Scheduling",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, step by step, how a thread pool handles an incoming burst of 100 short tasks when the pool only contains 10 worker threads, and why this is more efficient than creating 100 new threads.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "tasks are placed into a queue",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the 10 worker threads pull and execute tasks from the queue",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "threads are reused instead of being destroyed and recreated per task",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this avoids the overhead of 100 separate thread creations and destructions",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "tasks are placed into a queue",
+    "the 10 worker threads pull and execute tasks from the queue",
+    "threads are reused instead of being destroyed and recreated per task",
+    "this avoids the overhead of 100 separate thread creations and destructions"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimuc009itcdy4q3xfnjy"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Thread Basics",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why thread synchronization, such as with locks, is often necessary even though threads 'cooperate' within the same process.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "threads share memory/data",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "concurrent access to shared data without coordination causes race conditions",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "synchronization primitives like locks or semaphores coordinate access",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "cooperation does not automatically prevent conflicting concurrent updates",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "threads share memory/data",
+    "concurrent access to shared data without coordination causes race conditions",
+    "synchronization primitives like locks or semaphores coordinate access",
+    "cooperation does not automatically prevent conflicting concurrent updates"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimul009wtcdy47hiyelc"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Multithreading Benefits",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the 'resource sharing' benefit of multithreading and contrast it with how separate processes would have to share the same resource.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "threads of one process share memory/files directly",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "separate processes need explicit IPC (e.g. shared memory or message passing) to share data",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "sharing via threads avoids extra communication overhead",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this simplifies design when tasks naturally need shared state",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "threads of one process share memory/files directly",
+    "separate processes need explicit IPC (e.g. shared memory or message passing) to share data",
+    "sharing via threads avoids extra communication overhead",
+    "this simplifies design when tasks naturally need shared state"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimum009ytcdyvc94si07"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Threading Models",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Compare the one-to-one, many-to-one, and many-to-many threading models in terms of achievable parallelism and cost of thread creation, and recommend which is best suited for a CPU-bound application on a multicore machine.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "many-to-one: cheap creation but no real parallelism due to a single kernel thread",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "one-to-one: full parallelism but higher creation/kernel overhead per thread",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "many-to-many: balances cheap creation with real parallelism via multiple kernel threads",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "recommend one-to-one or many-to-many for a CPU-bound workload on a multicore machine",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "many-to-one: cheap creation but no real parallelism due to a single kernel thread",
+    "one-to-one: full parallelism but higher creation/kernel overhead per thread",
+    "many-to-many: balances cheap creation with real parallelism via multiple kernel threads",
+    "recommend one-to-one or many-to-many for a CPU-bound workload on a multicore machine"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimun00a0tcdy2zx8g3p7"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Thread Pools and Scheduling",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design, at a high level, a thread pool for a server that must handle variable load, sometimes very busy and sometimes idle, describing how it should size itself and manage incoming tasks.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "maintain a queue of incoming tasks",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "keep a core set of persistent worker threads processing the queue",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "optionally grow the pool temporarily under heavy load, up to a maximum",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "shrink the pool back during idle periods to save resources",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "maintain a queue of incoming tasks",
+    "keep a core set of persistent worker threads processing the queue",
+    "optionally grow the pool temporarily under heavy load, up to a maximum",
+    "shrink the pool back during idle periods to save resources"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimuo00a2tcdymd20p4hc"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Threading Models",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the tradeoff a many-to-many model's user-space scheduler must balance, between creating too few vs. too many kernel threads for a given set of user-level threads.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "too few kernel threads can bottleneck blocking calls, similar to many-to-one",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "too many kernel threads increases kernel resource usage and scheduling overhead",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the library dynamically adjusts the mapping based on workload, e.g. around blocking calls",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the goal is balancing parallelism against overhead",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "too few kernel threads can bottleneck blocking calls, similar to many-to-one",
+    "too many kernel threads increases kernel resource usage and scheduling overhead",
+    "the library dynamically adjusts the mapping based on workload, e.g. around blocking calls",
+    "the goal is balancing parallelism against overhead"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimuy00agtcdy5bpnlvpl"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Multithreading Benefits",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Using Amdahl's Law reasoning, explain why parallelizing a program that is 90% parallelizable and 10% strictly serial will never achieve more than a 10x speedup no matter how many threads/cores are added.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the serial portion must run on one core regardless of thread count",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "speedup is bounded by 1 divided by the serial fraction as cores approach infinity",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "1 / 0.10 = 10x maximum speedup",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "adding more threads cannot reduce the fixed serial portion's time",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the serial portion must run on one core regardless of thread count",
+    "speedup is bounded by 1 divided by the serial fraction as cores approach infinity",
+    "1 / 0.10 = 10x maximum speedup",
+    "adding more threads cannot reduce the fixed serial portion's time"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimuz00aitcdyp8222hzv"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Thread Basics",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A developer notices that a multithreaded application sometimes produces different, incorrect results on different runs with identical input. Diagnose the likely category of bug and describe how you would confirm and fix it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "likely a race condition from unsynchronized shared-data access",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "nondeterministic timing/interleaving explains the run-to-run differences",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "confirm via code review for unprotected shared variables, or via stress testing",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "fix by adding proper synchronization (locks/mutexes) around shared-data access",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "likely a race condition from unsynchronized shared-data access",
+    "nondeterministic timing/interleaving explains the run-to-run differences",
+    "confirm via code review for unprotected shared variables, or via stress testing",
+    "fix by adding proper synchronization (locks/mutexes) around shared-data access"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimv000aktcdyiv5uuusq"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimns0006tcdy2o1zklb8",
+   "topicName": "Threads",
+   "subtopic": "Threading Models",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a strategy for a many-to-many threading implementation to decide when to allocate (or 'bind') an additional kernel thread to service a user-level thread that is about to make a blocking system call.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "detect that the user thread is about to perform a blocking call",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "temporarily increase the kernel-thread pool (e.g. via scheduler activations) so other runnable user threads are not starved",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "return the extra kernel thread to the pool once the blocking call completes",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this balances parallelism against the cost of maintaining excess kernel threads",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "detect that the user thread is about to perform a blocking call",
+    "temporarily increase the kernel-thread pool (e.g. via scheduler activations) so other runnable user threads are not starved",
+    "return the extra kernel thread to the pool once the blocking call completes",
+    "this balances parallelism against the cost of maintaining excess kernel threads"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimv100amtcdymzngzr6n"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "FCFS",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the convoy effect in FCFS scheduling and why it hurts average waiting time.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a long process at the front delays all shorter processes behind it",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "this is due to FCFS's non-preemptive nature",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "it increases average waiting time",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "shorter jobs are forced to wait unnecessarily long",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a long process at the front delays all shorter processes behind it",
+    "this is due to FCFS's non-preemptive nature",
+    "it increases average waiting time",
+    "shorter jobs are forced to wait unnecessarily long"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimv800b0tcdyuukrng5l"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "SJF",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why SJF is optimal for minimizing average waiting time among non-preemptive algorithms, and what practical limitation prevents its exact implementation.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "running the shortest jobs first minimizes average waiting time",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "it requires knowing burst time in advance",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "burst time is generally unknown and must be estimated/predicted",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this practical limitation reduces the exactness of the 'optimal' claim",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "running the shortest jobs first minimizes average waiting time",
+    "it requires knowing burst time in advance",
+    "burst time is generally unknown and must be estimated/predicted",
+    "this practical limitation reduces the exactness of the 'optimal' claim"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimv900b2tcdyftui62wz"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "Round Robin",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given processes P1 (burst 5), P2 (burst 3), P3 (burst 1) arriving at time 0, trace Round Robin scheduling with quantum 2 and compute each process's waiting time.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "execution order P1(0-2), P2(2-4), P3(4-5), P1(5-7), P2(7-8), P1(8-9)",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "P1's waiting time accumulates while P2/P3 run between its turns",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "P2's and P3's waiting time similarly accumulates between their turns",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "correct quantum-based round-robin cycling through the ready queue",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "execution order P1(0-2), P2(2-4), P3(4-5), P1(5-7), P2(7-8), P1(8-9)",
+    "P1's waiting time accumulates while P2/P3 run between its turns",
+    "P2's and P3's waiting time similarly accumulates between their turns",
+    "correct quantum-based round-robin cycling through the ready queue"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimva00b4tcdywrgdp588"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "Priority Scheduling",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how 'aging' can be added to a priority scheduling algorithm to prevent starvation of low-priority processes, including when and how priorities are adjusted.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "periodically increase the priority of processes waiting in the ready queue",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the longer a process waits, the higher its effective priority becomes",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "eventually even a low initial priority process reaches the top",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this prevents indefinite starvation while still honoring priority in the short term",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "periodically increase the priority of processes waiting in the ready queue",
+    "the longer a process waits, the higher its effective priority becomes",
+    "eventually even a low initial priority process reaches the top",
+    "this prevents indefinite starvation while still honoring priority in the short term"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimvb00b6tcdy8die2fmk"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "Priority Scheduling",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how starvation can occur under strict (non-aging) priority scheduling, with an example scenario.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a continuous stream of high-priority processes keeps arriving",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a low-priority process never gets scheduled",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this indefinite postponement is called starvation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "example: a batch job starved by constant interactive requests",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a continuous stream of high-priority processes keeps arriving",
+    "a low-priority process never gets scheduled",
+    "this indefinite postponement is called starvation",
+    "example: a batch job starved by constant interactive requests"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimvj00bktcdyb6det3xx"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "Round Robin",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the tradeoff involved in choosing the time quantum size for Round Robin scheduling.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "too small causes high context-switch overhead",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "too large causes behavior similar to FCFS, hurting response time",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the ideal quantum balances responsiveness against switching cost",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "quantum is often tuned so most bursts complete within one or two quanta",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "too small causes high context-switch overhead",
+    "too large causes behavior similar to FCFS, hurting response time",
+    "the ideal quantum balances responsiveness against switching cost",
+    "quantum is often tuned so most bursts complete within one or two quanta"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimvk00bmtcdyjoe6r230"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "SJF",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given processes P1(arr=0,burst=8), P2(arr=1,burst=4), P3(arr=2,burst=9), P4(arr=3,burst=5), trace preemptive SJF (SRTF) and determine P2's waiting time.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "SRTF preempts the running process if a new arrival has a shorter remaining time",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "P1 starts at time 0 but is preempted by P2 at time 1, since P2's remaining time (4) is less than P1's remaining time (7)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "P2 then runs from 1 to 5 without further preemption, being the shortest remaining job",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "P2's waiting time equals its start time minus its arrival time, which is 1 - 1 = 0",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "SRTF preempts the running process if a new arrival has a shorter remaining time",
+    "P1 starts at time 0 but is preempted by P2 at time 1, since P2's remaining time (4) is less than P1's remaining time (7)",
+    "P2 then runs from 1 to 5 without further preemption, being the shortest remaining job",
+    "P2's waiting time equals its start time minus its arrival time, which is 1 - 1 = 0"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimvl00botcdyy93szxdw"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "FCFS",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given P1(arr=0,burst=5), P2(arr=1,burst=3), P3(arr=2,burst=2) scheduled FCFS by arrival order, compute the completion time, turnaround time, and waiting time for each process.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "P1 runs 0-5: completion 5, turnaround 5, waiting 0",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "P2 waits for P1, runs 5-8: completion 8, turnaround 7, waiting 4",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "P3 waits for P1 and P2, runs 8-10: completion 10, turnaround 8, waiting 6",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "turnaround = completion - arrival; waiting = turnaround - burst",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "P1 runs 0-5: completion 5, turnaround 5, waiting 0",
+    "P2 waits for P1, runs 5-8: completion 8, turnaround 7, waiting 4",
+    "P3 waits for P1 and P2, runs 8-10: completion 10, turnaround 8, waiting 6",
+    "turnaround = completion - arrival; waiting = turnaround - burst"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimvm00bqtcdycnaxpf8g"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "Round Robin",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why reducing context-switch overhead, e.g. via faster hardware context switching, allows a system to use a smaller, more responsive time quantum in Round Robin without suffering excessive throughput loss.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "context-switch overhead is the main cost of choosing a smaller quantum",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "faster switching reduces that fixed cost per switch",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a smaller quantum improves response time for interactive use",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the tradeoff between responsiveness and overhead shifts favorably",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "context-switch overhead is the main cost of choosing a smaller quantum",
+    "faster switching reduces that fixed cost per switch",
+    "a smaller quantum improves response time for interactive use",
+    "the tradeoff between responsiveness and overhead shifts favorably"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimvt00c4tcdym71ka25h"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "Priority Scheduling",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a multilevel feedback queue scheduler can be viewed as combining ideas from priority scheduling and Round Robin.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "multiple queues represent different priority levels",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "each queue may use Round Robin internally, often with different quantum sizes",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "processes can move between queues based on observed behavior, e.g. CPU usage",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this combines priority differentiation with fair time-sharing within a level",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "multiple queues represent different priority levels",
+    "each queue may use Round Robin internally, often with different quantum sizes",
+    "processes can move between queues based on observed behavior, e.g. CPU usage",
+    "this combines priority differentiation with fair time-sharing within a level"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimvu00c6tcdyjt6hykyn"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "SJF",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given P1(arr=0,burst=7), P2(arr=2,burst=4), P3(arr=4,burst=1), P4(arr=5,burst=4), simulate preemptive SRTF scheduling and compute the average waiting time across all four processes.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "track remaining burst time at every arrival event, preempting when another process has strictly less remaining time",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "determine the correct sequence of which process runs in each time interval",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "compute each process's completion time, then turnaround time, then waiting time",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "average the four waiting times correctly",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "track remaining burst time at every arrival event, preempting when another process has strictly less remaining time",
+    "determine the correct sequence of which process runs in each time interval",
+    "compute each process's completion time, then turnaround time, then waiting time",
+    "average the four waiting times correctly"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimvv00c8tcdyue4tuqae"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnt0008tcdyotnqvga3",
+   "topicName": "CPU Scheduling",
+   "subtopic": "Round Robin",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain how you would choose an appropriate time quantum for a time-sharing system with typical interactive CPU bursts of about 8ms, and justify your choice using the responsiveness/overhead tradeoff.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the quantum should be comparable to or slightly larger than typical burst length, e.g. around 8-15ms, so most processes finish within one or two quanta",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "a much smaller quantum increases context-switch overhead disproportionately",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "a much larger quantum reduces responsiveness, approaching FCFS behavior",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the chosen value should balance these two competing costs",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the quantum should be comparable to or slightly larger than typical burst length, e.g. around 8-15ms, so most processes finish within one or two quanta",
+    "a much smaller quantum increases context-switch overhead disproportionately",
+    "a much larger quantum reduces responsiveness, approaching FCFS behavior",
+    "the chosen value should balance these two competing costs"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimvx00catcdyys78h5f2"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Critical Section",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what 'bounded waiting' means as a requirement for critical-section solutions.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a limit exists on how many times other processes can enter before a waiting process is granted entry",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "it prevents indefinite postponement of a specific process",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "it is distinct from just eventually allowing someone in (progress)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "it ensures fairness among waiting processes",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a limit exists on how many times other processes can enter before a waiting process is granted entry",
+    "it prevents indefinite postponement of a specific process",
+    "it is distinct from just eventually allowing someone in (progress)",
+    "it ensures fairness among waiting processes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimw400cotcdyvkz2iaev"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Mutex Locks",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a mutex lock and a counting semaphore.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a mutex represents binary ownership, typically released by the same thread that acquired it",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a counting semaphore maintains an integer count and can allow multiple holders up to that count",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "a semaphore's signal can come from a different thread than the one that waited",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a mutex is specialized for mutual exclusion only",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a mutex represents binary ownership, typically released by the same thread that acquired it",
+    "a counting semaphore maintains an integer count and can allow multiple holders up to that count",
+    "a semaphore's signal can come from a different thread than the one that waited",
+    "a mutex is specialized for mutual exclusion only"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimw500cqtcdy6mndcxcn"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Classical Problems",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, using semaphore operations (wait/signal), how the mutual-exclusion semaphore and the empty/full counting semaphores work together to correctly solve the bounded-buffer producer-consumer problem.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a mutex semaphore protects the buffer's critical section, initialized to 1",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "an empty semaphore tracks free slots, initialized to the buffer size; the producer waits on it before producing",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "a full semaphore tracks filled slots, initialized to 0; the consumer waits on it before consuming",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the producer signals full and the consumer signals empty after their operation, in the correct order relative to the mutex",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a mutex semaphore protects the buffer's critical section, initialized to 1",
+    "an empty semaphore tracks free slots, initialized to the buffer size; the producer waits on it before producing",
+    "a full semaphore tracks filled slots, initialized to 0; the consumer waits on it before consuming",
+    "the producer signals full and the consumer signals empty after their operation, in the correct order relative to the mutex"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimw600cstcdytk7fqv5d"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Critical Section",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, with a concrete example, how a race condition could corrupt a shared bank account balance if two threads concurrently execute 'balance = balance + amount' without any synchronization.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the read-modify-write of balance is not atomic",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "both threads can read the same old balance value before either writes back",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "one update can be lost (overwritten) by the other",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the fix is to wrap the operation in a critical section protected by a lock or semaphore",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the read-modify-write of balance is not atomic",
+    "both threads can read the same old balance value before either writes back",
+    "one update can be lost (overwritten) by the other",
+    "the fix is to wrap the operation in a critical section protected by a lock or semaphore"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimw700cutcdy3abctlvx"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Classical Problems",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the dining philosophers problem and identify what causes potential deadlock in a naive solution where each philosopher picks up their left fork then their right fork.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "philosophers alternate between thinking and eating, needing two forks (shared resources) to eat",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the naive solution has each philosopher grab the left fork, then the right fork",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "if all philosophers pick up their left fork simultaneously, none can get their right fork, producing circular wait",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this satisfies the deadlock conditions, causing a deadlock",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "philosophers alternate between thinking and eating, needing two forks (shared resources) to eat",
+    "the naive solution has each philosopher grab the left fork, then the right fork",
+    "if all philosophers pick up their left fork simultaneously, none can get their right fork, producing circular wait",
+    "this satisfies the deadlock conditions, causing a deadlock"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwf00d8tcdybbqnsvg7"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Mutex Locks",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why mutex locks alone are not sufficient to solve the producer-consumer problem, and what additional synchronization mechanism is needed and why.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a mutex only provides mutual exclusion, not coordination about the buffer being full or empty",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "there is a need to track how many empty/full slots exist",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "counting semaphores (empty, full) provide this needed coordination",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a mutex plus counting semaphores together solve the problem correctly",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a mutex only provides mutual exclusion, not coordination about the buffer being full or empty",
+    "there is a need to track how many empty/full slots exist",
+    "counting semaphores (empty, full) provide this needed coordination",
+    "a mutex plus counting semaphores together solve the problem correctly"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwg00datcdy7puv1w08"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Critical Section",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a solution to the dining philosophers problem that avoids deadlock, e.g. using resource ordering or a limit on simultaneous diners, and explain why your solution avoids the circular-wait condition.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "e.g. impose a strict ordering on acquiring forks, always picking up the lower-numbered fork first",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "or allow at most N-1 philosophers to attempt eating simultaneously",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "or use a single arbitrator/mutex for picking up both forks atomically",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "explanation of how the chosen approach breaks circular wait specifically",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "e.g. impose a strict ordering on acquiring forks, always picking up the lower-numbered fork first",
+    "or allow at most N-1 philosophers to attempt eating simultaneously",
+    "or use a single arbitrator/mutex for picking up both forks atomically",
+    "explanation of how the chosen approach breaks circular wait specifically"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwh00dctcdyblrer7m1"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Semaphores",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Using pseudocode-style wait()/signal() operations, describe how you would implement a reader-writer lock allowing multiple concurrent readers but exclusive writers, including how you would track the number of active readers.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a read_count variable protected by its own mutex, used to track active readers",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the first reader to arrive performs wait() on the resource semaphore, blocking writers; the last reader to leave performs signal()",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "writers perform wait()/signal() directly on the resource semaphore for exclusive access",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "readers do not block each other, only coordinate with writers via the resource semaphore",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a read_count variable protected by its own mutex, used to track active readers",
+    "the first reader to arrive performs wait() on the resource semaphore, blocking writers; the last reader to leave performs signal()",
+    "writers perform wait()/signal() directly on the resource semaphore for exclusive access",
+    "readers do not block each other, only coordinate with writers via the resource semaphore"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwi00detcdy3pxhdtk5"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Mutex Locks",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why priority inheritance is an effective mitigation for priority inversion, describing what it actually changes during the time a lock is held.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "it temporarily raises the lock-holding low-priority task's priority to match the highest-priority task waiting on that lock",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "this prevents medium-priority tasks from preempting the lock holder and prolonging the high-priority task's wait",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "priority reverts to normal once the lock is released",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "it directly addresses the unbounded-wait risk caused by inversion",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "it temporarily raises the lock-holding low-priority task's priority to match the highest-priority task waiting on that lock",
+    "this prevents medium-priority tasks from preempting the lock holder and prolonging the high-priority task's wait",
+    "priority reverts to normal once the lock is released",
+    "it directly addresses the unbounded-wait risk caused by inversion"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwp00dstcdyhljumuf6"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Classical Problems",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why simply giving writers absolute priority over readers in the readers-writers problem can also create a fairness problem, symmetric to the reader-starves-writer case.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "if writers always jump ahead of waiting readers",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a continuous stream of writer requests can starve readers indefinitely",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the solution requires a fair ordering, e.g. FIFO ticketing, rather than strict priority to either side",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this illustrates that naive priority rules can starve either side depending on the direction chosen",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "if writers always jump ahead of waiting readers",
+    "a continuous stream of writer requests can starve readers indefinitely",
+    "the solution requires a fair ordering, e.g. FIFO ticketing, rather than strict priority to either side",
+    "this illustrates that naive priority rules can starve either side depending on the direction chosen"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwq00dutcdyz8va15mu"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Critical Section",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A multithreaded inventory system has a bug where, under heavy concurrent load, item counts sometimes become negative. Diagnose the likely synchronization fault and describe the fix using the critical-section concepts covered.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "likely an unprotected (missing-lock) check-then-decrement sequence on the item count, i.e. a race condition",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "two threads can both pass a check that count > 0 before either decrements, causing the count to go negative",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the fix is to wrap the check-and-decrement sequence in a single critical section protected by a mutex/semaphore",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this ensures atomicity of the check-then-modify sequence",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "likely an unprotected (missing-lock) check-then-decrement sequence on the item count, i.e. a race condition",
+    "two threads can both pass a check that count > 0 before either decrements, causing the count to go negative",
+    "the fix is to wrap the check-and-decrement sequence in a single critical section protected by a mutex/semaphore",
+    "this ensures atomicity of the check-then-modify sequence"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwr00dwtcdyqfvtw5xz"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnv000atcdypbvp5w41",
+   "topicName": "Synchronization",
+   "subtopic": "Semaphores",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a semaphore-based solution for the dining philosophers problem that avoids deadlock by limiting at most 4 of 5 philosophers to attempt picking up forks simultaneously, and explain why this breaks a necessary deadlock condition.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "introduce a counting semaphore initialized to 4 (room for at most N-1 philosophers) that each philosopher must acquire before attempting to pick up forks",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "philosophers still pick up left/right fork semaphores individually after acquiring the room semaphore",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this guarantees at least one philosopher cannot be stuck waiting, since not all 5 can hold a fork simultaneously",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this breaks the conditions needed for the specific all-5-blocked circular deadlock scenario",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "introduce a counting semaphore initialized to 4 (room for at most N-1 philosophers) that each philosopher must acquire before attempting to pick up forks",
+    "philosophers still pick up left/right fork semaphores individually after acquiring the room semaphore",
+    "this guarantees at least one philosopher cannot be stuck waiting, since not all 5 can hold a fork simultaneously",
+    "this breaks the conditions needed for the specific all-5-blocked circular deadlock scenario"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimws00dytcdyli61ipmb"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Necessary Conditions",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "List and briefly describe all four necessary conditions for deadlock.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "mutual exclusion",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "hold and wait",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "no preemption",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "circular wait",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "mutual exclusion",
+    "hold and wait",
+    "no preemption",
+    "circular wait"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwy00ectcdyg6ktpgmj"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Prevention",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how requiring processes to request all needed resources at once, before starting, prevents deadlock.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "this eliminates the hold-and-wait condition",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "a process never holds some resources while waiting for others",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "since hold and wait cannot occur, deadlock cannot occur either, as it requires all four conditions",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "this eliminates the hold-and-wait condition",
+    "a process never holds some resources while waiting for others",
+    "since hold and wait cannot occur, deadlock cannot occur either, as it requires all four conditions"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwy00eetcdyc2os7iw7"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Avoidance (Banker's Algorithm)",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given a system with 3 processes and their maximum resource claims, available resources, and current allocations, describe step by step how the Banker's Algorithm decides whether to grant a new resource request.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check the request does not exceed the process's declared maximum or the currently available resources",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "tentatively grant the request, pretending to allocate it",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "run the safety algorithm to check if a safe sequence still exists afterward",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "grant the request only if the resulting state is safe, otherwise make the process wait",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "check the request does not exceed the process's declared maximum or the currently available resources",
+    "tentatively grant the request, pretending to allocate it",
+    "run the safety algorithm to check if a safe sequence still exists afterward",
+    "grant the request only if the resulting state is safe, otherwise make the process wait"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimwz00egtcdy2h92ewmx"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Detection and Recovery",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe two different strategies an operating system could use to recover once a deadlock has been detected, and discuss a drawback of each.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "process termination, aborting one or all deadlocked processes - drawback: lost work or data",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "resource preemption, taking resources from some processes and rolling them back - drawback: rollback complexity or repeated preemption of the same process",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the choice of which process to target matters for fairness and cost",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "both strategies break the deadlock by removing a necessary condition for the stuck cycle",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "process termination, aborting one or all deadlocked processes - drawback: lost work or data",
+    "resource preemption, taking resources from some processes and rolling them back - drawback: rollback complexity or repeated preemption of the same process",
+    "the choice of which process to target matters for fairness and cost",
+    "both strategies break the deadlock by removing a necessary condition for the stuck cycle"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimx000eitcdy14pj5ycv"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Avoidance (Banker's Algorithm)",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why the Banker's Algorithm is considered conservative, sometimes denying a resource request even though granting it might not actually lead to deadlock.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "it only grants requests that keep the system in a provably safe state",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "an unsafe state does not guarantee deadlock, only that deadlock becomes possible",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the algorithm cannot predict the future request order, so it plays it safe by rejecting any request leading to an unsafe state",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this trades some resource utilization for a strong deadlock-avoidance guarantee",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "it only grants requests that keep the system in a provably safe state",
+    "an unsafe state does not guarantee deadlock, only that deadlock becomes possible",
+    "the algorithm cannot predict the future request order, so it plays it safe by rejecting any request leading to an unsafe state",
+    "this trades some resource utilization for a strong deadlock-avoidance guarantee"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimx400ewtcdyv4lb0q94"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Detection and Recovery",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why running a deadlock detection algorithm too infrequently can be problematic, and why running it too frequently can also be problematic.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "too infrequent: a deadlock could persist for a long time, wasting resources, before being detected and resolved",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "too frequent: the detection algorithm itself consumes CPU time, adding overhead",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the frequency should be tuned based on how often deadlocks are expected and acceptable detection latency",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "there is a tradeoff between overhead and detection responsiveness",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "too infrequent: a deadlock could persist for a long time, wasting resources, before being detected and resolved",
+    "too frequent: the detection algorithm itself consumes CPU time, adding overhead",
+    "the frequency should be tuned based on how often deadlocks are expected and acceptable detection latency",
+    "there is a tradeoff between overhead and detection responsiveness"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimx500eytcdypms8qhbn"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Necessary Conditions",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "For each of the four necessary deadlock conditions, give one concrete real-system example of a prevention technique that negates it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "mutual exclusion: use shareable/read-only resources where possible, though not always feasible for all resources",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "hold and wait: require processes to request all resources upfront",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "no preemption: allow forced preemption of held resources with rollback",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "circular wait: impose a strict global resource ordering",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "mutual exclusion: use shareable/read-only resources where possible, though not always feasible for all resources",
+    "hold and wait: require processes to request all resources upfront",
+    "no preemption: allow forced preemption of held resources with rollback",
+    "circular wait: impose a strict global resource ordering"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimx700f0tcdyefww3y27"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Avoidance (Banker's Algorithm)",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given Available = [3,3,2] and processes with Max and Allocation matrices typical of a Banker's Algorithm example, describe the procedure (not necessarily exact numbers) for computing the Need matrix and finding a safe sequence.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compute Need = Max - Allocation for each process",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "find a process whose Need can be satisfied by the current Available",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "simulate finishing that process by adding its Allocation back to Available",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "repeat until all processes are sequenced (safe) or no process can proceed (unsafe)",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "compute Need = Max - Allocation for each process",
+    "find a process whose Need can be satisfied by the current Available",
+    "simulate finishing that process by adding its Allocation back to Available",
+    "repeat until all processes are sequenced (safe) or no process can proceed (unsafe)"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimx700f2tcdyrll5ke9j"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Detection and Recovery",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why detecting a deadlock does not, by itself, resolve it, and describe the general two-phase approach, detect then recover, operating systems use.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "detection only identifies that a deadlock exists, e.g. via a cycle/graph-reduction algorithm",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the system remains deadlocked until a separate recovery action is taken",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "recovery requires actively breaking the cycle, via termination or preemption",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "detection and recovery are logically separate phases/algorithms",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "detection only identifies that a deadlock exists, e.g. via a cycle/graph-reduction algorithm",
+    "the system remains deadlocked until a separate recovery action is taken",
+    "recovery requires actively breaking the cycle, via termination or preemption",
+    "detection and recovery are logically separate phases/algorithms"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxc00fgtcdy13dc2lta"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Prevention",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why preventing deadlock by negating 'mutual exclusion' is generally impractical for most real resource types.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "most resources, such as a printer or a single CPU core at a given instant, are inherently exclusive-use by nature",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "forcing shareability onto non-shareable resources could produce incorrect or corrupted results",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "mutual exclusion is often a fundamental correctness requirement, not an arbitrary design choice",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "practical prevention schemes instead target hold-and-wait, no-preemption, or circular-wait",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "most resources, such as a printer or a single CPU core at a given instant, are inherently exclusive-use by nature",
+    "forcing shareability onto non-shareable resources could produce incorrect or corrupted results",
+    "mutual exclusion is often a fundamental correctness requirement, not an arbitrary design choice",
+    "practical prevention schemes instead target hold-and-wait, no-preemption, or circular-wait"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxd00fitcdygmzg0shu"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Avoidance (Banker's Algorithm)",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A system is in a safe state with a known safe sequence. A new resource request arrives from a process that is part of that safe sequence. Explain the full procedure the Banker's Algorithm uses to decide whether to grant it, and what happens if granting it would make the state unsafe.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check that request <= process's Need and request <= Available, otherwise treat it as an error or make the process wait",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "tentatively update Available, Allocation, and Need as if the request were granted",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "run the safety algorithm on this tentative state to search for a safe sequence",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if no safe sequence exists, i.e. unsafe, roll back the tentative allocation and make the process wait instead",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "check that request <= process's Need and request <= Available, otherwise treat it as an error or make the process wait",
+    "tentatively update Available, Allocation, and Need as if the request were granted",
+    "run the safety algorithm on this tentative state to search for a safe sequence",
+    "if no safe sequence exists, i.e. unsafe, roll back the tentative allocation and make the process wait instead"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxe00fktcdycip2tw0m"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimnw000ctcdy8c7fch7q",
+   "topicName": "Deadlocks",
+   "subtopic": "Necessary Conditions",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a complete deadlock-prevention policy for a system with multiple resource types that combines negating hold-and-wait with negating circular-wait, and explain why combining two prevention techniques might still be preferable to relying on just one.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "require all resources requested upfront, negating hold-and-wait, or impose a global resource ranking, negating circular-wait",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "combining techniques can reduce the practical downsides of relying on just one approach, e.g. reducing how early resources must be held",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "negating just one condition is already sufficient in theory, but combining can improve utilization or flexibility in practice",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "tradeoffs include added policy complexity versus utilization benefits",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "require all resources requested upfront, negating hold-and-wait, or impose a global resource ranking, negating circular-wait",
+    "combining techniques can reduce the practical downsides of relying on just one approach, e.g. reducing how early resources must be held",
+    "negating just one condition is already sufficient in theory, but combining can improve utilization or flexibility in practice",
+    "tradeoffs include added policy complexity versus utilization benefits"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxf00fmtcdy8jfe7x2q"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Paging",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the role of a page table in a paged memory system.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "it maps logical/virtual page numbers to physical frame numbers",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "there is one entry per page belonging to the process",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "it is consulted by the MMU on every memory reference",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "it allows a process's pages to be scattered non-contiguously in physical memory",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "it maps logical/virtual page numbers to physical frame numbers",
+    "there is one entry per page belonging to the process",
+    "it is consulted by the MMU on every memory reference",
+    "it allows a process's pages to be scattered non-contiguously in physical memory"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxk00g0tcdybc6i5vu4"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Contiguous Allocation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between internal and external fragmentation, and which allocation technique each is most associated with.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "internal fragmentation is wasted space inside an allocated block, common with fixed-size partitions or pages",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "external fragmentation is wasted space between allocated blocks, common with variable-size/dynamic partitioning",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "internal fragmentation is common to fixed-size allocation schemes",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "external fragmentation is common to dynamic/variable-size allocation schemes",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "internal fragmentation is wasted space inside an allocated block, common with fixed-size partitions or pages",
+    "external fragmentation is wasted space between allocated blocks, common with variable-size/dynamic partitioning",
+    "internal fragmentation is common to fixed-size allocation schemes",
+    "external fragmentation is common to dynamic/variable-size allocation schemes"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxl00g2tcdy10k78vq7"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Paging",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A system uses 32-bit logical addresses and a page size of 4 KB. Describe how a given logical address is split into a page number and an offset, and explain what each part is used for.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "4 KB equals 2^12 bytes, so the offset needs 12 low-order bits of the address",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the remaining 32 - 12 = 20 bits form the page number from the high-order bits",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the offset identifies the exact byte within the selected page/frame",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the page number is used to index into the page table to find the physical frame number",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "4 KB equals 2^12 bytes, so the offset needs 12 low-order bits of the address",
+    "the remaining 32 - 12 = 20 bits form the page number from the high-order bits",
+    "the offset identifies the exact byte within the selected page/frame",
+    "the page number is used to index into the page table to find the physical frame number"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxl00g4tcdyums36sba"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Contiguous Allocation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how first-fit, best-fit, and worst-fit differ when allocating a new process to a free memory partition, given a list of free blocks of varying sizes.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "first-fit scans free blocks in order and selects the first one large enough",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "best-fit scans all free blocks and selects the smallest one that is still large enough",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "worst-fit scans all free blocks and selects the largest available block",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "each approach has its own fragmentation/speed tradeoff worth discussing",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "first-fit scans free blocks in order and selects the first one large enough",
+    "best-fit scans all free blocks and selects the smallest one that is still large enough",
+    "worst-fit scans all free blocks and selects the largest available block",
+    "each approach has its own fragmentation/speed tradeoff worth discussing"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxm00g6tcdyh1jdbwvm"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Segmentation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a segment table is analogous to a page table, and what information it typically stores for each segment.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a segment table maps segment number to a base address and a length (limit) in physical memory",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "this is analogous to a page table's mapping of page number to frame number",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the limit allows the hardware to detect out-of-bounds (illegal) accesses within a segment",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "segments can vary in size unlike fixed-size pages",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a segment table maps segment number to a base address and a length (limit) in physical memory",
+    "this is analogous to a page table's mapping of page number to frame number",
+    "the limit allows the hardware to detect out-of-bounds (illegal) accesses within a segment",
+    "segments can vary in size unlike fixed-size pages"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxt00gktcdya06vmveq"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Address Binding",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why load-time address binding is more flexible than compile-time binding but less flexible than execution-time (dynamic) binding.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "load-time binding fixes addresses only once the program is loaded, so the compiler does not need to know the final location",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "once loaded, load-time bound addresses cannot be changed or relocated afterward",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "execution-time binding defers translation to every memory access, allowing relocation at any time during execution",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "execution-time binding requires hardware support such as an MMU with base/limit registers or page tables",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "load-time binding fixes addresses only once the program is loaded, so the compiler does not need to know the final location",
+    "once loaded, load-time bound addresses cannot be changed or relocated afterward",
+    "execution-time binding defers translation to every memory access, allowing relocation at any time during execution",
+    "execution-time binding requires hardware support such as an MMU with base/limit registers or page tables"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxu00gmtcdyqttkkapd"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Paging",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given a page size of 1 KB and a process with a page table mapping page 0 to frame 5, page 1 to frame 2, and page 2 to frame 9, explain how logical address 2300 (decimal) is translated to a physical address.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "page size is 1024 bytes, so page number = floor(2300/1024) = 2 and offset = 2300 mod 1024 = 252",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "look up page 2 in the page table to get frame number 9 per the given mapping",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "physical address = frame_number * page_size + offset = 9*1024 + 252 = 9468",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this requires correct division/modulo reasoning for page number and offset",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "page size is 1024 bytes, so page number = floor(2300/1024) = 2 and offset = 2300 mod 1024 = 252",
+    "look up page 2 in the page table to get frame number 9 per the given mapping",
+    "physical address = frame_number * page_size + offset = 9*1024 + 252 = 9468",
+    "this requires correct division/modulo reasoning for page number and offset"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxv00gotcdyc7q40xd9"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Contiguous Allocation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given free memory blocks of sizes 100KB, 500KB, 200KB, 300KB, 600KB (in that order) and incoming process requests of 212KB, 417KB, and 112KB (in that order), determine which block each request is allocated to under first-fit, and separately under best-fit.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "first-fit allocates 212KB to the 500KB block, 417KB to the 600KB block, and 112KB to whichever block still has enough remaining space scanned first",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "best-fit allocates 212KB to the 300KB block (closest fit), 417KB to the 500KB block, and 112KB to the 200KB block",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the reasoning should show understanding of scanning order for first-fit versus closest-size selection for best-fit",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "best-fit tends to leave smaller leftover fragments than first-fit",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "first-fit allocates 212KB to the 500KB block, 417KB to the 600KB block, and 112KB to whichever block still has enough remaining space scanned first",
+    "best-fit allocates 212KB to the 300KB block (closest fit), 417KB to the 500KB block, and 112KB to the 200KB block",
+    "the reasoning should show understanding of scanning order for first-fit versus closest-size selection for best-fit",
+    "best-fit tends to leave smaller leftover fragments than first-fit"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimxw00gqtcdyoho2hafu"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Paging",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a TLB (Translation Lookaside Buffer) miss is more costly when using a multi-level page table compared to a single-level (flat) page table.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a flat page table lookup on a TLB miss costs one extra memory access",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a multi-level page table requires traversing each level sequentially, each a separate memory access",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "more levels means more sequential memory accesses needed to resolve one TLB miss",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this extra cost is the tradeoff for the memory savings multi-level tables provide for sparse address spaces",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a flat page table lookup on a TLB miss costs one extra memory access",
+    "a multi-level page table requires traversing each level sequentially, each a separate memory access",
+    "more levels means more sequential memory accesses needed to resolve one TLB miss",
+    "this extra cost is the tradeoff for the memory savings multi-level tables provide for sparse address spaces"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimy200h4tcdy2pecp0r0"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Contiguous Allocation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why compaction, while it solves external fragmentation, is generally an expensive operation for the operating system to perform.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compaction requires physically moving/copying process data in memory to consolidate free space",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "processes using relocatable, execution-time bound addresses can be moved without breaking correctness, but the copying still takes time proportional to data moved",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "running processes may need to be paused during compaction",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the cost scales with the amount of memory shifted, making it impractical to run very frequently",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "compaction requires physically moving/copying process data in memory to consolidate free space",
+    "processes using relocatable, execution-time bound addresses can be moved without breaking correctness, but the copying still takes time proportional to data moved",
+    "running processes may need to be paused during compaction",
+    "the cost scales with the amount of memory shifted, making it impractical to run very frequently"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimy400h6tcdyrro2ixci"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Segmentation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a segmentation scheme for a process consisting of a code segment, a global data segment, and a stack segment, explaining what protection bits you would set for each segment and why.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "code segment: read and execute, but not write, to prevent accidental or malicious code modification",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "data segment: read and write, but not execute, to prevent treating data as executable code",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "stack segment: read and write, grows dynamically, not execute",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "these protection bits enforce the principle of least privilege appropriate to each segment's purpose",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "code segment: read and execute, but not write, to prevent accidental or malicious code modification",
+    "data segment: read and write, but not execute, to prevent treating data as executable code",
+    "stack segment: read and write, grows dynamically, not execute",
+    "these protection bits enforce the principle of least privilege appropriate to each segment's purpose"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimy500h8tcdyv7had1c3"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimny000etcdykh6rvgx0",
+   "topicName": "Memory Management",
+   "subtopic": "Paging",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, step by step, how a two-level page table would translate a logical address into a physical address, assuming the address splits into an outer page number, an inner page number, and an offset.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the outer page number indexes into the outer page table to find the address of the correct inner (second-level) page table",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "the inner page number indexes into that second-level page table to find the actual physical frame number",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the offset is added to the frame's base address to get the exact physical address",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if either level's entry is marked invalid, a page fault occurs instead of completing the translation",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "the outer page number indexes into the outer page table to find the address of the correct inner (second-level) page table",
+    "the inner page number indexes into that second-level page table to find the actual physical frame number",
+    "the offset is added to the frame's base address to get the exact physical address",
+    "if either level's entry is marked invalid, a page fault occurs instead of completing the translation"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimy600hatcdywx3r4tpg"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Page Fault Handling",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Describe the sequence of steps the operating system takes when handling a page fault.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a trap occurs and the OS gains control",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the OS checks whether the reference is valid, otherwise it terminates the process",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the OS finds a free frame or selects a victim page to evict",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the OS loads the required page from secondary storage into the frame, updates the page table, and restarts the instruction",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a trap occurs and the OS gains control",
+    "the OS checks whether the reference is valid, otherwise it terminates the process",
+    "the OS finds a free frame or selects a victim page to evict",
+    "the OS loads the required page from secondary storage into the frame, updates the page table, and restarts the instruction"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimyg00hotcdyi7atwibt"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Page Replacement Algorithms",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the core idea behind the Optimal (OPT) page replacement algorithm and why it is not usable in a real, running system.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "it replaces the page that will not be used for the longest time in the future",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "it requires knowing the future reference string in advance",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "it is impossible to know future references in a real running system",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "OPT is mainly used as a theoretical benchmark to compare other algorithms against",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "it replaces the page that will not be used for the longest time in the future",
+    "it requires knowing the future reference string in advance",
+    "it is impossible to know future references in a real running system",
+    "OPT is mainly used as a theoretical benchmark to compare other algorithms against"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimyh00hqtcdyyieq97x9"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Thrashing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Explain, step by step, the chain of events that leads a system into thrashing as the degree of multiprogramming is increased beyond the point of adequate frame availability.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "more processes are admitted without adding more frames",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "each process ends up with fewer frames than its working set needs",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "processes constantly page fault, evicting pages that other processes need, causing them to fault too",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "CPU utilization drops as more time is spent paging instead of computing, which can trigger admitting even more processes under a naive policy, worsening the cycle",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "more processes are admitted without adding more frames",
+    "each process ends up with fewer frames than its working set needs",
+    "processes constantly page fault, evicting pages that other processes need, causing them to fault too",
+    "CPU utilization drops as more time is spent paging instead of computing, which can trigger admitting even more processes under a naive policy, worsening the cycle"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimyi00hstcdymyw748qu"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Page Replacement Algorithms",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "For the page reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 with 4 available frames, trace FIFO page replacement and count the total number of page faults.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "track the FIFO queue of resident pages, evicting the oldest page on a fault once all 4 frames are full",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "faults occur on the initial fill of 1,2,3,4, then on 5 (evicting 1), 1 (evicting 2), 2 (evicting 3), 3 (evicting 4), 4 (evicting 5), and 5 (evicting 1)",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "the total fault count should follow from a careful trace with correct FIFO eviction order",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "hits occur only when a page is already resident at the time it is referenced",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "track the FIFO queue of resident pages, evicting the oldest page on a fault once all 4 frames are full",
+    "faults occur on the initial fill of 1,2,3,4, then on 5 (evicting 1), 1 (evicting 2), 2 (evicting 3), 3 (evicting 4), 4 (evicting 5), and 5 (evicting 1)",
+    "the total fault count should follow from a careful trace with correct FIFO eviction order",
+    "hits occur only when a page is already resident at the time it is referenced"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimyi00hutcdyjpk0ls6u"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Thrashing",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how the working-set model attempts to determine, for each process, how many frames it actually needs to avoid thrashing.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "it defines a working set as the pages referenced within a recent time window",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the size of this set estimates the process's current frame requirement",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the OS only admits or keeps running as many processes as can have their working sets simultaneously resident",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this avoids over-committing frames beyond what processes actively need, the direct cause of thrashing",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "it defines a working set as the pages referenced within a recent time window",
+    "the size of this set estimates the process's current frame requirement",
+    "the OS only admits or keeps running as many processes as can have their working sets simultaneously resident",
+    "this avoids over-committing frames beyond what processes actively need, the direct cause of thrashing"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimyq00i8tcdyf3trojbl"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Page Replacement Algorithms",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why LRU is generally harder/more expensive to implement exactly than FIFO, and describe one practical approximation technique used instead.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "exact LRU requires tracking the precise access time/order of every page on every reference, which is costly",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "FIFO only needs a simple queue of load order, much cheaper to maintain",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "approximations like the clock (second-chance) algorithm use a reference bit and a circular pointer to approximate LRU behavior cheaply",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "there is a tradeoff between implementation cost and how closely the policy approximates true LRU",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "exact LRU requires tracking the precise access time/order of every page on every reference, which is costly",
+    "FIFO only needs a simple queue of load order, much cheaper to maintain",
+    "approximations like the clock (second-chance) algorithm use a reference bit and a circular pointer to approximate LRU behavior cheaply",
+    "there is a tradeoff between implementation cost and how closely the policy approximates true LRU"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimyr00iatcdybu2rw63v"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Page Replacement Algorithms",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "For the page reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2 with 3 frames, compare the number of page faults produced by FIFO versus LRU, and explain which performs better for this specific string.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "trace FIFO replacement for the string with 3 frames, counting faults",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "trace LRU replacement for the same string with 3 frames, counting faults",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "compare the two totals, noting LRU typically performs at least as well as FIFO, often better on strings with temporal locality",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "correctly identify which references are hits versus faults at each step for both algorithms",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "trace FIFO replacement for the string with 3 frames, counting faults",
+    "trace LRU replacement for the same string with 3 frames, counting faults",
+    "compare the two totals, noting LRU typically performs at least as well as FIFO, often better on strings with temporal locality",
+    "correctly identify which references are hits versus faults at each step for both algorithms"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimys00ictcdyajuuhymu"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Thrashing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A server is observed to have very high CPU utilization initially as load increases, but then utilization suddenly crashes as even more processes are added. Explain this observed curve in terms of thrashing, and propose a monitoring-based fix.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "utilization initially rises as more processes fill idle CPU time, a form of good multiprogramming",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "beyond a critical point, processes lack enough frames, causing a thrashing cascade of excessive paging",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "utilization crashes because the CPU is mostly waiting on page-fault I/O instead of computing",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the fix is to monitor page-fault rate/working sets and suspend or swap out some processes, reducing the multiprogramming degree, when thrashing is detected",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "utilization initially rises as more processes fill idle CPU time, a form of good multiprogramming",
+    "beyond a critical point, processes lack enough frames, causing a thrashing cascade of excessive paging",
+    "utilization crashes because the CPU is mostly waiting on page-fault I/O instead of computing",
+    "the fix is to monitor page-fault rate/working sets and suspend or swap out some processes, reducing the multiprogramming degree, when thrashing is detected"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimyt00ietcdyrps9ddih"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Page Replacement Algorithms",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why the Second-Chance (clock) algorithm is considered a practical compromise between FIFO's simplicity and LRU's accuracy.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "it uses a simple reference bit per page, cheap to maintain unlike exact LRU timestamps",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "it still gives recently-referenced pages a 'second chance' instead of blindly evicting in arrival order like plain FIFO",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "it approximates recency information without the overhead of tracking exact access order",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "it is widely used in real operating systems because of this favorable cost/accuracy tradeoff",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "it uses a simple reference bit per page, cheap to maintain unlike exact LRU timestamps",
+    "it still gives recently-referenced pages a 'second chance' instead of blindly evicting in arrival order like plain FIFO",
+    "it approximates recency information without the overhead of tracking exact access order",
+    "it is widely used in real operating systems because of this favorable cost/accuracy tradeoff"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimz000istcdyttujzz92"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Demand Paging",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how copy-on-write builds on demand-paging mechanisms, such as page faults and page-table protection bits, to efficiently implement fork().",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "parent and child initially share the same physical pages, marked read-only",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "any write attempt by either process triggers a protection fault, handled similarly to a page fault",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the fault handler then makes a private copy of just that page for the writing process",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this reuses the existing page-fault/page-table infrastructure instead of needing a separate mechanism",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "parent and child initially share the same physical pages, marked read-only",
+    "any write attempt by either process triggers a protection fault, handled similarly to a page fault",
+    "the fault handler then makes a private copy of just that page for the writing process",
+    "this reuses the existing page-fault/page-table infrastructure instead of needing a separate mechanism"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimz200iutcdyero04tl7"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Thrashing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a monitoring and mitigation policy, combining the working-set model and the page-fault-frequency approach, that an OS could use to detect and respond to thrashing in real time.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "continuously track each process's working-set size and/or page-fault rate",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "define upper and lower threshold rates to detect when a process has too many or too few frames",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "reallocate frames among processes based on these signals, or reduce the multiprogramming degree by suspending a process if frames cannot be freed elsewhere",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the goal is to keep every active process's fault rate within an acceptable band, avoiding the feedback loop that causes thrashing",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "continuously track each process's working-set size and/or page-fault rate",
+    "define upper and lower threshold rates to detect when a process has too many or too few frames",
+    "reallocate frames among processes based on these signals, or reduce the multiprogramming degree by suspending a process if frames cannot be freed elsewhere",
+    "the goal is to keep every active process's fault rate within an acceptable band, avoiding the feedback loop that causes thrashing"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimz300iwtcdy125zb0pe"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000gtcdyrd646rzt",
+   "topicName": "Virtual Memory",
+   "subtopic": "Page Replacement Algorithms",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "For the page reference string 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6 with 3 frames, trace the Optimal (OPT) page replacement algorithm and count the page faults. Then explain why no other algorithm examined (FIFO, LRU) could produce fewer faults on this same string.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "at each fault, OPT looks ahead in the given string to evict the page that will not be needed for the longest time, or never again",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "a careful trace of the specific string is needed to determine the resulting fault count",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "OPT is proven to be optimal, the minimum possible faults, for any given reference string, since it uses perfect future knowledge",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "other algorithms, lacking future knowledge, can only match but never beat OPT's fault count",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "at each fault, OPT looks ahead in the given string to evict the page that will not be needed for the longest time, or never again",
+    "a careful trace of the specific string is needed to determine the resulting fault count",
+    "OPT is proven to be optimal, the minimum possible faults, for any given reference string, since it uses perfect future knowledge",
+    "other algorithms, lacking future knowledge, can only match but never beat OPT's fault count"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimz400iytcdyzvb0j01d"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "File Allocation Methods",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Compare contiguous and linked file allocation in terms of how easily a file can grow after creation.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "contiguous allocation is hard to grow in place if adjacent blocks are already allocated to another file",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "linked allocation can grow easily by simply linking a new block wherever free space exists",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "contiguous allocation may require relocating the whole file to grow",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "linked allocation trades this flexibility for slower random access",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "contiguous allocation is hard to grow in place if adjacent blocks are already allocated to another file",
+    "linked allocation can grow easily by simply linking a new block wherever free space exists",
+    "contiguous allocation may require relocating the whole file to grow",
+    "linked allocation trades this flexibility for slower random access"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimzb00jctcdytadecpoc"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "Directory Structures",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a tree-structured directory is generally preferred over a single-level directory for a multi-user system.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "subdirectories let each user or project have an independent namespace",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "file names only need to be unique within the same directory, not system-wide",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this gives better organization and fewer naming collisions",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "it supports nested grouping of related files",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "subdirectories let each user or project have an independent namespace",
+    "file names only need to be unique within the same directory, not system-wide",
+    "this gives better organization and fewer naming collisions",
+    "it supports nested grouping of related files"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimzc00jetcdyszonkp9h"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "Inodes and Indexing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how the file system uses an inode to locate the 10th data block of a large file, assuming the inode contains direct pointers to the first several blocks and indirect pointers for the rest.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check whether the 10th block is covered by the inode's direct pointers, a small number such as 12 in classic Unix inodes",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "if beyond the direct pointers, follow the single-indirect pointer to a block containing further pointers",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "use the appropriate entry in that indirect block to find the actual data block",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "this structure allows locating any block through at most a few pointer hops, without storing every pointer directly in the inode",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "check whether the 10th block is covered by the inode's direct pointers, a small number such as 12 in classic Unix inodes",
+    "if beyond the direct pointers, follow the single-indirect pointer to a block containing further pointers",
+    "use the appropriate entry in that indirect block to find the actual data block",
+    "this structure allows locating any block through at most a few pointer hops, without storing every pointer directly in the inode"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimzd00jgtcdyouy44u0s"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "Free Space Management",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Compare the bit vector and linked-list approaches to free space management in terms of the space overhead each imposes and how quickly each can find a free block.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a bit vector is compact, one bit per block, but a full scan may be needed to find a free block unless auxiliary structures are kept",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "a linked list has overhead of one pointer per free block, but finding a free block is typically a quick pop from the head of the free list",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "a bit vector supports finding contiguous runs of free blocks more easily than a plain linked list",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "there is a tradeoff between space efficiency and lookup speed between the two",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a bit vector is compact, one bit per block, but a full scan may be needed to find a free block unless auxiliary structures are kept",
+    "a linked list has overhead of one pointer per free block, but finding a free block is typically a quick pop from the head of the free list",
+    "a bit vector supports finding contiguous runs of free blocks more easily than a plain linked list",
+    "there is a tradeoff between space efficiency and lookup speed between the two"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimze00jitcdy4gjwcwyg"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "File Allocation Methods",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why indexed allocation avoids the external fragmentation concern associated with contiguous allocation, while still supporting reasonably fast access.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a file's data blocks need not be physically adjacent, avoiding contiguous-allocation-style external fragmentation of the file itself",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "the index block/inode stores direct pointers so any block can be located without sequential traversal",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "blocks can be scattered freely across free space on the disk",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the tradeoff is that the index block itself consumes some extra space/overhead per file",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a file's data blocks need not be physically adjacent, avoiding contiguous-allocation-style external fragmentation of the file itself",
+    "the index block/inode stores direct pointers so any block can be located without sequential traversal",
+    "blocks can be scattered freely across free space on the disk",
+    "the tradeoff is that the index block itself consumes some extra space/overhead per file"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimzm00jwtcdykoxl1a3d"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "Inodes and Indexing",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what happens, in terms of inode structures, when a file grows so large that it exceeds what the inode's direct and single-indirect pointers can address.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "the file system falls back to the double-indirect, and potentially triple-indirect, pointers in the inode",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a double-indirect pointer points to a block of pointers, each of which points to another block of pointers to actual data blocks",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this hierarchy lets a single, fixed-size inode address very large files",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "more levels of indirection are needed for larger files, at the cost of more pointer hops to reach distant blocks",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "the file system falls back to the double-indirect, and potentially triple-indirect, pointers in the inode",
+    "a double-indirect pointer points to a block of pointers, each of which points to another block of pointers to actual data blocks",
+    "this hierarchy lets a single, fixed-size inode address very large files",
+    "more levels of indirection are needed for larger files, at the cost of more pointer hops to reach distant blocks"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimzn00jytcdyaen7kae2"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "File Allocation Methods",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A video-editing application mostly performs large, sequential reads/writes of entire files, rarely seeking to arbitrary offsets. Recommend which file allocation method, contiguous, linked, or indexed, best suits this workload, and justify your choice.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "contiguous allocation is well suited to sequential access patterns because blocks are adjacent, minimizing seek overhead",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "linked allocation is also reasonably fine for pure sequential access, with no random seeking needed, but has pointer overhead and poor growth behavior",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "indexed allocation adds an extra lookup step not strictly needed for pure sequential workloads",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "the justification should weigh contiguous allocation's sequential-access speed against its fragmentation/growth drawbacks for this specific use case",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "contiguous allocation is well suited to sequential access patterns because blocks are adjacent, minimizing seek overhead",
+    "linked allocation is also reasonably fine for pure sequential access, with no random seeking needed, but has pointer overhead and poor growth behavior",
+    "indexed allocation adds an extra lookup step not strictly needed for pure sequential workloads",
+    "the justification should weigh contiguous allocation's sequential-access speed against its fragmentation/growth drawbacks for this specific use case"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimzo00k0tcdy2lkar9yz"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "Directory Structures",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a directory structure for a university's shared file server supporting multiple departments, each with multiple users, where some files, such as shared course materials, need to be accessible from more than one department's directory. Explain which directory structure type you would use and why.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a tree-structured directory as the base organization, department -> user subdirectories",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "an acyclic-graph structure, supporting links/shared subdirectories, to let shared course materials appear under multiple department directories without duplicating the actual files",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "an explanation of why a strict tree alone cannot support this sharing requirement since it allows only one parent",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "care taken to avoid introducing cycles, which acyclic-graph structures must guard against",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "a tree-structured directory as the base organization, department -> user subdirectories",
+    "an acyclic-graph structure, supporting links/shared subdirectories, to let shared course materials appear under multiple department directories without duplicating the actual files",
+    "an explanation of why a strict tree alone cannot support this sharing requirement since it allows only one parent",
+    "care taken to avoid introducing cycles, which acyclic-graph structures must guard against"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimzp00k2tcdyxkadbvk5"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "Free Space Management",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why the 'counting' technique for free-space management can be more compact than a plain linked list or bit vector when free blocks tend to occur in contiguous runs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "counting stores a starting block address plus a count of contiguous free blocks instead of one entry per free block",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "if free space tends to cluster into contiguous runs, a single counting entry can represent many free blocks at once",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this is more compact than a bit vector, which uses one bit per block regardless of runs, or a linked list, which uses one pointer per free block",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "it is less effective if free blocks are scattered with few contiguous runs",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "counting stores a starting block address plus a count of contiguous free blocks instead of one entry per free block",
+    "if free space tends to cluster into contiguous runs, a single counting entry can represent many free blocks at once",
+    "this is more compact than a bit vector, which uses one bit per block regardless of runs, or a linked list, which uses one pointer per free block",
+    "it is less effective if free blocks are scattered with few contiguous runs"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimzy00kgtcdybcmkbojl"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "Directory Structures",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a hard link and a symbolic (soft) link in a file system that supports an acyclic-graph directory structure.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a hard link is a direct additional directory entry pointing to the same inode, indistinguishable from the original entry",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a symbolic link is a separate small file that merely stores the path/name of the target, resolved at access time",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "deleting the target of a hard link does not remove the data until all hard links are gone, due to reference counting",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "deleting the target of a symbolic link leaves a dangling link that no longer resolves to anything",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a hard link is a direct additional directory entry pointing to the same inode, indistinguishable from the original entry",
+    "a symbolic link is a separate small file that merely stores the path/name of the target, resolved at access time",
+    "deleting the target of a hard link does not remove the data until all hard links are gone, due to reference counting",
+    "deleting the target of a symbolic link leaves a dangling link that no longer resolves to anything"
+   ],
+   "legacyPracticeQuestionId": "cmuwsimzz00kitcdyywnrzcuu"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "Inodes and Indexing",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "A Unix-style inode has 12 direct pointers, 1 single-indirect pointer, 1 double-indirect pointer, and 1 triple-indirect pointer. Given a block size of 4 KB and a pointer size of 4 bytes, so each indirect block holds 1024 pointers, calculate the approximate maximum file size such a scheme can represent, showing your reasoning for each level's contribution.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "direct: 12 blocks times 4KB equals 48 KB",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "single-indirect: 1024 pointers times 4KB equals 4 MB",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "double-indirect: 1024 times 1024 pointers times 4KB equals 4 GB",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "triple-indirect: 1024 times 1024 times 1024 pointers times 4KB equals 4 TB, and the total maximum size is approximately the sum of all four levels' contributions",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "direct: 12 blocks times 4KB equals 48 KB",
+    "single-indirect: 1024 pointers times 4KB equals 4 MB",
+    "double-indirect: 1024 times 1024 pointers times 4KB equals 4 GB",
+    "triple-indirect: 1024 times 1024 times 1024 pointers times 4KB equals 4 TB, and the total maximum size is approximately the sum of all four levels' contributions"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin0000kktcdy0lz4kuqh"
+  },
+  {
+   "courseId": "cmuwsimmv0000tcdynhzl3ua2",
+   "courseCode": "OS",
+   "topicId": "cmuwsimo0000itcdy93rmv0xv",
+   "topicName": "File Systems",
+   "subtopic": "File Allocation Methods",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Design a hybrid file allocation strategy for a general-purpose file system that must efficiently support both many small files, such as configuration files, and occasional very large files, such as video files, drawing on the strengths of the allocation methods discussed.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "use an indexed/inode-based approach as the base, with a small number of direct pointers for small files to avoid indirection overhead",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "add single, double, and possibly triple-indirect pointers to scale up to very large files without enlarging every inode",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "this mirrors how real Unix-style file systems balance the common case of small files against the need to support large files",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "justify why pure contiguous or pure linked allocation alone would be a poorer general-purpose fit",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "use an indexed/inode-based approach as the base, with a small number of direct pointers for small files to avoid indirection overhead",
+    "add single, double, and possibly triple-indirect pointers to scale up to very large files without enlarging every inode",
+    "this mirrors how real Unix-style file systems balance the common case of small files against the need to support large files",
+    "justify why pure contiguous or pure linked allocation alone would be a poorer general-purpose fit"
+   ],
+   "legacyPracticeQuestionId": "cmuwsin0100kmtcdy5mkgegy6"
+  }
+ ]
+}

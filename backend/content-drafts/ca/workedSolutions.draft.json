@@ -1,0 +1,2134 @@
+{
+  "_status": "UNVERIFIED. DRAFT drafted by the AI assistant; NOT reviewed or approved by an instructor. Not loaded by the application; not VERIFIED; not PUBLISHED.",
+  "solutions": {
+    "Describe step by step how the address bus, data bus, and control bus work together when the CPU reads a value from memory.": {
+      "status": "UNVERIFIED",
+      "subtopic": "System Buses",
+      "topic": "Computer Organization Fundamentals",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "The three buses have different jobs: the address bus says where, the control bus says what to do, and the data bus carries the value.",
+      "steps": [
+        "The CPU puts the memory address of the wanted value on the address bus (the address bus is one-way, CPU to memory).",
+        "The CPU asserts the read signal (for example MEMR) on the control bus, telling memory that this is a read and not a write.",
+        "Memory decodes the address on the address bus and selects the matching location.",
+        "Memory places the stored value on the data bus (the data bus is bidirectional).",
+        "The CPU latches the value from the data bus into a register and the control signals are released."
+      ],
+      "example": "To read the byte at address 0x2000, the CPU puts 0x2000 on the address bus and asserts READ; memory places the byte (say 0x5A) on the data bus and the CPU reads 0x5A.",
+      "markingCriteria": [
+        {
+          "criterion": "CPU places address on address bus",
+          "marks": 1
+        },
+        {
+          "criterion": "control bus signals a read operation",
+          "marks": 1
+        },
+        {
+          "criterion": "memory decodes the address",
+          "marks": 1
+        },
+        {
+          "criterion": "memory places the requested data on the data bus",
+          "marks": 1
+        },
+        {
+          "criterion": "CPU reads the data bus",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain, with an example, the difference between computer architecture and computer organization.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Computer Organization vs Architecture",
+      "topic": "Computer Organization Fundamentals",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Architecture is what a programmer sees and can use; organization is how the hardware implements it. Many different organizations can realize one architecture.",
+      "steps": [
+        "Computer architecture: the attributes visible to the programmer, such as the instruction set (ISA), data types, number and type of registers, addressing modes and I/O model.",
+        "Computer organization: the operational units and their interconnection that realize the architecture, such as control signals, bus structure, memory technology, cache size, pipelining and clock speed.",
+        "The same architecture can have different organizations (a family of compatible processors with different cost and speed).",
+        "Example: the x86 ISA (architecture) is implemented by processors with different cache sizes, pipeline depths and clock speeds (organization), yet the same program runs on all of them.",
+        "Therefore a change of organization (faster clock, bigger cache) does not change what the programmer sees, only how fast or how cheaply it runs."
+      ],
+      "example": "A multiply instruction is architectural; whether it is done by a hardware multiplier or by repeated addition is organizational.",
+      "markingCriteria": [
+        {
+          "criterion": "architecture = programmer-visible attributes (ISA, addressing modes)",
+          "marks": 2
+        },
+        {
+          "criterion": "organization = hardware implementation details (control signals, buses, pipelining)",
+          "marks": 1
+        },
+        {
+          "criterion": "same architecture can have different organizations",
+          "marks": 1
+        },
+        {
+          "criterion": "example: same ISA implemented with different cache sizes/clock speeds",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain the difference between a single shared system bus and separate dedicated buses (address, data, control), including one advantage and one disadvantage of each.": {
+      "status": "UNVERIFIED",
+      "subtopic": "System Buses",
+      "topic": "Computer Organization Fundamentals",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "A shared bus is a single set of wires used by everything in turn; dedicated buses give separate wires for address, data and control. Cost is traded against performance.",
+      "steps": [
+        "Single shared bus: all devices use the same wires for addresses, data and control signals at different times.",
+        "Advantage of shared bus: cheap and simple wiring and fewer pins; easy to add devices.",
+        "Disadvantage of shared bus: only one transfer at a time (a bottleneck) and an arbitration scheme is needed to decide who may use it.",
+        "Separate (dedicated) buses: address, data and control each have their own lines, so an address and the data of another transfer can be on the bus at the same time.",
+        "Advantage of dedicated buses: higher performance and simpler protocol, with less arbitration.",
+        "Disadvantage of dedicated buses: more wires, pins and board area, so higher cost and complexity."
+      ],
+      "example": "Early microcomputers used separate 16-bit address and 8-bit data buses; a multiplexed shared address/data bus saves pins but needs extra time and latch circuits.",
+      "markingCriteria": [
+        {
+          "criterion": "shared bus is cheaper but needs arbitration and allows only one transfer at a time",
+          "marks": 2
+        },
+        {
+          "criterion": "dedicated buses allow simultaneous transfers but cost more and are more complex",
+          "marks": 2
+        },
+        {
+          "criterion": "tradeoff between cost and performance",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Walk through the complete fetch-decode-execute cycle for a simple ADD instruction that adds two register values, listing what happens in each phase.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Instruction Cycle",
+      "topic": "Computer Organization Fundamentals",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Every instruction passes through fetch, decode and execute (plus write-back of the result). For ADD Rd, Rs1, Rs2 no memory data access is needed.",
+      "steps": [
+        "Fetch: the address in the Program Counter (PC) is sent to memory (via MAR), the instruction is read into the Instruction Register (IR), and the PC is incremented to point to the next instruction.",
+        "Decode: the control unit examines the opcode in IR to identify ADD and extracts the register fields (two source registers and one destination).",
+        "Operand read: the contents of the two source registers are read from the register file and supplied to the ALU inputs.",
+        "Execute: the control unit sets the ALU to the add operation and the ALU computes Rs1 + Rs2 (updating flags such as zero, carry and overflow).",
+        "Write-back: the ALU result is written into the destination register.",
+        "The cycle then repeats with the new PC value."
+      ],
+      "example": "ADD R1, R2, R3 with R2 = 5 and R3 = 7: the ALU outputs 12 and R1 becomes 12.",
+      "markingCriteria": [
+        {
+          "criterion": "fetch: PC addresses memory, instruction loaded into IR, PC incremented",
+          "marks": 2
+        },
+        {
+          "criterion": "decode: control unit interprets opcode and operands (registers)",
+          "marks": 1
+        },
+        {
+          "criterion": "execute: ALU adds the register values",
+          "marks": 1
+        },
+        {
+          "criterion": "result written back to the destination register",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Two CPUs, X and Y, implement the same ISA. CPU X uses a simple single-cycle design; CPU Y uses a 5-stage pipeline with the same clock. Explain what stays the same and what differs between X and Y, tying your answer to the architecture/organization distinction.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Computer Organization vs Architecture",
+      "topic": "Computer Organization Fundamentals",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "The ISA is the architecture: it fixes what programs mean. The single-cycle versus pipelined design is organization and only affects speed and cost.",
+      "steps": [
+        "Same architecture: X and Y have the same instruction set, registers and addressing modes, so the same binary program produces the same results on both.",
+        "Different organization: X completes each instruction in one long cycle; Y divides execution into 5 stages and overlaps several instructions at once.",
+        "Clock: the question states the same clock; in practice a pipeline can often use a shorter cycle because each stage does less work.",
+        "Throughput: Y can complete about one instruction per cycle once the pipeline is full, so it is generally faster in throughput; single instruction latency does not improve.",
+        "Y needs extra hardware (pipeline registers, hazard detection, forwarding) and has hazards that stall it, so its real speedup is below the ideal 5x.",
+        "The programmer-visible behavior is unchanged, which is exactly the architecture/organization distinction."
+      ],
+      "example": "A loop of 1000 instructions finishes much sooner on Y, but both produce identical register and memory contents.",
+      "markingCriteria": [
+        {
+          "criterion": "same architecture: same instructions, registers, addressing modes execute correctly on both",
+          "marks": 2
+        },
+        {
+          "criterion": "different organization: internal implementation (pipelining) differs",
+          "marks": 1
+        },
+        {
+          "criterion": "Y likely has higher throughput despite the same ISA",
+          "marks": 1
+        },
+        {
+          "criterion": "programmer-visible behavior is unaffected by the organizational choice",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A CPU executes an instruction that uses indirect addressing, where the operand field holds the address of a memory location that itself contains the actual address of the data. Describe every step of the instruction cycle, including the extra memory accesses needed.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Instruction Cycle",
+      "topic": "Computer Organization Fundamentals",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Indirect addressing adds a memory read: the operand field points to a location that holds the operand's address, not the operand.",
+      "steps": [
+        "Instruction fetch: the PC address goes to memory, the instruction is read into IR and PC is incremented (memory access 1).",
+        "Decode: the control unit identifies the opcode and sees that the addressing mode is indirect.",
+        "Indirect cycle, first operand access: the address field A is placed in MAR and memory is read; the word at A is the effective address EA (memory access 2).",
+        "Second operand access: EA is placed in MAR and memory is read to obtain the actual operand (memory access 3).",
+        "Execute the operation using the operand and write back the result as required.",
+        "Compared with direct addressing (2 memory accesses) indirect needs one extra access, so it has higher latency; it gives flexibility (pointers, large address range)."
+      ],
+      "example": "Address field 100, memory[100] = 500, memory[500] = 42: the operand is 42, found after two data-memory reads.",
+      "markingCriteria": [
+        {
+          "criterion": "fetch instruction using PC",
+          "marks": 1
+        },
+        {
+          "criterion": "decode to recognize indirect addressing mode",
+          "marks": 1
+        },
+        {
+          "criterion": "first memory access: read the address stored at the operand field location",
+          "marks": 1
+        },
+        {
+          "criterion": "second memory access: use this address to fetch the actual data",
+          "marks": 1
+        },
+        {
+          "criterion": "more memory accesses increase latency versus direct addressing",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Show step by step how to add the 4-bit binary numbers 0111 and 0001, including any carry.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Binary Arithmetic",
+      "topic": "Number Systems and Data Representation",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Binary addition works like decimal addition but with carries when a column sums to 2 or more.",
+      "steps": [
+        "Write the numbers aligned: 0111 + 0001.",
+        "Bit 0 (rightmost): 1 + 1 = 10, write 0 and carry 1.",
+        "Bit 1: 1 + 0 + carry 1 = 10, write 0 and carry 1.",
+        "Bit 2: 1 + 0 + carry 1 = 10, write 0 and carry 1.",
+        "Bit 3: 0 + 0 + carry 1 = 1, write 1 with no further carry.",
+        "Result: 1000 (decimal 7 + 1 = 8)."
+      ],
+      "example": "    0111\n  + 0001\n  ------\n    1000 (the carry travels through three columns)",
+      "answer": "0111 + 0001 = 1000.",
+      "markingCriteria": [
+        {
+          "criterion": "add bit by bit from right to left",
+          "marks": 2
+        },
+        {
+          "criterion": "1+1 produces a carry",
+          "marks": 1
+        },
+        {
+          "criterion": "propagate the carry to the next column",
+          "marks": 1
+        },
+        {
+          "criterion": "final result is 1000",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe step by step how to convert the hexadecimal number 1F to binary.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Base Conversion",
+      "topic": "Number Systems and Data Representation",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "One hexadecimal digit corresponds exactly to four binary bits, so conversion is digit by digit.",
+      "steps": [
+        "Split the hex number into digits: 1 and F.",
+        "Convert 1 to 4-bit binary: 0001.",
+        "Convert F (decimal 15) to 4-bit binary: 1111.",
+        "Concatenate in the same order: 0001 1111.",
+        "Result: 00011111, which is 11111 without the leading zeros (decimal 31)."
+      ],
+      "example": "Check: 1 x 16 + 15 = 31 and 11111 in binary = 16 + 8 + 4 + 2 + 1 = 31.",
+      "answer": "1F (hex) = 0001 1111 (binary).",
+      "markingCriteria": [
+        {
+          "criterion": "convert each hex digit to its 4-bit binary equivalent",
+          "marks": 2
+        },
+        {
+          "criterion": "1 -> 0001",
+          "marks": 1
+        },
+        {
+          "criterion": "F -> 1111",
+          "marks": 1
+        },
+        {
+          "criterion": "concatenate to get 00011111",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Using 8-bit two's complement, compute 00010100 (20) minus 00011001 (25) and give the result along with its decimal value.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Binary Arithmetic",
+      "topic": "Number Systems and Data Representation",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Subtraction is done by adding the two's complement of the subtrahend. 20 - 25 should be -5.",
+      "steps": [
+        "Minuend 20 = 00010100; subtrahend 25 = 00011001.",
+        "Find -25 in two's complement: invert 00011001 to get 11100110, then add 1 to get 11100111.",
+        "Add: 00010100 + 11100111 = 11111011.",
+        "The carry out of bit 7 is not produced here (the sum is 251, below 256); a carry would be discarded anyway.",
+        "Interpret: the sign bit is 1, so the result is negative; invert 11111011 to 00000100 and add 1 to get 00000101 = 5, so the value is -5."
+      ],
+      "example": "Check by decimal: 20 - 25 = -5 and 11111011 = 251 - 256 = -5.",
+      "answer": "11111011, which equals -5.",
+      "markingCriteria": [
+        {
+          "criterion": "take the two's complement of the subtrahend",
+          "marks": 2
+        },
+        {
+          "criterion": "add it to the minuend",
+          "marks": 1
+        },
+        {
+          "criterion": "discard any carry-out beyond 8 bits",
+          "marks": 1
+        },
+        {
+          "criterion": "result 11111011 equals -5 in decimal",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Convert the decimal number 0.625 to binary, showing the fractional conversion steps.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Base Conversion",
+      "topic": "Number Systems and Data Representation",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "To convert a fraction to binary, repeatedly multiply by 2 and collect the integer parts from top to bottom.",
+      "steps": [
+        "0.625 x 2 = 1.25: integer part 1, new fraction 0.25.",
+        "0.25 x 2 = 0.5: integer part 0, new fraction 0.5.",
+        "0.5 x 2 = 1.0: integer part 1, new fraction 0.0, so stop.",
+        "Read the integer parts in order: 1, 0, 1.",
+        "So 0.625 = 0.101 in binary."
+      ],
+      "example": "Check: 0.101 = 1/2 + 0/4 + 1/8 = 0.5 + 0.125 = 0.625.",
+      "answer": "0.625 = 0.101 (binary).",
+      "markingCriteria": [
+        {
+          "criterion": "multiply the fractional part by 2 repeatedly",
+          "marks": 2
+        },
+        {
+          "criterion": "record the integer part produced at each step",
+          "marks": 1
+        },
+        {
+          "criterion": "stop when the fraction becomes 0 or desired precision is reached",
+          "marks": 1
+        },
+        {
+          "criterion": "result is 0.101",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A programmer adds two large positive 8-bit signed (two's complement) numbers and gets a negative result. Explain what went wrong and how the hardware could detect this condition.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Signed Number Representation",
+      "topic": "Number Systems and Data Representation",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "In 8-bit two's complement the range is -128 to +127. If the true sum exceeds 127 the pattern wraps into the negative range: signed overflow.",
+      "steps": [
+        "Example: 100 + 50 = 150, which is outside the range, but the 8-bit pattern 01100100 + 00110010 = 10010110.",
+        "10010110 is read as a signed number: -106, so the result is negative although both operands were positive.",
+        "Rule: overflow occurs when both operands have the same sign and the result has the opposite sign.",
+        "Hardware detects it with the carry into the sign bit versus the carry out of the sign bit: overflow = carry_in(sign) XOR carry_out(sign); the overflow flag (V) is set.",
+        "The bit pattern is still a valid unsigned/binary result (150); it was misinterpreted as signed. Software can then check the V flag or use wider integers."
+      ],
+      "example": "01100100 (100) + 00110010 (50): carry into bit 7 is 1, carry out of bit 7 is 0, so the flags show overflow.",
+      "markingCriteria": [
+        {
+          "criterion": "signed overflow: the result exceeded +127 and wrapped into the negative range",
+          "marks": 2
+        },
+        {
+          "criterion": "both operands had the same sign (positive) but the result has the opposite sign",
+          "marks": 1
+        },
+        {
+          "criterion": "overflow flag is set when the carry into the sign bit differs from the carry out of it",
+          "marks": 1
+        },
+        {
+          "criterion": "the raw bit pattern is still valid binary, just misinterpreted as signed",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Walk through, step by step, how the decimal value -6.25 would be converted into IEEE 754 single-precision format, including the sign bit, biased exponent, and mantissa.": {
+      "status": "UNVERIFIED",
+      "subtopic": "IEEE 754 Floating Point",
+      "topic": "Number Systems and Data Representation",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "IEEE 754 single precision stores sign (1 bit), biased exponent (8 bits, bias 127) and a 23-bit fraction with an implicit leading 1.",
+      "steps": [
+        "The number is negative, so the sign bit = 1.",
+        "Convert 6.25 to binary: 6 = 110 and 0.25 = 0.01, so 6.25 = 110.01.",
+        "Normalize: 110.01 = 1.1001 x 2^2, so the exponent e = 2.",
+        "Biased exponent = 2 + 127 = 129 = 10000001.",
+        "Fraction (mantissa): the bits after the leading 1 are 1001, padded with zeros to 23 bits: 10010000000000000000000.",
+        "Result: 1 | 10000001 | 10010000000000000000000, which is 0xC0C80000 in hex."
+      ],
+      "example": "Decoding check: -1 x 1.1001 x 2^(129-127) = -1.5625 x 4 = -6.25.",
+      "answer": "1 10000001 10010000000000000000000 (0xC0C80000).",
+      "markingCriteria": [
+        {
+          "criterion": "determine the sign bit from the negative value (1)",
+          "marks": 1
+        },
+        {
+          "criterion": "convert the magnitude to binary (110.01)",
+          "marks": 1
+        },
+        {
+          "criterion": "normalize to 1.xxxx x 2^e form (1.1001 x 2^2)",
+          "marks": 1
+        },
+        {
+          "criterion": "add the bias 127 to exponent e=2, giving 129",
+          "marks": 1
+        },
+        {
+          "criterion": "store the fractional bits after the implicit leading 1 as the mantissa",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe step by step how a half-adder circuit computes the sum and carry for two 1-bit inputs A and B.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Combinational Circuits",
+      "topic": "Digital Logic and Boolean Concepts",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "A half adder adds two single bits; it produces a sum bit and a carry bit but has no carry input.",
+      "steps": [
+        "Inputs: A and B (one bit each).",
+        "Truth table: 0+0 gives sum 0 carry 0; 0+1 gives sum 1 carry 0; 1+0 gives sum 1 carry 0; 1+1 gives sum 0 carry 1.",
+        "Sum output = A XOR B (it is 1 only when the inputs differ).",
+        "Carry output = A AND B (it is 1 only when both inputs are 1).",
+        "Implementation: one XOR gate and one AND gate sharing the inputs. Because it has no carry-in it cannot be chained directly; two half adders plus an OR make a full adder."
+      ],
+      "example": "A = 1, B = 1: Sum = 1 XOR 1 = 0, Carry = 1 AND 1 = 1, so the result is binary 10.",
+      "markingCriteria": [
+        {
+          "criterion": "Sum = A XOR B",
+          "marks": 2
+        },
+        {
+          "criterion": "Carry = A AND B",
+          "marks": 1
+        },
+        {
+          "criterion": "no carry-in is considered",
+          "marks": 1
+        },
+        {
+          "criterion": "basic building block for larger adders",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Simplify the Boolean expression A + A.B using Boolean algebra laws, showing your steps.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Boolean Algebra",
+      "topic": "Digital Logic and Boolean Concepts",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "This is the absorption law: A + AB = A, because AB is covered by A.",
+      "steps": [
+        "Start: A + A.B.",
+        "Factor A from both terms (write A as A.1): A.1 + A.B = A.(1 + B).",
+        "Apply the null (domination) law: 1 + B = 1.",
+        "So A.(1) = A by the identity law.",
+        "Result: A + A.B = A."
+      ],
+      "example": "Truth-table check: for A = 1 both sides are 1; for A = 0 both are 0 whatever B is.",
+      "answer": "A",
+      "markingCriteria": [
+        {
+          "criterion": "apply the distributive law: A + AB = A(1+B)",
+          "marks": 2
+        },
+        {
+          "criterion": "1+B=1 by the null law",
+          "marks": 1
+        },
+        {
+          "criterion": "result simplifies to A",
+          "marks": 1
+        },
+        {
+          "criterion": "this is the absorption law",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Simplify the Boolean expression (A.B) + (A.B') + (A'.B) step by step, where ' denotes NOT.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Boolean Algebra",
+      "topic": "Digital Logic and Boolean Concepts",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Combine the first two terms with the complement law, then use A + A'B = A + B.",
+      "steps": [
+        "Start: AB + AB' + A'B.",
+        "Factor A from the first two terms: A(B + B') + A'B.",
+        "Complement law: B + B' = 1, so A(1) + A'B = A + A'B.",
+        "Apply the absorption/redundancy law A + A'B = (A + A')(A + B) = 1.(A + B) = A + B.",
+        "Result: AB + AB' + A'B simplifies to A + B."
+      ],
+      "example": "Check A = 0, B = 1: original = 0 + 0 + 1 = 1 and A + B = 1; A = 0, B = 0: both 0.",
+      "answer": "A + B",
+      "markingCriteria": [
+        {
+          "criterion": "factor A out of the first two terms using the distributive law",
+          "marks": 2
+        },
+        {
+          "criterion": "B+B'=1 (complement law) giving A",
+          "marks": 1
+        },
+        {
+          "criterion": "combine A with A'.B using distributive/absorption: A+A'B = A+B",
+          "marks": 1
+        },
+        {
+          "criterion": "the final simplified result is A+B",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design a circuit using only NAND gates that implements the AND function of two inputs A and B. Describe the gate arrangement.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Logic Gates",
+      "topic": "Digital Logic and Boolean Concepts",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "A NAND gate outputs NOT(A.B). Inverting that output returns A.B, and a NAND with both inputs tied together acts as an inverter.",
+      "steps": [
+        "Gate 1: a NAND gate with inputs A and B gives X = NOT(A.B).",
+        "Gate 2: a second NAND gate with both inputs connected to X gives NOT(X.X) = NOT(X).",
+        "Since X = NOT(A.B), the output is NOT(NOT(A.B)) = A.B.",
+        "So two NAND gates in series (the second used as an inverter) implement AND.",
+        "This shows how a universal gate can build another basic gate."
+      ],
+      "example": "A = 1, B = 1: Gate 1 outputs 0; Gate 2 outputs 1 = 1.1. A = 1, B = 0: Gate 1 outputs 1; Gate 2 outputs 0.",
+      "markingCriteria": [
+        {
+          "criterion": "a NAND gate alone gives NOT(A.B)",
+          "marks": 2
+        },
+        {
+          "criterion": "feeding the NAND output into a second NAND configured as a NOT gate inverts it back",
+          "marks": 1
+        },
+        {
+          "criterion": "two NAND gates in sequence produce A.B",
+          "marks": 1
+        },
+        {
+          "criterion": "demonstrates that NAND is a universal gate",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Using a truth table or Boolean algebra, prove that NAND is a universal gate by showing how to construct NOT, AND, and OR using only NAND gates.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Boolean Algebra",
+      "topic": "Digital Logic and Boolean Concepts",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "A gate is universal if every Boolean function can be built from it. Since NOT, AND and OR can be built from NAND, so can any function.",
+      "steps": [
+        "NOT from NAND: tie both inputs together: NAND(A, A) = NOT(A.A) = NOT(A). Truth table: A = 0 gives 1; A = 1 gives 0.",
+        "AND from NAND: NAND(A, B) gives NOT(AB); pass it through a NAND-as-NOT to get AB (two NAND gates plus the same inverter idea: 2 gates total).",
+        "OR from NAND: use De Morgan's law A + B = NOT(NOT A . NOT B). Build NOT A = NAND(A, A) and NOT B = NAND(B, B), then NAND them: NAND(NOT A, NOT B) = NOT(NOT A . NOT B) = A + B (3 NAND gates).",
+        "Verify OR with a truth table: A = 0, B = 0: NOT A = 1, NOT B = 1, NAND(1,1) = 0 correct; A = 1, B = 0: NOT A = 0, NAND(0,1) = 1 correct.",
+        "Because AND, OR and NOT are sufficient for any Boolean function (sum-of-products), NAND alone is sufficient: it is universal."
+      ],
+      "example": "Total gates: NOT = 1 NAND, AND = 2 NANDs, OR = 3 NANDs.",
+      "markingCriteria": [
+        {
+          "criterion": "NOT: tie both NAND inputs together to get NOT(A)",
+          "marks": 2
+        },
+        {
+          "criterion": "AND: a NAND followed by a NAND-based NOT inverts the output back to A.B",
+          "marks": 1
+        },
+        {
+          "criterion": "OR: apply De Morgan - NOT(NOT A NAND NOT B) using NAND-built NOTs and a NAND gives A+B",
+          "marks": 1
+        },
+        {
+          "criterion": "demonstrates any Boolean function is expressible with NAND alone",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given the truth table minterms m0, m1, m2, m5, m6, m7 for a 3-variable function F(A,B,C) (A is MSB), construct a Karnaugh map and derive the minimized Boolean expression step by step.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Karnaugh Maps",
+      "topic": "Digital Logic and Boolean Concepts",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "A K-map arranges minterms in Gray-code order so that adjacent cells differ by one variable, letting groups of 1s be simplified.",
+      "steps": [
+        "Minterms with A as MSB: m0 = 000, m1 = 001, m2 = 010, m5 = 101, m6 = 110, m7 = 111.",
+        "Draw the 3-variable K-map with rows A = 0 and A = 1 and columns BC in Gray order 00, 01, 11, 10.",
+        "Row A = 0: BC = 00 (m0) 1, 01 (m1) 1, 11 (m3) 0, 10 (m2) 1. Row A = 1: BC = 00 (m4) 0, 01 (m5) 1, 11 (m7) 1, 10 (m6) 1.",
+        "The six 1s form a ring of pairs. Select three pairs that cover all 1s: A'B' (m0, m1), BC' (m2, m6, using the wrap-around/vertical adjacency), AC (m5, m7).",
+        "Check coverage: m0, m1 from the first pair; m2, m6 from the second; m5, m7 from the third. All six minterms are covered.",
+        "Minimized expression: F = A'B' + BC' + AC. (An equally small alternative is F = A'C' + B'C + AB; both use three terms.)"
+      ],
+      "example": "Check m6 = 110: BC' = 1.0' = 1, so F = 1 correct; m3 = 011: A'B' = 0, BC' = 0, AC = 0, so F = 0 correct.",
+      "answer": "F = A'B' + BC' + AC (or the equivalent F = A'C' + B'C + AB).",
+      "markingCriteria": [
+        {
+          "criterion": "plot each minterm as a 1 in the appropriate K-map cell using Gray-code ordering",
+          "marks": 2
+        },
+        {
+          "criterion": "identify adjacent groups of 1s (pairs, quads), including wrap-around adjacency",
+          "marks": 1
+        },
+        {
+          "criterion": "select the minimum number of largest possible groups that cover all 1s",
+          "marks": 1
+        },
+        {
+          "criterion": "read off each group as a reduced product term and OR them together for the final expression",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe step by step how the ALU would compute the result of an instruction that adds the contents of two registers.": {
+      "status": "UNVERIFIED",
+      "subtopic": "ALU",
+      "topic": "CPU Organization",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "The ALU performs arithmetic and logic on operands supplied from registers; the control unit selects the operation.",
+      "steps": [
+        "The control unit decodes the instruction (for example ADD R3, R1, R2) and decides the ALU operation and the registers involved.",
+        "The contents of R1 and R2 are read from the register file and placed on the two ALU input lines (A and B).",
+        "The ALU control input selects the add function, so the adder circuit computes A + B and sets status flags (zero, carry, sign, overflow).",
+        "The sum appears on the ALU output.",
+        "The result is written into the destination register R3 (at the end of the clock cycle) and the flags are stored."
+      ],
+      "example": "R1 = 9, R2 = 4: the ALU outputs 13, which is stored in R3.",
+      "markingCriteria": [
+        {
+          "criterion": "operand values are read from the two source registers",
+          "marks": 2
+        },
+        {
+          "criterion": "values are fed into the ALU's adder circuit",
+          "marks": 1
+        },
+        {
+          "criterion": "the ALU computes the sum",
+          "marks": 1
+        },
+        {
+          "criterion": "the result is written to the destination register",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, in general terms, the path data takes through the CPU datapath during a register-to-register ADD instruction.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Datapath",
+      "topic": "CPU Organization",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "In a register-to-register instruction the data flows registers -> ALU -> register without touching main memory.",
+      "steps": [
+        "The control unit decodes the ADD instruction and selects the source and destination registers.",
+        "The source registers drive their values onto the internal buses (or directly into the register file read ports).",
+        "The buses deliver the two operands to the ALU inputs.",
+        "The ALU adds the operands.",
+        "The result is put back on a bus (or the write port) and loaded into the destination register on the clock edge, and the flags are updated."
+      ],
+      "example": "R2 and R3 feed the ALU; the ALU output goes back to R1 over the result bus.",
+      "markingCriteria": [
+        {
+          "criterion": "registers supply operand values onto internal buses",
+          "marks": 2
+        },
+        {
+          "criterion": "buses carry the values to the ALU input",
+          "marks": 1
+        },
+        {
+          "criterion": "the ALU performs the addition",
+          "marks": 1
+        },
+        {
+          "criterion": "the result travels back over a bus to the destination register",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, how the Stack Pointer and Program Counter cooperate when a CALL (function call) instruction is executed.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Register Organization",
+      "topic": "CPU Organization",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "CALL must remember where to come back to. The return address is the PC value after the CALL, saved on the stack, and the PC is loaded with the function address.",
+      "steps": [
+        "During the fetch of CALL, the PC is incremented, so it already points to the instruction after CALL (the return address).",
+        "The stack pointer (SP) is adjusted (for example decremented for a downward-growing stack) to make room.",
+        "The return address (the current PC) is written to memory at the address in SP (pushed).",
+        "The PC is loaded with the target address of the called function, so the next fetch starts at the function.",
+        "When RET executes, the return address is popped from the stack into the PC and SP is adjusted back, so execution resumes after the CALL."
+      ],
+      "example": "CALL at address 100 with 4-byte instructions: PC = 104 is pushed, PC becomes the function address, and RET restores PC = 104.",
+      "markingCriteria": [
+        {
+          "criterion": "the current PC value (return address) is pushed onto the stack",
+          "marks": 2
+        },
+        {
+          "criterion": "the stack pointer is adjusted to reflect the push",
+          "marks": 1
+        },
+        {
+          "criterion": "the PC is loaded with the address of the called function",
+          "marks": 1
+        },
+        {
+          "criterion": "on return, the saved address is popped back into the PC",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain, step by step, how a microprogrammed control unit would execute a single machine instruction, from fetching the microprogram to generating control signals.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Control Unit",
+      "topic": "CPU Organization",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "In a microprogrammed control unit each machine instruction is carried out by a small stored program (microprogram) whose microinstructions directly assert control signals.",
+      "steps": [
+        "The machine instruction is fetched into IR and its opcode is passed to the sequencing logic.",
+        "The opcode is mapped to the starting address of the corresponding microroutine in the control store (a ROM).",
+        "The microinstruction at that address is read into the microinstruction register.",
+        "Its control bits (and fields) directly generate the control signals for that micro-step: register gates, ALU function, memory read/write.",
+        "The microprogram counter then advances (or branches, depending on the next-address field and conditions) to the next microinstruction.",
+        "This repeats until the last microinstruction, which returns control to the fetch microroutine for the next machine instruction."
+      ],
+      "example": "ADD's microroutine might have three microinstructions: gate operands to the ALU, add, write the result.",
+      "markingCriteria": [
+        {
+          "criterion": "the opcode is used to find the starting address of its microprogram in the control store",
+          "marks": 2
+        },
+        {
+          "criterion": "microinstructions are fetched and executed sequentially (sequencing logic)",
+          "marks": 1
+        },
+        {
+          "criterion": "each microinstruction asserts specific control signals for that micro-step",
+          "marks": 1
+        },
+        {
+          "criterion": "continues until the microprogram for that instruction completes, then returns to fetch the next machine instruction",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Compare, step by step, how many clock cycles a simple single-bus datapath versus a three-bus datapath would need to execute an instruction that reads two registers, adds them in the ALU, and writes the result to a third register. Explain the difference.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Datapath",
+      "topic": "CPU Organization",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "A single bus can carry only one value per cycle, so operands must be transferred in turn. Three buses carry both inputs and the result together.",
+      "steps": [
+        "Single-bus datapath: cycle 1 puts the first source register on the bus and loads it into a temporary register (A) at the ALU input.",
+        "Cycle 2 puts the second source register on the bus; the ALU adds it to A and the sum is latched in a temporary register (Z).",
+        "Cycle 3 puts Z on the bus and loads it into the destination register. Total: 3 cycles.",
+        "Three-bus datapath: bus A and bus B carry the two sources into the ALU at the same time and bus C carries the ALU result back to the destination register.",
+        "So the whole read-add-write can be done in 1 cycle (the cycle must be long enough for the ALU).",
+        "The difference is parallel transfers; the cost is more wires, more register ports and more complex control."
+      ],
+      "example": "For N such instructions: single-bus about 3N cycles for the data movement, three-bus about N cycles.",
+      "answer": "Single-bus: 3 cycles; three-bus: 1 cycle (typical textbook datapaths).",
+      "markingCriteria": [
+        {
+          "criterion": "single-bus: must transfer one operand at a time over the shared bus, needing multiple cycles",
+          "marks": 2
+        },
+        {
+          "criterion": "three-bus: can supply both ALU operands simultaneously on two buses and write the result on the third in the same cycle",
+          "marks": 2
+        },
+        {
+          "criterion": "three-bus design can complete the operation faster at the cost of more wiring and control complexity",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Design (in words) the sequence of micro-operations a control unit must generate to execute a machine instruction 'ADD R1, R2, R3' (R1 = R2 + R3) in a microprogrammed CPU, from fetch through writeback.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Control Unit",
+      "topic": "CPU Organization",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "A microprogram breaks ADD R1, R2, R3 into register-transfer micro-operations, each performed in one control step.",
+      "steps": [
+        "Fetch T1: MAR <- PC (control signals: PC out, MAR in).",
+        "Fetch T2: memory read; MDR <- M[MAR]; PC <- PC + 1 (or +4).",
+        "Fetch T3: IR <- MDR (instruction register loaded).",
+        "Decode: the control unit examines the opcode in IR, recognizes ADD and extracts the register numbers R1 (destination), R2 and R3 (sources); the starting address of the ADD microroutine is selected.",
+        "Execute: R2 out to ALU input A and R3 out to ALU input B; ALU control = ADD; the result goes to the output register.",
+        "Write-back: ALU result -> R1 (R1 in) and the flags are updated; the microprogram then jumps to the fetch microroutine."
+      ],
+      "example": "Control-word sequence: {PC_out, MAR_in}, {Read, PC_inc}, {MDR_out, IR_in}, {R2_out, A_in}, {R3_out, ALU_add, Z_in}, {Z_out, R1_in}.",
+      "markingCriteria": [
+        {
+          "criterion": "fetch: PC -> MAR, memory read, instruction -> IR, PC incremented",
+          "marks": 1
+        },
+        {
+          "criterion": "decode: opcode identifies ADD and the three register operands",
+          "marks": 1
+        },
+        {
+          "criterion": "execute: R2 and R3 contents gated onto ALU input buses, ALU control set to addition",
+          "marks": 1
+        },
+        {
+          "criterion": "writeback: ALU result stored into R1",
+          "marks": 1
+        },
+        {
+          "criterion": "control unit asserts the specific control signals for each of these micro-steps in sequence",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, how the CPU resolves the operand when an instruction uses direct addressing mode with address field value 500.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Addressing Modes",
+      "topic": "Instruction Set Architecture",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "In direct addressing the address field of the instruction is itself the memory address of the operand.",
+      "steps": [
+        "The instruction is fetched and decoded; the control unit sees that the mode is direct.",
+        "The address field value 500 is taken from the instruction.",
+        "500 is used directly as the effective address: EA = 500.",
+        "The CPU places 500 on the address bus and reads memory; one memory access fetches the operand.",
+        "The operand is used in the operation. No extra memory access is needed for address calculation."
+      ],
+      "example": "LOAD R1, 500 with memory[500] = 42 loads 42 into R1.",
+      "markingCriteria": [
+        {
+          "criterion": "the CPU reads the address field value (500) from the instruction",
+          "marks": 2
+        },
+        {
+          "criterion": "it treats 500 directly as the memory address",
+          "marks": 1
+        },
+        {
+          "criterion": "it accesses memory at address 500 to fetch the operand",
+          "marks": 1
+        },
+        {
+          "criterion": "no extra indirection is needed",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Classify the following operations into instruction type categories: ADD two registers, JUMP to a label, LOAD a value from memory, and compare two values.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Instruction Types",
+      "topic": "Instruction Set Architecture",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Instructions are grouped by what they do: data transfer, arithmetic/logic, control transfer, and I/O or system instructions.",
+      "steps": [
+        "ADD two registers: arithmetic instruction (performed by the ALU).",
+        "JUMP to a label: control-transfer (branch) instruction, since it changes the PC.",
+        "LOAD a value from memory: data-transfer instruction, as it moves data between memory and a register.",
+        "COMPARE two values: usually classed as arithmetic/logical because the ALU subtracts and sets condition flags without storing a result; the flags are then used by a conditional branch."
+      ],
+      "example": "CMP R1, R2 followed by JEQ label: the compare sets the zero flag and the jump (control transfer) uses it.",
+      "markingCriteria": [
+        {
+          "criterion": "ADD is an arithmetic/logical instruction",
+          "marks": 2
+        },
+        {
+          "criterion": "JUMP is a control transfer (branch) instruction",
+          "marks": 1
+        },
+        {
+          "criterion": "LOAD is a data transfer instruction",
+          "marks": 1
+        },
+        {
+          "criterion": "COMPARE is typically an arithmetic/logical instruction that sets condition flags",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain, with an example, why a RISC instruction set with fixed 32-bit instruction length simplifies pipeline design compared to a CISC variable-length instruction set.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Instruction Formats",
+      "topic": "Instruction Set Architecture",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "If every instruction is the same size, the pipeline always knows where each instruction starts and ends, which makes fetch and decode simple and fast.",
+      "steps": [
+        "Fixed 32-bit RISC: each fetch reads exactly 4 bytes at PC; the next instruction is always at PC + 4.",
+        "The fetch stage can run ahead without examining the instruction, so IF and ID overlap cleanly.",
+        "Variable-length CISC (for example 1 to 15 bytes in x86): the length is known only after partly decoding, so the fetch unit cannot know where the next instruction starts.",
+        "This complicates the boundary between fetch and decode, needs extra alignment and buffering hardware, and instructions may span cache lines or pages.",
+        "The fields (opcode, registers) are at fixed bit positions in RISC, so register reads can start in decode without waiting; this reduces pipeline hazards and simplifies control.",
+        "Cost of fixed length: lower code density."
+      ],
+      "example": "MIPS: every instruction is 4 bytes with the opcode in bits 31-26; x86 mov can be 1 or 7 bytes long.",
+      "markingCriteria": [
+        {
+          "criterion": "fixed length means the fetch stage always knows exactly how many bytes to fetch per instruction",
+          "marks": 2
+        },
+        {
+          "criterion": "variable length requires decoding part of the instruction just to know its length, complicating the fetch/decode stage boundary",
+          "marks": 1
+        },
+        {
+          "criterion": "simplifies overlap of fetch/decode across pipeline stages",
+          "marks": 1
+        },
+        {
+          "criterion": "reduces hazards related to misaligned or ambiguous instruction boundaries",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A base-indexed addressing mode computes the effective address as Base register + Index register + Displacement. Describe, step by step, how the CPU would compute the effective address for accessing array element arr[i], given Base = address of arr[0], Index = i times element size, and Displacement = 0.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Addressing Modes",
+      "topic": "Instruction Set Architecture",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Base-indexed addressing computes EA = Base + Index + Displacement, which is how array elements are located.",
+      "steps": [
+        "Read the base register, which holds the address of arr[0] (for example 1000).",
+        "Compute the index: i x element size (for a 4-byte int and i = 3: 12), held in the index register.",
+        "Read the displacement from the instruction (0 here).",
+        "Add: EA = 1000 + 12 + 0 = 1012.",
+        "Place EA on the address bus and read (or write) memory to access arr[3]."
+      ],
+      "example": "Base 1000, i = 3, element size 4: EA = 1012, the address of arr[3].",
+      "markingCriteria": [
+        {
+          "criterion": "the CPU reads the base register value (array start address)",
+          "marks": 1
+        },
+        {
+          "criterion": "the CPU reads/computes the index register value (i scaled by element size)",
+          "marks": 1
+        },
+        {
+          "criterion": "it adds the displacement (0 in this case)",
+          "marks": 1
+        },
+        {
+          "criterion": "it sums base + index + displacement to get the effective memory address",
+          "marks": 1
+        },
+        {
+          "criterion": "it accesses memory at that effective address to get arr[i]",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "An ISA uses a fixed 16-bit instruction word with a 4-bit opcode field. Explain how many distinct operations can be encoded, and discuss the consequence of needing more operations than this allows.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Instruction Formats",
+      "topic": "Instruction Set Architecture",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "A k-bit opcode can name 2^k operations. With a fixed instruction size, more opcode bits mean fewer bits for operands.",
+      "steps": [
+        "4 opcode bits give 2^4 = 16 distinct operations.",
+        "If the ISA needs more than 16 operations, the opcode field must be enlarged, e.g. to 5 bits (32 operations).",
+        "But in a fixed 16-bit word every extra opcode bit takes a bit away from the operand fields, so there are fewer registers or smaller addresses or immediates.",
+        "Alternative: expanding opcodes: reserve one opcode (for example 1111) to mean 'look at another field for the actual operation', so instructions with fewer operands can have longer opcodes.",
+        "This trades operand space for opcode space; the more complex decoder and the loss of operand width are the cost."
+      ],
+      "example": "4-bit opcode + three 4-bit register fields = 16 bits; opcode 1111 followed by an 8-bit extension could define 256 extra zero- or one-operand instructions.",
+      "markingCriteria": [
+        {
+          "criterion": "4 opcode bits allow 2^4 = 16 distinct operation codes",
+          "marks": 2
+        },
+        {
+          "criterion": "if more than 16 distinct operations are needed, the designer must widen the opcode field (reducing bits for operands)",
+          "marks": 1
+        },
+        {
+          "criterion": "or use opcode extension/secondary opcode fields (e.g. reusing an addressing-mode field) to encode additional operations",
+          "marks": 1
+        },
+        {
+          "criterion": "illustrates the fundamental tradeoff between opcode space and operand space in a fixed-width format",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain step by step how the effective address is computed for an instruction using indexed addressing with auto-increment, where Index register = 200, element size = 4 bytes, used to access successive array elements in a loop.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Addressing Modes",
+      "topic": "Instruction Set Architecture",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Auto-increment addressing uses the index register as the address and then advances it automatically, ideal for walking through an array.",
+      "steps": [
+        "The effective address is the current value of the index register: EA = 200.",
+        "The CPU accesses the memory at address 200 for the current element.",
+        "After the access, the hardware increments the index register by the element size: 200 + 4 = 204.",
+        "The next time the instruction executes in the loop, EA = 204 with no separate ADD instruction needed.",
+        "Repeating gives 200, 204, 208, ... so a loop visits successive elements; this saves instructions and time."
+      ],
+      "example": "A loop summing 5 integers starting at address 200 reads addresses 200, 204, 208, 212, 216.",
+      "markingCriteria": [
+        {
+          "criterion": "the effective address = the current index register value (200), used to access the current array element",
+          "marks": 2
+        },
+        {
+          "criterion": "after the access, the index register is automatically incremented by the element size (4) to point to the next element",
+          "marks": 1
+        },
+        {
+          "criterion": "the next iteration uses the updated address (204) without needing a separate increment instruction",
+          "marks": 1
+        },
+        {
+          "criterion": "this mode is well suited to sequential array traversal",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Give an example of a program access pattern that demonstrates spatial locality, and explain why.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Locality of Reference",
+      "topic": "Memory Hierarchy",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Spatial locality means that after a location is accessed, nearby locations are likely to be accessed soon.",
+      "steps": [
+        "Take a loop that sums an array: for (i = 0; i < n; i++) sum += arr[i];.",
+        "The loop reads arr[0], arr[1], arr[2], ... in order; consecutive elements are stored at consecutive addresses.",
+        "Each access is therefore close to the previous one, which is the definition of spatial locality.",
+        "Reason it matters: when a cache miss loads a whole block (a cache line), the neighbouring elements arrive too, so the next several accesses are hits.",
+        "Row-by-row traversal of a 2D array in row-major order has this property; column-by-column traversal does not."
+      ],
+      "example": "With 64-byte lines and 4-byte ints, one miss on arr[0] brings in arr[0..15], so the next 15 reads hit.",
+      "markingCriteria": [
+        {
+          "criterion": "example: iterating through array elements in order",
+          "marks": 2
+        },
+        {
+          "criterion": "accessing arr[0], arr[1], arr[2]... accesses nearby memory addresses",
+          "marks": 1
+        },
+        {
+          "criterion": "each access is close to the previous address",
+          "marks": 1
+        },
+        {
+          "criterion": "this is the definition of spatial locality",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain what 'cost per byte' generally means when comparing memory hierarchy levels and how it typically changes from registers down to secondary storage.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Memory Performance Metrics",
+      "topic": "Memory Hierarchy",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Cost per byte is the price of storing one byte at a given level. It falls steeply as capacity grows and speed falls down the hierarchy.",
+      "steps": [
+        "Cost per byte = total cost of a memory level / its capacity in bytes.",
+        "Registers and cache (SRAM) are the fastest and most expensive per byte.",
+        "Main memory (DRAM) is cheaper per byte but slower and larger.",
+        "Secondary storage (SSD, hard disk) is the cheapest per byte, much larger but much slower.",
+        "Because fast memory is expensive and cheap memory is slow, a hierarchy combines a small amount of fast memory with a large amount of cheap memory; locality makes it appear to be both fast and large at an acceptable cost."
+      ],
+      "example": "Illustrative orders of magnitude: SRAM cache costs hundreds of times more per byte than a hard disk, which is why a CPU has KB-MB of cache but TB of disk.",
+      "markingCriteria": [
+        {
+          "criterion": "cost per byte is the price to store one byte at that memory level",
+          "marks": 2
+        },
+        {
+          "criterion": "registers/cache are the most expensive per byte",
+          "marks": 1
+        },
+        {
+          "criterion": "secondary storage is the cheapest per byte",
+          "marks": 1
+        },
+        {
+          "criterion": "this cost difference is one reason hierarchies use small fast memory plus large cheap memory together",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Explain, step by step, what happens when the CPU requests data and it is NOT found in L1 cache but IS found in L2 cache, in a system with L1, L2, and main memory.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Memory Hierarchy Levels",
+      "topic": "Memory Hierarchy",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "An L1 miss followed by an L2 hit costs more than an L1 hit but far less than a trip to main memory.",
+      "steps": [
+        "The CPU sends the address to the L1 cache and compares the tag in the indexed set.",
+        "No valid matching tag is found: L1 miss.",
+        "The request is forwarded to L2, which checks its tags: a match is found: L2 hit.",
+        "The L2 returns the whole cache block to L1; L1 stores it (possibly evicting another block) and passes the requested word to the CPU.",
+        "The block is now in L1, so a later access to the same block (temporal or spatial locality) is an L1 hit.",
+        "Total time = L1 lookup + L2 access, longer than an L1 hit but much shorter than main memory."
+      ],
+      "example": "Typical figures: L1 hit 1-4 cycles, L2 hit about 10-15 cycles, main memory 100+ cycles.",
+      "markingCriteria": [
+        {
+          "criterion": "the CPU checks L1 cache first; the data is not present (L1 miss)",
+          "marks": 1
+        },
+        {
+          "criterion": "the request is passed to L2 cache",
+          "marks": 1
+        },
+        {
+          "criterion": "the data is found in L2 (L2 hit)",
+          "marks": 1
+        },
+        {
+          "criterion": "the data is returned to the CPU and typically also copied into L1 for future fast access",
+          "marks": 1
+        },
+        {
+          "criterion": "the overall access is slower than an L1 hit but faster than going to main memory",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A computer is running low on RAM while multiple programs are open. Explain, step by step, how virtual memory techniques use secondary storage to let the system keep running despite insufficient physical RAM.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Primary vs Secondary Memory",
+      "topic": "Memory Hierarchy",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Virtual memory lets programs use more memory than RAM by keeping the less-used pages on disk and bringing them back on demand.",
+      "steps": [
+        "Programs use virtual addresses and the memory is divided into fixed-size pages; the OS keeps a page table mapping pages to RAM frames or disk locations.",
+        "The OS reserves swap space (a page file or swap partition) on secondary storage.",
+        "When RAM is almost full, the OS selects pages that have not been used recently and writes them to swap (swap out); their frames are freed for active programs.",
+        "If a program touches a page that is on disk, a page fault occurs; the OS reads the page from swap into a free frame (swap in), updates the page table and restarts the instruction.",
+        "The system keeps running as if it had more memory.",
+        "The cost: disk access is thousands of times slower than RAM, so heavy swapping slows everything (thrashing)."
+      ],
+      "example": "With 8 GB of RAM and 12 GB worth of open programs, about 4 GB of idle pages live in swap and are loaded only when used.",
+      "markingCriteria": [
+        {
+          "criterion": "the operating system designates a portion of disk as swap/page space",
+          "marks": 2
+        },
+        {
+          "criterion": "inactive memory pages are moved (swapped out) from RAM to disk to free physical memory",
+          "marks": 1
+        },
+        {
+          "criterion": "pages are brought back (swapped in) from disk to RAM when needed again",
+          "marks": 1
+        },
+        {
+          "criterion": "this gives the illusion of more memory than physically exists, at the cost of disk access latency when swapping occurs",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A system designer must choose cache sizes for L1 and L2 under a fixed silicon budget. Explain the tradeoffs involved and describe a reasoned strategy for sizing each level.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Memory Hierarchy Levels",
+      "topic": "Memory Hierarchy",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Cache size trades hit rate against access time and area. A small, very fast L1 and a larger, slower L2 together give a good average access time.",
+      "steps": [
+        "Tradeoff: a larger cache has a higher hit rate but is slower (longer lookup, longer wires), uses more silicon area and more power.",
+        "L1 must be accessed every cycle, so it is kept small (tens of KB) with low associativity to meet a 1-4 cycle latency; often split into instruction and data caches.",
+        "L2 is larger (hundreds of KB to MB), higher associativity and a few more cycles of latency; it holds the working set that does not fit in L1 and reduces misses to slow main memory.",
+        "Strategy: use average memory access time AMAT = hit time L1 + miss rate L1 x (hit time L2 + miss rate L2 x memory time) with benchmarks to pick sizes.",
+        "Spend silicon where the marginal reduction in AMAT per area is greatest: usually grow L2 (cheaper per bit, slower is acceptable) rather than L1 once L1 is small enough to be fast.",
+        "Re-check the budget: an area spent on cache is not available for cores or other features."
+      ],
+      "example": "Example: L1 = 32 KB (4 cycles), L2 = 512 KB (14 cycles) gives a lower AMAT than a single 544 KB cache with a 20-cycle latency.",
+      "markingCriteria": [
+        {
+          "criterion": "L1 must be very fast, so it is kept small to meet tight timing constraints (single-cycle access)",
+          "marks": 2
+        },
+        {
+          "criterion": "L2 can be larger and slightly slower, capturing more of the working set that overflows L1",
+          "marks": 1
+        },
+        {
+          "criterion": "balance capacity versus access time at each level, since larger caches generally take longer to search",
+          "marks": 1
+        },
+        {
+          "criterion": "the strategy explains sizing L1 small/fast and L2 larger/cheaper per constraints",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A database server needs both durability (nothing lost on power failure) and high-speed access to frequently used records. Describe, step by step, how it could architecturally combine primary and secondary memory properties (e.g. using RAM caching plus disk/SSD persistence) to meet both needs.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Primary vs Secondary Memory",
+      "topic": "Memory Hierarchy",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "RAM is fast but volatile; disk/SSD is slow but durable. The design keeps hot data in RAM and guarantees durability by logging changes to persistent storage.",
+      "steps": [
+        "Store all data durably on disk/SSD, the system of record, which survives power failure.",
+        "Keep frequently accessed records and index pages in a RAM buffer cache so reads are served at memory speed.",
+        "On a write, first append the change to a sequential write-ahead log on disk/SSD and force it to stable storage (fsync) before acknowledging the commit; this gives durability.",
+        "Update the in-memory page; flush modified (dirty) pages to the data files later (write-back) in batches, at checkpoints, or under memory pressure.",
+        "Policies: write-through for critical data (every write also goes to disk), write-back plus the log for performance.",
+        "After a crash or restart, replay the log to restore committed changes, then reload hot pages into the RAM cache as they are accessed."
+      ],
+      "example": "A bank transfer is acknowledged only after its log record is on SSD; the table pages in RAM are written back a few seconds later.",
+      "markingCriteria": [
+        {
+          "criterion": "keep frequently accessed ('hot') records cached in RAM for fast access",
+          "marks": 2
+        },
+        {
+          "criterion": "persist all data durably on secondary storage (disk/SSD) so it survives power loss",
+          "marks": 1
+        },
+        {
+          "criterion": "write-through or write-back policies determine when RAM changes are flushed to persistent storage",
+          "marks": 1
+        },
+        {
+          "criterion": "on restart, data is reloaded from secondary storage into the RAM cache as needed",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe step by step what happens when the CPU writes a new value to a memory address, under a write-through cache policy.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Write Policies",
+      "topic": "Cache Memory",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Write-through keeps the cache and main memory consistent by updating both on every write.",
+      "steps": [
+        "The CPU issues a write of value V to address A.",
+        "The cache checks whether the block containing A is present (a write hit).",
+        "On a hit, V is written into the cache line.",
+        "At the same time V is written to main memory (often through a write buffer so the CPU need not wait).",
+        "On a miss, the policy decides: write-no-allocate (write only to memory) or write-allocate (load the block, then write both).",
+        "Main memory therefore always holds the up-to-date value, which makes replacement simple and coherence easier, but generates a lot of memory traffic."
+      ],
+      "example": "Writing 7 to address 0x100 puts 7 into the cache line and also into main memory at 0x100.",
+      "markingCriteria": [
+        {
+          "criterion": "the CPU writes the new value into the cache line (if present)",
+          "marks": 2
+        },
+        {
+          "criterion": "simultaneously, the same value is written to main memory",
+          "marks": 2
+        },
+        {
+          "criterion": "this ensures main memory and cache always stay consistent after every write",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, how the LRU replacement policy decides which cache line to evict when the cache is full and a new block must be loaded.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Cache Replacement Policies",
+      "topic": "Cache Memory",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "LRU evicts the line that has gone unused for the longest time, assuming recently used data will be used again soon.",
+      "steps": [
+        "The cache keeps recency information for each line in a set (counters, a stack order or approximate bits).",
+        "On every access the accessed line is marked as most recently used and the others age.",
+        "When a miss occurs and the set is full, the cache selects the victim: the line with the oldest last-access time (least recently used).",
+        "If the victim is dirty (in a write-back cache), it is first written to memory; then it is replaced by the new block.",
+        "The recency information is updated so the new block is now the most recently used."
+      ],
+      "example": "A 4-line set with access order A B C D then A: the LRU line is B, so on a miss for E, B is evicted.",
+      "markingCriteria": [
+        {
+          "criterion": "the cache tracks how recently each line was accessed",
+          "marks": 2
+        },
+        {
+          "criterion": "when a new block must be placed and the set/cache is full, it identifies the line that was least recently accessed",
+          "marks": 1
+        },
+        {
+          "criterion": "it evicts that line and loads the new block in its place",
+          "marks": 1
+        },
+        {
+          "criterion": "it updates the tracking information for the new access",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A main memory address is divided into tag, set index, and block offset fields for a set-associative cache. Describe, step by step, how the cache uses these fields to check whether a requested address is a hit.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Cache Mapping Techniques",
+      "topic": "Cache Memory",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "The address is split into tag | index | offset. The index picks the set, the tag identifies the block, and the offset picks the byte within the block.",
+      "steps": [
+        "Split the address bits: the low bits are the block offset, the next bits the set index, and the remaining high bits the tag.",
+        "Use the index to select one set (a group of lines, for example 4 lines in a 4-way cache).",
+        "Compare the address tag with the tag of every line in that set (in parallel in hardware).",
+        "If a line has a matching tag and its valid bit is 1, it is a hit; use the block offset to choose the byte or word in that line.",
+        "If no line matches (or none is valid), it is a miss: the block is fetched from the next level and placed in the set, replacing a line chosen by the replacement policy."
+      ],
+      "example": "32-bit address, 64-byte blocks (6 offset bits), 128 sets (7 index bits), so the tag has 32 - 7 - 6 = 19 bits.",
+      "markingCriteria": [
+        {
+          "criterion": "the set index field selects which set to search",
+          "marks": 2
+        },
+        {
+          "criterion": "within that set, the tag field of the address is compared against the tags of all lines in the set",
+          "marks": 1
+        },
+        {
+          "criterion": "the block offset selects the specific byte/word within the matched line's block",
+          "marks": 1
+        },
+        {
+          "criterion": "if a tag matches and the valid bit is set, it is a hit; otherwise it is a miss",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Compare LRU and FIFO replacement policies using a short access sequence example, and explain a scenario where they would evict different blocks.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Cache Replacement Policies",
+      "topic": "Cache Memory",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "FIFO evicts the oldest-loaded block; LRU evicts the block unused for the longest time. They differ when an old block is reused.",
+      "steps": [
+        "Use a fully associative cache with 3 lines and the access sequence A B C A D.",
+        "FIFO: the cache fills with A, B, C (load order A, B, C). The second A is a hit but does not change the FIFO order. D misses: FIFO evicts A (the oldest loaded), although A was just used.",
+        "LRU: after A B C A the recency order (oldest to newest) is B, C, A. D misses: LRU evicts B (the least recently used) and keeps A.",
+        "If the next access is A, FIFO misses (A was evicted) and LRU hits.",
+        "Conclusion: LRU tracks real use, so it usually performs better when programs have temporal locality; FIFO is simpler and cheaper to implement but ignores reuse."
+      ],
+      "example": "After A B C A D: FIFO contents {B, C, D}; LRU contents {C, A, D}.",
+      "markingCriteria": [
+        {
+          "criterion": "FIFO evicts based purely on load order, ignoring reuse",
+          "marks": 2
+        },
+        {
+          "criterion": "LRU evicts based on recency of actual use",
+          "marks": 1
+        },
+        {
+          "criterion": "example: a block loaded early but accessed again recently would be kept by LRU but could still be evicted by FIFO since FIFO ignores the recent re-access",
+          "marks": 1
+        },
+        {
+          "criterion": "shows LRU can better reflect real usage patterns than FIFO",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A system uses a write-back cache with a dirty bit. Describe, step by step, exactly what happens when a dirty cache line must be evicted to make room for a new block.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Write Policies",
+      "topic": "Cache Memory",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "In write-back, a write changes only the cache and sets the dirty bit. The modified line must be written to memory before its space is reused.",
+      "steps": [
+        "A miss occurs and the replacement policy selects a victim line in the set.",
+        "Check the victim's dirty bit.",
+        "If dirty = 1, the line holds data newer than memory; write the whole block back to its main-memory address (using the victim's tag and index to rebuild the address), often via a write buffer, and wait for it if needed.",
+        "If dirty = 0, memory already has the same data, so the line is simply discarded (no write).",
+        "Load the new block from memory into the freed line, set its tag and valid bit and clear the dirty bit (set it again if the pending access is a write).",
+        "Only then can the CPU's access complete."
+      ],
+      "example": "A line holding variable x modified 100 times is written to memory once, at eviction, instead of 100 times.",
+      "markingCriteria": [
+        {
+          "criterion": "check the dirty bit of the line being evicted",
+          "marks": 2
+        },
+        {
+          "criterion": "if dirty, write the current cache line's data back to main memory (write-back) before reuse",
+          "marks": 1
+        },
+        {
+          "criterion": "if not dirty, the line can simply be overwritten/discarded since memory is already up to date",
+          "marks": 1
+        },
+        {
+          "criterion": "load the new block into the now-free line and update its tag/valid bits",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A direct-mapped cache has 8 lines. Two frequently alternating memory blocks both map to line 3 due to their addresses. Explain step by step the performance problem this causes ('thrashing' via conflict misses), and describe one architectural change that would fix it.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Cache Mapping Techniques",
+      "topic": "Cache Memory",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "In a direct-mapped cache each block can go to exactly one line. Two blocks that map to the same line keep evicting each other even though other lines are empty.",
+      "steps": [
+        "Blocks X and Y both map to line 3 (for example block number mod 8 = 3).",
+        "Access X: miss, X is loaded into line 3. Access Y: miss, Y replaces X in line 3.",
+        "The program alternates X, Y, X, Y, ...: every access evicts the block needed next, so every access is a conflict miss (thrashing) even though the other 7 lines may be unused.",
+        "The hit rate for these blocks falls to 0 and the miss penalty dominates execution time.",
+        "Fix: increase associativity, for example a 2-way set-associative cache (4 sets of 2 lines): X and Y map to the same set but can both stay there, and after the first two misses all accesses hit.",
+        "Other mitigations: a small victim cache or changing the data layout/addresses."
+      ],
+      "example": "Blocks 3 and 11 (both mod 8 = 3) alternating in a direct-mapped cache miss every time; in a 2-way cache they both hit after the first two misses.",
+      "markingCriteria": [
+        {
+          "criterion": "both blocks compete for the same single line, so loading one evicts the other",
+          "marks": 2
+        },
+        {
+          "criterion": "if the program alternates between them, every access becomes a miss (thrashing) despite the rest of the cache being unused",
+          "marks": 2
+        },
+        {
+          "criterion": "increasing associativity (e.g. making it 2-way set-associative) would let both blocks coexist in the same set simultaneously, eliminating this specific conflict",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, what happens from the moment an I/O device raises an interrupt to the CPU resuming its interrupted program.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Interrupts",
+      "topic": "I/O Organization",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "An interrupt lets an I/O device get the CPU's attention. The CPU saves its state, runs a handler and resumes.",
+      "steps": [
+        "The device asserts its interrupt request line when it needs service (for example data is ready).",
+        "The CPU finishes the current instruction and then checks the interrupt line (if interrupts are enabled).",
+        "The CPU acknowledges the interrupt and saves its state: PC and flags, and the handler saves the registers it uses.",
+        "The CPU determines the source and jumps to the interrupt service routine (ISR), through a fixed address or a vector table.",
+        "The ISR services the device (reads or writes data, clears the interrupt condition).",
+        "The ISR ends with a return-from-interrupt: the saved state is restored and the interrupted program continues at the next instruction."
+      ],
+      "example": "A keyboard interrupt: the ISR reads the key code into a buffer and then returns to the program that was running.",
+      "markingCriteria": [
+        {
+          "criterion": "the device asserts the interrupt signal",
+          "marks": 2
+        },
+        {
+          "criterion": "the CPU finishes its current instruction and saves its current state (PC, registers)",
+          "marks": 1
+        },
+        {
+          "criterion": "the CPU jumps to the interrupt service routine (ISR) to handle the device request",
+          "marks": 1
+        },
+        {
+          "criterion": "after the ISR completes, the CPU restores the saved state and resumes the interrupted program",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, a simple centralized bus arbitration scheme where a single bus arbiter grants bus access to requesting devices.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Bus Arbitration",
+      "topic": "I/O Organization",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "With centralized arbitration, one arbiter decides which requesting device becomes bus master.",
+      "steps": [
+        "A device that needs the bus asserts its bus request (BR) line to the arbiter.",
+        "If several devices request at once, the arbiter compares them using its policy (fixed priority, rotating/round-robin or first-come).",
+        "The arbiter asserts the bus grant (BG) signal to the selected device (in daisy chaining the grant passes along the chain).",
+        "The granted device becomes bus master, asserts bus busy, performs its transfer, then releases the bus.",
+        "The arbiter then grants the bus to the next waiting requester; devices that were not granted keep their request asserted and wait."
+      ],
+      "example": "Devices A and B request together; A has higher priority so BG goes to A; after A releases the bus, BG goes to B.",
+      "markingCriteria": [
+        {
+          "criterion": "a device asserts a bus request line to the arbiter",
+          "marks": 2
+        },
+        {
+          "criterion": "the arbiter checks priority/order among all pending requests",
+          "marks": 1
+        },
+        {
+          "criterion": "the arbiter asserts a grant signal to the selected device",
+          "marks": 1
+        },
+        {
+          "criterion": "that device then uses the bus; others must wait for their turn",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, how a system with multiple interrupt priority levels would handle a higher-priority interrupt arriving while a lower-priority interrupt is already being serviced.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Interrupts",
+      "topic": "I/O Organization",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "With multilevel priorities, an interrupt can pre-empt the ISR of a lower-priority one (nested interrupts).",
+      "steps": [
+        "A low-priority interrupt L is being serviced; the CPU's current priority level is L's level.",
+        "A higher-priority interrupt H arrives; the interrupt controller compares H's priority with the current level.",
+        "H has higher priority, so the CPU suspends the L ISR: it saves L's context (PC, flags and registers) on the stack and raises the current priority level to H.",
+        "The H ISR runs to completion.",
+        "On return from H, the saved context of L is restored and the L ISR continues from where it was interrupted.",
+        "If the new interrupt had equal or lower priority, it would be held pending until the current ISR finished (or was unmasked)."
+      ],
+      "example": "A disk interrupt (low) is interrupted by a power-fail interrupt (high); power-fail is handled first, then the disk ISR resumes.",
+      "markingCriteria": [
+        {
+          "criterion": "the CPU checks the priority of the new interrupt against the one currently being serviced",
+          "marks": 2
+        },
+        {
+          "criterion": "if the new interrupt has higher priority, the CPU suspends the current ISR (nested interrupt) and services the higher-priority one first",
+          "marks": 1
+        },
+        {
+          "criterion": "after the higher-priority ISR completes, control returns to finish the original lower-priority ISR",
+          "marks": 1
+        },
+        {
+          "criterion": "if the new interrupt has equal or lower priority, it typically waits until the current ISR finishes",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, the sequence of actions in a typical DMA-based disk-to-memory transfer, from CPU setup to transfer completion.": {
+      "status": "UNVERIFIED",
+      "subtopic": "DMA",
+      "topic": "I/O Organization",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "DMA moves a block of data between a device and memory without the CPU copying every word.",
+      "steps": [
+        "The CPU programs the DMA controller with the source (disk), the destination memory address, the number of bytes and the direction, then starts the transfer.",
+        "The CPU continues running other instructions.",
+        "The DMA controller requests the bus (bus request), gets a grant and takes control of the bus (cycle stealing or burst).",
+        "It transfers data directly between the disk controller and memory, incrementing the address and decrementing the count for each unit.",
+        "When the count reaches zero, the transfer is complete; the controller releases the bus.",
+        "The DMA controller raises an interrupt to tell the CPU the transfer is finished, and the ISR checks the status and continues with the data."
+      ],
+      "example": "Reading 4 KB from disk: the CPU sets address 0x8000, count 4096, then runs another program until the DMA completion interrupt arrives.",
+      "markingCriteria": [
+        {
+          "criterion": "the CPU programs the DMA controller with the source address, destination address, and transfer length",
+          "marks": 2
+        },
+        {
+          "criterion": "the CPU continues executing other instructions while the DMA controller performs the transfer",
+          "marks": 1
+        },
+        {
+          "criterion": "the DMA controller takes control of the bus as needed to move data directly between disk and memory",
+          "marks": 1
+        },
+        {
+          "criterion": "the DMA controller raises an interrupt to notify the CPU once the full transfer is complete",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A system needs to handle keyboard input (rare, small, latency-sensitive) and disk-to-memory transfers (frequent, large, throughput-sensitive). Recommend and justify an appropriate I/O technique for each device.": {
+      "status": "UNVERIFIED",
+      "subtopic": "I/O Techniques",
+      "topic": "I/O Organization",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "The best I/O technique depends on how often and how much data a device moves.",
+      "steps": [
+        "Keyboard: rare, small events that need fast response. Use interrupt-driven I/O: the CPU does useful work until a key press raises an interrupt, so there are no wasted polling cycles.",
+        "Why not polling for the keyboard: it would waste CPU cycles checking a device that is idle most of the time.",
+        "Why not DMA for the keyboard: a DMA setup for one byte costs more than the interrupt itself.",
+        "Disk: frequent, large transfers where throughput matters. Use DMA: the controller moves whole blocks to memory and interrupts the CPU once per block.",
+        "Why not programmed or interrupt-per-byte for the disk: the CPU would spend almost all its time copying data or handling a huge number of interrupts.",
+        "Overall choice matches CPU overhead per transfer to the device's access pattern."
+      ],
+      "example": "Keyboard: 10 interrupts per second; disk: one DMA setup and one interrupt per 4 KB-1 MB block.",
+      "markingCriteria": [
+        {
+          "criterion": "keyboard: interrupt-driven I/O is appropriate since input is infrequent and the CPU should not waste cycles polling; low latency response to a rare event matters more than raw throughput",
+          "marks": 2
+        },
+        {
+          "criterion": "disk: DMA is appropriate since transfers are large and frequent; letting a DMA controller move the bulk data frees the CPU almost entirely, which matters most for throughput",
+          "marks": 2
+        },
+        {
+          "criterion": "the justification should reference CPU overhead per technique matched to each device's access pattern",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe step by step how a CPU determines which interrupt service routine to run when two devices with DIFFERENT fixed priority levels interrupt at nearly the same time, using a vectored, prioritized interrupt system.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Interrupts",
+      "topic": "I/O Organization",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "A vectored, prioritized interrupt system uses a controller that picks the highest-priority pending request and supplies its vector, which identifies the right ISR.",
+      "steps": [
+        "Both devices assert their interrupt request lines at almost the same time and the interrupt controller records them as pending.",
+        "The controller compares the priority levels of the pending requests and (if not masked) selects the higher-priority one.",
+        "It signals the CPU; the CPU finishes its current instruction and acknowledges.",
+        "The selected device (or controller) puts its interrupt vector number on the data bus.",
+        "The CPU uses the vector as an index into the interrupt vector table, getting the address of the corresponding ISR, saves its state and jumps there.",
+        "The lower-priority request remains pending (masked while the higher ISR runs) and is serviced after the first ISR completes."
+      ],
+      "example": "Timer (priority 2) and disk (priority 5) interrupt together: the vector for the higher priority is used first; the other one is handled right afterwards.",
+      "markingCriteria": [
+        {
+          "criterion": "the interrupt controller detects both pending interrupt requests",
+          "marks": 2
+        },
+        {
+          "criterion": "the interrupt controller compares their priority levels and selects the higher-priority device first",
+          "marks": 1
+        },
+        {
+          "criterion": "the selected device supplies its interrupt vector, which the CPU uses to locate its specific ISR",
+          "marks": 1
+        },
+        {
+          "criterion": "the CPU services the higher-priority interrupt first; the lower-priority request remains pending (or is serviced after, depending on masking) until the first ISR completes",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe step by step how a pipeline stall (bubble) resolves a data hazard between two back-to-back dependent instructions.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Hazard Resolution",
+      "topic": "Pipelining",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "When an instruction needs a result that an earlier instruction has not produced yet, the pipeline pauses the later instruction by inserting bubbles.",
+      "steps": [
+        "Detect the hazard: the second instruction (for example SUB R4, R1, R5) reads R1 which the first instruction (ADD R1, R2, R3) has not yet written.",
+        "The hazard detection unit holds the second instruction in the decode stage and freezes the PC and the earlier stages.",
+        "It inserts NOPs (bubbles) into the later stages so no wrong data is used.",
+        "Each cycle it re-checks; when the first instruction has produced the value (written to the register file or forwardable), the stall ends.",
+        "The second instruction proceeds and normal pipeline flow resumes; the stall cost is the number of bubble cycles, which lowers throughput."
+      ],
+      "example": "With no forwarding, a dependent instruction after ADD stalls for 2 cycles (assuming the register file can write in the first half and be read in the second half of a cycle).",
+      "markingCriteria": [
+        {
+          "criterion": "detect that the second instruction needs a value the first hasn't produced yet",
+          "marks": 2
+        },
+        {
+          "criterion": "delay (stall) the second instruction's progress through the pipeline by inserting idle cycles (bubbles)",
+          "marks": 1
+        },
+        {
+          "criterion": "continue once the needed value becomes available",
+          "marks": 1
+        },
+        {
+          "criterion": "resume normal pipeline flow afterward",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Trace which pipeline stage each of 3 consecutive instructions (I1, I2, I3) would be in during clock cycle 3, assuming no hazards and a standard 5-stage pipeline starting I1 in cycle 1.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Pipeline Stages",
+      "topic": "Pipelining",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "In a pipeline a new instruction enters each cycle, so at any time different instructions are in different stages.",
+      "steps": [
+        "The five stages are IF, ID, EX, MEM, WB; I1 starts in IF in cycle 1.",
+        "Cycle 1: I1 in IF.",
+        "Cycle 2: I1 in ID, I2 in IF.",
+        "Cycle 3: I1 in EX, I2 in ID, I3 in IF.",
+        "So during cycle 3 the three instructions occupy three different stages at once (instruction-level parallelism)."
+      ],
+      "example": "Cycle 3: I1 = EX (3rd stage), I2 = ID (2nd stage), I3 = IF (1st stage).",
+      "answer": "I1: Execute, I2: Decode, I3: Fetch.",
+      "markingCriteria": [
+        {
+          "criterion": "I1 is in its 3rd stage (Execute) by cycle 3",
+          "marks": 2
+        },
+        {
+          "criterion": "I2 is in its 2nd stage (Decode) by cycle 3, having been fetched in cycle 2",
+          "marks": 1
+        },
+        {
+          "criterion": "I3 is in its 1st stage (Fetch) in cycle 3, entering the pipeline one cycle after I2",
+          "marks": 1
+        },
+        {
+          "criterion": "this demonstrates how instructions overlap across stages in a pipeline",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Given the instruction sequence: ADD R1, R2, R3 followed immediately by SUB R4, R1, R5, identify the hazard type and describe, step by step, how forwarding would resolve it in a standard 5-stage pipeline.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Pipeline Hazards",
+      "topic": "Pipelining",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "SUB needs R1 which ADD writes. This is a read-after-write (RAW) hazard. Forwarding passes the ALU result straight to the next instruction.",
+      "steps": [
+        "Identify: ADD writes R1 and the next instruction SUB reads R1 as a source: a RAW (true data) dependency.",
+        "Without forwarding SUB would read the old R1 in ID, because ADD writes R1 only in WB, three cycles later.",
+        "ADD computes R1 in its EX stage; the result is available at the end of EX in the EX/MEM pipeline register.",
+        "The forwarding unit compares ADD's destination register (in EX/MEM) with SUB's source registers (in ID/EX); they match R1.",
+        "A multiplexer at SUB's ALU input selects the EX/MEM result instead of the register-file value, so SUB gets the new R1 in its own EX stage.",
+        "Result: no stall is needed for an ALU-to-ALU dependency."
+      ],
+      "example": "Cycle 3: ADD in EX; cycle 4: ADD in MEM and SUB in EX receives ADD's result by forwarding.",
+      "markingCriteria": [
+        {
+          "criterion": "this is a RAW data hazard: SUB needs R1, which ADD is about to compute",
+          "marks": 2
+        },
+        {
+          "criterion": "ADD computes R1's new value during its Execute stage",
+          "marks": 1
+        },
+        {
+          "criterion": "that result is forwarded directly from ADD's Execute (or Memory) stage output to SUB's Execute stage input",
+          "marks": 1
+        },
+        {
+          "criterion": "SUB uses the forwarded value instead of waiting for ADD's Writeback, avoiding a stall",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, what a pipelined CPU does when it encounters a conditional branch instruction, assuming it uses dynamic branch prediction.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Branch Prediction",
+      "topic": "Pipelining",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "With dynamic branch prediction, the CPU guesses the branch outcome early and keeps the pipeline full, undoing the work if the guess is wrong.",
+      "steps": [
+        "The fetch stage reads the branch instruction; the branch predictor (history table and branch target buffer) predicts taken or not taken and the target address.",
+        "The CPU speculatively fetches instructions along the predicted path and starts executing them.",
+        "The branch condition is resolved later in the pipeline (EX or MEM stage).",
+        "Compare the actual outcome with the prediction. If correct, the speculative instructions are kept and there is no penalty.",
+        "If wrong (misprediction), the instructions fetched from the wrong path are flushed, the PC is set to the correct target and fetch restarts; the penalty is the cycles lost (several for a deep pipeline).",
+        "The predictor updates its history (for example a 2-bit counter) with the actual outcome."
+      ],
+      "example": "A loop branch taken 99 times then not taken once: the predictor is right 99 times and wrong at loop exit, losing a few cycles once.",
+      "markingCriteria": [
+        {
+          "criterion": "the CPU fetches the branch instruction and consults its branch predictor for a taken/not-taken guess and target",
+          "marks": 2
+        },
+        {
+          "criterion": "the CPU speculatively continues fetching instructions along the predicted path",
+          "marks": 1
+        },
+        {
+          "criterion": "when the branch condition is finally resolved (later in the pipeline), the prediction is checked against the actual outcome",
+          "marks": 1
+        },
+        {
+          "criterion": "if correct, execution continues normally; if incorrect, the speculatively fetched instructions are flushed and fetching restarts from the correct path",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A 5-stage pipelined CPU has no forwarding hardware at all. Given the sequence ADD R1,R2,R3 then SUB R4,R1,R5, describe step by step exactly how many stall cycles are needed and why, assuming results are only available after Writeback.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Pipeline Hazards",
+      "topic": "Pipelining",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Without forwarding, the dependent instruction must wait until the value is in the register file. The count depends on when the register file is written and read.",
+      "steps": [
+        "ADD produces R1 in EX but writes it to the register file in WB (stage 5). SUB reads R1 in its ID stage (stage 2).",
+        "Timeline: ADD IF1 ID2 EX3 MEM4 WB5. SUB would normally be IF2 ID3, far too early.",
+        "Assuming the register file writes in the first half of a cycle and reads in the second half, SUB can read R1 in cycle 5 (the same cycle as ADD's WB). So SUB's ID must be in cycle 5 instead of cycle 3: 2 stall cycles.",
+        "If the register file cannot write and read in the same cycle, SUB's ID must be in cycle 6: 3 stall cycles.",
+        "With forwarding the same sequence needs 0 stalls, which shows why forwarding matters."
+      ],
+      "example": "With 2 stalls: ADD IF1 ID2 EX3 MEM4 WB5; SUB IF2 ID3(stall) ID4(stall) ID5 EX6 MEM7 WB8.",
+      "answer": "2 stall cycles (3 if the register file cannot be written and read in the same cycle).",
+      "markingCriteria": [
+        {
+          "criterion": "without forwarding, SUB must wait until ADD's result is actually written to the register file in Writeback before SUB can read R1 correctly",
+          "marks": 2
+        },
+        {
+          "criterion": "this requires inserting stall cycles (bubbles) equal to the gap between when ADD produces the result and when it becomes visible via Writeback",
+          "marks": 2
+        },
+        {
+          "criterion": "typically this means multiple stall cycles compared to zero stalls if forwarding existed",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts.",
+      "reviewerNote": "The expected-concepts text only says 'multiple stall cycles'; confirm which register-file timing convention the course uses (2 vs 3 stalls)."
+    },
+    "Design, in words, a strategy combining static branch prediction (e.g. predict backward branches taken, forward branches not taken) with dynamic prediction (e.g. a 2-bit counter table) for a new pipeline, and explain when each would be used.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Branch Prediction",
+      "topic": "Pipelining",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "A hybrid predictor uses simple static rules when there is no history and switches to learned history afterwards.",
+      "steps": [
+        "On the first encounter of a branch (no entry in the prediction table), use static prediction: predict backward branches taken (they usually close loops) and forward branches not taken.",
+        "Execute the branch and record the actual result in the branch history table, indexed by the branch address.",
+        "On later encounters, use dynamic prediction with a 2-bit saturating counter: predict taken in the two upper states and not taken in the two lower states; the counter moves one step toward the actual outcome each time.",
+        "The 2-bit counter needs two wrong outcomes in a row to flip, so a single exception such as a loop exit does not spoil the prediction.",
+        "If the table entry is evicted or the table is cold, fall back to the static rule again.",
+        "Result: good prediction from the first encounter and adaptation to real runtime behaviour afterwards."
+      ],
+      "example": "A loop branch jumps backward: first time predicted taken (static); afterwards the counter saturates at 'strongly taken' and mispredicts only at exit.",
+      "markingCriteria": [
+        {
+          "criterion": "use static prediction heuristics (e.g. loop-closing backward branches are usually taken) for branches not yet seen before (cold start, no history)",
+          "marks": 2
+        },
+        {
+          "criterion": "once a branch has executed at least once, switch to dynamic prediction using its recorded history in a prediction table (e.g. 2-bit saturating counters)",
+          "marks": 2
+        },
+        {
+          "criterion": "this hybrid approach avoids the cold-start weakness of pure dynamic prediction while still adapting to actual runtime behavior over time",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A program executes 1,000,000 instructions with an average CPI of 2, on a CPU with a clock cycle time of 0.5 nanoseconds. Calculate the total CPU execution time.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Performance Metrics",
+      "topic": "Performance and Parallelism",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "CPU time = instruction count x CPI x clock cycle time.",
+      "steps": [
+        "Instruction count = 1,000,000; CPI = 2; cycle time = 0.5 ns.",
+        "Total cycles = 1,000,000 x 2 = 2,000,000 cycles.",
+        "Time = 2,000,000 x 0.5 ns = 1,000,000 ns.",
+        "Convert: 1,000,000 ns = 1 ms."
+      ],
+      "example": "The clock frequency is 1 / 0.5 ns = 2 GHz; 2,000,000 cycles / 2 GHz = 1 ms.",
+      "answer": "1 millisecond (1,000,000 ns).",
+      "markingCriteria": [
+        {
+          "criterion": "apply the formula: time = instruction count x CPI x clock cycle time",
+          "marks": 2
+        },
+        {
+          "criterion": "multiply 1,000,000 x 2 = 2,000,000 cycles",
+          "marks": 2
+        },
+        {
+          "criterion": "multiply 2,000,000 cycles x 0.5 ns = 1,000,000 ns (1 millisecond)",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe, step by step, how splitting a task across 4 processor cores could reduce total completion time, and name one factor that could prevent an ideal 4x speedup.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Parallel Processing",
+      "topic": "Performance and Parallelism",
+      "difficulty": "EASY",
+      "maxScore": 5,
+      "explanation": "Parallel speedup comes from doing independent parts at the same time. The serial part and overheads limit it (Amdahl's Law).",
+      "steps": [
+        "Analyse the task and divide it into 4 roughly equal, independent parts (for example 4 quarters of an array).",
+        "Assign each part to a core; the cores work at the same time.",
+        "Combine the partial results (a serial or synchronised step).",
+        "Ideal time = T/4, a 4x speedup, if everything is parallel and balanced.",
+        "Limiting factor: the serial (non-parallelizable) part of the program, plus communication, synchronisation and load imbalance; with serial fraction f, the speedup is at most 1 / (f + (1 - f)/4)."
+      ],
+      "example": "If 10% of the work is serial the speedup on 4 cores is 1 / (0.1 + 0.225) = 3.08, not 4.",
+      "markingCriteria": [
+        {
+          "criterion": "divide the workload into 4 roughly equal independent parts, one per core",
+          "marks": 2
+        },
+        {
+          "criterion": "each core works on its portion simultaneously",
+          "marks": 1
+        },
+        {
+          "criterion": "ideally this could approach 4x faster total completion than 1 core",
+          "marks": 1
+        },
+        {
+          "criterion": "limiting factor: any serial/non-parallelizable portion of the work, or communication/synchronization overhead between cores, as described by Amdahl's Law",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Two CPUs run the same program. CPU A: 2 billion instructions, CPI 1.5, clock cycle time 0.4 ns. CPU B: 2.5 billion instructions, CPI 1.0, clock cycle time 0.4 ns. Calculate the execution time of each and determine which CPU is faster.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Performance Metrics",
+      "topic": "Performance and Parallelism",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Use CPU time = instruction count x CPI x cycle time for each CPU and compare.",
+      "steps": [
+        "CPU A: 2,000,000,000 x 1.5 x 0.4 ns = 3,000,000,000 x 0.4 ns = 1,200,000,000 ns = 1.2 s.",
+        "CPU B: 2,500,000,000 x 1.0 x 0.4 ns = 2,500,000,000 x 0.4 ns = 1,000,000,000 ns = 1.0 s.",
+        "B takes less time, so CPU B is faster.",
+        "Speedup of B over A = 1.2 / 1.0 = 1.2 (B is 20% faster).",
+        "B executes more instructions but its lower CPI more than compensates because the clock rates are equal."
+      ],
+      "example": "Total cycles: A = 3.0 billion, B = 2.5 billion at the same 2.5 GHz clock.",
+      "answer": "CPU A = 1.2 s, CPU B = 1.0 s; CPU B is faster.",
+      "markingCriteria": [
+        {
+          "criterion": "apply time = instruction count x CPI x clock cycle time to each CPU separately",
+          "marks": 2
+        },
+        {
+          "criterion": "CPU A: 2,000,000,000 x 1.5 x 0.4ns = 1.2 seconds",
+          "marks": 1
+        },
+        {
+          "criterion": "CPU B: 2,500,000,000 x 1.0 x 0.4ns = 1.0 second",
+          "marks": 1
+        },
+        {
+          "criterion": "conclude CPU B is faster despite executing more instructions, because its lower CPI more than compensates",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "Describe step by step how 'weak scaling' differs from 'strong scaling' when evaluating a parallel program's performance as more processors are added.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Parallel Processing",
+      "topic": "Performance and Parallelism",
+      "difficulty": "MEDIUM",
+      "maxScore": 5,
+      "explanation": "Strong scaling keeps the problem fixed and adds processors; weak scaling grows the problem with the processors.",
+      "steps": [
+        "Strong scaling: the total problem size is fixed (say 1 billion elements); run on 1, 2, 4, 8 processors and measure the time; ideal speedup = N, but it is limited by the serial part and overheads (Amdahl's Law).",
+        "Strong-scaling efficiency = T1 / (N x TN).",
+        "Weak scaling: the problem size per processor is fixed, so the total problem grows with N (N times as much work on N processors).",
+        "Ideal weak scaling keeps the run time constant; efficiency = T1 / TN.",
+        "Interpretation: strong scaling answers 'how much faster can I solve this same problem?'; weak scaling answers 'how much bigger a problem can I solve in the same time?' (Gustafson's view)."
+      ],
+      "example": "Strong: 8 cores finish a fixed job in 1/6 of the time (speedup 6, efficiency 75%). Weak: 8 cores solve an 8-times larger job in 1.1x the time (efficiency 91%).",
+      "markingCriteria": [
+        {
+          "criterion": "strong scaling: fixed total problem size, more processors should reduce time (ideally proportional speedup)",
+          "marks": 2
+        },
+        {
+          "criterion": "weak scaling: problem size grows proportionally with the number of processors, so each processor keeps roughly the same amount of work, aiming to keep total time roughly constant",
+          "marks": 2
+        },
+        {
+          "criterion": "both reveal different aspects of how well an algorithm/system parallelizes, depending on whether the use case needs faster results on the same data or the ability to tackle bigger data in similar time",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A program's execution is 30% serial and 70% parallelizable. Using Amdahl's Law, calculate the speedup achieved with 4 processors (assume the parallel portion is perfectly divided among the 4 processors), and explain whether increasing to 8 processors would be worth it.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Amdahl's Law",
+      "topic": "Performance and Parallelism",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Amdahl's Law: Speedup = 1 / (f + (1 - f)/N), with f the serial fraction. The serial part limits the achievable speedup.",
+      "steps": [
+        "f = 0.3 and 1 - f = 0.7.",
+        "N = 4: Speedup = 1 / (0.3 + 0.7/4) = 1 / (0.3 + 0.175) = 1 / 0.475 = 2.105.",
+        "N = 8: Speedup = 1 / (0.3 + 0.7/8) = 1 / (0.3 + 0.0875) = 1 / 0.3875 = 2.58.",
+        "Gain from doubling the processors: 2.58 / 2.105 = about 1.23x (a 23% improvement) for twice the hardware.",
+        "Upper bound for infinite processors: 1 / 0.3 = 3.33.",
+        "Conclusion: diminishing returns; the 30% serial portion dominates, so going to 8 processors is of limited value unless the serial part is reduced."
+      ],
+      "example": "Efficiency falls from 2.105/4 = 53% with 4 processors to 2.58/8 = 32% with 8.",
+      "answer": "4 processors: about 2.11x; 8 processors: about 2.58x (limit 3.33x).",
+      "markingCriteria": [
+        {
+          "criterion": "apply Amdahl's Law formula: speedup = 1/(f + (1-f)/N)",
+          "marks": 2
+        },
+        {
+          "criterion": "with N=4: speedup = 1/(0.3+0.175) which is approximately 2.11x",
+          "marks": 1
+        },
+        {
+          "criterion": "with N=8: speedup = 1/(0.3+0.0875) which is approximately 2.58x",
+          "marks": 1
+        },
+        {
+          "criterion": "the gain from 4 to 8 processors is modest, illustrating diminishing returns as the fixed 30% serial portion increasingly dominates",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    },
+    "A team is deciding between optimizing a program's serial bottleneck versus buying more processor cores to parallelize the remaining work. Using the concepts of Amdahl's Law, describe step by step how you would analyze which investment gives a better return.": {
+      "status": "UNVERIFIED",
+      "subtopic": "Parallel Processing",
+      "topic": "Performance and Parallelism",
+      "difficulty": "HARD",
+      "maxScore": 5,
+      "explanation": "Amdahl's Law shows that the serial fraction caps the benefit of more cores, so optimizing the serial bottleneck can raise the ceiling.",
+      "steps": [
+        "Profile the program to measure the serial fraction f and the parallel fraction 1 - f.",
+        "Compute the speedup ceiling from more cores: at most 1/f; and the speedup with N cores = 1 / (f + (1 - f)/N).",
+        "Compute the effect of optimizing the serial part: if f drops to f' the new ceiling is 1/f' and the speedup with N cores becomes 1 / (f' + (1 - f')/N).",
+        "Compare options: for example f = 0.2: with 8 cores 1/(0.2 + 0.1) = 3.33; halving f to 0.1 with the same 8 cores gives 1/(0.1 + 0.1125) = 4.71, with no new hardware; doubling the cores to 16 with f = 0.2 gives 1/(0.2 + 0.05) = 4.0.",
+        "Add cost and effort: engineering time to optimize the serial part versus the price and power of cores.",
+        "Choose the option with the best cost-adjusted gain; when f is large, optimize the serial part first, when f is small, add cores."
+      ],
+      "example": "f = 0.2, 8 cores: 3.33x. Reduce f to 0.1: 4.71x. Double to 16 cores (f = 0.2): 4.0x.",
+      "markingCriteria": [
+        {
+          "criterion": "first measure/profile the current serial fraction f and parallel fraction (1-f) of the workload",
+          "marks": 2
+        },
+        {
+          "criterion": "compute the theoretical maximum speedup from parallelizing further (bounded by 1/f as processors approach infinity) to see the ceiling on that approach",
+          "marks": 1
+        },
+        {
+          "criterion": "estimate how much reducing f itself (optimizing the serial part) would raise that ceiling, since the serial fraction is often the dominant long-term limiter",
+          "marks": 1
+        },
+        {
+          "criterion": "compare the realistic, cost-adjusted gains of each option to decide where to invest",
+          "marks": 1
+        }
+      ],
+      "markingNote": "Marks are awarded per criterion for a correct and explained point; partial credit within a criterion is at the marker's discretion. Criteria come from the question's existing expectedConcepts."
+    }
+  }
+}

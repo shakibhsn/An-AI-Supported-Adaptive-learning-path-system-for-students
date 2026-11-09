@@ -1,0 +1,154 @@
+{
+  "generatedBy": "content-drafts/build.cjs",
+  "status": "ALL DRAFTS ARE UNVERIFIED (none VERIFIED, none PUBLISHED, none imported)",
+  "courses": {
+    "OS": {
+      "problemSolvingQuestions": 54,
+      "drafted": 54,
+      "remaining": 0,
+      "completion": "100%",
+      "state": "DRAFT COMPLETE (UNVERIFIED, awaiting review)",
+      "byTopic": {
+        "OS Fundamentals": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Processes": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Threads": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "CPU Scheduling": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Synchronization": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Deadlocks": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Memory Management": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Virtual Memory": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "File Systems": {
+          "questions": 6,
+          "drafted": 6
+        }
+      },
+      "numericAnswersGiven": 10
+    },
+    "CA": {
+      "problemSolvingQuestions": 60,
+      "drafted": 60,
+      "remaining": 0,
+      "completion": "100%",
+      "state": "DRAFT COMPLETE (UNVERIFIED, awaiting review)",
+      "byTopic": {
+        "Computer Organization Fundamentals": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Number Systems and Data Representation": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Digital Logic and Boolean Concepts": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "CPU Organization": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Instruction Set Architecture": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Memory Hierarchy": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Cache Memory": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "I/O Organization": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Pipelining": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Performance and Parallelism": {
+          "questions": 6,
+          "drafted": 6
+        }
+      },
+      "numericAnswersGiven": 14
+    },
+    "DBMS": {
+      "problemSolvingQuestions": 60,
+      "drafted": 60,
+      "remaining": 0,
+      "completion": "100%",
+      "state": "DRAFT COMPLETE (UNVERIFIED, awaiting review)",
+      "byTopic": {
+        "Database Fundamentals": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "ER Model": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Relational Model": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "SQL": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Relational Algebra": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Functional Dependencies": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Normalization": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Transactions": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Concurrency Control": {
+          "questions": 6,
+          "drafted": 6
+        },
+        "Indexing": {
+          "questions": 6,
+          "drafted": 6
+        }
+      },
+      "numericAnswersGiven": 21
+    }
+  },
+  "totalProblemSolving": 174,
+  "totalDrafted": 174
+}

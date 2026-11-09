@@ -1,0 +1,4325 @@
+{
+ "status": "UNVERIFIED_DRAFTS",
+ "course": "DSA",
+ "count": 96,
+ "items": [
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Traversal",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "What does it mean to traverse an array, and how is it typically done?",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "visit each element",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "sequential or systematic order",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "usually start to end",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "loop/iteration",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "visit each element",
+    "sequential or systematic order",
+    "usually start to end",
+    "loop/iteration"
+   ],
+   "legacyPracticeQuestionId": "cmubatxvq00ce12f3ga4im3f9"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Searching",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "What is linear search and how does it work?",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check each element one by one",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "compare each element to the target",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "stop when found or end of array reached",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "sequential",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "check each element one by one",
+    "compare each element to the target",
+    "stop when found or end of array reached",
+    "sequential"
+   ],
+   "legacyPracticeQuestionId": "cmubatxvr00cg12f3l6t271tk"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Insertion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how to insert a new value at a given index in a fixed-size array that already has empty capacity at the end.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "shift elements after the index one position right",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "start shifting from the last element to avoid overwriting",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "place the new value at the target index",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "increase the count/size",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "shift elements after the index one position right",
+    "start shifting from the last element to avoid overwriting",
+    "place the new value at the target index",
+    "increase the count/size"
+   ],
+   "legacyPracticeQuestionId": "cmubatxvs00ci12f34ogo9zve"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Deletion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how to delete the element at a given index from an array so there is no gap afterward.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "shift elements after the index one position left",
+     "marks": 2
+    },
+    {
+     "id": "c2",
+     "text": "overwrite the deleted slot",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "decrease the count/size",
+     "marks": 1.5
+    }
+   ],
+   "expectedConcepts": [
+    "shift elements after the index one position left",
+    "overwrite the deleted slot",
+    "decrease the count/size"
+   ],
+   "legacyPracticeQuestionId": "cmubatxvt00ck12f3jh44pzbs"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Insertion",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why inserting an element at the BEGINNING of an array is less efficient than inserting at the END.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "shifting required when inserting at the beginning",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "all subsequent elements must move",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "end insertion needs no shifting",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "O(n) versus O(1)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "shifting required when inserting at the beginning",
+    "all subsequent elements must move",
+    "end insertion needs no shifting",
+    "O(n) versus O(1)"
+   ],
+   "legacyPracticeQuestionId": "cmubatxw200cy12f368t8tpjd"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Deletion",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the tradeoff between deleting an element from an array versus from a linked list.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "array deletion requires shifting remaining elements",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "linked list deletion just relinks pointers",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "array delete is O(n)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "linked list delete is O(1) once the node is located",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "array deletion requires shifting remaining elements",
+    "linked list deletion just relinks pointers",
+    "array delete is O(n)",
+    "linked list delete is O(1) once the node is located"
+   ],
+   "legacyPracticeQuestionId": "cmubatxw300d012f37hkxxpbo"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Searching",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Given a sorted array of 8 elements, describe step by step how binary search finds a target value, including what happens to the search range at each step.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start with the full range",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "compare the target to the middle element",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "narrow to the left half if the target is smaller",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "narrow to the right half if the target is larger",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "repeat until found or the range is empty",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "start with the full range",
+    "compare the target to the middle element",
+    "narrow to the left half if the target is smaller",
+    "narrow to the right half if the target is larger",
+    "repeat until found or the range is empty"
+   ],
+   "legacyPracticeQuestionId": "cmubatxw400d212f3mnsp50mt"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Traversal",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe an efficient way to find both the minimum and maximum values in an unsorted array using a single traversal.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "single pass through the array",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "track a running minimum and running maximum",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "compare each element and update min/max as needed",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "O(n) time overall",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "single pass through the array",
+    "track a running minimum and running maximum",
+    "compare each element and update min/max as needed",
+    "O(n) time overall"
+   ],
+   "legacyPracticeQuestionId": "cmubatxw600d412f3hfxdu5or"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Insertion",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how dynamic arrays achieve amortized O(1) append even though an individual resize is O(n).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "doubling capacity strategy",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "resizing happens infrequently as the array grows",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the cost of a resize is spread across many appends",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "most individual appends are O(1)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "doubling capacity strategy",
+    "resizing happens infrequently as the array grows",
+    "the cost of a resize is spread across many appends",
+    "most individual appends are O(1)"
+   ],
+   "legacyPracticeQuestionId": "cmubatxwf00di12f3uxlcz3sm"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Searching",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Why can binary search not be directly applied to a sorted linked list the same way it is applied to a sorted array?",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "linked lists lack random/direct access by index",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "reaching the middle node requires sequential traversal",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this traversal cost removes the O(log n) advantage",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "linked lists lack random/direct access by index",
+    "reaching the middle node requires sequential traversal",
+    "this traversal cost removes the O(log n) advantage"
+   ],
+   "legacyPracticeQuestionId": "cmubatxwg00dk12f3ndysasqo"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Deletion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe an approach to delete several specified indices from an array in a single efficient pass, rather than deleting them one at a time.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "single pass copying only the kept elements",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "use a write-index/two-pointer technique",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "skip elements marked for deletion",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "avoids repeated shifting for each deletion",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "O(n) total instead of O(n*k)",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "single pass copying only the kept elements",
+    "use a write-index/two-pointer technique",
+    "skip elements marked for deletion",
+    "avoids repeated shifting for each deletion",
+    "O(n) total instead of O(n*k)"
+   ],
+   "legacyPracticeQuestionId": "cmubatxwj00dm12f3yvfojd8y"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxm2000412f3vj9gr0zy",
+   "topicName": "Arrays",
+   "subtopic": "Traversal",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe how to traverse a 2D array (matrix) to compute the sum of each row and store the results in a separate result array.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "outer loop over each row",
+     "marks": 1.5
+    },
+    {
+     "id": "c2",
+     "text": "inner loop over each column summing values",
+     "marks": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "accumulate a running row sum",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "store the row sum into the result array at the row's index",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "outer loop over each row",
+    "inner loop over each column summing values",
+    "accumulate a running row sum",
+    "store the row sum into the result array at the row's index"
+   ],
+   "legacyPracticeQuestionId": "cmubatxwk00do12f3pnzodoes"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Deletion",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why deleting a node from a singly linked list requires access to the previous node, and how this differs for a doubly linked list.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "singly linked list only has next pointers",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "need previous node to update its next pointer",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "doubly linked list has a prev pointer",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "can find previous node directly in O(1) with a reference; avoids need to traverse from head",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "singly linked list only has next pointers",
+    "need previous node to update its next pointer",
+    "doubly linked list has a prev pointer",
+    "can find previous node directly in O(1) with a reference",
+    "avoids need to traverse from head"
+   ],
+   "legacyPracticeQuestionId": "cmubatxwt00e212f33hzcxbvo"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Searching",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between searching for a value in a linked list versus searching for a value in a sorted array, in terms of technique and complexity.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "linked list requires linear/sequential search",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "no random access in linked list",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "sorted array allows binary search",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "binary search is O(log n); linked list search is O(n) even if conceptually sorted because no random access",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "linked list requires linear/sequential search",
+    "no random access in linked list",
+    "sorted array allows binary search",
+    "binary search is O(log n)",
+    "linked list search is O(n) even if conceptually sorted because no random access"
+   ],
+   "legacyPracticeQuestionId": "cmubatxwv00e412f3gde33pmu"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Traversal",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how you would traverse a singly linked list and print the value stored in each node.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start with a pointer/current variable set to head",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "check if current is null (empty list)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "loop while current is not null",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "print or process current's data",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "advance current to current.next",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "stop when current becomes null",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "start with a pointer/current variable set to head",
+    "check if current is null (empty list)",
+    "loop while current is not null",
+    "print or process current's data",
+    "advance current to current.next",
+    "stop when current becomes null"
+   ],
+   "legacyPracticeQuestionId": "cmubatxww00e612f35b1owujg"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Insertion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe, step by step, how you would insert a new node with a given value at the end (tail) of a singly linked list when only a head pointer is available.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "create the new node with next set to null",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "handle empty list case by setting head to new node",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "otherwise traverse from head until reaching the last node (next is null)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "set last node's next pointer to the new node",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "time complexity is O(n) without a tail pointer",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "create the new node with next set to null",
+    "handle empty list case by setting head to new node",
+    "otherwise traverse from head until reaching the last node (next is null)",
+    "set last node's next pointer to the new node",
+    "time complexity is O(n) without a tail pointer"
+   ],
+   "legacyPracticeQuestionId": "cmubatxwy00e812f36menydkm"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Searching",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how using a hash set alongside traversal can speed up detecting duplicate values in a linked list, and state the resulting time and space complexity trade-off.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "traverse list once storing seen values in a hash set",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "O(1) average lookup/insert in hash set",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "reduces time complexity to O(n) from O(n^2) nested loop approach",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "trades extra O(n) space for improved time",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "traverse list once storing seen values in a hash set",
+    "O(1) average lookup/insert in hash set",
+    "reduces time complexity to O(n) from O(n^2) nested loop approach",
+    "trades extra O(n) space for improved time"
+   ],
+   "legacyPracticeQuestionId": "cmubatxx600em12f3xx8k11s6"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Traversal",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why reversing a singly linked list in place requires keeping track of three pointers (previous, current, and next) during traversal.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "next pointer must be saved before it is overwritten",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "current node's next is redirected to previous",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "previous and current advance forward together",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "without saving next, the rest of the list would be lost; results in O(n) time, O(1) extra space",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "next pointer must be saved before it is overwritten",
+    "current node's next is redirected to previous",
+    "previous and current advance forward together",
+    "without saving next, the rest of the list would be lost",
+    "results in O(n) time, O(1) extra space"
+   ],
+   "legacyPracticeQuestionId": "cmubatxx800eo12f3z5z50kha"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Insertion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would insert a new value into a sorted singly linked list so that the list remains sorted.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "traverse from head comparing values",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "find the first node whose value is greater than the new value",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "keep track of the previous node during traversal",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "insert new node between previous and current node",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "handle special case of inserting at the head",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "handle special case of inserting at the tail",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "traverse from head comparing values",
+    "find the first node whose value is greater than the new value",
+    "keep track of the previous node during traversal",
+    "insert new node between previous and current node",
+    "handle special case of inserting at the head",
+    "handle special case of inserting at the tail"
+   ],
+   "legacyPracticeQuestionId": "cmubatxx900eq12f34on1rvxx"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Deletion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would remove all nodes containing a given value from a singly linked list.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "handle removal of head nodes matching the value first, advancing head while it matches",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "traverse with current and previous pointers",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "when current's value matches, bypass it by setting previous.next to current.next",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "when it does not match, advance previous and current",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "discard removed node",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "continue until current is null",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "handle removal of head nodes matching the value first, advancing head while it matches",
+    "traverse with current and previous pointers",
+    "when current's value matches, bypass it by setting previous.next to current.next",
+    "when it does not match, advance previous and current",
+    "discard removed node",
+    "continue until current is null"
+   ],
+   "legacyPracticeQuestionId": "cmubatxxb00es12f375d5uqiz"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Traversal",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why detecting the start of a cycle in a linked list (not just whether a cycle exists) requires an additional step after the slow and fast pointers meet.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "meeting point is not necessarily the cycle start",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "reset one pointer to head after meeting",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "move both pointers one step at a time",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "they meet again exactly at the cycle's start node; based on mathematical relationship between distances (Floyd's algorithm)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "meeting point is not necessarily the cycle start",
+    "reset one pointer to head after meeting",
+    "move both pointers one step at a time",
+    "they meet again exactly at the cycle's start node",
+    "based on mathematical relationship between distances (Floyd's algorithm)"
+   ],
+   "legacyPracticeQuestionId": "cmubatxxl00f612f3mhifb7kr"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Insertion",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the tradeoffs between an array-based list and a linked list for frequent insertions at arbitrary positions, considering both time complexity and memory layout.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "array insertion requires shifting elements, O(n)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "linked list insertion is O(1) once position/node is found",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "linked list has extra memory overhead for pointers",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "arrays have better cache locality/contiguous memory; linked list avoids costly resizing/shifting",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "array insertion requires shifting elements, O(n)",
+    "linked list insertion is O(1) once position/node is found",
+    "linked list has extra memory overhead for pointers",
+    "arrays have better cache locality/contiguous memory",
+    "linked list avoids costly resizing/shifting"
+   ],
+   "legacyPracticeQuestionId": "cmubatxxm00f812f37mon9wp9"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Deletion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would delete a node from the middle of a doubly linked list given only a pointer to that node, without traversing from the head.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "access the node's prev and next pointers",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "set prev node's next to the target's next",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "set next node's prev to the target's prev",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "handle edge case where target is the head (update head pointer)",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "handle edge case where target is the tail (update tail pointer)",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "discard the target node, O(1) time",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "access the node's prev and next pointers",
+    "set prev node's next to the target's next",
+    "set next node's prev to the target's prev",
+    "handle edge case where target is the head (update head pointer)",
+    "handle edge case where target is the tail (update tail pointer)",
+    "discard the target node, O(1) time"
+   ],
+   "legacyPracticeQuestionId": "cmubatxxn00fa12f3h2myeizf"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmd000612f3jhlbt1p2",
+   "topicName": "Linked Lists",
+   "subtopic": "Searching",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would find the k-th node from the end of a singly linked list in a single pass (one traversal), without knowing the list's length in advance.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "use two pointers, both starting at head",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "advance the first pointer k steps ahead",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "then move both pointers one step at a time together",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "when the first pointer reaches the end (null), the second pointer is at the k-th node from the end",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "handle edge case where k is greater than list length",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "achieves O(n) time in a single pass",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "use two pointers, both starting at head",
+    "advance the first pointer k steps ahead",
+    "then move both pointers one step at a time together",
+    "when the first pointer reaches the end (null), the second pointer is at the k-th node from the end",
+    "handle edge case where k is greater than list length",
+    "achieves O(n) time in a single pass"
+   ],
+   "legacyPracticeQuestionId": "cmubatxxo00fc12f3yco5xifs"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Overflow/Underflow",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between stack overflow and stack underflow, and give the condition under which each occurs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "overflow occurs when pushing onto a full stack",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "underflow occurs when popping from an empty stack",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "both are error conditions that should be checked before the operation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "fixed-size array implementations are prone to overflow; empty stack check prevents underflow",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "overflow occurs when pushing onto a full stack",
+    "underflow occurs when popping from an empty stack",
+    "both are error conditions that should be checked before the operation",
+    "fixed-size array implementations are prone to overflow",
+    "empty stack check prevents underflow"
+   ],
+   "legacyPracticeQuestionId": "cmubatxy000fq12f3gv1fgju0"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Implementation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a stack can be implemented using a dynamic array, and why push/pop are typically O(1) amortized even though the array may need to resize.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "push adds to the end (top) of the array",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "pop removes from the end",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "resizing (doubling capacity) happens infrequently",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "cost of resizing is spread/amortized over many operations; amortized O(1) per push despite occasional O(n) resize",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "push adds to the end (top) of the array",
+    "pop removes from the end",
+    "resizing (doubling capacity) happens infrequently",
+    "cost of resizing is spread/amortized over many operations",
+    "amortized O(1) per push despite occasional O(n) resize"
+   ],
+   "legacyPracticeQuestionId": "cmubatxy100fs12f36ajaujzi"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Push/Pop Operations",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how push and pop operations work on an array-based stack that tracks a 'top' index.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "top index starts at -1 or 0 for empty stack",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "push checks for overflow, increments top, stores value at top",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "pop checks for underflow (empty check)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "pop retrieves value at top then decrements top",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "top always refers to the most recently pushed element",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "top index starts at -1 or 0 for empty stack",
+    "push checks for overflow, increments top, stores value at top",
+    "pop checks for underflow (empty check)",
+    "pop retrieves value at top then decrements top",
+    "top always refers to the most recently pushed element"
+   ],
+   "legacyPracticeQuestionId": "cmubatxy200fu12f3mnjavk4n"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Applications",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how a stack is used to convert an infix expression to postfix notation (conceptually, without writing code).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "scan the expression left to right",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "operands go directly to output",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "operators are pushed onto a stack based on precedence rules",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "pop operators of higher or equal precedence before pushing a new operator",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "parentheses: push on open, pop until matching open on close",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "pop all remaining operators to output at the end",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "scan the expression left to right",
+    "operands go directly to output",
+    "operators are pushed onto a stack based on precedence rules",
+    "pop operators of higher or equal precedence before pushing a new operator",
+    "parentheses: push on open, pop until matching open on close",
+    "pop all remaining operators to output at the end"
+   ],
+   "legacyPracticeQuestionId": "cmubatxy400fw12f30hcabk17"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Implementation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how two stacks can be used to implement a queue, and state the resulting amortized time complexity of enqueue and dequeue.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "one stack for incoming elements (enqueue)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "second stack for outgoing elements (dequeue)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "when outgoing stack is empty, pour all elements from incoming stack, reversing order",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this reversal restores FIFO order; amortized O(1) per operation even though occasional O(n) transfer",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "one stack for incoming elements (enqueue)",
+    "second stack for outgoing elements (dequeue)",
+    "when outgoing stack is empty, pour all elements from incoming stack, reversing order",
+    "this reversal restores FIFO order",
+    "amortized O(1) per operation even though occasional O(n) transfer"
+   ],
+   "legacyPracticeQuestionId": "cmubatxyf00ga12f3pkpe845l"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Push/Pop Operations",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a stack does not support efficient random access to an arbitrary element (e.g., the 5th element from the bottom), unlike an array.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "stack interface only exposes the top element",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "accessing an arbitrary element requires popping elements off until reaching it",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this is O(n) and destructive unless elements are pushed back",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "stacks are designed for LIFO access only, not indexed access",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "stack interface only exposes the top element",
+    "accessing an arbitrary element requires popping elements off until reaching it",
+    "this is O(n) and destructive unless elements are pushed back",
+    "stacks are designed for LIFO access only, not indexed access"
+   ],
+   "legacyPracticeQuestionId": "cmubatxyg00gc12f3u93p33u2"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Applications",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how a stack can be used to evaluate a postfix (Reverse Polish Notation) expression such as '3 4 + 5 *'.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "scan tokens left to right",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "if token is an operand, push it onto the stack",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "if token is an operator, pop the required number of operands (usually two)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "apply the operator and push the result back",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "continue until all tokens processed",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "final value remaining on stack is the result",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "scan tokens left to right",
+    "if token is an operand, push it onto the stack",
+    "if token is an operator, pop the required number of operands (usually two)",
+    "apply the operator and push the result back",
+    "continue until all tokens processed",
+    "final value remaining on stack is the result"
+   ],
+   "legacyPracticeQuestionId": "cmubatxyi00ge12f3ykmdqarm"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Overflow/Underflow",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would implement a stack using a fixed-size array so that both overflow and underflow are correctly detected and handled.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "maintain a top index initialized to -1 (empty)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "push: check if top equals capacity-1 (full), report overflow if so, else increment top and store value",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "pop: check if top equals -1 (empty), report underflow if so, else return value at top and decrement top",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "peek: check empty condition before returning top element",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "these checks prevent invalid memory access",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "maintain a top index initialized to -1 (empty)",
+    "push: check if top equals capacity-1 (full), report overflow if so, else increment top and store value",
+    "pop: check if top equals -1 (empty), report underflow if so, else return value at top and decrement top",
+    "peek: check empty condition before returning top element",
+    "these checks prevent invalid memory access"
+   ],
+   "legacyPracticeQuestionId": "cmubatxyj00gg12f3hrnei1ii"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Push/Pop Operations",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why implementing a stack with a fixed-capacity array can lead to wasted memory or overflow, and how a dynamic (resizable) array addresses this tradeoff.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "fixed capacity risks overflow if exceeded",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "fixed capacity also risks wasted unused memory if overestimated",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "dynamic array resizes (e.g., doubling) when full",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "resizing copies elements to new larger array, O(n) occasionally; amortized cost remains O(1) per push",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "fixed capacity risks overflow if exceeded",
+    "fixed capacity also risks wasted unused memory if overestimated",
+    "dynamic array resizes (e.g., doubling) when full",
+    "resizing copies elements to new larger array, O(n) occasionally",
+    "amortized cost remains O(1) per push"
+   ],
+   "legacyPracticeQuestionId": "cmubatxyu00gu12f305kyfgjb"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Applications",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how the 'undo/redo' feature in applications typically uses two stacks, and describe what happens to the redo stack when a new action is performed after an undo.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "undo stack holds history of actions",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "redo stack holds undone actions",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "undo pops from undo stack, pushes onto redo stack",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "redo pops from redo stack, pushes back onto undo stack; performing a new action after undo typically clears the redo stack",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "undo stack holds history of actions",
+    "redo stack holds undone actions",
+    "undo pops from undo stack, pushes onto redo stack",
+    "redo pops from redo stack, pushes back onto undo stack",
+    "performing a new action after undo typically clears the redo stack"
+   ],
+   "legacyPracticeQuestionId": "cmubatxyv00gw12f3ues9wpg8"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Overflow/Underflow",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a stack that automatically resizes (grows) to avoid overflow, including what happens during a push that exceeds current capacity.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "maintain current size and capacity variables",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "on push, check if size equals capacity",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "if full, allocate a new, larger array (e.g., double) and copy existing elements into it, discarding the old array",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "insert the new element and increment size",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "amortized O(1) per push despite occasional O(n) resize",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "maintain current size and capacity variables",
+    "on push, check if size equals capacity",
+    "if full, allocate a new, larger array (e.g., double) and copy existing elements into it, discarding the old array",
+    "insert the new element and increment size",
+    "amortized O(1) per push despite occasional O(n) resize"
+   ],
+   "legacyPracticeQuestionId": "cmubatxyw00gy12f32itun9d3"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxme000812f3tdzllf8r",
+   "topicName": "Stacks",
+   "subtopic": "Implementation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would implement a single array to hold two stacks that grow toward each other from opposite ends, and explain how overflow is detected.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "stack A starts at index 0 and grows upward using a top-A pointer",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "stack B starts at the last index and grows downward using a top-B pointer",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "push on either stack increments/decrements its respective top pointer",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "overflow occurs when top-A pointer would meet or cross top-B pointer",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "this shares space more efficiently than two fixed halves",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "each stack's pop just moves its top pointer back",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "stack A starts at index 0 and grows upward using a top-A pointer",
+    "stack B starts at the last index and grows downward using a top-B pointer",
+    "push on either stack increments/decrements its respective top pointer",
+    "overflow occurs when top-A pointer would meet or cross top-B pointer",
+    "this shares space more efficiently than two fixed halves",
+    "each stack's pop just moves its top pointer back"
+   ],
+   "legacyPracticeQuestionId": "cmubatxyx00h012f3t5clmf30"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Applications",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a queue (rather than a stack) is the appropriate structure for implementing breadth-first search (BFS) traversal of a graph.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "BFS explores nodes level by level",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "queue's FIFO order processes nodes in the order they were discovered",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "ensures nearer nodes are visited before farther ones",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "stack (LIFO) would instead produce depth-first order",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "BFS explores nodes level by level",
+    "queue's FIFO order processes nodes in the order they were discovered",
+    "ensures nearer nodes are visited before farther ones",
+    "stack (LIFO) would instead produce depth-first order"
+   ],
+   "legacyPracticeQuestionId": "cmubatxz600he12f3efo8a7mn"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Implementation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the main limitation of implementing a queue with a simple (non-circular) array where dequeue always removes from index 0, and how this affects performance.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "removing from index 0 requires shifting all remaining elements left",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "this makes dequeue O(n) instead of O(1)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "alternative is to just move a front index forward without shifting, wasting space over time",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "circular array or linked list avoids this shifting cost",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "removing from index 0 requires shifting all remaining elements left",
+    "this makes dequeue O(n) instead of O(1)",
+    "alternative is to just move a front index forward without shifting, wasting space over time",
+    "circular array or linked list avoids this shifting cost"
+   ],
+   "legacyPracticeQuestionId": "cmubatxz800hg12f3udn9rwqg"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Enqueue/Dequeue Operations",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how enqueue and dequeue operations work on a simple array-based queue using front and rear indices (non-circular).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "rear index starts before the first slot (e.g., -1) and front at 0",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "enqueue increments rear and stores the value there, after checking for full array",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "dequeue checks that front is not past rear (not empty)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "dequeue retrieves the value at front, then increments front",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "elements between front and rear (inclusive) are the current queue contents",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "rear index starts before the first slot (e.g., -1) and front at 0",
+    "enqueue increments rear and stores the value there, after checking for full array",
+    "dequeue checks that front is not past rear (not empty)",
+    "dequeue retrieves the value at front, then increments front",
+    "elements between front and rear (inclusive) are the current queue contents"
+   ],
+   "legacyPracticeQuestionId": "cmubatxz900hi12f38fhsuiq2"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Circular Queues",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how the enqueue operation works on a circular queue implemented with an array of fixed size n, front and rear indices, and a count variable.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check if count equals n (queue full), reject or resize if so",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "compute new rear index as (rear + 1) mod n",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "store the new value at the new rear index",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "increment the count variable",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "wrap-around via modulo lets the queue reuse freed slots at the beginning of the array",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "check if count equals n (queue full), reject or resize if so",
+    "compute new rear index as (rear + 1) mod n",
+    "store the new value at the new rear index",
+    "increment the count variable",
+    "wrap-around via modulo lets the queue reuse freed slots at the beginning of the array"
+   ],
+   "legacyPracticeQuestionId": "cmubatxzb00hk12f3bhvyuqx2"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Implementation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a doubly linked list with head and tail pointers can implement a queue with O(1) enqueue and dequeue, referencing which end each operation uses.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "enqueue adds a new node at the tail",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "dequeue removes the node at the head",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "head and tail pointers give direct O(1) access to both ends",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "no traversal needed, unlike a singly linked list without a tail pointer for one of the operations; update head/tail pointers appropriately, including when the list becomes empty",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "enqueue adds a new node at the tail",
+    "dequeue removes the node at the head",
+    "head and tail pointers give direct O(1) access to both ends",
+    "no traversal needed, unlike a singly linked list without a tail pointer for one of the operations",
+    "update head/tail pointers appropriately, including when the list becomes empty"
+   ],
+   "legacyPracticeQuestionId": "cmubatxzj00hy12f3jnus40iq"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Enqueue/Dequeue Operations",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a queue's 'front' and 'rear' in terms of which operations act on each, and why confusing them would break FIFO ordering.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "front is where elements are removed (dequeue)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "rear is where elements are added (enqueue)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "enqueueing at front or dequeueing at rear would reverse the order to LIFO",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "correct FIFO behavior depends on consistently using opposite ends for insertion and removal",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "front is where elements are removed (dequeue)",
+    "rear is where elements are added (enqueue)",
+    "enqueueing at front or dequeueing at rear would reverse the order to LIFO",
+    "correct FIFO behavior depends on consistently using opposite ends for insertion and removal"
+   ],
+   "legacyPracticeQuestionId": "cmubatxzk00i012f3u3hjn60t"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Circular Queues",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how the dequeue operation works on a circular queue implemented with an array, front/rear indices, and a count variable.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "check if count equals 0 (empty), report underflow if so",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "retrieve the value at the front index",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "compute new front index as (front + 1) mod n",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "decrement the count variable",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "return the retrieved value",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "check if count equals 0 (empty), report underflow if so",
+    "retrieve the value at the front index",
+    "compute new front index as (front + 1) mod n",
+    "decrement the count variable",
+    "return the retrieved value"
+   ],
+   "legacyPracticeQuestionId": "cmubatxzl00i212f3uvgo096e"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Applications",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how a queue is used to perform a level-order (breadth-first) traversal of a binary tree.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "enqueue the root node initially",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "while queue is not empty, dequeue the front node and process/visit it",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "enqueue that node's left child if it exists",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "enqueue that node's right child if it exists",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "repeat until queue is empty, which visits nodes level by level",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "enqueue the root node initially",
+    "while queue is not empty, dequeue the front node and process/visit it",
+    "enqueue that node's left child if it exists",
+    "enqueue that node's right child if it exists",
+    "repeat until queue is empty, which visits nodes level by level"
+   ],
+   "legacyPracticeQuestionId": "cmubatxzn00i412f3gko20wus"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Enqueue/Dequeue Operations",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why, in a naive circular queue implementation using only front and rear indices (no count variable) and using the full array capacity, the 'queue is empty' and 'queue is full' conditions can become ambiguous, and describe one way to resolve it.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "both empty and full can result in front equal to rear",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "without extra information the two states are indistinguishable",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "solutions include maintaining an explicit count/size variable",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "or reserving one array slot unused so full is detected before front equals rear again",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "both empty and full can result in front equal to rear",
+    "without extra information the two states are indistinguishable",
+    "solutions include maintaining an explicit count/size variable",
+    "or reserving one array slot unused so full is detected before front equals rear again"
+   ],
+   "legacyPracticeQuestionId": "cmubatxzu00ii12f35i6mwtum"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Circular Queues",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a priority queue is not a strict FIFO structure and describe how its removal order differs from a standard queue's.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "standard queue removes in strict arrival order (FIFO)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "priority queue removes the element with highest (or lowest) priority first regardless of arrival order",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "elements with equal priority may still follow FIFO among themselves depending on implementation",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "commonly implemented with a heap rather than a simple array/list",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "standard queue removes in strict arrival order (FIFO)",
+    "priority queue removes the element with highest (or lowest) priority first regardless of arrival order",
+    "elements with equal priority may still follow FIFO among themselves depending on implementation",
+    "commonly implemented with a heap rather than a simple array/list"
+   ],
+   "legacyPracticeQuestionId": "cmubatxzv00ik12f37p36ec9k"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Applications",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how a queue-based buffer would handle simulating customers arriving at and being served by a single-teller bank, including what happens when the queue is empty.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "each arriving customer is enqueued at the rear with an arrival time",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "when the teller becomes free, the front customer is dequeued and service begins",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "if the queue is empty when the teller is free, the teller waits idle until the next arrival",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "track wait times as difference between service start and arrival time",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "repeat enqueue/dequeue as customers arrive and are served over the simulation",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "each arriving customer is enqueued at the rear with an arrival time",
+    "when the teller becomes free, the front customer is dequeued and service begins",
+    "if the queue is empty when the teller is free, the teller waits idle until the next arrival",
+    "track wait times as difference between service start and arrival time",
+    "repeat enqueue/dequeue as customers arrive and are served over the simulation"
+   ],
+   "legacyPracticeQuestionId": "cmubatxzw00im12f3lqkghajs"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000a12f3r852xknb",
+   "topicName": "Queues",
+   "subtopic": "Implementation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would implement a queue using two stacks (an 'input' stack and an 'output' stack), including how dequeue is handled.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "enqueue always pushes the new element onto the input stack",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "dequeue checks if the output stack is empty",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "if output stack is empty, pop every element from input stack and push it onto output stack, reversing the order",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "dequeue then pops and returns the top of the output stack",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "if output stack is not empty, dequeue simply pops from it directly",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "this achieves amortized O(1) per operation",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "enqueue always pushes the new element onto the input stack",
+    "dequeue checks if the output stack is empty",
+    "if output stack is empty, pop every element from input stack and push it onto output stack, reversing the order",
+    "dequeue then pops and returns the top of the output stack",
+    "if output stack is not empty, dequeue simply pops from it directly",
+    "this achieves amortized O(1) per operation"
+   ],
+   "legacyPracticeQuestionId": "cmubatxzx00io12f3sg0luqjs"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Stack Usage",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a 'stack frame' contains during a recursive function call and why deep recursion can cause a stack overflow.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "stack frame holds local variables, parameters, and return address",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "each recursive call adds a new frame",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "frames are popped only when a call returns",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "very deep recursion accumulates many frames; call stack has limited memory, causing overflow if exceeded",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "stack frame holds local variables, parameters, and return address",
+    "each recursive call adds a new frame",
+    "frames are popped only when a call returns",
+    "very deep recursion accumulates many frames",
+    "call stack has limited memory, causing overflow if exceeded"
+   ],
+   "legacyPracticeQuestionId": "cmubaty0500j212f3u7x5q8l0"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Tracing and Complexity",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why tracing a recursive function by hand (drawing the call tree or stack) is useful for understanding its time complexity.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "tracing reveals how many recursive calls are made",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "shows the depth of recursion",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "helps identify repeated/overlapping subproblems (as in naive Fibonacci)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "connects the call pattern to a recurrence relation; recurrence relation can be solved to find time complexity",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "tracing reveals how many recursive calls are made",
+    "shows the depth of recursion",
+    "helps identify repeated/overlapping subproblems (as in naive Fibonacci)",
+    "connects the call pattern to a recurrence relation",
+    "recurrence relation can be solved to find time complexity"
+   ],
+   "legacyPracticeQuestionId": "cmubaty0700j412f3pnurf0rb"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Base Case",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would identify and write the base case for a recursive function that computes the sum of the first n positive integers.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify the smallest input where the answer is directly known, e.g., n=0 or n=1",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "for sum, base case is n=0 returns 0 (or n=1 returns 1)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "ensure the recursive case always moves toward this base case (decreasing n)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "verify the base case is reachable for all valid inputs",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "without it recursion would never terminate",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "identify the smallest input where the answer is directly known, e.g., n=0 or n=1",
+    "for sum, base case is n=0 returns 0 (or n=1 returns 1)",
+    "ensure the recursive case always moves toward this base case (decreasing n)",
+    "verify the base case is reachable for all valid inputs",
+    "without it recursion would never terminate"
+   ],
+   "legacyPracticeQuestionId": "cmubaty0800j612f31emtpfqp"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Recursive Case",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design the recursive case for a function that reverses a string using recursion.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "base case: empty string or single character returns itself",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "recursive case: take the first character and the rest of the string",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "recursively reverse the remaining substring",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "append the first character to the end of the reversed remainder",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "combine results to build the fully reversed string",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "base case: empty string or single character returns itself",
+    "recursive case: take the first character and the rest of the string",
+    "recursively reverse the remaining substring",
+    "append the first character to the end of the reversed remainder",
+    "combine results to build the fully reversed string"
+   ],
+   "legacyPracticeQuestionId": "cmubaty0a00j812f3od24tsfr"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Tracing and Complexity",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a recurrence relation like T(n) = 2T(n/2) + O(n) arises from analyzing a recursive algorithm such as merge sort, and what it represents.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "2T(n/2) represents two recursive calls each on half the input size",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "O(n) represents the work done outside the recursive calls (e.g., merging/dividing)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "the recurrence models total time as a function of input size",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "solving it (e.g., via the master theorem) gives the overall time complexity, here O(n log n)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "2T(n/2) represents two recursive calls each on half the input size",
+    "O(n) represents the work done outside the recursive calls (e.g., merging/dividing)",
+    "the recurrence models total time as a function of input size",
+    "solving it (e.g., via the master theorem) gives the overall time complexity, here O(n log n)"
+   ],
+   "legacyPracticeQuestionId": "cmubaty1h00jm12f30qqmpes9"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Base Case",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a recursive function may have more than one base case, using an example such as computing Fibonacci numbers.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "Fibonacci needs two base cases, for n=0 and n=1",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "some recursive definitions depend on more than one prior state",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "multiple base cases ensure recursion terminates correctly for all small inputs",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "missing one of the base cases could cause incorrect results or infinite recursion",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "Fibonacci needs two base cases, for n=0 and n=1",
+    "some recursive definitions depend on more than one prior state",
+    "multiple base cases ensure recursion terminates correctly for all small inputs",
+    "missing one of the base cases could cause incorrect results or infinite recursion"
+   ],
+   "legacyPracticeQuestionId": "cmubaty1l00jo12f3oqj1epmv"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Recursive Case",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would design a recursive function to compute the greatest common divisor (GCD) of two integers using the Euclidean algorithm.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "base case: if second number is 0, return the first number",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "recursive case: call the function with (second number, first number mod second number)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "each call reduces the problem size since the remainder is smaller",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "recursion terminates when the second argument reaches 0",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "result of base case is the GCD",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "base case: if second number is 0, return the first number",
+    "recursive case: call the function with (second number, first number mod second number)",
+    "each call reduces the problem size since the remainder is smaller",
+    "recursion terminates when the second argument reaches 0",
+    "result of base case is the GCD"
+   ],
+   "legacyPracticeQuestionId": "cmubaty1r00jq12f3x85yz88o"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Stack Usage",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how the call stack changes as recursive function factorial(3) executes and then returns, until the final result is produced.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "factorial(3) calls factorial(2), pushing a new frame, before it can multiply",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "factorial(2) calls factorial(1), pushing another frame",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "factorial(1) calls factorial(0), the base case, pushing a final frame",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "factorial(0) returns 1, popping its frame",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "each pending multiplication completes as frames pop back up (1*1, then *2, then *3)",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "final result 6 is produced after all frames have popped",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "factorial(3) calls factorial(2), pushing a new frame, before it can multiply",
+    "factorial(2) calls factorial(1), pushing another frame",
+    "factorial(1) calls factorial(0), the base case, pushing a final frame",
+    "factorial(0) returns 1, popping its frame",
+    "each pending multiplication completes as frames pop back up (1*1, then *2, then *3)",
+    "final result 6 is produced after all frames have popped"
+   ],
+   "legacyPracticeQuestionId": "cmubaty1u00js12f3essijxh9"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Base Case",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a recursive function that has a base case but reaches it only for some inputs (e.g., only works correctly for non-negative integers) versus one that is correct for all valid inputs, using integer factorial as an example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "factorial base case is typically n=0 returns 1",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "for negative input, n never reaches 0 by decrementing, causing infinite recursion",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "correct implementations should validate input or define behavior for edge cases",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "robust base case design must consider the full domain of valid/expected inputs",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "factorial base case is typically n=0 returns 1",
+    "for negative input, n never reaches 0 by decrementing, causing infinite recursion",
+    "correct implementations should validate input or define behavior for edge cases",
+    "robust base case design must consider the full domain of valid/expected inputs"
+   ],
+   "legacyPracticeQuestionId": "cmubaty2e00k612f3onausvnd"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Recursive Case",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between 'divide and conquer' recursion (like merge sort, which combines independent subproblem results) and 'decrease and conquer' recursion (like linear search, which reduces to one smaller subproblem), in terms of number and size of recursive calls.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "divide and conquer splits into multiple (often 2+) subproblems, typically of reduced size such as half",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "decrease and conquer reduces to a single smaller subproblem, often by a constant amount",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "divide and conquer requires a combine/merge step",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "decrease and conquer often has simpler combination or none at all; different resulting time complexities depending on branching factor",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "divide and conquer splits into multiple (often 2+) subproblems, typically of reduced size such as half",
+    "decrease and conquer reduces to a single smaller subproblem, often by a constant amount",
+    "divide and conquer requires a combine/merge step",
+    "decrease and conquer often has simpler combination or none at all",
+    "different resulting time complexities depending on branching factor"
+   ],
+   "legacyPracticeQuestionId": "cmubaty2j00k812f3iedygxtj"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Stack Usage",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how excessive recursion depth in a program can be diagnosed and fixed, using a recursive function that processes a very large list as an example.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "symptom: program crashes with a stack overflow error on large inputs",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "diagnose by checking whether recursion depth scales with input size",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "confirm no tail-call optimization is guaranteed by the language",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "rewrite algorithm iteratively using an explicit loop, or use an explicit stack data structure on the heap to simulate recursion",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "verify the iterative version produces the same results as the original recursive version",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "symptom: program crashes with a stack overflow error on large inputs",
+    "diagnose by checking whether recursion depth scales with input size",
+    "confirm no tail-call optimization is guaranteed by the language",
+    "rewrite algorithm iteratively using an explicit loop, or use an explicit stack data structure on the heap to simulate recursion",
+    "verify the iterative version produces the same results as the original recursive version"
+   ],
+   "legacyPracticeQuestionId": "cmubaty2l00ka12f30m6e1rjp"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmf000c12f3otw2uy8p",
+   "topicName": "Recursion",
+   "subtopic": "Tracing and Complexity",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would trace through and determine the time complexity of a recursive function with the recurrence T(n) = 2T(n-1) + O(1), without using a formula, by expanding the recursion.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "write out T(n) in terms of T(n-1), then substitute T(n-1) in terms of T(n-2), and so on",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "observe that each level doubles the number of calls while the argument decreases by 1",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "after k substitutions, there are 2^k calls with argument n-k",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "recursion stops when n-k reaches the base case, i.e., k = n",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "total number of calls is proportional to 2^n, giving exponential time complexity",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "write out T(n) in terms of T(n-1), then substitute T(n-1) in terms of T(n-2), and so on",
+    "observe that each level doubles the number of calls while the argument decreases by 1",
+    "after k substitutions, there are 2^k calls with argument n-k",
+    "recursion stops when n-k reaches the base case, i.e., k = n",
+    "total number of calls is proportional to 2^n, giving exponential time complexity"
+   ],
+   "legacyPracticeQuestionId": "cmubaty2m00kc12f3negiadg5"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Search",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why searching in an unbalanced (skewed) binary search tree can degrade to O(n) time in the worst case.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "a skewed tree resembles a linked list, e.g., every node has only a right child",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "height becomes O(n) instead of O(log n)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "search time is proportional to the tree's height",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "worst case occurs when elements are inserted in already-sorted order without rebalancing",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "a skewed tree resembles a linked list, e.g., every node has only a right child",
+    "height becomes O(n) instead of O(log n)",
+    "search time is proportional to the tree's height",
+    "worst case occurs when elements are inserted in already-sorted order without rebalancing"
+   ],
+   "legacyPracticeQuestionId": "cmubaty2t00kq12f3opjopkyo"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Height and Balance",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a tree's 'height' and a node's 'depth,' and how they relate to the root.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "depth of a node is the number of edges from the root to that node",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "height of a node is the number of edges on the longest path from that node down to a leaf",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "height of the tree equals the depth of the deepest leaf",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "root has depth 0",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "depth of a node is the number of edges from the root to that node",
+    "height of a node is the number of edges on the longest path from that node down to a leaf",
+    "height of the tree equals the depth of the deepest leaf",
+    "root has depth 0"
+   ],
+   "legacyPracticeQuestionId": "cmubaty2x00ks12f3fh5rms3s"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Traversal",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would perform a post-order traversal of a binary tree.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "recursively traverse the left subtree first",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "then recursively traverse the right subtree",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "visit/process the current node last",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "base case is an empty (null) subtree, which does nothing",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "order results in children being processed before their parent",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "recursively traverse the left subtree first",
+    "then recursively traverse the right subtree",
+    "visit/process the current node last",
+    "base case is an empty (null) subtree, which does nothing",
+    "order results in children being processed before their parent"
+   ],
+   "legacyPracticeQuestionId": "cmubaty2y00ku12f3e2ucfh1x"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Insertion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would insert the value 15 into a binary search tree, starting comparisons from the root.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start at the root and compare 15 to the root's value",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "if 15 is less, move to the left child; if greater, move to the right child",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "repeat the comparison at each subsequent node",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "continue until reaching a null (empty) position",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "create a new node with value 15 and attach it at that null position as a leaf",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "start at the root and compare 15 to the root's value",
+    "if 15 is less, move to the left child; if greater, move to the right child",
+    "repeat the comparison at each subsequent node",
+    "continue until reaching a null (empty) position",
+    "create a new node with value 15 and attach it at that null position as a leaf"
+   ],
+   "legacyPracticeQuestionId": "cmubaty2z00kw12f3lqpltaqo"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Height and Balance",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what a 'balance factor' is in the context of AVL trees and why keeping it within {-1, 0, 1} for every node guarantees O(log n) height.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "balance factor is the difference between the heights of the left and right subtrees of a node",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "keeping it in {-1,0,1} prevents the tree from becoming skewed",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this bounds the tree's height to O(log n) relative to the number of nodes",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "mathematically related to Fibonacci-like minimal node count growth per height",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "balance factor is the difference between the heights of the left and right subtrees of a node",
+    "keeping it in {-1,0,1} prevents the tree from becoming skewed",
+    "this bounds the tree's height to O(log n) relative to the number of nodes",
+    "mathematically related to Fibonacci-like minimal node count growth per height"
+   ],
+   "legacyPracticeQuestionId": "cmubaty3700la12f39lc3iwuu"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Traversal",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why in-order traversal of a binary search tree always produces values in sorted order, referencing the BST property.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "BST property: left subtree values less than node, right subtree values greater",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "in-order visits left subtree, then node, then right subtree",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "this recursively ensures smaller values are output before the node and larger values after",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "the recursive structure guarantees the entire output sequence is sorted",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "BST property: left subtree values less than node, right subtree values greater",
+    "in-order visits left subtree, then node, then right subtree",
+    "this recursively ensures smaller values are output before the node and larger values after",
+    "the recursive structure guarantees the entire output sequence is sorted"
+   ],
+   "legacyPracticeQuestionId": "cmubaty3800lc12f3cbvvn1hc"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Insertion",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how a left rotation is performed on a node in an AVL tree to fix a right-heavy imbalance.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "identify the unbalanced node (pivot) and its right child (new root of subtree)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "the right child's left subtree becomes the pivot's new right subtree",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "the pivot becomes the left child of its former right child",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "update parent pointers/links to the subtree's new root",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "recompute heights/balance factors of the affected nodes after rotation",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "identify the unbalanced node (pivot) and its right child (new root of subtree)",
+    "the right child's left subtree becomes the pivot's new right subtree",
+    "the pivot becomes the left child of its former right child",
+    "update parent pointers/links to the subtree's new root",
+    "recompute heights/balance factors of the affected nodes after rotation"
+   ],
+   "legacyPracticeQuestionId": "cmubaty3a00le12f3kqgclhi1"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Search",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step the algorithm to search for a target value in a binary search tree.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start at the root as the current node",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "compare the target value to the current node's value",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "if equal, the value is found, return success",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if target is smaller, move to the left child",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "if target is larger, move to the right child",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "repeat until found or a null pointer is reached, indicating not found",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "start at the root as the current node",
+    "compare the target value to the current node's value",
+    "if equal, the value is found, return success",
+    "if target is smaller, move to the left child",
+    "if target is larger, move to the right child",
+    "repeat until found or a null pointer is reached, indicating not found"
+   ],
+   "legacyPracticeQuestionId": "cmubaty3c00lg12f3f68r2et6"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Traversal",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why level-order (breadth-first) traversal of a tree requires an auxiliary queue rather than relying on the call stack like the other traversals.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "level-order visits nodes level by level, not by recursive depth",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a queue's FIFO order naturally processes nodes in the order they were discovered, matching level order",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "recursive traversals (pre/in/post-order) rely on the call stack's LIFO order which produces depth-first order, not level order",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "enqueue children as each node is dequeued and processed",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "level-order visits nodes level by level, not by recursive depth",
+    "a queue's FIFO order naturally processes nodes in the order they were discovered, matching level order",
+    "recursive traversals (pre/in/post-order) rely on the call stack's LIFO order which produces depth-first order, not level order",
+    "enqueue children as each node is dequeued and processed"
+   ],
+   "legacyPracticeQuestionId": "cmubaty3l00lu12f3gx83425w"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Insertion",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why repeatedly inserting values into a plain (non-self-balancing) BST in sorted order is a worst-case scenario, and describe one strategy to avoid this problem in practice.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "sorted-order insertion causes every new node to attach as a single chain (e.g., always to the right)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "results in a degenerate tree with height O(n) instead of O(log n)",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "strategies include using a self-balancing tree (AVL, red-black)",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "or randomizing insertion order / using a randomized structure like a treap",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "sorted-order insertion causes every new node to attach as a single chain (e.g., always to the right)",
+    "results in a degenerate tree with height O(n) instead of O(log n)",
+    "strategies include using a self-balancing tree (AVL, red-black)",
+    "or randomizing insertion order / using a randomized structure like a treap"
+   ],
+   "legacyPracticeQuestionId": "cmubaty3m00lw12f32dfp05po"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Search",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would find the lowest common ancestor (LCA) of two given nodes in a binary search tree, using the BST property (without extra data structures).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "start at the root as the current node",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "compare both target values to the current node's value",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "if both targets are smaller, move to the left child and repeat",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if both targets are larger, move to the right child and repeat",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "if the targets are on different sides (or one equals the current node), the current node is the LCA",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "this exploits the BST ordering to avoid searching the whole tree",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "start at the root as the current node",
+    "compare both target values to the current node's value",
+    "if both targets are smaller, move to the left child and repeat",
+    "if both targets are larger, move to the right child and repeat",
+    "if the targets are on different sides (or one equals the current node), the current node is the LCA",
+    "this exploits the BST ordering to avoid searching the whole tree"
+   ],
+   "legacyPracticeQuestionId": "cmubaty3n00ly12f3h3qihan9"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmg000e12f3e267zsqt",
+   "topicName": "Trees",
+   "subtopic": "Height and Balance",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would compute the height of a binary tree using recursion.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "base case: an empty (null) node has height -1 or 0 depending on convention",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "recursively compute the height of the left subtree",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "recursively compute the height of the right subtree",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "take the maximum of the two subtree heights",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "add 1 to account for the current node's own edge/level",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "return this value as the height of the current subtree",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "base case: an empty (null) node has height -1 or 0 depending on convention",
+    "recursively compute the height of the left subtree",
+    "recursively compute the height of the right subtree",
+    "take the maximum of the two subtree heights",
+    "add 1 to account for the current node's own edge/level",
+    "return this value as the height of the current subtree"
+   ],
+   "legacyPracticeQuestionId": "cmubaty3n00m012f39nngypvp"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Shortest Path",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why BFS finds the shortest path in terms of number of edges for an unweighted graph, but not necessarily for a weighted graph.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "BFS explores vertices in order of increasing edge count from the source",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "this guarantees the first visit to any vertex uses the fewest edges when all edges are equal weight",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "in a weighted graph, a path with more edges could have a smaller total weight",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "BFS ignores edge weights, so it cannot account for varying costs",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "BFS explores vertices in order of increasing edge count from the source",
+    "this guarantees the first visit to any vertex uses the fewest edges when all edges are equal weight",
+    "in a weighted graph, a path with more edges could have a smaller total weight",
+    "BFS ignores edge weights, so it cannot account for varying costs"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4100me12f3fzl59kps"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Connectivity",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the difference between a connected undirected graph and a strongly connected directed graph.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "undirected graph is connected if a path exists between every pair of vertices, ignoring direction",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "directed graph is strongly connected if there is a directed path from every vertex to every other vertex, respecting edge direction",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "strong connectivity requires paths in both directions between every pair",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "a directed graph can be weakly connected without being strongly connected",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "undirected graph is connected if a path exists between every pair of vertices, ignoring direction",
+    "directed graph is strongly connected if there is a directed path from every vertex to every other vertex, respecting edge direction",
+    "strong connectivity requires paths in both directions between every pair",
+    "a directed graph can be weakly connected without being strongly connected"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4300mg12f34cu78wv8"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Traversal (BFS/DFS)",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how breadth-first search (BFS) traverses a graph starting from a given source vertex.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "mark the source vertex as visited and enqueue it",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "while the queue is not empty, dequeue a vertex and process it",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "for each unvisited neighbor of that vertex, mark it visited and enqueue it",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "repeat until the queue is empty",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "visited marking prevents revisiting vertices and infinite loops in cyclic graphs",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "mark the source vertex as visited and enqueue it",
+    "while the queue is not empty, dequeue a vertex and process it",
+    "for each unvisited neighbor of that vertex, mark it visited and enqueue it",
+    "repeat until the queue is empty",
+    "visited marking prevents revisiting vertices and infinite loops in cyclic graphs"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4400mi12f3cjnnxrxj"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Representation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would build an adjacency list representation for an undirected graph given a list of edges.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "create an empty list (or map) of neighbors for each vertex",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "for each edge (u, v) in the input, add v to u's neighbor list",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "also add u to v's neighbor list, since the graph is undirected",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "repeat for all given edges",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "resulting structure allows quick lookup of a vertex's direct neighbors",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "create an empty list (or map) of neighbors for each vertex",
+    "for each edge (u, v) in the input, add v to u's neighbor list",
+    "also add u to v's neighbor list, since the graph is undirected",
+    "repeat for all given edges",
+    "resulting structure allows quick lookup of a vertex's direct neighbors"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4600mk12f3y7skc8pz"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Connectivity",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how depth-first search (DFS) can be used to identify connected components in an undirected graph.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "iterate over all vertices, skipping any already visited",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "start a new DFS from each unvisited vertex",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "all vertices reached during that DFS belong to the same connected component",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "increment a component counter each time a new DFS is started; total number of DFS starts equals the number of connected components",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "iterate over all vertices, skipping any already visited",
+    "start a new DFS from each unvisited vertex",
+    "all vertices reached during that DFS belong to the same connected component",
+    "increment a component counter each time a new DFS is started",
+    "total number of DFS starts equals the number of connected components"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4h00my12f3ugp1k9pz"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Traversal (BFS/DFS)",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the key difference in traversal order and typical use cases between BFS and DFS.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "BFS explores level by level using a queue, useful for shortest path in unweighted graphs",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "DFS explores as deep as possible before backtracking, using a stack/recursion",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "DFS is useful for tasks like cycle detection, topological sorting, or exploring all paths",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "BFS generally uses more memory at wide levels, DFS can use more memory for deep graphs",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "BFS explores level by level using a queue, useful for shortest path in unweighted graphs",
+    "DFS explores as deep as possible before backtracking, using a stack/recursion",
+    "DFS is useful for tasks like cycle detection, topological sorting, or exploring all paths",
+    "BFS generally uses more memory at wide levels, DFS can use more memory for deep graphs"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4h00n012f3kx1elfhz"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Representation",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would determine, using an adjacency list, the degree (number of neighbors) of every vertex in an undirected graph.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "initialize a degree counter for each vertex to 0",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "for each vertex, count the length of its neighbor list in the adjacency list",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "this count directly gives the degree since each neighbor entry represents one incident edge",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "store or report the degree for each vertex",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "total sum of degrees equals twice the number of edges (handshake lemma)",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "initialize a degree counter for each vertex to 0",
+    "for each vertex, count the length of its neighbor list in the adjacency list",
+    "this count directly gives the degree since each neighbor entry represents one incident edge",
+    "store or report the degree for each vertex",
+    "total sum of degrees equals twice the number of edges (handshake lemma)"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4i00n212f38vof9v7y"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Shortest Path",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how Dijkstra's algorithm computes the shortest path from a single source vertex in a graph with non-negative edge weights.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "initialize distance to source as 0 and all other vertices as infinity",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "use a priority queue (min-heap) ordered by current known distance",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "repeatedly extract the vertex with the smallest tentative distance that hasn't been finalized",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "for each neighbor of that vertex, check if going through the current vertex offers a shorter distance (relaxation)",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "update the neighbor's distance and priority queue entry if a shorter path is found",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "repeat until all vertices are finalized or the queue is empty",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "initialize distance to source as 0 and all other vertices as infinity",
+    "use a priority queue (min-heap) ordered by current known distance",
+    "repeatedly extract the vertex with the smallest tentative distance that hasn't been finalized",
+    "for each neighbor of that vertex, check if going through the current vertex offers a shorter distance (relaxation)",
+    "update the neighbor's distance and priority queue entry if a shorter path is found",
+    "repeat until all vertices are finalized or the queue is empty"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4j00n412f3njex0flg"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Traversal (BFS/DFS)",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why DFS is well-suited for detecting cycles in a directed graph, and why simply checking for 'already visited' vertices (as in undirected graphs) is insufficient for directed graphs.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "directed graph cycle detection needs to track vertices in the current recursion path, not just visited overall",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "a vertex can be visited via one path and revisited via a different, non-cyclic path in a DAG",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "need a separate 'currently in recursion stack' marker distinct from 'globally visited'",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "encountering a vertex that is still in the current recursion stack indicates a cycle (back edge)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "directed graph cycle detection needs to track vertices in the current recursion path, not just visited overall",
+    "a vertex can be visited via one path and revisited via a different, non-cyclic path in a DAG",
+    "need a separate 'currently in recursion stack' marker distinct from 'globally visited'",
+    "encountering a vertex that is still in the current recursion stack indicates a cycle (back edge)"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4t00ni12f3ez47zstu"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Representation",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a graph can be represented using an edge list, and discuss a scenario where this representation is preferable over an adjacency matrix or adjacency list.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "edge list stores a simple collection of (u, v) pairs (optionally with weights)",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "uses O(E) space, very compact for sparse graphs",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "preferable when algorithms just need to iterate over all edges, e.g., Kruskal's minimum spanning tree algorithm which sorts edges by weight",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "less efficient for neighbor lookups compared to adjacency list",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "edge list stores a simple collection of (u, v) pairs (optionally with weights)",
+    "uses O(E) space, very compact for sparse graphs",
+    "preferable when algorithms just need to iterate over all edges, e.g., Kruskal's minimum spanning tree algorithm which sorts edges by weight",
+    "less efficient for neighbor lookups compared to adjacency list"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4u00nk12f3nog71w9q"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Shortest Path",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would reconstruct the actual shortest path (not just the distance) from source to a target vertex after running Dijkstra's algorithm.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "during Dijkstra's algorithm, whenever a shorter distance to a vertex is found, record that vertex's predecessor (the vertex it was relaxed from)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "after the algorithm finishes, start at the target vertex",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "follow the predecessor pointers backward from target toward the source",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "collect each vertex visited along this backward walk",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "reverse the collected sequence to get the path from source to target",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "if the target's predecessor is undefined, no path exists",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "during Dijkstra's algorithm, whenever a shorter distance to a vertex is found, record that vertex's predecessor (the vertex it was relaxed from)",
+    "after the algorithm finishes, start at the target vertex",
+    "follow the predecessor pointers backward from target toward the source",
+    "collect each vertex visited along this backward walk",
+    "reverse the collected sequence to get the path from source to target",
+    "if the target's predecessor is undefined, no path exists"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4v00nm12f303jpm3h2"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmh000g12f39ryascus",
+   "topicName": "Graphs",
+   "subtopic": "Connectivity",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use DFS to find all bridges (cut edges) in an undirected connected graph.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "perform a DFS while tracking discovery time of each vertex",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "maintain a 'low-link' value for each vertex, the lowest discovery time reachable via back edges from that vertex's subtree",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "for each tree edge (u,v) in the DFS, after recursing into v, update u's low-link using v's low-link",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "an edge (u,v) is a bridge if v's low-link is strictly greater than u's discovery time, meaning v's subtree has no back edge reaching u or earlier",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "collect all such edges as bridges",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "overall runs in O(V + E) time",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "perform a DFS while tracking discovery time of each vertex",
+    "maintain a 'low-link' value for each vertex, the lowest discovery time reachable via back edges from that vertex's subtree",
+    "for each tree edge (u,v) in the DFS, after recursing into v, update u's low-link using v's low-link",
+    "an edge (u,v) is a bridge if v's low-link is strictly greater than u's discovery time, meaning v's subtree has no back edge reaching u or earlier",
+    "collect all such edges as bridges",
+    "overall runs in O(V + E) time"
+   ],
+   "legacyPracticeQuestionId": "cmubaty4w00no12f3k683qigr"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Load Factor",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why a high load factor in a hash table using chaining tends to degrade average lookup performance.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "load factor is entries divided by buckets",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "higher load factor means chains (linked lists) at each bucket grow longer on average",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "longer chains require more comparisons during lookup",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "average lookup time becomes proportional to load factor, moving away from O(1)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "load factor is entries divided by buckets",
+    "higher load factor means chains (linked lists) at each bucket grow longer on average",
+    "longer chains require more comparisons during lookup",
+    "average lookup time becomes proportional to load factor, moving away from O(1)"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5400o212f3y3p8pvx0"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Applications",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "EASY",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why hash tables are commonly used to implement a 'set' data structure (storing unique elements with fast membership testing).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "hash table provides average O(1) insertion and lookup",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "checking membership just requires hashing the element and checking the corresponding bucket",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "duplicates are naturally handled since inserting the same key again does not create a new entry",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "this is much faster on average than a linear scan through a list, O(n)",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "hash table provides average O(1) insertion and lookup",
+    "checking membership just requires hashing the element and checking the corresponding bucket",
+    "duplicates are naturally handled since inserting the same key again does not create a new entry",
+    "this is much faster on average than a linear scan through a list, O(n)"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5500o412f3xpgb0lw3"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Hash Functions",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how a simple hash function for strings might compute an index for a hash table of size m (e.g., using character codes).",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "initialize an accumulator value, e.g., to 0",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "iterate over each character in the string",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "update the accumulator using the character's numeric code, often combined with a multiplier (polynomial hashing) to spread influence",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "after processing all characters, take the accumulator modulo m to fit within the table's bucket range",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "resulting value is used as the index/bucket for that key",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "initialize an accumulator value, e.g., to 0",
+    "iterate over each character in the string",
+    "update the accumulator using the character's numeric code, often combined with a multiplier (polynomial hashing) to spread influence",
+    "after processing all characters, take the accumulator modulo m to fit within the table's bucket range",
+    "resulting value is used as the index/bucket for that key"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5800o612f3h9pzyei0"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Collision Handling",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "EASY",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how insertion works in a hash table that uses linear probing for collision resolution.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compute the initial index by hashing the key",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "check if that slot is empty",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "if occupied, move to the next slot (index + 1, wrapping around with modulo)",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "repeat probing sequentially until an empty slot is found",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "insert the key-value pair at that empty slot",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "compute the initial index by hashing the key",
+    "check if that slot is empty",
+    "if occupied, move to the next slot (index + 1, wrapping around with modulo)",
+    "repeat probing sequentially until an empty slot is found",
+    "insert the key-value pair at that empty slot"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5a00o812f32mkmncdx"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Applications",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain how a hash table can be used to efficiently count the frequency of each word in a large text document.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "use each unique word as a key in a hash map",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "initialize count to 0 (or use a default) when a word is first seen",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "increment the corresponding value each time the word is encountered again",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "hash map lookup/update is average O(1), giving overall O(n) time for n words; final map holds each word paired with its total frequency",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "use each unique word as a key in a hash map",
+    "initialize count to 0 (or use a default) when a word is first seen",
+    "increment the corresponding value each time the word is encountered again",
+    "hash map lookup/update is average O(1), giving overall O(n) time for n words",
+    "final map holds each word paired with its total frequency"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5j00om12f3qjzlewf8"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Hash Functions",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "MEDIUM",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain why using a poor hash function (e.g., one that maps most keys to the same few buckets) undermines the average O(1) performance benefit of hash tables.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "poor distribution causes many keys to collide into the same buckets",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "this creates long chains or long probe sequences",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "operations degrade toward O(n) in the worst case since it resembles a linear structure",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "O(1) average performance assumes a roughly uniform distribution of keys across buckets",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "poor distribution causes many keys to collide into the same buckets",
+    "this creates long chains or long probe sequences",
+    "operations degrade toward O(n) in the worst case since it resembles a linear structure",
+    "O(1) average performance assumes a roughly uniform distribution of keys across buckets"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5k00oo12f3vu26shf9"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Collision Handling",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how lookup works in a hash table that uses chaining for collision resolution, when searching for a given key.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "compute the bucket index by applying the hash function to the key",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "access the linked list (or chain) stored at that bucket index",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "traverse the chain comparing each stored key to the target key",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "if a match is found, return its associated value",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "if the end of the chain is reached without a match, report that the key is not present",
+     "marks": 1
+    }
+   ],
+   "expectedConcepts": [
+    "compute the bucket index by applying the hash function to the key",
+    "access the linked list (or chain) stored at that bucket index",
+    "traverse the chain comparing each stored key to the target key",
+    "if a match is found, return its associated value",
+    "if the end of the chain is reached without a match, report that the key is not present"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5l00oq12f3o1kyf155"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Load Factor",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step what happens when a hash table using chaining is resized (rehashed) after its load factor exceeds a threshold.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "allocate a new, larger underlying array (commonly double the previous size)",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "iterate over every existing key-value pair in the old table",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "recompute each key's hash index relative to the new table's size",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "insert each pair into the appropriate bucket of the new array",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "discard the old array once all entries are moved",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "this operation costs O(n) but happens infrequently, keeping amortized cost low",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "allocate a new, larger underlying array (commonly double the previous size)",
+    "iterate over every existing key-value pair in the old table",
+    "recompute each key's hash index relative to the new table's size",
+    "insert each pair into the appropriate bucket of the new array",
+    "discard the old array once all entries are moved",
+    "this operation costs O(n) but happens infrequently, keeping amortized cost low"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5p00os12f3gw7a5guc"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Hash Functions",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain the relationship between hash functions and the pigeonhole principle, and why this means collisions cannot be entirely eliminated for arbitrary large key spaces mapped to a fixed-size table.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "pigeonhole principle: if more items exist than containers, at least one container must hold more than one item",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "hash function maps a potentially unbounded key space to a fixed number of buckets",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "once the number of possible distinct keys exceeds the number of buckets, some collisions are mathematically guaranteed",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "good hash functions minimize collision frequency and their clustering effects, but cannot eliminate them entirely",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "pigeonhole principle: if more items exist than containers, at least one container must hold more than one item",
+    "hash function maps a potentially unbounded key space to a fixed number of buckets",
+    "once the number of possible distinct keys exceeds the number of buckets, some collisions are mathematically guaranteed",
+    "good hash functions minimize collision frequency and their clustering effects, but cannot eliminate them entirely"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5x00p612f3w5p1tlo0"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Collision Handling",
+   "questionType": "SHORT_ANSWER",
+   "difficulty": "HARD",
+   "marks": 2,
+   "expectedMinutes": 1.5,
+   "stem": "Explain what 'secondary clustering' is in the context of quadratic probing, and how it differs from the 'primary clustering' seen in linear probing.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "primary clustering: consecutive filled slots merge into large blocks under linear probing since all colliding keys follow the same fixed probe sequence",
+     "marks": 0.5
+    },
+    {
+     "id": "c2",
+     "text": "quadratic probing uses increasing step sizes (e.g., 1,4,9,...) to reduce primary clustering",
+     "marks": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "secondary clustering: keys that hash to the same initial index still follow the identical probe sequence in quadratic probing, clustering together even though they don't form contiguous blocks",
+     "marks": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "secondary clustering is generally less severe than primary clustering but still degrades performance for keys sharing the same initial hash",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "primary clustering: consecutive filled slots merge into large blocks under linear probing since all colliding keys follow the same fixed probe sequence",
+    "quadratic probing uses increasing step sizes (e.g., 1,4,9,...) to reduce primary clustering",
+    "secondary clustering: keys that hash to the same initial index still follow the identical probe sequence in quadratic probing, clustering together even though they don't form contiguous blocks",
+    "secondary clustering is generally less severe than primary clustering but still degrades performance for keys sharing the same initial hash"
+   ],
+   "legacyPracticeQuestionId": "cmubaty5z00p812f3wmqt2plb"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Load Factor",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would decide when and how to resize a hash table that uses open addressing with linear probing, to avoid performance degradation and eventual insertion failure.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "track the current load factor (entries / total slots) after each insertion",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "define a threshold (e.g., 0.7) above which resizing is triggered",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "when threshold is exceeded, allocate a new array roughly double the current size",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "rehash every existing key by recomputing its index (and reapplying probing) relative to the new array size",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "insert all rehashed entries into the new array",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "discard the old array; future insertions use the new, larger table with lower load factor",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "track the current load factor (entries / total slots) after each insertion",
+    "define a threshold (e.g., 0.7) above which resizing is triggered",
+    "when threshold is exceeded, allocate a new array roughly double the current size",
+    "rehash every existing key by recomputing its index (and reapplying probing) relative to the new array size",
+    "insert all rehashed entries into the new array",
+    "discard the old array; future insertions use the new, larger table with lower load factor"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6100pa12f3un9jyslk"
+  },
+  {
+   "courseId": "cmubatxlw000012f3uqt6hb17",
+   "courseCode": "DSA",
+   "topicId": "cmubatxmi000i12f3e9qfvaht",
+   "topicName": "Hashing",
+   "subtopic": "Applications",
+   "questionType": "PROBLEM_SOLVING",
+   "difficulty": "HARD",
+   "marks": 5,
+   "expectedMinutes": 3.5,
+   "stem": "Describe step by step how you would use a hash table to find the first non-repeating character in a string.",
+   "rubric": [
+    {
+     "id": "c1",
+     "text": "iterate through the string once, using a hash map to count the frequency of each character",
+     "marks": 1
+    },
+    {
+     "id": "c2",
+     "text": "for each character, increment its count in the hash map (average O(1) per operation)",
+     "marks": 1
+    },
+    {
+     "id": "c3",
+     "text": "after building the frequency map, iterate through the string a second time in original order",
+     "marks": 1
+    },
+    {
+     "id": "c4",
+     "text": "for each character, check its count in the hash map",
+     "marks": 1
+    },
+    {
+     "id": "c5",
+     "text": "return the first character whose count equals 1",
+     "marks": 0.5
+    },
+    {
+     "id": "c6",
+     "text": "overall achieves O(n) time due to the two linear passes plus O(1) average hash map operations",
+     "marks": 0.5
+    }
+   ],
+   "expectedConcepts": [
+    "iterate through the string once, using a hash map to count the frequency of each character",
+    "for each character, increment its count in the hash map (average O(1) per operation)",
+    "after building the frequency map, iterate through the string a second time in original order",
+    "for each character, check its count in the hash map",
+    "return the first character whose count equals 1",
+    "overall achieves O(n) time due to the two linear passes plus O(1) average hash map operations"
+   ],
+   "legacyPracticeQuestionId": "cmubaty6200pc12f3vuk26jxq"
+  }
+ ]
+}
