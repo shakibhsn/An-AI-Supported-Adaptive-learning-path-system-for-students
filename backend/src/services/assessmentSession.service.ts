@@ -226,6 +226,8 @@ async function gradeAndFinalize(
     let earned = 0;
     let feedback = '';
     let source: 'llm' | 'fallback' = 'fallback';
+    // provider (additive, older results simply lack it): who actually graded - 'groq', 'gemini' (optional fallback) or 'keyword'
+    let provider: 'groq' | 'gemini' | 'anthropic' | 'keyword' | undefined;
 
     if (answerText.trim()) {
       const evalResult = Date.now() < deadlineAt
@@ -235,13 +237,15 @@ async function gradeAndFinalize(
         earned = evalResult.earnedScore;
         feedback = evalResult.feedback;
         source = 'llm';
+        provider = evalResult.provider ?? 'groq';
       } else {
         const fallback = keywordFallbackScore(answerText, expectedConcepts, maxScore);
         earned = fallback.earned;
         feedback = 'AI evaluation was temporarily unavailable, so this was scored by keyword match against the expected concepts.';
+        provider = 'keyword';
       }
     }
-    return { maxScore, earned, subtopic: q.subtopic, result: { questionType: q.questionType, answerText, earned, maxScore, feedback, source } as unknown };
+    return { maxScore, earned, subtopic: q.subtopic, result: { questionType: q.questionType, answerText, earned, maxScore, feedback, source, ...(provider ? { provider } : {}) } as unknown };
   });
 
   let earnedTotal = 0;

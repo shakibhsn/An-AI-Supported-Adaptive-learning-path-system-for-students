@@ -1,0 +1,408 @@
+// PROPOSED v2 models (Option B). NOT applied anywhere. Appended to a COPY of schema.prisma by scripts/buildV2Proposal.cjs.
+// Actor ids (authorId, reviewerId, grantedById ...) are plain strings recorded in AuditLog; users are never hard-deleted.
+// Structural/owner ids (courseId, topicId, userId/studentId) have real foreign keys (RESTRICT).
+
+// ---------- M4a: question bank + audit ----------
+model ExamQuestion {
+  id                        String   @id @default(cuid())
+  courseId                  String
+  topicId                   String
+  subtopic                  String?
+  questionType              String
+  lifecycle                 String   @default("ACTIVE")
+  legacyPracticeQuestionId  String?  @unique
+  currentPublishedVersionId String?  @unique
+  createdById               String
+  createdAt                 DateTime @default(now())
+  archivedAt                DateTime?
+  archivedById              String?
+
+  course                  Course               @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  topic                   Topic                @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  versions                ExamQuestionVersion[] @relation("QuestionVersions")
+  currentPublishedVersion ExamQuestionVersion? @relation("CurrentPublished", fields: [currentPublishedVersionId], references: [id], onDelete: SetNull)
+
+  @@index([courseId, topicId, questionType, lifecycle])
+}
+
+model ExamQuestionVersion {
+  id                     String    @id @default(cuid())
+  questionId             String
+  versionNo              Int
+  stem                   String
+  options                Json?
+  difficulty             String
+  marks                  Float
+  expectedMinutes        Float
+  rubric                 Json
+  expectedConcepts       Json?
+  workedSolution         Json?
+  solutionStatus         String    @default("NONE")
+  outlineStatus          String    @default("UNKNOWN")
+  outlineRef             String?
+  verificationStatus     String    @default("UNVERIFIED")
+  publicationStatus      String    @default("DRAFT")
+  verifiedUnderExceptionId String?
+  stemHash               String
+  authorId               String
+  verifiedById           String?
+  verifiedAt             DateTime?
+  publishedById          String?
+  publishedAt            DateTime?
+  solutionVerifiedById   String?
+  solutionVerifiedAt     DateTime?
+  createdAt              DateTime  @default(now())
+
+  question           ExamQuestion               @relation("QuestionVersions", fields: [questionId], references: [id], onDelete: Restrict)
+  publishedFor       ExamQuestion?              @relation("CurrentPublished")
+  verifications      ExamQuestionVerification[]
+  exceptions         VerificationException[] @relation("ExceptionsOfVersion")
+  verifiedUnderException VerificationException? @relation("VerifiedUnder", fields: [verifiedUnderExceptionId], references: [id], onDelete: SetNull, onUpdate: Cascade, map: "EQV_exception_fkey")
+  courseAttemptItems CourseExamAttemptQuestion[]
+  gradingJobs        AnswerGradingJob[]
+  testingOverrides   TestingOverrideQuestion[]
+  testingAttemptItems TestingExamAttemptQuestion[]
+
+  @@unique([questionId, versionNo])
+  @@index([verificationStatus, publicationStatus])
+  @@index([stemHash])
+}
+
+model ExamQuestionVerification {
+  id          String   @id @default(cuid())
+  versionId   String
+  reviewerId  String
+  outcome     String
+  checklist   Json
+  note        String?
+  exceptionId String?
+  at          DateTime @default(now())
+
+  version ExamQuestionVersion @relation(fields: [versionId], references: [id], onDelete: Restrict)
+
+  @@index([versionId])
+}
+
+model VerificationException {
+  id           String   @id @default(cuid())
+  versionId    String
+  authorId     String
+  approvedById String
+  reason       String
+  status       String   @default("USED")
+  createdAt    DateTime @default(now())
+
+  version          ExamQuestionVersion   @relation("ExceptionsOfVersion", fields: [versionId], references: [id], onDelete: Restrict)
+  verifiedVersions ExamQuestionVersion[] @relation("VerifiedUnder")
+
+  @@index([versionId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  at         DateTime @default(now())
+  actorId    String
+  actorRole  String
+  action     String
+  entityType String
+  entityId   String
+  before     Json?
+  after      Json?
+  reason     String?
+  requestId  String?
+
+  @@index([entityType, entityId, at])
+  @@index([actorId, at])
+}
+
+// ---------- M4b: official course exam + async grading ----------
+model CourseExamConfig {
+  id               String   @id @default(cuid())
+  courseId         String   @unique
+  enabled          Boolean  @default(false)
+  durationSeconds  Int      @default(7200)
+  passPercentage   Float    @default(80)
+  structure        Json
+  maxAttempts      Int      @default(3)
+  cooldownHours    Int      @default(24)
+  reviewMode       String   @default("PASS_OR_EXHAUSTED")
+  minPoolDepth     Float    @default(2)
+  achievementTitle String?
+  passMessage      String?
+  supportMessage   String?
+  schemaVersion    Int      @default(1)
+  updatedById      String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+}
+
+model CourseExamTopic {
+  courseId  String
+  topicId   String
+  sortOrder Int    @default(0)
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  topic  Topic  @relation(fields: [topicId], references: [id], onDelete: Restrict)
+
+  @@id([courseId, topicId])
+}
+
+model CourseExamAttempt {
+  id              String    @id @default(cuid())
+  userId          String
+  courseId        String
+  attemptNumber   Int       @default(1)
+  isDevTest       Boolean   @default(false)
+  status          String    @default("in_progress")
+  startedAt       DateTime  @default(now())
+  deadlineAt      DateTime
+  submittedAt     DateTime?
+  submitReason    String?
+  autoSubmitted   Boolean   @default(false)
+  configSnapshot  Json
+  servedQuestions Json
+  savedAnswers    Json      @default("{}")
+  rev             Int       @default(0)
+  tabSwitchCount  Int       @default(0)
+  warningState    String    @default("NONE")
+  warningShownAt  DateTime?
+  warningAnsweredAt DateTime?
+  eventIds        Json      @default("[]")
+  gradingStartedAt DateTime?
+  gradedAt        DateTime?
+  finalizedAt     DateTime?
+  score           Float?
+  maxScore        Float?
+  percentage      Float?
+  passed          Boolean?
+  results         Json?
+  resultSummary   Json?
+  shortage        Json?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user        User                        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  course      Course                      @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  questions   CourseExamAttemptQuestion[]
+  gradingJobs AnswerGradingJob[]
+  bestFor     CourseExamResult[]
+
+  @@index([userId, courseId])
+  @@index([status, deadlineAt])
+}
+
+model CourseExamAttemptQuestion {
+  id                String  @id @default(cuid())
+  attemptId         String
+  position          Int
+  questionVersionId String
+  topicId           String
+  marks             Float
+  awardedMarks      Float?
+  graded            Boolean @default(false)
+
+  attempt         CourseExamAttempt   @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionVersion ExamQuestionVersion @relation(fields: [questionVersionId], references: [id], onDelete: Restrict)
+
+  @@unique([attemptId, position])
+  @@unique([attemptId, questionVersionId])
+  @@index([questionVersionId])
+}
+
+model CourseExamResult {
+  id               String    @id @default(cuid())
+  userId           String
+  courseId         String
+  bestPercentage   Float
+  bestAttemptId    String
+  passed           Boolean
+  passedAt         DateTime?
+  attemptsUsed     Int
+  achievementTitle String?
+  updatedAt        DateTime  @updatedAt
+
+  user        User              @relation(fields: [userId], references: [id], onDelete: Restrict)
+  course      Course            @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  bestAttempt CourseExamAttempt @relation(fields: [bestAttemptId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, courseId])
+}
+
+model AnswerGradingJob {
+  id                String    @id @default(cuid())
+  courseAttemptId   String?
+  testingAttemptId  String?
+  questionVersionId String
+  status            String    @default("QUEUED")
+  reason            String?
+  attempts          Int       @default(0)
+  maxAttempts       Int       @default(4)
+  nextRunAt         DateTime  @default(now())
+  priority          Int       @default(0)
+  lockedBy          String?
+  lockedAt          DateTime?
+  answerText        String
+  deterministic     Json?
+  llm               Json?
+  criterionMarks    Json?
+  awardedMarks      Float?
+  maxMarks          Float
+  source            String?
+  confidence        Float?
+  lastError         String?
+  createdAt         DateTime  @default(now())
+  startedAt         DateTime?
+  finishedAt        DateTime?
+
+  courseAttempt   CourseExamAttempt?  @relation(fields: [courseAttemptId], references: [id], onDelete: Cascade)
+  testingAttempt  TestingExamAttempt? @relation(fields: [testingAttemptId], references: [id], onDelete: Cascade)
+  questionVersion ExamQuestionVersion @relation(fields: [questionVersionId], references: [id], onDelete: Restrict)
+  events          GradingEvent[]
+
+  @@unique([courseAttemptId, questionVersionId])
+  @@unique([testingAttemptId, questionVersionId])
+  @@index([status, nextRunAt])
+}
+
+model GradingEvent {
+  id      String   @id @default(cuid())
+  jobId   String
+  at      DateTime @default(now())
+  event   String
+  actorId String?
+  detail  Json?
+
+  job AnswerGradingJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, at])
+}
+
+// ---------- M5: real-student testing (separate tables) ----------
+model TestingOverride {
+  id               String    @id @default(cuid())
+  studentId        String
+  grantedById      String
+  courseId         String
+  scopeType        String
+  topicId          String?
+  difficulty       String?
+  reason           String
+  expiresAt        DateTime
+  maxSessions      Int       @default(1)
+  sessionsUsed     Int       @default(0)
+  unverifiedPolicy String    @default("NONE")
+  status           String    @default("ACTIVE")
+  revokedAt        DateTime?
+  revokedById      String?
+  revokeReason     String?
+  firstUsedAt      DateTime?
+  lastUsedAt       DateTime?
+  createdAt        DateTime  @default(now())
+
+  student      User                      @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  questions    TestingOverrideQuestion[]
+  examAttempts TestingExamAttempt[]
+  assessments  TestingAssessmentAttempt[]
+
+  @@index([studentId, status, expiresAt])
+}
+
+model TestingOverrideQuestion {
+  overrideId        String
+  questionVersionId String
+  addedById         String
+  addedAt           DateTime @default(now())
+
+  override        TestingOverride     @relation(fields: [overrideId], references: [id], onDelete: Cascade)
+  questionVersion ExamQuestionVersion @relation(fields: [questionVersionId], references: [id], onDelete: Restrict)
+
+  @@id([overrideId, questionVersionId])
+}
+
+model TestingExamAttempt {
+  id              String    @id @default(cuid())
+  overrideId      String
+  studentId       String
+  courseId        String
+  attemptNumber   Int       @default(1)
+  status          String    @default("in_progress")
+  startedAt       DateTime  @default(now())
+  deadlineAt      DateTime
+  submittedAt     DateTime?
+  submitReason    String?
+  autoSubmitted   Boolean   @default(false)
+  configSnapshot  Json
+  servedQuestions Json
+  savedAnswers    Json      @default("{}")
+  rev             Int       @default(0)
+  tabSwitchCount  Int       @default(0)
+  warningState    String    @default("NONE")
+  warningShownAt  DateTime?
+  warningAnsweredAt DateTime?
+  eventIds        Json      @default("[]")
+  gradingStartedAt DateTime?
+  gradedAt        DateTime?
+  finalizedAt     DateTime?
+  score           Float?
+  maxScore        Float?
+  percentage      Float?
+  passed          Boolean?
+  results         Json?
+  resultSummary   Json?
+  shortage        Json?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  override    TestingOverride             @relation(fields: [overrideId], references: [id], onDelete: Restrict)
+  student     User                        @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  questions   TestingExamAttemptQuestion[]
+  gradingJobs AnswerGradingJob[]
+
+  @@index([studentId, courseId])
+  @@index([status, deadlineAt])
+}
+
+model TestingExamAttemptQuestion {
+  id                  String  @id @default(cuid())
+  attemptId           String
+  position            Int
+  questionVersionId   String
+  topicId             String
+  marks               Float
+  awardedMarks        Float?
+  graded              Boolean @default(false)
+  verificationAtServe String
+
+  attempt         TestingExamAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionVersion ExamQuestionVersion @relation(fields: [questionVersionId], references: [id], onDelete: Restrict)
+
+  @@unique([attemptId, position])
+  @@unique([attemptId, questionVersionId])
+  @@index([questionVersionId])
+}
+
+model TestingAssessmentAttempt {
+  id               String    @id @default(cuid())
+  overrideId       String
+  userId           String
+  courseId         String
+  topicId          String
+  difficulty       String
+  questionIds      Json
+  servedQuestions  Json?
+  status           String    @default("in_progress")
+  startedAt        DateTime  @default(now())
+  completedAt      DateTime?
+  score            Float?
+  maxScore         Float?
+  percentage       Float?
+  answers          Json?
+  subtopicBreakdown Json?
+  createdAt        DateTime  @default(now())
+
+  override TestingOverride @relation(fields: [overrideId], references: [id], onDelete: Restrict)
+
+  @@index([userId, courseId, topicId])
+}

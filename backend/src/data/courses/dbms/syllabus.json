@@ -44,6 +44,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "needsSubtopics": [
         "Schema models",
         "Data definition and manipulation languages"
@@ -67,6 +71,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -107,6 +115,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -129,6 +141,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "needsSubtopics": [
         "Views",
@@ -154,6 +170,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "needsSubtopics": [
         "Database design case study"
       ],
@@ -177,6 +197,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -199,6 +223,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -221,6 +249,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "needsSubtopics": [
         "Hashing (static and dynamic)"
@@ -249,6 +281,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "needsSubtopics": [
         "Atomicity and backup"
@@ -292,6 +328,10 @@
       "pathRules": {
         "includeInAdaptivePaths": false,
         "includeInCourseAverage": false
+      },
+      "exam": {
+        "eligible": false,
+        "reason": "Inactive extension topic: hidden and outside the adaptive paths, so it has no Full Topic Exam."
       },
       "pendingVerification": [
         "Existing subtopics \"Locking Protocols\", \"Two-Phase Locking\", \"Deadlock Handling\", \"Timestamp Ordering\" are not in the outline"

@@ -1,0 +1,15 @@
+{
+  "_note": "Questions that are correct but fall OUTSIDE the approved UIU outline for this course (they belong to a later course). They stay in the question bank untouched and available to practice, but are NEVER used in a Full Topic Exam. Keyed by topic and the exact question text. Added after an independent review; an instructor may move any of them back by deleting its entry.",
+  "_reviewer": "AI assistant (UNVERIFIED by an instructor)",
+  "questions": [
+    { "topic": "Graphs", "question": "What is the primary difference between Dijkstra's algorithm and BFS when finding shortest paths?", "reason": "Dijkstra is DSA II (CSE 2217), not in this outline" },
+    { "topic": "Graphs", "question": "Why does Dijkstra's algorithm fail to produce correct shortest paths when a graph contains negative edge weights?", "reason": "Dijkstra is DSA II (CSE 2217), not in this outline" },
+    { "topic": "Graphs", "question": "Describe step by step how Dijkstra's algorithm computes the shortest path from a single source vertex in a graph with non-negative edge weights.", "reason": "Dijkstra is DSA II (CSE 2217), not in this outline" },
+    { "topic": "Graphs", "question": "Why is the Bellman-Ford algorithm preferred over Dijkstra's algorithm for graphs that may contain negative edge weights (but no negative cycles)?", "reason": "Bellman-Ford is DSA II (CSE 2217), not in this outline" },
+    { "topic": "Graphs", "question": "Why does the Floyd-Warshall algorithm (all-pairs shortest path) have O(V^3) time complexity, and what is one advantage it offers over running Dijkstra's algorithm from every vertex?", "reason": "Floyd-Warshall is DSA II (CSE 2217), not in this outline" },
+    { "topic": "Graphs", "question": "Describe step by step how you would reconstruct the actual shortest path (not just the distance) from source to a target vertex after running Dijkstra's algorithm.", "reason": "Dijkstra is DSA II (CSE 2217), not in this outline" },
+    { "topic": "Trees", "question": "What is the purpose of a self-balancing binary search tree (e.g., AVL tree or red-black tree)?", "reason": "Balanced trees (AVL/red-black) are not in this outline" },
+    { "topic": "Trees", "question": "Explain what a 'balance factor' is in the context of AVL trees and why keeping it within {-1, 0, 1} for every node guarantees O(log n) height.", "reason": "AVL trees are not in this outline" },
+    { "topic": "Trees", "question": "Why do red-black trees guarantee O(log n) height despite allowing more imbalance than AVL trees (i.e., looser balance)?", "reason": "Red-black/AVL trees are not in this outline" }
+  ]
+}

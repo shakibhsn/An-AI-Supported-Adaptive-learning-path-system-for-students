@@ -122,6 +122,25 @@ export async function withRetry<T>(fn: (attempt: number, remainingMs: number) =>
   }
 }
 
+// --- requests-per-minute limit --------------------------------------------------
+
+/**
+ * Sliding-window request limiter for ONE provider account (Groq counts requests per minute across the whole key). tryTake() never waits: a caller
+ * that cannot be served now gets 'busy' immediately and uses its own fallback, instead of sending a request the provider would reject with 429 and
+ * then waiting to retry. reserve(n) keeps n requests per window for interactive features (chat) so grading cannot use the whole minute.
+ */
+export class RequestRateLimiter {
+  private stamps: number[] = [];
+  constructor(private perMinute: number, private now: () => number = Date.now) {}
+  get limit() { return this.perMinute; }
+  used(): number { const t = this.now(); while (this.stamps.length && t - this.stamps[0] >= 60000) this.stamps.shift(); return this.stamps.length; }
+  tryTake(reserve = 0): boolean {
+    if (!(this.perMinute > 0)) return true;            // 0 / unset = no limit
+    if (this.used() >= this.perMinute - reserve) return false;
+    this.stamps.push(this.now()); return true;
+  }
+}
+
 // --- bounded concurrency ------------------------------------------------------
 
 /** At most `max` in flight; up to `maxQueue` waiters, each waiting at most `maxWaitMs`; otherwise a clear 'busy' error. */

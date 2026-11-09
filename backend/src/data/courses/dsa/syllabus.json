@@ -72,6 +72,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "needsSubtopics": [
         "Memory mapping",
         "1-D arrays",
@@ -97,6 +101,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -173,6 +181,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "needsSubtopics": [
         "Doubly linked lists",
         "Circular linked lists"
@@ -200,6 +212,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "needsSubtopics": [
         "Tower of Hanoi",
         "Infix to postfix conversion",
@@ -222,6 +238,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Existing subtopic \"Circular Queues\" is not stated (the outline names circular linked lists, not circular queues)"
@@ -247,6 +267,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "needsSubtopics": [
         "Graph properties",
@@ -278,6 +302,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Existing subtopic \"Height and Balance\": balance/AVL is not in the outline"
@@ -348,6 +376,10 @@
       "pathRules": {
         "includeInAdaptivePaths": false,
         "includeInCourseAverage": false
+      },
+      "exam": {
+        "eligible": false,
+        "reason": "Extension topic kept visible by owner decision but excluded from adaptive paths and course averages, so it has no Full Topic Exam."
       },
       "note": "Owner decision: keep visible as an extension; exclude from official adaptive paths and course averages; delete nothing."
     }

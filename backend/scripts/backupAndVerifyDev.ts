@@ -1,74 +1,65 @@
 /**
- * READ-ONLY on the dev database: takes a fresh pg_dump, restores it into a NEW scratch database, and proves the restore is
- * complete by comparing every table's row count. Optionally rehearses the proposed migration on the restored COPY.
- * It never writes to dev. Credentials are read from .env and passed through the environment, never printed.
+ * Backs up the DEV database and PROVES the backup restores, without ever writing to the source.
  *
- *   npx tsx scripts/backupAndVerifyDev.ts [--rehearse-material-language]
+ *   npx tsx scripts/backupAndVerifyDev.ts --source=studyguard --preflight [--label=<text>]     # shows the validated target; touches nothing
+ *   npx tsx scripts/backupAndVerifyDev.ts --source=studyguard --confirm [--label=<text>] [--rehearse=prisma/proposed/<migration>]
+ *
+ * This file is only the command line. The rules and the order of operations are in scripts/lib/backupCore.ts and
+ * scripts/lib/backupGuards.ts (both unit-tested with fakes before this script is ever run); the real operations are in
+ * scripts/lib/backupDeps.ts.
+ *
+ * SAFEGUARDS
+ *  1. Explicit target: --source must equal the database named in backend/.env AND be on the allow-list (studyguard).
+ *     Production-looking names, postgres/template*, minova_test, restore-check databases and non-local hosts are refused.
+ *  2. Fail closed when ambiguous: a different DATABASE_URL in the shell, other .env.* files, NODE_ENV=production, no --confirm.
+ *  3. No writes to the source: pg_dump only reads, and the counts are read in a READ ONLY, REPEATABLE READ transaction whose
+ *     exported snapshot pg_dump then uses - so the counts and the dump describe exactly the same instant (live student
+ *     activity cannot make them disagree).
+ *  4. Backups live in their own folder, E:/trimester 12/fydp 2/db-backups/<database>/, named after the database, purpose and time.
+ *     An existing file is never overwritten (the script aborts); the finished dump is made read-only; a SHA-256 sidecar is written.
+ *  5. Integrity: non-empty, listable by pg_restore, checksum.
+ *  6. Restore verification happens in a NEW isolated database (minova_restore_check_<date>_<time>) that must not exist yet.
+ *     The script has no operation that drops, deletes, truncates or renames anything.
+ *  7. --rehearse applies a repository migration ONLY to that restore-check copy.
+ *  8. A JSON report is written next to the dump; the exit code is non-zero unless every check passed.
  */
-import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
-import { execFileSync } from 'child_process';
-import { PrismaClient } from '@prisma/client';
+import dotenv from 'dotenv';
+import { assertEnvUnambiguous } from './lib/backupGuards';
+import { runBackupVerification, planBackup } from './lib/backupCore';
+import { realDeps } from './lib/backupDeps';
 
-const url = new URL(process.env.DATABASE_URL!);
-const devDb = url.pathname.slice(1);
-const binMaybe = ['C:/Program Files/PostgreSQL/17/bin', 'C:/Program Files/PostgreSQL/16/bin'].find((d) => fs.existsSync(path.join(d, 'pg_dump.exe')));
-if (!binMaybe) throw new Error('pg_dump not found');
-const bin: string = binMaybe;
-const env = { ...process.env, PGPASSWORD: decodeURIComponent(url.password) };
-const conn = ['-h', url.hostname, '-p', url.port || '5432', '-U', decodeURIComponent(url.username)];
-const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-const outDir = 'E:/trimester 12/fydp 2/db-backups';
-fs.mkdirSync(outDir, { recursive: true });
-const file = path.join(outDir, `${devDb}-${stamp}.dump`);
-const scratch = `minova_restore_check_${stamp.slice(0, 10).replace(/-/g, '')}_${stamp.slice(11, 19).replace(/-/g, '')}`;
-
-const urlFor = (db: string) => { const u = new URL(process.env.DATABASE_URL!); u.pathname = '/' + db; u.search = ''; return u.toString(); };
-const clientFor = (db: string) => { const p = new PrismaClient({ datasources: { db: { url: urlFor(db) } } }); return { connect: async () => undefined, end: () => p.$disconnect(), query: async (q: string, _p?: unknown) => ({ rows: (q.trim().toUpperCase().startsWith('SELECT') ? await p.$queryRawUnsafe(q) : (await p.$executeRawUnsafe(q), [])) as any[] }) }; };
-async function counts(db: string) {
-  const c = clientFor(db); await c.connect();
-  const t = (await c.query(`SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY 1`)).rows.map((r: any) => r.tablename as string);
-  const out: Record<string, number> = {};
-  for (const name of t) out[name] = Number((await c.query(`SELECT count(*) FROM "${name}"`)).rows[0].count);
-  const cols = (await c.query(`SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns WHERE table_schema='public' ORDER BY 1,2`)).rows;
-  await c.end();
-  return { counts: out, cols: JSON.stringify(cols) };
-}
+const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+const repoBackend = path.join(__dirname, '..');
 
 async function main() {
-  console.log(`Source: ${devDb} (read-only). Backup file: ${file}`);
-  execFileSync(path.join(bin, 'pg_dump.exe'), [...conn, '-Fc', '-f', file, devDb], { env });
-  const size = fs.statSync(file).size;
-  console.log(`Backup written: ${(size / 1024).toFixed(0)} kB`);
+  const preflight = process.argv.includes('--preflight');
+  if (!preflight && !process.argv.includes('--confirm')) throw new Error('REFUSING: add --confirm to run. (The target is printed first so you can see it.)');
+  const envFile = path.join(repoBackend, '.env');
+  if (!fs.existsSync(envFile)) throw new Error('REFUSING: backend/.env not found.');
+  const fileUrl = dotenv.parse(fs.readFileSync(envFile)).DATABASE_URL;
+  const extra = fs.readdirSync(repoBackend).filter((f) => /^\.env\.(?!example$|test$)/.test(f));
+  assertEnvUnambiguous(process.env.DATABASE_URL, fileUrl, extra);
+  const url = new URL(fileUrl);
 
-  const admin = clientFor('postgres'); await admin.connect();
-  await admin.query(`CREATE DATABASE "${scratch}"`); await admin.end();
-  console.log(`Scratch database created: ${scratch}`);
-  execFileSync(path.join(bin, 'pg_restore.exe'), [...conn, '-d', scratch, '--no-owner', file], { env, stdio: ['ignore', 'ignore', 'pipe'] });
-
-  const dev = await counts(devDb);
-  const restored = await counts(scratch);
-  const tables = Object.keys(dev.counts);
-  const diffs = tables.filter((t) => dev.counts[t] !== restored.counts[t]);
-  const total = tables.reduce((a, t) => a + dev.counts[t], 0);
-  console.log(`Tables: ${tables.length}; total rows in dev: ${total}; tables whose restored count differs: ${diffs.length}${diffs.length ? ' -> ' + diffs.join(', ') : ''}`);
-  console.log(`Column definitions identical dev vs restored: ${dev.cols === restored.cols}`);
-  for (const t of ['User', 'TopicMastery', 'AssessmentAttempt', 'PracticeQuestion', 'LearningMaterial', 'MaterialCompletion']) console.log(`  ${t.padEnd(20)} dev ${String(dev.counts[t]).padStart(6)}  restored ${String(restored.counts[t]).padStart(6)}`);
-  const ok = diffs.length === 0 && dev.cols === restored.cols;
-  console.log(ok ? 'RESTORE CHECK: PASS' : 'RESTORE CHECK: FAIL');
-
-  if (ok && process.argv.includes('--rehearse-material-language')) {
-    const sql = fs.readFileSync(path.join(__dirname, '../prisma/migrations/20261106090000_material_language/migration.sql'), 'utf8');
-    const c = clientFor(scratch); await c.connect();
-    await c.query(sql);
-    const after = await counts(scratch);
-    const added = JSON.parse(after.cols).filter((x: { table_name: string; column_name: string }) => !JSON.parse(dev.cols).some((y: { table_name: string; column_name: string }) => y.table_name === x.table_name && y.column_name === x.column_name));
-    const sameRows = Object.keys(dev.counts).every((t) => dev.counts[t] === after.counts[t]);
-    const nulls = Number((await c.query(`SELECT count(*) FROM "LearningMaterial" WHERE language IS NOT NULL`)).rows[0].count);
-    await c.end();
-    console.log(`Migration rehearsal on the restored COPY: added columns = ${JSON.stringify(added)}; all row counts unchanged = ${sameRows}; rows with a language = ${nulls}`);
+  if (preflight) {
+    // every refusal check runs; nothing is connected, read or written
+    const plan = planBackup({ dbName: url.pathname.slice(1), host: url.hostname, nodeEnv: process.env.NODE_ENV, explicitSource: arg('source'), now: new Date(), label: arg('label'), rehearse: arg('rehearse') });
+    const tools = ['C:/Program Files/PostgreSQL/17/bin', 'C:/Program Files/PostgreSQL/16/bin'].find((d) => fs.existsSync(path.join(d, 'pg_dump.exe')));
+    console.log(JSON.stringify({ ...plan, pgToolsFound: tools ?? null, envFileUnambiguous: true }, null, 2));
+    console.log('\nPREFLIGHT OK: the target passed every safety check. Nothing was connected to, read or written.');
+    process.exit(0);
   }
-  console.log(`Scratch database kept for inspection: ${scratch} (drop it when you no longer need it)`);
+
+  const report = await runBackupVerification(
+    { dbName: url.pathname.slice(1), host: url.hostname, nodeEnv: process.env.NODE_ENV, explicitSource: arg('source'), now: new Date(), label: arg('label'), rehearse: arg('rehearse') },
+    realDeps(url, repoBackend),
+    (s) => console.log(s),
+  );
+  console.log(JSON.stringify(report, null, 2));
+  console.log(report.allChecksPassed ? '\nRESULT: PASS' : '\nRESULT: FAIL');
+  if (report.sourceChangedDuringRun) console.log('NOTE: other activity wrote to the source while this ran (normal on a live system). The backup and the counts are from one consistent snapshot, so the verification is still valid.');
+  process.exit(report.allChecksPassed ? 0 : 1);
 }
-main().catch((e) => { console.error('FAILED:', e instanceof Error ? e.message.replace(/postgres(ql)?:\/\/[^\s]+/g, '[url]') : e); process.exit(1); });
+main().catch((e) => { console.error(String(e instanceof Error ? e.message : e).replace(/postgres(ql)?:\/\/[^\s]+/g, '[url]')); process.exit(1); });

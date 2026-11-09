@@ -1,40 +1,42 @@
 import { Request, Response } from 'express';
 import { prisma } from '../prisma';
-import { hashPassword, verifyPassword, signToken, isValidUniversityEmail } from '../utils/auth.utils';
+import { hashPassword, verifyPassword, signToken } from '../utils/auth.utils';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
+import { planRegistration } from '../utils/registration';
+import { getRole } from '../services/userRole.service';
 
 export async function register(req: Request, res: Response) {
-  const { name, studentId, universityEmail, password, confirmPassword } = req.body;
-
-  if (!name || !studentId || !universityEmail || !password || !confirmPassword) {
-    return res.status(400).json({ error: 'All fields are required.' });
-  }
-  if (password !== confirmPassword) {
-    return res.status(400).json({ error: 'Passwords do not match.' });
-  }
-  if (password.length < 8) {
-    return res.status(400).json({ error: 'Password must be at least 8 characters.' });
-  }
-  if (!isValidUniversityEmail(universityEmail)) {
-    return res.status(400).json({ error: 'Please use a valid university email address.' });
-  }
+  const plan = planRegistration(req.body);
+  if (!plan.ok) return res.status(400).json({ error: plan.error });
+  const { name, studentId, email } = plan;
+  const { password } = req.body;
 
   const existing = await prisma.user.findFirst({
-    where: { OR: [{ email: universityEmail }, { studentId }] },
+    where: { OR: studentId ? [{ email }, { studentId }] : [{ email }] },
   });
   if (existing) {
     return res.status(409).json({ error: 'An account with this email or student ID already exists.' });
   }
 
   const passwordHash = await hashPassword(password);
-  const user = await prisma.user.create({
-    data: { name, studentId, email: universityEmail, passwordHash },
-  });
+  let user;
+  try {
+    user = await prisma.user.create({
+      // studentId is null only for an email on the (empty by default) staff list; the column is still required, so that case is answered below.
+      data: { name, studentId: studentId as string, email, passwordHash },
+    });
+  } catch (e: any) {
+    // A staff account without a Student ID needs the optional-Student-ID database change; until it is applied the column is still required.
+    if (!studentId && (e?.code === 'P2011' || /null value|Null constraint|studentId/i.test(String(e?.message)))) {
+      return res.status(503).json({ error: 'Registration without a Student ID is not available yet. Please contact the administrator.' });
+    }
+    throw e;
+  }
 
   const token = signToken({ userId: user.id, email: user.email });
   return res.status(201).json({
     token,
-    user: { id: user.id, name: user.name, studentId: user.studentId, email: user.email },
+    user: { id: user.id, name: user.name, studentId: user.studentId, email: user.email, role: await getRole(user.id) },
   });
 }
 
@@ -57,7 +59,7 @@ export async function login(req: Request, res: Response) {
   const token = signToken({ userId: user.id, email: user.email });
   return res.json({
     token,
-    user: { id: user.id, name: user.name, studentId: user.studentId, email: user.email },
+    user: { id: user.id, name: user.name, studentId: user.studentId, email: user.email, role: await getRole(user.id) },
   });
 }
 
@@ -65,7 +67,8 @@ export async function me(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   const user = await prisma.user.findUnique({ where: { id: req.user.userId } });
   if (!user) return res.status(404).json({ error: 'User not found' });
-  return res.json({ id: user.id, name: user.name, studentId: user.studentId, email: user.email });
+  // role is read from the database on every call and is used by the page only to choose which interface to show; every protected route re-checks it on the server
+  return res.json({ id: user.id, name: user.name, studentId: user.studentId, email: user.email, role: await getRole(user.id) });
 }
 
 export async function logout(_req: Request, res: Response) {

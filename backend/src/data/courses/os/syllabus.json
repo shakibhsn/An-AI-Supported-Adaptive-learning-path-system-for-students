@@ -42,6 +42,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "pendingVerification": [
         "Existing subtopics \"Kernel Architecture\", \"Dual-Mode Operation\", \"Interrupts and Traps\" are not stated at weekly level"
       ]
@@ -63,6 +67,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Existing subtopics \"Process Creation\" and \"Context Switching\" are not stated"
@@ -86,6 +94,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -104,6 +116,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Existing subtopics \"Threading Models\" and \"Thread Pools and Scheduling\" are not stated"
@@ -129,6 +145,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "pendingVerification": [
         "Existing subtopics \"Mutex Locks\" and \"Classical Problems\" are not stated"
       ]
@@ -152,6 +172,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "needsSubtopics": [
         "Swapping"
       ]
@@ -173,6 +197,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Existing subtopic \"Page Replacement Algorithms\" is not stated"
@@ -196,6 +224,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -215,6 +247,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {

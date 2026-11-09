@@ -68,6 +68,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "pendingVerification": [
         "Existing subtopics \"Type Casting\" and \"Signed/Unsigned Modifiers\" are not stated"
       ]
@@ -215,6 +219,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -234,6 +242,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Existing subtopics \"Struct Pointers\" and \"Nested Structures\" are not stated"
@@ -256,6 +268,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "pendingVerification": [
         "Existing subtopic \"Null Pointers\" is not stated"
       ]
@@ -276,6 +292,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Overlaps with Pointers (same week)",
@@ -340,6 +360,10 @@
       "pathRules": {
         "includeInAdaptivePaths": false,
         "includeInCourseAverage": false
+      },
+      "exam": {
+        "eligible": false,
+        "reason": "Optional UGC-only topic: inactive and hidden, so it has no Full Topic Exam."
       }
     },
     {
@@ -356,6 +380,10 @@
       "pathRules": {
         "includeInAdaptivePaths": false,
         "includeInCourseAverage": false
+      },
+      "exam": {
+        "eligible": false,
+        "reason": "Optional UGC-only topic: inactive and hidden, so it has no Full Topic Exam."
       }
     },
     {
@@ -372,6 +400,10 @@
       "pathRules": {
         "includeInAdaptivePaths": false,
         "includeInCourseAverage": false
+      },
+      "exam": {
+        "eligible": false,
+        "reason": "Inactive extension topic: hidden and outside the adaptive paths, so it has no Full Topic Exam."
       }
     },
     {
@@ -388,6 +420,10 @@
       "pathRules": {
         "includeInAdaptivePaths": false,
         "includeInCourseAverage": false
+      },
+      "exam": {
+        "eligible": false,
+        "reason": "Inactive extension topic: hidden and outside the adaptive paths, so it has no Full Topic Exam."
       }
     },
     {
@@ -404,6 +440,10 @@
       "pathRules": {
         "includeInAdaptivePaths": false,
         "includeInCourseAverage": false
+      },
+      "exam": {
+        "eligible": false,
+        "reason": "Inactive extension topic: hidden and outside the adaptive paths, so it has no Full Topic Exam."
       }
     }
   ],

@@ -44,6 +44,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "pendingVerification": [
         "Existing subtopic \"Von Neumann Architecture\" appears only in the UGC paragraph (Von Neumann SISD organization)"
       ]
@@ -66,6 +70,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Existing subtopic \"Flynn's Taxonomy\" / parallel machine classes appear only in the UGC paragraph"
@@ -96,6 +104,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "needsSubtopics": [
         "MIPS instruction set",
         "Procedures",
@@ -123,6 +135,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Existing subtopic \"Base Conversion\" is not stated"
@@ -177,6 +193,10 @@
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
       },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
+      },
       "pendingVerification": [
         "Existing subtopic \"Control Unit\" (hardwired/microprogrammed) appears only in the UGC paragraph"
       ]
@@ -203,6 +223,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -221,6 +245,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       }
     },
     {
@@ -241,6 +269,10 @@
       "pathRules": {
         "includeInAdaptivePaths": true,
         "includeInCourseAverage": true
+      },
+      "exam": {
+        "eligible": true,
+        "reason": "Active CORE topic, included in adaptive paths and course averages."
       },
       "pendingVerification": [
         "Existing subtopics \"Cache Replacement Policies\" and \"Write Policies\" are not stated at weekly level"
@@ -285,6 +317,10 @@
       "pathRules": {
         "includeInAdaptivePaths": false,
         "includeInCourseAverage": false
+      },
+      "exam": {
+        "eligible": false,
+        "reason": "Optional UGC-only topic: inactive and hidden, so it has no Full Topic Exam."
       }
     },
     {
@@ -301,6 +337,10 @@
       "pathRules": {
         "includeInAdaptivePaths": false,
         "includeInCourseAverage": false
+      },
+      "exam": {
+        "eligible": false,
+        "reason": "Inactive extension topic: hidden and outside the adaptive paths, so it has no Full Topic Exam."
       },
       "pendingVerification": [
         "The titles of the prerequisites CSE 225 and CSE 226 are not in the PDF, so whether they cover digital logic cannot be confirmed"

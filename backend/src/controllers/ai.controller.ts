@@ -367,19 +367,20 @@ export async function advisorEndpoint(req: AuthenticatedRequest, res: Response) 
   if (!courseId || typeof courseId !== 'string') return res.status(400).json({ error: 'courseId is required.' });
 
   const outcome = await getAdvisorReport({ userId: req.user.userId, courseId, refresh: refresh === true, requestId: req.id });
+  // insights = deterministic weak topics / next step from the student's OWN recorded results (no AI); present in every outcome but not_found.
   switch (outcome.kind) {
     case 'disabled':
-      return res.json({ success: false, enabled: false, code: 'ADVISOR_DISABLED', message: 'The AI Learning Advisor is not available yet.', requestId: req.id });
+      return res.json({ success: false, enabled: false, code: 'ADVISOR_DISABLED', message: 'AI recommendations are not enabled yet. Your priorities below come directly from your recorded results.', insights: outcome.insights, requestId: req.id });
     case 'not_found':
       return res.status(404).json({ error: 'Course not found', requestId: req.id });
     case 'insufficient_data':
-      return res.json({ success: true, enabled: true, report: null, message: 'Complete a few activities first so the advisor has real progress to analyse.', requestId: req.id });
+      return res.json({ success: true, enabled: true, report: null, message: outcome.insights.message, insights: outcome.insights, requestId: req.id });
     case 'rate_capped':
-      return res.status(429).json({ success: false, enabled: true, code: 'ADVISOR_RATE_LIMITED', message: `You can generate up to ${outcome.limit} new advisor reports per hour. Please try again later.`, requestId: req.id });
+      return res.status(429).json({ success: false, enabled: true, code: 'ADVISOR_RATE_LIMITED', message: `You can generate up to ${outcome.limit} new recommendations per hour. Please try again later.`, insights: outcome.insights, requestId: req.id });
     case 'unavailable':
-      return res.status(503).json({ success: false, enabled: true, code: 'ADVISOR_UNAVAILABLE', message: 'The AI Learning Advisor is temporarily unavailable. Your progress and learning path are not affected - please try again in a little while.', requestId: req.id });
+      return res.status(503).json({ success: false, enabled: true, code: 'ADVISOR_UNAVAILABLE', message: 'AI recommendations are temporarily unavailable. Your progress and learning path are not affected - please try again in a little while.', insights: outcome.insights, requestId: req.id });
     case 'ok':
-      return res.json({ success: true, enabled: true, provider: outcome.provider, fallback: outcome.fallback, notice: outcome.notice, report: outcome.report, cached: outcome.cached, generatedAt: outcome.generatedAt, interactionId: outcome.interactionId, requestId: req.id });
+      return res.json({ success: true, enabled: true, provider: outcome.provider, fallback: outcome.fallback, notice: outcome.notice, report: outcome.report, cached: outcome.cached, unchanged: outcome.unchanged === true, generatedAt: outcome.generatedAt, interactionId: outcome.interactionId, insights: outcome.insights, requestId: req.id });
   }
 }
 

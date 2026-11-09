@@ -1,15 +1,25 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { passwordPool } from './passwordPool';
 
 const SALT_ROUNDS = 12;
-const JWT_EXPIRES_IN = '7d';
+/**
+ * Session (JWT) lifetime. Default 7 days. A pilot can shorten it without a schema change, e.g. JWT_EXPIRES_IN=12h, because logout does not yet
+ * invalidate tokens server-side (that needs the proposed User.tokenVersion migration). Accepted: a number of seconds or <n>m / <n>h / <n>d.
+ */
+export function jwtExpiresIn(): string | number {
+  const v = (process.env.JWT_EXPIRES_IN || '').trim();
+  if (/^\d+$/.test(v) && Number(v) >= 300) return Number(v);
+  if (/^\d+[mhd]$/.test(v) && !/^0+[mhd]$/.test(v)) return v;
+  return '7d';
+}
 
 export async function hashPassword(plain: string): Promise<string> {
-  return bcrypt.hash(plain, SALT_ROUNDS);
+  return passwordPool.run<string>('hash', plain, SALT_ROUNDS, () => bcrypt.hash(plain, SALT_ROUNDS));
 }
 
 export async function verifyPassword(plain: string, hash: string): Promise<boolean> {
-  return bcrypt.compare(plain, hash);
+  return passwordPool.run<boolean>('compare', plain, hash, () => bcrypt.compare(plain, hash));
 }
 
 export interface JwtPayload {
@@ -22,7 +32,7 @@ export function signToken(payload: JwtPayload): string {
   if (!secret) {
     throw new Error('JWT_SECRET is not set. Add it to your .env file.');
   }
-  return jwt.sign(payload, secret, { expiresIn: JWT_EXPIRES_IN });
+  return jwt.sign(payload, secret, { expiresIn: jwtExpiresIn() as any });
 }
 
 export function verifyToken(token: string): JwtPayload {

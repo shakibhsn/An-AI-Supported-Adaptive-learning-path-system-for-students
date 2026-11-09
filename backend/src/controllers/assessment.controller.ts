@@ -31,43 +31,12 @@ import {
   StoredAnswer,
 } from '../services/assessmentTiming.service';
 import { nowMs } from '../utils/clock';
+import { bestCompletedPercentage, computeUnlockState } from '../services/assessmentProgress.service';
 import { workedSolutionFor } from '../services/workedSolutions.service';
 import { buildReview, nextAction, ServedForReview, SavedResult } from '../services/assessmentReview.service';
 
 function isDifficulty(v: unknown): v is AssessDifficulty {
   return v === 'EASY' || v === 'MEDIUM' || v === 'HARD';
-}
-
-/**
- * Best (highest) percentage ever scored on a COMPLETED attempt at a given
- * difficulty - used purely to decide whether the next tier is unlocked.
- * Retrying a lower difficulty later and scoring worse never re-locks a tier
- * already unlocked (Section 6: "If Hard is unlocked... do not force the
- * student back"). Attempts that ended as 'expired' (EXPIRED_EMPTY) are never 'completed',
- * so they cannot affect unlocking.
- */
-async function bestCompletedPercentage(userId: string, topicId: string, difficulty: AssessDifficulty): Promise<number | null> {
-  const rows = await prisma.assessmentAttempt.findMany({
-    where: { userId, topicId, difficulty, status: 'completed' },
-    select: { percentage: true },
-  });
-  if (rows.length === 0) return null;
-  return Math.max(...rows.map((r) => r.percentage ?? 0));
-}
-
-async function computeUnlockState(userId: string, topicId: string) {
-  const easyBest = await bestCompletedPercentage(userId, topicId, 'EASY');
-  const mediumBest = await bestCompletedPercentage(userId, topicId, 'MEDIUM');
-  const hardBest = await bestCompletedPercentage(userId, topicId, 'HARD');
-
-  const mediumUnlocked = easyBest !== null && easyBest >= ASSESSMENT_CONFIG.EASY_PASS_THRESHOLD;
-  const hardUnlocked = mediumBest !== null && mediumBest >= ASSESSMENT_CONFIG.MEDIUM_PASS_THRESHOLD;
-
-  return {
-    EASY: { unlocked: true, bestPercentage: easyBest, passThreshold: ASSESSMENT_CONFIG.EASY_PASS_THRESHOLD },
-    MEDIUM: { unlocked: mediumUnlocked, bestPercentage: mediumBest, passThreshold: ASSESSMENT_CONFIG.MEDIUM_PASS_THRESHOLD },
-    HARD: { unlocked: hardUnlocked, bestPercentage: hardBest, passThreshold: null as number | null },
-  };
 }
 
 // --- timed-assessment helpers ---------------------------------------------------

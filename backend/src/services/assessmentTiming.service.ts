@@ -53,8 +53,14 @@ const num = (v: string | undefined, d: number) => {
   return v !== undefined && v !== '' && Number.isFinite(n) && n >= 0 ? n : d;
 };
 
+/**
+ * Topic Assessments (Easy / Medium / Hard) are NEVER timed and have no tab-switch restrictions (product decision).
+ * This is the single switch that the whole Topic Assessment timed path hangs off, and it is permanently off: the
+ * TIMED_ASSESSMENT_ENABLED environment variable is intentionally ignored. The timing/integrity helpers in this file are
+ * shared and are used by the Full Topic Exam (services/exam*.ts), which is the only timed, integrity-checked exam.
+ */
 export function timedAssessmentEnabled(): boolean {
-  return String(process.env.TIMED_ASSESSMENT_ENABLED || '').toLowerCase() === 'true';
+  return false;
 }
 
 /** Read per call so an operator (or test) can change them without a rebuild. Limits are backend-configured, never frontend constants. */

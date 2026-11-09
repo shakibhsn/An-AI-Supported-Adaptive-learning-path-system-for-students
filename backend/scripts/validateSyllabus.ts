@@ -25,6 +25,7 @@ interface ManifestTopic {
   sortOrder: number; unit: string; weeks: number[]; primaryWeek?: number; evidence: string[];
   pathRules: { includeInAdaptivePaths: boolean; includeInCourseAverage: boolean };
   needsSubtopics?: string[]; subtopicsFromOutline?: string[]; pendingVerification?: string[];
+  exam?: { eligible?: unknown; reason?: unknown };
 }
 
 const rows: Record<string, string | number>[] = [];
@@ -54,6 +55,13 @@ for (const folder of fs.readdirSync(COURSES_DIR, { withFileTypes: true }).filter
     if (!TIERS.has(t.tier)) bad(folder, `"${t.name}": invalid tier ${t.tier}`);
     if (t.status === 'existing' && !courseTopics.has(t.name)) bad(folder, `"${t.name}" is marked existing but is not in course.json`);
     if (t.status === 'planned' && courseTopics.has(t.name)) bad(folder, `"${t.name}" is marked planned but already exists in course.json`);
+    // Full Topic Exam: every topic that exists today must state its eligibility LITERALLY, and the statement must agree with its own facts
+    if (t.status === 'existing' && !t.exam) bad(folder, `existing topic "${t.name}" has no explicit exam.eligible decision`);
+    if (t.exam) {
+      if (typeof t.exam.eligible !== 'boolean') bad(folder, `"${t.name}": exam.eligible must be true or false`);
+      if (typeof t.exam.reason !== 'string' || !t.exam.reason.trim()) bad(folder, `"${t.name}": exam.reason is required`);
+      if (t.exam.eligible === true && !(t.tier === 'CORE' && t.isActive && t.pathRules.includeInAdaptivePaths)) bad(folder, `"${t.name}": exam.eligible=true contradicts its tier/isActive/path facts`);
+    }
     if (t.tier === 'CORE') {
       if (!t.isActive) bad(folder, `CORE topic "${t.name}" must be active`);
       if (!t.evidence?.length) bad(folder, `CORE topic "${t.name}" has no outline evidence`);

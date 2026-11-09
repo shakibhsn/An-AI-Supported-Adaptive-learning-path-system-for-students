@@ -15,8 +15,9 @@
  */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { AiCallError, CircuitBreaker, ConcurrencyGate, RetryPolicy, classifyHttpStatus, clientCodeFor, parseRetryAfter, withRetry } from './aiReliability';
+import { AiCallError, CircuitBreaker, ConcurrencyGate, RetryPolicy, classifyHttpStatus, clientCodeFor, parseRetryAfter, withRetry, RequestRateLimiter } from './aiReliability';
 import { logEvent } from '../utils/logger';
+import { callGemini, geminiAdaptiveGate, isGeminiConfigured, isGeminiVerified } from './geminiClient';
 import { trimToCompleteSection, wantsBangla } from '../utils/textCompleteness';
 
 type Provider = 'xai' | 'anthropic';
@@ -48,7 +49,7 @@ function getAnthropic(): Anthropic {
 // --- unified call ----------------------------------------------------------
 
 /** What the call is for. Each task has its own output budget, timeout and retry policy. */
-export type LlmTask = 'chat' | 'personalize' | 'analyze' | 'short_answer_eval' | 'advisor_fallback';
+export type LlmTask = 'chat' | 'personalize' | 'analyze' | 'short_answer_eval' | 'advisor_fallback' | 'rubric_grade' | 'adaptive_recommendation';
 
 export interface LlmTurn {
   role: 'user' | 'assistant';
@@ -75,6 +76,11 @@ export interface LlmResponse {
   finishReason: string | null;
   attempts: number;
   latencyMs: number;
+  /** Additive (existing callers ignore it): token usage and the provider's rate-limit headers when it sent them. */
+  usage?: { inputTokens?: number; outputTokens?: number };
+  rateHeaders?: { limitTokens?: number; remainingTokens?: number };
+  /** Additive: which provider actually produced this text ('gemini' only when the optional Groq->Gemini fallback answered). */
+  provider?: 'groq' | 'gemini' | 'anthropic';
 }
 
 /** Optional per-call context (kept out of the input objects because those are serialised into the prompt). */
@@ -91,8 +97,13 @@ const TASK_CONFIG: Record<LlmTask, { attemptTimeoutMs: number; policy: RetryPoli
   chat: { attemptTimeoutMs: 25000, policy: { maxRetries: 2, baseDelayMs: 500, maxDelayMs: 4000, deadlineMs: 40000 } },
   personalize: { attemptTimeoutMs: 30000, policy: { maxRetries: 2, baseDelayMs: 500, maxDelayMs: 4000, deadlineMs: 45000 } },
   analyze: { attemptTimeoutMs: 25000, policy: { maxRetries: 2, baseDelayMs: 500, maxDelayMs: 4000, deadlineMs: 40000 } },
-  short_answer_eval: { attemptTimeoutMs: 25000, policy: { maxRetries: 1, baseDelayMs: 500, maxDelayMs: 3000, deadlineMs: 35000 } },
+  // Submit-time grading: the student is waiting and a keyword fallback exists, so one quick attempt only (a 429 retry would just add seconds).
+  short_answer_eval: { attemptTimeoutMs: 15000, policy: { maxRetries: 0, baseDelayMs: 500, maxDelayMs: 3000, deadlineMs: 20000 } },
   advisor_fallback: { attemptTimeoutMs: 30000, policy: { maxRetries: 1, baseDelayMs: 500, maxDelayMs: 3000, deadlineMs: 40000 } },
+  // Adaptive Learning recommendation when Groq is the configured adaptive provider (ADAPTIVE_PROVIDER=groq): same limits as above.
+  adaptive_recommendation: { attemptTimeoutMs: 30000, policy: { maxRetries: 1, baseDelayMs: 500, maxDelayMs: 3000, deadlineMs: 40000 } },
+  // Exam grading is driven by the DB-backed queue, which owns retries, backoff and budgets: no hidden retry here.
+  rubric_grade: { attemptTimeoutMs: 30000, policy: { maxRetries: 0, baseDelayMs: 500, maxDelayMs: 3000, deadlineMs: 35000 } },
 };
 
 /**
@@ -101,7 +112,7 @@ const TASK_CONFIG: Record<LlmTask, { attemptTimeoutMs: number; policy: RetryPoli
  * Bangla measured ~1.6x tokens per character, so it gets a larger budget only
  * when the student actually writes/asks for Bangla.
  */
-export const TOKEN_BUDGETS = { chatEnglish: 1400, chatBangla: 2000, personalize: 2000, analyze: 600, shortAnswerEval: 600, advisorFallback: 2500 } as const;
+export const TOKEN_BUDGETS = { chatEnglish: 1400, chatBangla: 2000, personalize: 2000, analyze: 600, shortAnswerEval: 600, advisorFallback: 2500, adaptiveRecommendation: 2500 } as const;
 export function chatTokenBudget(message: string): number {
   return wantsBangla(message) ? TOKEN_BUDGETS.chatBangla : TOKEN_BUDGETS.chatEnglish;
 }
@@ -114,6 +125,15 @@ const groqGate = new ConcurrencyGate(
 );
 const groqBreaker = new CircuitBreaker(Number(process.env.GROQ_BREAKER_FAILURES) || 5, Number(process.env.GROQ_BREAKER_COOLDOWN_MS) || 30000);
 const HEALTH_FAILURES = new Set(['timeout', 'unavailable', 'server_error', 'network']);
+/**
+ * Provider-wide request budget (Groq limits requests per minute for the whole key; the pilot key allows 30). Every Groq call takes a slot first;
+ * without one it fails fast as 'busy' and the caller's fallback runs (keyword grading, rule-based text, the grading queue's own retry) instead of
+ * flooding the provider with requests it will reject. Grading (submit-time and queued) may use at most GROQ_GRADING_SHARE of the minute so chat and
+ * recommendations keep working. Defaults: GROQ_RPM_LIMIT 28 (two below the key's 30), GROQ_GRADING_SHARE 0.75. Set GROQ_RPM_LIMIT=0 to disable.
+ */
+export const groqRpm = new RequestRateLimiter(process.env.GROQ_RPM_LIMIT !== undefined && process.env.GROQ_RPM_LIMIT !== '' ? Number(process.env.GROQ_RPM_LIMIT) : 28);
+const GRADING_TASKS = new Set<LlmTask>(['short_answer_eval', 'rubric_grade']);
+const gradingReserve = () => Math.ceil(groqRpm.limit * (1 - Math.min(1, Math.max(0, Number(process.env.GROQ_GRADING_SHARE ?? 0.75)))));
 
 /**
  * Makes one non-streaming completion call to the configured provider.
@@ -122,7 +142,107 @@ const HEALTH_FAILURES = new Set(['timeout', 'unavailable', 'server_error', 'netw
  * It NEVER switches provider on failure.
  */
 export async function callLlm(req: LlmRequest): Promise<LlmResponse> {
-  return getProvider() === 'anthropic' ? callAnthropic(req) : callXai(req);
+  if (getProvider() === 'anthropic') return { ...(await callAnthropic(req)), provider: 'anthropic' };
+  // Adaptive Learning Intelligence: once Gemini is enabled + verified, the learning-plan and progress-analysis tasks are Gemini's.
+  if (ADAPTIVE_TASKS.has(req.task) && adaptiveProvider() === 'gemini' && geminiAdaptiveGate().ready) return callAdaptiveGemini(req);
+  const started = Date.now();
+  try {
+    return { ...(await callXai(req)), provider: 'groq' };
+  } catch (groqErr) {
+    const fb = await tryGeminiFallback(req, groqErr, started);
+    if (fb) return fb;
+    throw groqErr;   // fallback off / not allowed / not eligible / also failed: the caller's existing fallback runs exactly as before
+  }
+}
+
+// --- Gemini as the PRIMARY provider of the adaptive tasks --------------------------------------------------------------------------
+// Architecture: Gemini = Adaptive Learning Intelligence (learning plan, progress analysis, Adaptive Learning recommendations in
+// advisor.service); Groq = AI Learning Assistant (chat tutor). Until Gemini is enabled AND verified (geminiAdaptiveGate), these two tasks keep
+// using Groq exactly as before. Once it is, Groq answers them only when ADVISOR_GROQ_FALLBACK=true (explicit, recorded as provider 'groq').
+export const ADAPTIVE_TASKS: ReadonlySet<LlmTask> = new Set<LlmTask>(['personalize', 'analyze']);
+/**
+ * Which provider owns the ADAPTIVE features (Adaptive Learning recommendations, learning plan, progress analysis):
+ *   ADAPTIVE_PROVIDER=groq   -> Groq for all three (Gemini is never called for them, even if it is enabled and verified);
+ *   ADAPTIVE_PROVIDER=gemini -> Gemini once GEMINI_ADVISOR_ENABLED=true + verified (unset = this, the previous behaviour; while Gemini is not
+ *                               ready the plan/analysis use Groq and the Adaptive Learning card shows result-based insights only).
+ * The chat tutor and grading are not affected by this setting.
+ */
+export function adaptiveProvider(): 'groq' | 'gemini' {
+  return (process.env.ADAPTIVE_PROVIDER || '').trim().toLowerCase() === 'groq' ? 'groq' : 'gemini';
+}
+const ADAPTIVE_GROQ_FALLBACK_KINDS: ReadonlySet<string> = new Set(['rate_limited', 'busy', 'circuit_open', 'timeout', 'unavailable', 'server_error', 'network', 'bad_response', 'truncated_json']);
+async function callAdaptiveGemini(req: LlmRequest): Promise<LlmResponse> {
+  const cfg = TASK_CONFIG[req.task]; const started = Date.now();
+  try {
+    const g = await callGemini({ task: req.task, system: req.system, user: req.user, history: req.history, maxTokens: req.maxTokens, json: req.jsonMode, requestId: req.requestId,
+      attemptTimeoutMs: cfg.attemptTimeoutMs, policy: { maxRetries: 1, baseDelayMs: cfg.policy.baseDelayMs, maxDelayMs: cfg.policy.maxDelayMs, deadlineMs: cfg.policy.deadlineMs } });
+    return { text: g.text, truncated: g.truncated, finishReason: g.finishReason, attempts: g.attempts, latencyMs: Date.now() - started, provider: 'gemini',
+      usage: g.usage ? { inputTokens: g.usage.inputTokens ?? undefined, outputTokens: g.usage.outputTokens ?? undefined } : undefined };
+  } catch (gErr) {
+    const kind = gErr instanceof AiCallError ? gErr.kind : 'bad_response';
+    if (process.env.ADVISOR_GROQ_FALLBACK !== 'true' || !ADAPTIVE_GROQ_FALLBACK_KINDS.has(kind)) throw gErr;   // the caller's existing rule-based fallback runs
+    logEvent('warn', 'ai.adaptive_fallback_to_groq', { requestId: req.requestId, task: req.task, geminiKind: kind });
+    return { ...(await callXai(req)), provider: 'groq' };
+  }
+}
+
+// --- optional Groq -> Gemini fallback (OFF by default) ---------------------------------------------------------------------------
+// Groq stays the primary provider. Gemini is tried ONLY when all of these hold:
+//   1. GEMINI_FALLBACK_ENABLED=true;
+//   2. the task is listed in GEMINI_FALLBACK_TASKS and is one of GEMINI_FALLBACK_SUPPORTED_TASKS;
+//   3. Groq failed for an AVAILABILITY reason (rate limit, local busy/budget, circuit open, timeout, 503/5xx, network) - never because Groq
+//      answered with something unusable or unwelcome (bad/truncated output, rejected request, missing/invalid key);
+//   4. Gemini is configured (key + model) AND the current model has a successful verification record (scripts/verifyGemini.ts);
+//   5. Gemini's own per-minute budget has room, and enough of the task's ORIGINAL deadline is left.
+// Gemini keeps its own concurrency gate, circuit breaker and retry policy (geminiClient.ts). The prompt sent is the same one Groq received.
+export const GEMINI_FALLBACK_SUPPORTED_TASKS: ReadonlySet<LlmTask> = new Set<LlmTask>(['chat', 'short_answer_eval', 'rubric_grade']);
+const FALLBACK_ELIGIBLE_KINDS: ReadonlySet<string> = new Set(['rate_limited', 'busy', 'circuit_open', 'timeout', 'unavailable', 'server_error', 'network']);
+let geminiRpm: RequestRateLimiter | null = null; let geminiRpmLimit = -1;
+function geminiFallbackRpm(): RequestRateLimiter {
+  const raw = process.env.GEMINI_FALLBACK_RPM_LIMIT; const limit = raw !== undefined && raw !== '' && Number.isFinite(Number(raw)) ? Math.max(0, Number(raw)) : 10;
+  if (!geminiRpm || limit !== geminiRpmLimit) { geminiRpm = new RequestRateLimiter(limit); geminiRpmLimit = limit; }
+  return geminiRpm;
+}
+export function geminiFallbackTasks(): Set<LlmTask> {
+  return new Set((process.env.GEMINI_FALLBACK_TASKS || '').split(',').map((t) => t.trim()).filter((t): t is LlmTask => GEMINI_FALLBACK_SUPPORTED_TASKS.has(t as LlmTask)));
+}
+export type GeminiFallbackSkip = 'disabled' | 'task_not_selected' | 'not_eligible' | 'not_configured' | 'unverified' | 'budget' | 'no_time';
+/** Pure decision (no network): why the fallback would or would not run for this task and Groq error. Exported for tests. */
+export function geminiFallbackDecision(task: LlmTask, groqErr: unknown, elapsedMs: number): { use: true; remainingMs: number } | { use: false; reason: GeminiFallbackSkip } {
+  if (process.env.GEMINI_FALLBACK_ENABLED !== 'true') return { use: false, reason: 'disabled' };
+  if (!geminiFallbackTasks().has(task)) return { use: false, reason: 'task_not_selected' };
+  if (!(groqErr instanceof AiCallError) || !FALLBACK_ELIGIBLE_KINDS.has(groqErr.kind)) return { use: false, reason: 'not_eligible' };
+  if (!isGeminiConfigured()) return { use: false, reason: 'not_configured' };
+  if (!isGeminiVerified()) return { use: false, reason: 'unverified' };
+  const remainingMs = TASK_CONFIG[task].policy.deadlineMs - elapsedMs;
+  if (remainingMs < (Number(process.env.GEMINI_FALLBACK_MIN_MS) || 2000)) return { use: false, reason: 'no_time' };
+  return { use: true, remainingMs };
+}
+async function tryGeminiFallback(req: LlmRequest, groqErr: unknown, started: number): Promise<LlmResponse | null> {
+  const d = geminiFallbackDecision(req.task, groqErr, Date.now() - started);
+  const groqKind = groqErr instanceof AiCallError ? groqErr.kind : 'unknown';
+  if (!d.use) {
+    if (d.reason !== 'disabled' && d.reason !== 'task_not_selected' && d.reason !== 'not_eligible') logEvent('info', 'ai.gemini_fallback_skipped', { requestId: req.requestId, task: req.task, reason: d.reason, groqKind });
+    return null;
+  }
+  if (!geminiFallbackRpm().tryTake(0)) { logEvent('info', 'ai.gemini_fallback_skipped', { requestId: req.requestId, task: req.task, reason: 'budget', groqKind }); return null; }
+  const cfg = TASK_CONFIG[req.task];
+  const remaining = d.remainingMs;
+  logEvent('warn', 'ai.gemini_fallback', { requestId: req.requestId, task: req.task, groqKind });
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    // The whole fallback (including waiting for a Gemini slot) is bounded by what is left of the task's original deadline.
+    const g = await Promise.race([
+      callGemini({ task: req.task, system: req.system, user: req.user, history: req.history, maxTokens: req.maxTokens, json: req.jsonMode, requestId: req.requestId,
+        attemptTimeoutMs: Math.min(cfg.attemptTimeoutMs, remaining), policy: { maxRetries: 0, baseDelayMs: cfg.policy.baseDelayMs, maxDelayMs: cfg.policy.maxDelayMs, deadlineMs: remaining } }),
+      new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new AiCallError('timeout', 'Gemini fallback exceeded the remaining task deadline')), remaining); }),
+    ]);
+    return { text: g.text, truncated: g.truncated, finishReason: g.finishReason, attempts: g.attempts, latencyMs: Date.now() - started, provider: 'gemini',
+      usage: g.usage ? { inputTokens: g.usage.inputTokens ?? undefined, outputTokens: g.usage.outputTokens ?? undefined } : undefined };
+  } catch (gErr) {
+    logEvent('warn', 'ai.gemini_fallback_failed', { requestId: req.requestId, task: req.task, groqKind, geminiKind: gErr instanceof AiCallError ? gErr.kind : 'unknown' });
+    return null;
+  } finally { if (timer) clearTimeout(timer); }
 }
 
 async function callXai(req: LlmRequest): Promise<LlmResponse> {
@@ -135,6 +255,7 @@ async function callXai(req: LlmRequest): Promise<LlmResponse> {
   let attempts = 0;
 
   try {
+    if (!groqRpm.tryTake(GRADING_TASKS.has(req.task) ? gradingReserve() : 0)) throw new AiCallError('busy', 'AI request budget for this minute is used up');
     const response = await groqGate.run(async () => {
       groqBreaker.guard();
       return withRetry(async (attempt, remainingMs) => {
@@ -178,7 +299,11 @@ async function callXai(req: LlmRequest): Promise<LlmResponse> {
           const finishReason = data.choices?.[0]?.finish_reason ?? null;
           if (!text || !text.trim()) throw new AiCallError('bad_response', `Groq response contained no message content (finish=${finishReason})`);
           logEvent('info', 'ai.call', { requestId: req.requestId, task: req.task, provider: 'groq', model: XAI_MODEL, attempts: attempt + 1, latencyMs: Date.now() - started, finishReason, inputTokens: data.usage?.prompt_tokens, outputTokens: data.usage?.completion_tokens });
-          return { text, truncated: finishReason === 'length', finishReason, attempts: attempt + 1, latencyMs: Date.now() - started } as LlmResponse;
+          const num = (h: string) => { const v = Number(res.headers.get(h)); return res.headers.get(h) !== null && Number.isFinite(v) ? v : undefined; };
+          return { text, truncated: finishReason === 'length', finishReason, attempts: attempt + 1, latencyMs: Date.now() - started,
+            usage: { inputTokens: data.usage?.prompt_tokens, outputTokens: data.usage?.completion_tokens },
+            // Only the TOKEN headers are used (per-minute budget). Request headers are not interpreted: their window is provider-specific.
+            rateHeaders: { limitTokens: num('x-ratelimit-limit-tokens'), remainingTokens: num('x-ratelimit-remaining-tokens') } } as LlmResponse;
         } finally {
           clearTimeout(timer);
         }
@@ -418,6 +543,8 @@ export interface ChatInput {
 export interface ChatResult {
   success: boolean;
   source: 'llm' | 'fallback';
+  /** Additive: the AI provider that wrote the reply (present only when source is 'llm'). */
+  provider?: 'groq' | 'gemini' | 'anthropic';
   reply: string;
   /** True when the reply hit the token limit; `reply` is then cut back to its last complete section. */
   truncated?: boolean;
@@ -499,9 +626,9 @@ export async function chat(input: ChatInput, opts: LlmCallOptions = {}): Promise
       // section and let the student decide whether to continue.
       const { text } = trimToCompleteSection(res.text);
       logEvent('warn', 'ai.truncated', { requestId: opts.requestId, task: 'chat', finishReason: res.finishReason });
-      return { success: true, source: 'llm', reply: text, truncated: true, canContinue: true };
+      return { success: true, source: 'llm', provider: res.provider ?? 'groq', reply: text, truncated: true, canContinue: true };
     }
-    return { success: true, source: 'llm', reply: res.text, truncated: false, canContinue: false };
+    return { success: true, source: 'llm', provider: res.provider ?? 'groq', reply: res.text, truncated: false, canContinue: false };
   } catch (err) {
     logEvent('warn', 'ai.fallback', { requestId: opts.requestId, task: 'chat', kind: errorKindOf(err) });
     return {
@@ -552,6 +679,8 @@ export interface ShortAnswerEvalInput {
 export interface ShortAnswerEvalResult {
   success: boolean;
   source: 'llm' | 'fallback';
+  /** Additive: the AI provider that graded (present only when success is true). The keyword fallback is applied by the caller. */
+  provider?: 'groq' | 'gemini' | 'anthropic';
   earnedScore: number;
   matchedConcepts: string[];
   feedback: string;
@@ -576,6 +705,7 @@ export async function evaluateShortAnswer(input: ShortAnswerEvalInput, opts: Llm
     return {
       success: true,
       source: 'llm',
+      provider: res.provider ?? 'groq',
       earnedScore,
       matchedConcepts: Array.isArray(data.matchedConcepts) ? data.matchedConcepts : [],
       feedback: data.feedback || '',

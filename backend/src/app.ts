@@ -1,4 +1,5 @@
 import express from 'express';
+import path from 'path';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -6,6 +7,7 @@ import apiRoutes from './routes/index';
 import { errorHandler } from './middleware/auth.middleware';
 import { requestId } from './middleware/requestId.middleware';
 import { verifyToken } from './utils/auth.utils';
+import { prisma } from './prisma';
 
 export const app = express();
 
@@ -19,6 +21,16 @@ if (process.env.TRUST_PROXY) {
   app.set('trust proxy', Number.isInteger(hops) ? hops : process.env.TRUST_PROXY);
 }
 
+// Optional single-origin mode (SERVE_FRONTEND=true): the API also serves the one-page frontend at "/", so ONE tunnel (for example ngrok -> this port) carries
+// both the page and its /api calls, with no cross-origin traffic. Only index.html is served (no directory, no other files). Off by default.
+if (process.env.SERVE_FRONTEND === 'true') {
+  const frontendFile = path.join(process.env.FRONTEND_DIR ? path.resolve(process.env.FRONTEND_DIR) : path.resolve(process.cwd(), '..', 'frontend'), 'index.html');
+  app.get(['/', '/index.html'], (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Referrer-Policy', 'no-referrer');   // the page needs inline script and the Tailwind CDN, so the API's strict CSP is not applied to this one file
+    res.sendFile(frontendFile);
+  });
+}
+
 // Security headers (Section 26). API-only, so the restrictive defaults are fine.
 app.use(helmet());
 
@@ -28,15 +40,19 @@ const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'http://localhost:3000')
   .split(',')
   .map((o) => o.trim())
   .filter(Boolean);
-app.use(
-  cors({
-    origin(origin, cb) {
-      // allow same-origin / curl / server-to-server (no Origin header)
-      if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
-      return cb(new Error('Not allowed by CORS'));
-    },
-  }),
-);
+// In single-origin mode a request whose Origin is this very server (same host the browser used to load the page, forwarded by the tunnel) is same-origin,
+// not a cross-site request, so it is accepted without listing the (changing) public address. Everything else still has to be in FRONTEND_ORIGIN.
+const sameOriginAllowed = (origin: string, req: express.Request): boolean => {
+  if (process.env.SERVE_FRONTEND !== 'true') return false;
+  try { const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase(); return !!host && new URL(origin).host.toLowerCase() === host; } catch { return false; }
+};
+app.use((req, res, next) => cors({
+  origin(origin, cb) {
+    // allow same-origin / curl / server-to-server (no Origin header)
+    if (!origin || allowedOrigins.includes(origin) || sameOriginAllowed(origin, req)) return cb(null, true);
+    return cb(new Error('Not allowed by CORS'));
+  },
+})(req, res, next));
 
 app.use(express.json({ limit: '256kb' }));
 
@@ -67,20 +83,33 @@ app.use('/api/ai', aiLimiter);
 // Phase 7: dedicated brute-force protection on login/register - the
 // generic 200/min global limiter below is far too permissive for
 // credential-stuffing/signup-spam resistance on its own.
+// Keyed per ACCOUNT (address + the email being tried), not per address alone: a class of 30 students behind ONE campus NAT / ngrok address must all be
+// able to log in at the start of a session. Brute force against one account is still capped at 20 per 15 minutes, and one address can try at most
+// AUTH_PER_IP_15MIN (default 300) times in total, which still stops credential stuffing across many accounts.
+const authAccountKey = (req: express.Request) => `${req.ip}|${String((req.body && req.body.email) || '').trim().toLowerCase().slice(0, 254)}`;
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 20,
+  keyGenerator: authAccountKey,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many attempts. Please wait a few minutes and try again.' },
 });
-app.use('/api/auth/login', authLimiter);
-app.use('/api/auth/register', authLimiter);
+const authIpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: Number(process.env.AUTH_PER_IP_15MIN) || 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many attempts from this network. Please wait a few minutes and try again.' },
+});
+app.use('/api/auth/login', authIpLimiter, authLimiter);
+app.use('/api/auth/register', authIpLimiter, authLimiter);
 
 // A gentler global limiter for everything else (auth brute-force, scraping).
 // Timed-assessment autosave / visibility reports are frequent and small: they get their own PER-STUDENT limit and are
 // exempt from the shared per-IP bucket (campus NAT: many students on one IP must not throttle each other's answers).
-const TIMED_ATTEMPT_ROUTE = /^\/assessment-attempts\/[^/]+\/(answer|visibility|tab-warning)\/?$/;
+// Course Final Exam and testing-session attempts (final-exam-attempts / testing-attempts; answers, visibility, tab-warning) follow the same rule.
+const TIMED_ATTEMPT_ROUTE = /^\/(assessment|exam|final-exam|testing)-attempts\/[^/]+\/(answers?|visibility|tab-warning)\/?$/;
 const timedAssessmentLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: Number(process.env.ASSESSMENT_SAVES_PER_USER_PER_MIN) || 240,
@@ -91,10 +120,23 @@ const timedAssessmentLimiter = rateLimit({
 });
 app.use('/api', (req, res, next) => (TIMED_ATTEMPT_ROUTE.test(req.path) ? timedAssessmentLimiter(req, res, next) : next()));
 
+const CODE_ROUTE = /^\/exam-attempts\/[^/]+\/code\/(run|submit)\/?$/;
+const codeLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: Number(process.env.CODE_RUNS_PER_USER_PER_MIN) || 20,
+  keyGenerator: aiRateKey,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many code runs. Please slow down.' },
+});
+app.use('/api', (req, res, next) => (CODE_ROUTE.test(req.path) ? codeLimiter(req, res, next) : next()));
+
+// Per signed-in STUDENT (shared campus address must not throttle the class); per address only for anonymous requests.
 const globalLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 200,
-  skip: (req) => TIMED_ATTEMPT_ROUTE.test(req.path),
+  max: (req) => (aiRateKey(req).startsWith('user:') ? Number(process.env.API_PER_USER_PER_MIN) || 300 : 200),
+  keyGenerator: aiRateKey,
+  skip: (req) => TIMED_ATTEMPT_ROUTE.test(req.path) || CODE_ROUTE.test(req.path),
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many requests. Please slow down.' },
@@ -102,6 +144,13 @@ const globalLimiter = rateLimit({
 app.use('/api', globalLimiter);
 
 app.get('/health', (_req, res) => res.json({ status: 'healthy' }));
+// Readiness including the database (for monitoring / the pilot checklist): 200 when a trivial query answers within 3 s, otherwise 503. No details leak.
+app.get('/health/db', async (_req, res) => {
+  try {
+    await Promise.race([prisma.$queryRawUnsafe('SELECT 1'), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000))]);
+    res.json({ status: 'healthy', database: 'reachable' });
+  } catch { res.status(503).json({ status: 'unhealthy', database: 'unreachable' }); }
+});
 app.use('/api', apiRoutes);
 
 app.use(errorHandler);

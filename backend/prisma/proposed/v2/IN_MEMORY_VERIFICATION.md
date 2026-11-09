@@ -1,0 +1,94 @@
+# In-memory verification of the proposed v2 migrations (PGlite, throwaway; no real database touched)
+Run: 2026-11-09. Result: **90 passed, 0 failed**.
+Method: empty in-memory PostgreSQL -> the repository's 9 existing migrations -> M4a, M4b, M5 -> behaviour tests -> rollbacks -> re-apply. Caveat: PGlite is real PostgreSQL compiled to WASM, but a rehearsal on a restore of the real dev database (needs approval) is still required before any real application.
+
+- PASS: applied 9 existing migrations to an empty in-memory database
+- PASS: applied proposed migration 20261110090000_question_bank
+- PASS: applied proposed migration 20261111090000_course_exam
+- PASS: applied proposed migration 20261112090000_testing
+- PASS: all 17 new tables exist after M4a+M4b+M5
+- PASS: existing tables/columns/constraints/indexes are byte-identical after the three migrations
+- PASS: insert UNVERIFIED draft version
+- PASS: cannot PUBLISH an unverified version
+- PASS: marks must be > 0
+- PASS: VERIFIED by the author without an exception is rejected
+- PASS: VERIFIED without verifier/time is rejected
+- PASS: exception reason shorter than 20 chars is rejected
+- PASS: exception approver must differ from author
+- PASS: exception with a long reason and a different approver is accepted
+- PASS: VERIFIED by another reviewer is accepted
+- PASS: PUBLISHED needs publisher and time
+- PASS: verified + in-outline version can be PUBLISHED
+- PASS: stem of a VERIFIED version is immutable
+- PASS: marks of a VERIFIED version are immutable
+- PASS: rubric of a VERIFIED version is immutable
+- PASS: publication status of a VERIFIED version can change (unpublish)
+- PASS: re-publish
+- PASS: versions are never deleted
+- PASS: unverified draft content remains editable
+- PASS: verification record is appended
+- PASS: verification records are append-only (update)
+- PASS: audit row appended
+- PASS: audit rows cannot be updated
+- PASS: audit rows cannot be deleted
+- PASS: audit table cannot be truncated
+- PASS: course exam config with defaults accepted
+- PASS: config duration out of range is rejected
+- PASS: official attempt #1 started
+- PASS: a second open official attempt for the same student+course is rejected
+- PASS: a developer self-test attempt may coexist
+- PASS: duplicate official attempt number is rejected
+- PASS: attempt deadline must be after start
+- PASS: course attempt cannot serve an UNVERIFIED version
+- PASS: course attempt may serve a VERIFIED+PUBLISHED version
+- PASS: awarded marks cannot exceed marks
+- PASS: a result cannot point at a developer self-test attempt
+- PASS: a result cannot point at another student's attempt
+- PASS: a result may point at the student's own official attempt
+- PASS: passed=true needs passedAt
+- PASS: grading job for a course attempt accepted
+- PASS: grading job with NO attempt is rejected
+- PASS: duplicate job for the same attempt+question is rejected
+- PASS: DONE job needs awarded marks
+- PASS: unknown job status is rejected
+- PASS: job completes with marks
+- PASS: grading event appended
+- PASS: grading events are append-only
+- PASS: COURSE_EXAM override accepted
+- PASS: COURSE_EXAM override must not carry a topic
+- PASS: TOPIC_ASSESSMENT override needs topic and difficulty
+- PASS: TOPIC_ASSESSMENT override with topic+difficulty accepted
+- PASS: unverified policy only for COURSE_EXAM scope
+- PASS: override reason must be meaningful (>= 10 chars)
+- PASS: sessionsUsed cannot exceed maxSessions
+- PASS: REVOKED needs who/when/why
+- PASS: an UNVERIFIED version cannot be listed on a policy-NONE override
+- PASS: COURSE_EXAM LISTED_ONLY override accepted
+- PASS: an UNVERIFIED version can be listed on a LISTED_ONLY override
+- PASS: testing attempt on the LISTED_ONLY override started
+- PASS: testing attempt on the NONE override started
+- PASS: testing attempt cannot serve an UNVERIFIED version that is not listed on ITS override
+- PASS: testing attempt may serve the listed UNVERIFIED version (labelled UNVERIFIED by the database)
+- PASS: the trigger forces verificationAtServe=UNVERIFIED even if the client claimed VERIFIED
+- PASS: verified published version can be served in a testing attempt
+- PASS: unverified version still cannot enter the OFFICIAL course attempt even though a testing override lists it
+- PASS: grading job for a testing attempt accepted (FK to TestingExamAttempt)
+- PASS: grading job for a non-existent testing attempt is rejected
+- PASS: grading job linked to BOTH a course and a testing attempt is rejected
+- PASS: an UNVERIFIED version used by a testing attempt cannot change its content
+- PASS: an override may list at most 20 questions (the 21st is rejected)
+- PASS: no official table has a foreign key to any Testing* table
+- PASS: the only reference from the shared grading-job table to testing is the optional testingAttemptId link
+- PASS: ExamAttempt inbound references unchanged (checked via fingerprint above)
+- PASS: rollback 20261112090000_testing
+- PASS: rollback 20261111090000_course_exam
+- PASS: rollback 20261110090000_question_bank
+- PASS: after rollback none of the 17 new tables remain
+- PASS: after rollback no function remains
+- PASS: after rollback no trigger remains
+- PASS: after rollback the existing schema fingerprint equals the original
+- PASS: existing table data untouched by migrate+rollback
+- PASS: re-apply 20261110090000_question_bank
+- PASS: re-apply 20261111090000_course_exam
+- PASS: re-apply 20261112090000_testing
+- PASS: after re-apply the existing schema fingerprint still equals the original

@@ -12,8 +12,12 @@ import progressRoutes from './progress.routes';
 import activityRoutes from './activity.routes';
 import insightsRoutes from './insights.routes';
 import assessmentRoutes from './assessment.routes';
+import examRoutes from './exam.routes';
+import devExamRoutes from './devExam.routes';
 import profileRoutes from './profile.routes';
 import booksRoutes from './books.routes';
+import courseExamV2Routes from './courseExamV2.routes';
+import { v2Enabled } from '../services/v2/runtime';
 
 const router = Router();
 
@@ -29,6 +33,9 @@ router.use('/ai-compare', aiCompareRoutes); // dev/testing only: COMPARE_ENABLED
 router.use('/progress', progressRoutes);
 router.use('/', activityRoutes); // exposes /activity/start, /activity/:id/heartbeat, /activity/:id/end, /activity/instant, /activity/summary
 router.use('/', insightsRoutes); // exposes /courses/:id/mastery-map, /courses/:id/learning-profile, /courses/:id/path-history
+if (process.env.NODE_ENV !== 'production') router.use('/dev/exam', devExamRoutes); // developer-only testing tools: never mounted in production
+router.use('/', examRoutes); // Full Topic Exam: /topics/:id/exam/*, /exam-attempts/:id/* (unchanged; stays available)
+if (v2Enabled()) router.use('/', courseExamV2Routes); // Course exam (Option B), testing sessions, question bank: OFF unless COURSE_EXAM_V2_ENABLED=true
 router.use('/', assessmentRoutes); // exposes /topics/:id/assessment/state, /topics/:id/assessment/start, /assessment-attempts/:id/submit
 router.use('/profile', profileRoutes); // exposes /profile/summary, /profile/activity, /profile/focus, /profile/assessment-improvement
 router.use('/', booksRoutes); // exposes /topics/:id/books (Open Library - Phase 4)

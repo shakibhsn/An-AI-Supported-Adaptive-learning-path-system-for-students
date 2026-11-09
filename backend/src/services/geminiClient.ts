@@ -11,7 +11,9 @@
  * that decision belongs to the caller and is explicit (advisor.service.ts).
  */
 
-import { AiCallError, CircuitBreaker, ConcurrencyGate, RetryPolicy, classifyHttpStatus, parseRetryAfter, withRetry } from './aiReliability';
+import fs from 'fs';
+import path from 'path';
+import { AiCallError, CircuitBreaker, ConcurrencyGate, RequestRateLimiter, RetryPolicy, classifyHttpStatus, parseRetryAfter, withRetry } from './aiReliability';
 import { logEvent } from '../utils/logger';
 
 export interface GeminiRequest {
@@ -22,6 +24,13 @@ export interface GeminiRequest {
   /** Ask for a JSON response (responseMimeType). */
   json?: boolean;
   requestId?: string;
+  /** Optional (additive; the Advisor leaves all of these unset and keeps its defaults). Used by the optional Groq->Gemini fallback in llm.service. */
+  task?: string;
+  /** Earlier turns of the conversation; 'assistant' turns are sent with Gemini's 'model' role. */
+  history?: { role: 'user' | 'assistant'; content: string }[];
+  /** Per-call limits so a fallback never outlives the caller's own deadline. */
+  attemptTimeoutMs?: number;
+  policy?: RetryPolicy;
 }
 
 export interface GeminiResponse {
@@ -40,6 +49,8 @@ const POLICY: RetryPolicy = { maxRetries: 1, baseDelayMs: 1000, maxDelayMs: 4000
 const gate = new ConcurrencyGate(Number(process.env.GEMINI_MAX_CONCURRENT) || 2, Number(process.env.GEMINI_MAX_QUEUE) || 5, 8000);
 const breaker = new CircuitBreaker(Number(process.env.GEMINI_BREAKER_FAILURES) || 3, Number(process.env.GEMINI_BREAKER_COOLDOWN_MS) || 60000);
 const HEALTH_FAILURES = new Set(['timeout', 'unavailable', 'server_error', 'network']);
+/** Provider-wide Gemini request budget per minute (all Gemini features together; independent of Groq's GROQ_RPM_LIMIT). 0 = unlimited. */
+export const geminiRpm = new RequestRateLimiter(process.env.GEMINI_RPM_LIMIT !== undefined && process.env.GEMINI_RPM_LIMIT !== '' ? Number(process.env.GEMINI_RPM_LIMIT) : 10);
 
 export function geminiConfig() {
   return {
@@ -56,19 +67,49 @@ export function isGeminiConfigured(): boolean {
 
 export function geminiBreakerState() { return breaker.state; }
 
+// --- verification record (written only by scripts/verifyGemini.ts after one real successful call) ---------------------------------
+// Lives here (not in advisor.service) so both the Advisor and the optional Groq->Gemini fallback can require it without an import cycle.
+export interface GeminiVerificationRecord { ok: boolean; model: string; verifiedAt: string; latencyMs?: number }
+export function geminiVerificationFilePath(): string {
+  return process.env.GEMINI_VERIFICATION_FILE || path.join(__dirname, '../../.runtime/gemini-verification.json');
+}
+export function readGeminiVerification(): GeminiVerificationRecord | null {
+  try { return JSON.parse(fs.readFileSync(geminiVerificationFilePath(), 'utf8')) as GeminiVerificationRecord; } catch { return null; }
+}
+/** True only when the CURRENT GEMINI_MODEL has a successful verification record. */
+/**
+ * Gemini Adaptive Learning Intelligence is ON only when ALL hold: GEMINI_ADVISOR_ENABLED=true, a key + model are set, and the CURRENT model
+ * has a successful verification record. Used by the Adaptive Learning (Advisor) feature and by the learning-plan / progress-analysis routing.
+ */
+export function geminiAdaptiveGate(): { ready: true } | { ready: false; reason: 'flag_off' | 'not_configured' | 'unverified' } {
+  if (process.env.GEMINI_ADVISOR_ENABLED !== 'true') return { ready: false, reason: 'flag_off' };
+  if (!isGeminiConfigured()) return { ready: false, reason: 'not_configured' };
+  if (!isGeminiVerified()) return { ready: false, reason: 'unverified' };
+  return { ready: true };
+}
+
+export function isGeminiVerified(): boolean {
+  const rec = readGeminiVerification();
+  return !!rec && rec.ok === true && rec.model === geminiConfig().model;
+}
+
 export async function callGemini(req: GeminiRequest): Promise<GeminiResponse> {
   const cfg = geminiConfig();
   if (!cfg.apiKey) throw new AiCallError('not_configured', 'GEMINI_API_KEY is not set.');
   if (!cfg.model) throw new AiCallError('not_configured', 'GEMINI_MODEL is not set.');
   const started = Date.now();
   let attempts = 0;
+  const task = req.task || 'advisor';
+  const attemptTimeoutMs = req.attemptTimeoutMs ?? ATTEMPT_TIMEOUT_MS;
+  const policy = req.policy ?? POLICY;
 
   try {
+    if (!geminiRpm.tryTake(0)) throw new AiCallError('busy', 'Gemini request budget for this minute is used up');
     const response = await gate.run(async () => {
       breaker.guard();
       return withRetry(async (attempt, remainingMs) => {
         attempts = attempt + 1;
-        const timeoutMs = Math.min(ATTEMPT_TIMEOUT_MS, Math.max(1000, remainingMs));
+        const timeoutMs = Math.min(attemptTimeoutMs, Math.max(1000, remainingMs));
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
@@ -79,7 +120,7 @@ export async function callGemini(req: GeminiRequest): Promise<GeminiResponse> {
               headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.apiKey as string },
               body: JSON.stringify({
                 system_instruction: { parts: [{ text: req.system }] },
-                contents: [{ role: 'user', parts: [{ text: req.user }] }],
+                contents: [...(req.history ?? []).map((t) => ({ role: t.role === 'assistant' ? 'model' : 'user', parts: [{ text: t.content }] })), { role: 'user', parts: [{ text: req.user }] }],
                 generationConfig: {
                   temperature: req.temperature ?? 0.4,
                   maxOutputTokens: req.maxTokens,
@@ -121,13 +162,13 @@ export async function callGemini(req: GeminiRequest): Promise<GeminiResponse> {
             latencyMs: Date.now() - started,
             usage: u ? { inputTokens: u.promptTokenCount ?? null, outputTokens: u.candidatesTokenCount ?? null, reasoningTokens: u.thoughtsTokenCount ?? null } : null,
           };
-          logEvent('info', 'ai.call', { requestId: req.requestId, task: 'advisor', provider: 'gemini', model: result.model, attempts: result.attempts, latencyMs: result.latencyMs, finishReason: result.finishReason, inputTokens: result.usage?.inputTokens, outputTokens: result.usage?.outputTokens });
+          logEvent('info', 'ai.call', { requestId: req.requestId, task, provider: 'gemini', model: result.model, attempts: result.attempts, latencyMs: result.latencyMs, finishReason: result.finishReason, inputTokens: result.usage?.inputTokens, outputTokens: result.usage?.outputTokens });
           return result;
         } finally {
           clearTimeout(timer);
         }
-      }, POLICY, {
-        onRetry: ({ attempt, delayMs, error }) => logEvent('warn', 'ai.retry', { requestId: req.requestId, task: 'advisor', provider: 'gemini', attempt: attempt + 1, delayMs, kind: error.kind, status: error.status }),
+      }, policy, {
+        onRetry: ({ attempt, delayMs, error }) => logEvent('warn', 'ai.retry', { requestId: req.requestId, task, provider: 'gemini', attempt: attempt + 1, delayMs, kind: error.kind, status: error.status }),
       });
     });
     breaker.recordSuccess();
@@ -136,7 +177,7 @@ export async function callGemini(req: GeminiRequest): Promise<GeminiResponse> {
     if (err instanceof AiCallError) {
       if (HEALTH_FAILURES.has(err.kind)) breaker.recordFailure();
       else if (err.kind !== 'busy' && err.kind !== 'circuit_open') breaker.recordSuccess();
-      logEvent('warn', 'ai.call_failed', { requestId: req.requestId, task: 'advisor', provider: 'gemini', model: cfg.model, kind: err.kind, status: err.status, attempts, latencyMs: Date.now() - started });
+      logEvent('warn', 'ai.call_failed', { requestId: req.requestId, task, provider: 'gemini', model: cfg.model, kind: err.kind, status: err.status, attempts, latencyMs: Date.now() - started });
     }
     throw err;
   }
