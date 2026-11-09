@@ -66,5 +66,21 @@ check(r.code === 1 && /not accounted for in the manifest/.test(r.out), 'a topic 
 r = scratch((d) => edit(d, 'dsa', (m) => { m.topics = m.topics.filter((t: any) => t.name !== 'Hashing'); }));
 check(r.code === 1 && /not accounted for in the manifest/.test(r.out), 'dropping an existing topic (Hashing) from the manifest is rejected');
 
+// Full Topic Exam: the literal eligibility decision
+r = scratch((d) => edit(d, 'dsa', (m) => { delete m.topics.find((t: any) => t.name === 'Arrays').exam; }));
+check(r.code === 1 && /has no explicit exam.eligible decision/.test(r.out), 'an existing topic without a literal exam.eligible decision is rejected');
+
+r = scratch((d) => edit(d, 'dsa', (m) => { m.topics.find((t: any) => t.name === 'Hashing').exam.eligible = true; }));
+check(r.code === 1 && /exam.eligible=true contradicts/.test(r.out), 'marking the excluded visible extension (Hashing) eligible contradicts its own facts and is rejected');
+
+r = scratch((d) => edit(d, 'oop', (m) => { m.topics.find((t: any) => t.name === 'Inheritance').exam.eligible = 'yes'; }));
+check(r.code === 1 && /exam.eligible must be true or false/.test(r.out), 'a non-boolean exam.eligible is rejected');
+
+r = scratch((d) => edit(d, 'os', (m) => { m.topics.find((t: any) => t.name === 'Deadlocks').exam.reason = ''; }));
+check(r.code === 1 && /exam.reason is required/.test(r.out), 'an exam decision without a reason is rejected');
+
+r = scratch((d) => edit(d, 'spl', (m) => { m.topics.find((t: any) => t.name === 'Dynamic Memory').exam.eligible = true; }));
+check(r.code === 1 && /exam.eligible=true contradicts/.test(r.out), 'an inactive extension cannot be marked eligible');
+
 console.log(`\n${passed} passed, ${failed} failed (syllabus validator negative tests)`);
 process.exit(failed > 0 ? 1 : 0);

@@ -91,7 +91,7 @@ async function newStudent(tag: string) {
 async function resetTestDb() {
   const [{ current_database }] = (await prisma.$queryRawUnsafe('SELECT current_database()')) as { current_database: string }[];
   if (current_database !== 'minova_test') throw new Error(`REFUSING: connected to "${current_database}", not minova_test`);
-  const tables = (await prisma.$queryRawUnsafe(`SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'`)) as { tablename: string }[];
+  const tables = (await prisma.$queryRawUnsafe(`SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename NOT IN ('_prisma_migrations', 'AuditLog')`)) as { tablename: string }[];
   await prisma.$executeRawUnsafe(`TRUNCATE TABLE ${tables.map((t) => `"${t.tablename}"`).join(', ')} RESTART IDENTITY CASCADE`);
   return current_database;
 }
@@ -358,7 +358,7 @@ async function main() {
   check(!JSON.stringify(adv.json.report).includes('http') && JSON.stringify(adv.json.report).includes('[link removed]') && adv.json.report.weakTopicRelationships.length === 1, 'URLs are stripped and invented relationships are dropped');
   const sent = JSON.stringify(geminiCalls[0].body);
   const digestSent = JSON.parse(geminiCalls[0].body.contents[0].parts[0].text) as { topics: { topic: string; mastery: number; prerequisite: string | null }[] };
-  check(!sent.includes(V.user.id) && !sent.includes(V.user.email) && !sent.includes(V.user.name) && !sent.includes(V.user.studentId), 'only a de-identified digest is sent to Gemini (no id, email, name or student id)');
+  check(!sent.includes(V.user.id) && !sent.includes(V.user.email) && !sent.includes(V.user.name) && !sent.includes(V.user.studentId as string), 'only a de-identified digest is sent to Gemini (no id, email, name or student id)');
   check(digestSent.topics.find((t) => t.topic === 'Linked Lists')?.mastery === 30 && digestSent.topics.find((t) => t.topic === 'Linked Lists')?.prerequisite === 'Recursion' && digestSent.topics.find((t) => t.topic === 'Recursion')?.mastery === 25, 'the digest contains the real stored mastery numbers and the prerequisite link');
   check(geminiCalls[0].headers['x-goog-api-key'] === 'itest-gemini-key-SECRET-654321' && !geminiCalls[0].url.includes('itest-gemini-key'), 'the Gemini key travels in a header, never in the URL');
   check(!adv.text.includes('itest-gemini-key') && !adv.text.includes('itest-groq-key'), 'no API key appears in the advisor response');
@@ -368,7 +368,8 @@ async function main() {
   const cached = await api('POST', '/api/ai/advisor', V.token, { courseId: course.id });
   check(cached.json?.cached === true && geminiCalls.length === 0 && groqCalls.length === 0, 'the same data within 30 minutes is served from cache with no API call', `status=${cached.status} cached=${cached.json?.cached} gemini=${geminiCalls.length}`);
 
-  // Gemini output cut off -> labeled Groq fallback
+  // Gemini output cut off -> labeled Groq fallback (Groq answers advisor requests only when explicitly opted in)
+  process.env.ADVISOR_GROQ_FALLBACK = 'true';
   const W = await advisorStudent('W');
   resetCalls();
   mocks.gemini = () => geminiJson('{"summary":"cut', 'MAX_TOKENS');
@@ -400,6 +401,11 @@ async function main() {
   adv = await api('POST', '/api/ai/advisor', Z.token, { courseId: course.id });
   process.env.ADVISOR_GROQ_FALLBACK = '';
   check(adv.status === 503 && groqCalls.length === 0, 'with ADVISOR_GROQ_FALLBACK=false Groq is never used for the advisor');
+  const Z2 = await advisorStudent('Z2');
+  delete process.env.ADVISOR_GROQ_FALLBACK;
+  resetCalls();
+  adv = await api('POST', '/api/ai/advisor', Z2.token, { courseId: course.id });
+  check(adv.status === 503 && groqCalls.length === 0 && Array.isArray(adv.json?.insights?.weakTopics), 'DEFAULT (unset): Groq is never used for adaptive recommendations; the student still gets the result-based insights');
 
   // hourly cap + isolation
   const K = await advisorStudent('K');

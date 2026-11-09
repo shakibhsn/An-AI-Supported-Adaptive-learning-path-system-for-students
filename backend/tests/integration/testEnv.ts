@@ -34,6 +34,18 @@ process.env.JWT_SECRET = testEnv.JWT_SECRET || 'test-only-jwt-secret';
 process.env.NODE_ENV = 'test';
 process.env.LOG_IN_TESTS = 'true';
 
+// The server's real backend/.env may now switch the v2 features on and set pilot grading budgets (dotenv never overrides a variable that is already
+// defined, even as an empty string). Tests must not inherit them: default to OFF / unlimited unless a test sets its own value after this import.
+if (process.env.COURSE_EXAM_V2_ENABLED === undefined) process.env.COURSE_EXAM_V2_ENABLED = 'false';
+for (const k of ['GRADING_DAILY_REQUEST_BUDGET', 'GRADING_DAILY_TOKEN_BUDGET']) if (process.env[k] === undefined) process.env[k] = '';
+// The owner's .env selects ADAPTIVE_PROVIDER=groq. Suites run with the code DEFAULT (empty = Gemini-gated) unless they set it themselves.
+if (process.env.ADAPTIVE_PROVIDER === undefined) process.env.ADAPTIVE_PROVIDER = '';
+
+// Final Test: the production default is the Developer-managed question bank only and complexity-based durations. The LEGACY suites were written for the old
+// practice-question pool and a fixed duration; they keep that behaviour unless a test sets its own value after this import.
+if (process.env.FINAL_TEST_SOURCE === undefined) process.env.FINAL_TEST_SOURCE = 'legacy';
+if (process.env.FINAL_TEST_DURATION_MODE === undefined) process.env.FINAL_TEST_DURATION_MODE = 'fixed';
+
 // Fake provider endpoints/keys: tests mock these hosts, nothing real is contacted or billed.
 process.env.XAI_API_KEY = 'itest-groq-key-SECRET-123456';
 process.env.XAI_BASE_URL = 'https://groq.mock/v1';
@@ -44,6 +56,7 @@ process.env.GEMINI_BASE_URL = 'https://gemini.mock/v1beta';
 process.env.GEMINI_ADVISOR_ENABLED = 'true';
 process.env.GEMINI_VERIFICATION_FILE = path.join(os.tmpdir(), `gemini-verification-itest-${process.pid}.json`);
 process.env.LLM_PROVIDER = 'xai';
+process.env.GEMINI_RPM_LIMIT = process.env.GEMINI_RPM_LIMIT ?? '0';   // provider-wide Gemini budget off in tests (its own tests cover it)
 delete process.env.COMPARE_ENABLED;
 
 // Test-sized knobs (read at module load by the services).

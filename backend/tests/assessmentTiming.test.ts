@@ -27,9 +27,9 @@ check(c.timeLimitSeconds.EASY === 60 && c.timeLimitSeconds.HARD === 1800, 'limit
 process.env.ASSESSMENT_TIME_EASY_SECONDS = 'banana';
 check(timingConfig().timeLimitSeconds.EASY === 900, 'a malformed override falls back to the default instead of breaking exams');
 delete process.env.ASSESSMENT_TIME_EASY_SECONDS;
-check(timedAssessmentEnabled() === false, 'timed mode is OFF unless TIMED_ASSESSMENT_ENABLED=true');
+check(timedAssessmentEnabled() === false, 'Topic Assessments are never timed');
 process.env.TIMED_ASSESSMENT_ENABLED = 'true';
-check(timedAssessmentEnabled() === true, 'TIMED_ASSESSMENT_ENABLED=true switches it on');
+check(timedAssessmentEnabled() === false, 'the old TIMED_ASSESSMENT_ENABLED flag is ignored: Topic Assessments stay untimed (the timer now belongs to the Full Topic Exam only)');
 delete process.env.TIMED_ASSESSMENT_ENABLED;
 check(ASSESSMENT_CONFIG.QUESTIONS_PER_ASSESSMENT === 10 && ASSESSMENT_CONFIG.TYPE_MIX.MCQ === 6 && ASSESSMENT_CONFIG.TYPE_MIX.SHORT_ANSWER === 2 && ASSESSMENT_CONFIG.TYPE_MIX.PROBLEM_SOLVING === 2 && ASSESSMENT_CONFIG.EASY_PASS_THRESHOLD === 80 && ASSESSMENT_CONFIG.MEDIUM_PASS_THRESHOLD === 85, 'assessment structure and pass thresholds are unchanged (10 = 6+2+2, 80 / 85)');
 
