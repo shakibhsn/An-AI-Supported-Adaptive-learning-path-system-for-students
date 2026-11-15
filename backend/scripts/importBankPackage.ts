@@ -1,5 +1,7 @@
 /**
  * Loads the question-bank import package as UNVERIFIED / DRAFT questions. NOT approved to run on any database yet.
+ * NOT for the Topic Final Test drafts: this package comes from the PRACTICE pool (which must never become Final Test content) and it drops model answers.
+ * The Final Test drafts have their own guarded loader: scripts/importFinalTestDrafts.ts.
  *   npx tsx scripts/importBankPackage.ts --author-email=<developer email> --confirm-db=<db>                         # DRY RUN (default; reads only)
  *   npx tsx scripts/importBankPackage.ts --author-email=<e> --confirm-db=<db> --approved-for-db=<db> --apply         # writes
  * Guards: --confirm-db must equal the connected database; --apply needs --approved-for-db=<same db> (the owner's explicit approval); the 17 v2

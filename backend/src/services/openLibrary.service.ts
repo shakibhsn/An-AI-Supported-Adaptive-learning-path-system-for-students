@@ -14,7 +14,7 @@
  */
 
 const OPEN_LIBRARY_SEARCH_URL = 'https://openlibrary.org/search.json';
-const REQUEST_TIMEOUT_MS = 5000;
+const REQUEST_TIMEOUT_MS = 10000;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h - book metadata rarely changes
 const MAX_RESULTS = 5;
 
@@ -40,6 +40,9 @@ interface CacheEntry {
 }
 
 const cache = new Map<string, CacheEntry>();
+const inFlight = new Map<string, Promise<BookSearchResult>>();
+let openLibraryQueue: Promise<void> = Promise.resolve();
+let lastOpenLibraryRequestAt = 0;
 
 function cacheKey(courseName: string, topicName: string): string {
   return `${courseName.toLowerCase()}::${topicName.toLowerCase()}`;
@@ -83,14 +86,34 @@ export async function searchBooksForTopic(courseName: string, topicName: string)
   const key = cacheKey(courseName, topicName);
   const cached = cache.get(key);
   if (cached && cached.expiresAt > Date.now()) return cached.result;
+  const pending = inFlight.get(key);
+  if (pending) return pending;
 
-  const result = await fetchFromOpenLibrary(courseName, topicName);
-  // Cache a successful call (including a legitimate "no results") for the
-  // full TTL; never cache a failure, so the next request gets a fresh try.
-  if (!result.unavailable) {
-    cache.set(key, { result, expiresAt: Date.now() + CACHE_TTL_MS });
+  const lookup = enqueueOpenLibraryRequest(() => fetchFromOpenLibrary(courseName, topicName));
+  inFlight.set(key, lookup);
+  try {
+    const result = await lookup;
+    // Cache a successful call (including a legitimate "no results") for the
+    // full TTL; never cache a failure, so the next request gets a fresh try.
+    if (!result.unavailable) cache.set(key, { result, expiresAt: Date.now() + CACHE_TTL_MS });
+    return result;
+  } finally {
+    inFlight.delete(key);
   }
-  return result;
+}
+
+// Open Library's default allowance is one request per second. The materials
+// page asks for several topics at once, so serialize and space them instead
+// of sending a burst that gets rate-limited and leaves every book panel empty.
+function enqueueOpenLibraryRequest<T>(request: () => Promise<T>): Promise<T> {
+  const scheduled = openLibraryQueue.then(async () => {
+    const waitMs = Math.max(0, 1100 - (Date.now() - lastOpenLibraryRequestAt));
+    if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
+    lastOpenLibraryRequestAt = Date.now();
+    return request();
+  });
+  openLibraryQueue = scheduled.then(() => undefined, () => undefined);
+  return scheduled;
 }
 
 async function fetchFromOpenLibrary(courseName: string, topicName: string): Promise<BookSearchResult> {
@@ -100,7 +123,10 @@ async function fetchFromOpenLibrary(courseName: string, topicName: string): Prom
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'LearnSight/1.0 (educational learning path app)', Accept: 'application/json' },
+    });
     if (!res.ok) return { books: [], unavailable: true };
 
     const data = (await res.json()) as OpenLibrarySearchResponse;

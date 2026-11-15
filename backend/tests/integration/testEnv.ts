@@ -27,6 +27,16 @@ if (dbNameOf(testEnv.DATABASE_URL) !== 'minova_test') {
 if (devEnv.DATABASE_URL && dbNameOf(devEnv.DATABASE_URL) === dbNameOf(testEnv.DATABASE_URL)) {
   throw new Error('REFUSING TO RUN: the dev .env and .env.test point at the same database.');
 }
+// The isolated STAGING server (backend/staging) uses minova_test too, and its background grading workers would pick up a test's queued answers.
+// Tests and staging must never run at the same time: refuse while the staging process recorded in staging/run/server.pid is alive.
+{
+  const pidFile = path.join(__dirname, '../../staging/run/server.pid');
+  if (fs.existsSync(pidFile)) {
+    const pid = Number(fs.readFileSync(pidFile, 'utf8'));
+    let alive = false; try { process.kill(pid, 0); alive = true; } catch { /* not running */ }
+    if (alive) throw new Error(`REFUSING TO RUN: the staging server (pid ${pid}) is using minova_test. Stop it first: npx tsx staging/stopStaging.ts`);
+  }
+}
 
 // Overrides anything inherited from the shell; Prisma gives process env precedence over .env files.
 process.env.DATABASE_URL = testEnv.DATABASE_URL;

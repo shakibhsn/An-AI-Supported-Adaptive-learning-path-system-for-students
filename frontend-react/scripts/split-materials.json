@@ -1,0 +1,4 @@
+{ "source": "src/features/materials/pages/MaterialsPage.tsx", "headerTo": 22, "removeSource": true, "parts": [
+  { "file": "src/features/materials/utils/materialTypes.ts", "from": 24, "to": 33, "extra": [] },
+  { "file": "src/features/materials/components/MaterialRow.tsx", "from": 35, "to": 75, "extra": ["import { GROUPS, LANGUAGES, LANGUAGE_NAME, TYPE_META, isVideoType } from '@/features/materials/utils/materialTypes';"] },
+  { "file": "src/features/materials/pages/MaterialsPage.next.tsx", "from": 77, "to": 203, "extra": ["import { GROUPS, LANGUAGES, LANGUAGE_NAME, TYPE_META, isVideoType } from '@/features/materials/utils/materialTypes';", "import { MaterialRow } from '@/features/materials/components/MaterialRow';"] } ] }

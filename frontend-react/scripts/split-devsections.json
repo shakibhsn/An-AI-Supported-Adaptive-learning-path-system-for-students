@@ -1,0 +1,14 @@
+{
+  "source": "src/features/admin/sections/DevSections.tsx",
+  "headerTo": 6,
+  "removeSource": true,
+  "parts": [
+    { "file": "src/features/admin/shared/sectionProps.ts", "from": 8, "to": 9, "extra": [] },
+    { "file": "src/features/admin/overview/OverviewSection.tsx", "from": 11, "to": 45, "extra": ["import { topicName, type SectionProps } from '@/features/admin/shared/sectionProps';"] },
+    { "file": "src/features/admin/readiness/ReadinessSection.tsx", "from": 46, "to": 66, "extra": ["import { topicName, type SectionProps } from '@/features/admin/shared/sectionProps';"] },
+    { "file": "src/features/admin/config/ConfigSection.tsx", "from": 67, "to": 106, "extra": ["import { topicName, type SectionProps } from '@/features/admin/shared/sectionProps';"] },
+    { "file": "src/features/admin/grading/GradingSection.tsx", "from": 107, "to": 150, "extra": [] },
+    { "file": "src/features/admin/teacher-review/FinalTestReviewSection.tsx", "from": 151, "to": 196, "extra": [] },
+    { "file": "src/features/admin/audit/AuditSection.tsx", "from": 197, "to": 216, "extra": [] }
+  ]
+}

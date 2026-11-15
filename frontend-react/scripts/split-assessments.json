@@ -1,0 +1,8 @@
+{ "source": "src/features/assessments/pages/TopicAssessmentPage.tsx", "headerTo": 16, "removeSource": true, "parts": [
+  { "file": "src/features/assessments/utils/levels.ts", "from": 18, "to": 21, "extra": [] },
+  { "file": "src/features/assessments/utils/drafts.ts", "from": 23, "to": 29, "extra": [] },
+  { "file": "src/features/assessments/utils/resultFromReview.ts", "from": 31, "to": 34, "extra": [] },
+  { "file": "src/features/assessments/pages/TopicAssessmentPage.next.tsx", "from": 36, "to": 235, "extra": [
+    "import { LEVEL_BTN, ORDER, nameOf } from '@/features/assessments/utils/levels';",
+    "import { dropDraft, loadDraft, saveDraft, type Answer } from '@/features/assessments/utils/drafts';",
+    "import { resultFromReview } from '@/features/assessments/utils/resultFromReview';" ] } ] }

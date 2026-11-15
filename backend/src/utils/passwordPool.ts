@@ -3,7 +3,8 @@
  * Same library, same algorithm, same stored hashes - only WHERE the work runs changes. On the main thread 30 simultaneous logins would block every
  * other request (autosaves, timers, page loads) for several seconds; measured in tests/load (event-loop delay).
  *
- * PASSWORD_WORKERS: pool size (default min(4, CPUs - 1)); 0 = run on the main thread as before. If a worker cannot start or dies, the call falls back
+ * PASSWORD_WORKERS: pool size (default min(8, CPUs - 2), so two cores stay free for the request thread and the database; it was min(4, CPUs - 1), which
+ * made 30 simultaneous logins queue behind 4 threads. CPUs - 1 starved the request thread in a timer test, hence the extra core); 0 = run on the main thread as before. The hash cost (12) is NOT lowered. If a worker cannot start or dies, the call falls back
  * to the main thread, so login never breaks. Workers are unref'd: they never keep the process alive.
  */
 import os from 'os';
@@ -23,7 +24,7 @@ class PasswordPool {
   private pending = new Map<number, Job>();
   private seq = 0;
   private disabled = false;
-  private size(): number { const n = Number(process.env.PASSWORD_WORKERS); return Number.isFinite(n) && process.env.PASSWORD_WORKERS !== '' && process.env.PASSWORD_WORKERS !== undefined ? Math.max(0, Math.floor(n)) : Math.max(1, Math.min(4, os.cpus().length - 1)); }
+  private size(): number { const n = Number(process.env.PASSWORD_WORKERS); return Number.isFinite(n) && process.env.PASSWORD_WORKERS !== '' && process.env.PASSWORD_WORKERS !== undefined ? Math.max(0, Math.floor(n)) : Math.max(1, Math.min(8, os.cpus().length - 2)); }
   private start(): boolean {
     if (this.disabled) return false;
     if (this.workers.length) return true;

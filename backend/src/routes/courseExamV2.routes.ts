@@ -54,6 +54,7 @@ router.get('/dev/question-bank/questions/:questionId/versions', ...content, c.ve
 router.post('/dev/question-bank/questions/:questionId/versions', ...content, mutate, c.createVersion);
 router.post('/dev/question-bank/questions/:questionId/archive', ...content, mutate, c.archive);
 router.get('/dev/question-bank/versions/:versionId', ...content, c.getVersion);
+router.get('/dev/question-bank/versions/:versionId/reviews', ...content, c.reviewHistory);
 router.patch('/dev/question-bank/versions/:versionId', ...content, mutate, c.updateDraft);
 router.post('/dev/question-bank/versions/:versionId/verify', ...content, mutate, c.verify);
 router.post('/dev/question-bank/versions/:versionId/verify-exception', ...content, requireAdmin, mutate, c.verifyException);

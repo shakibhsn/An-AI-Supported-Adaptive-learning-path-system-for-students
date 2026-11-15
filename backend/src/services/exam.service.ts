@@ -35,8 +35,14 @@ import {
 import { ExamRules, ExamQuestionType, EXAM_QUESTION_TYPES, loadExamRules, totalRequested, computeFinalTestDuration } from './examConfig.service';
 import { getExamUnlock } from './examEligibility.service';
 import { selectExamQuestions, PoolQuestion } from './examSelection.service';
+import { finalTestGradingMode, newPendingGrading, blankAnswerGrading, needsReviewGrading, usableRubric, parseReference, totals, FtCriterion, FtReference, AnswerGrading } from './finalTestGradingCore';
+import { isQueued, isAwaitingGrade, provisionalResult, queueEstimate, analysisFor, hasGradingRecords, recommendationsFor } from './finalTestResult.service';
+import { isGeminiConfigured, isGeminiVerified } from './geminiClient';
+import { geminiDailyExhausted } from './geminiDailyBudget';
 
 const MAX_PARALLEL_GRADING = 3;
+/** An attempt in any of these states is still open: a student cannot start another one beside it. 'pending_review' = submitted, waiting for a human to confirm some marks. */
+const OPEN_STATUSES = ['in_progress', 'grading', 'pending_review'];
 const GRADING_DEADLINE_MS = 60000;
 
 export interface ExamServedQ {
@@ -50,6 +56,8 @@ export interface ExamServedQ {
   maxScore: number;
   estimatedMinutes?: number; // solving-time estimate used for the complexity-based duration (frozen in the snapshot)
   bankVersionId?: string; // set when the question came from the Developer-managed question bank: the exact published version served
+  rubric?: FtCriterion[]; // bank questions only: the marking rubric (kept on the server; never part of clientQuestion)
+  reference?: FtReference; // bank questions only: model answer / worked solution for the semantic grader (kept on the server)
   coding?: CodingServed; // CODING only: statement parts + SAMPLE cases (hidden cases are never stored here)
 }
 
@@ -106,9 +114,9 @@ export function rulesView(r: ExamRules) {
 export const finalTestSource = (): 'bank' | 'legacy' | 'both' => (process.env.FINAL_TEST_SOURCE === 'legacy' ? 'legacy' : process.env.FINAL_TEST_SOURCE === 'bank_then_legacy' ? 'both' : 'bank');
 async function loadBankPool(topicId: string): Promise<PoolQuestion[]> {
   try {
-    const rows = (await prisma.$queryRawUnsafe(`SELECT v.id AS "versionId", q."questionType", q.subtopic, v.stem, v.marks, v."expectedMinutes", v.rubric FROM "ExamQuestion" q JOIN "ExamQuestionVersion" v ON v.id=q."currentPublishedVersionId"
+    const rows = (await prisma.$queryRawUnsafe(`SELECT v.id AS "versionId", q."questionType", q.subtopic, v.stem, v.marks, v."expectedMinutes", v.rubric, v."workedSolution" FROM "ExamQuestion" q JOIN "ExamQuestionVersion" v ON v.id=q."currentPublishedVersionId"
       WHERE q."topicId"=$1 AND q.lifecycle='ACTIVE' AND v."verificationStatus"='VERIFIED' AND v."publicationStatus"='PUBLISHED' AND v."outlineStatus"='IN_OUTLINE' AND q."questionType" IN ('PROBLEM_SOLVING','SHORT_ANSWER')`, topicId)) as any[];
-    return rows.map((r) => ({ id: 'bank:' + r.versionId, question: r.stem, questionType: r.questionType, subtopic: r.subtopic ?? null, expectedConcepts: (Array.isArray(r.rubric) ? r.rubric : []).map((c: any) => String(c?.text ?? '')).filter(Boolean), maxScore: Number(r.marks), estimatedMinutes: Number(r.expectedMinutes) } as PoolQuestion));
+    return rows.map((r) => ({ id: 'bank:' + r.versionId, question: r.stem, questionType: r.questionType, subtopic: r.subtopic ?? null, expectedConcepts: (Array.isArray(r.rubric) ? r.rubric : []).map((c: any) => String(c?.text ?? '')).filter(Boolean), maxScore: Number(r.marks), estimatedMinutes: Number(r.expectedMinutes), rubric: r.rubric, reference: parseReference(r.workedSolution) } as unknown as PoolQuestion));
   } catch { return []; }      // the question-bank tables are not available: no bank questions
 }
 async function loadPool(topicId: string) {
@@ -166,8 +174,8 @@ export async function getExamState(userId: string, topicId: string) {
   const unlock = await getExamUnlock(userId, topicId);
   const done = await realCompleted(userId, topicId);
   const result = await prisma.topicExamResult.findUnique({ where: { userId_topicId: { userId, topicId } } });
-  let active = await prisma.examAttempt.findFirst({ where: { userId, topicId, isDevTest: false, status: { in: ['in_progress', 'grading'] } }, orderBy: { startedAt: 'desc' } });
-  if (active) { await settleIfDue(active.id); active = await prisma.examAttempt.findFirst({ where: { userId, topicId, isDevTest: false, status: { in: ['in_progress', 'grading'] } }, orderBy: { startedAt: 'desc' } }); }
+  let active = await prisma.examAttempt.findFirst({ where: { userId, topicId, isDevTest: false, status: { in: OPEN_STATUSES } }, orderBy: { startedAt: 'desc' } });
+  if (active) { await settleIfDue(active.id); active = await prisma.examAttempt.findFirst({ where: { userId, topicId, isDevTest: false, status: { in: OPEN_STATUSES } }, orderBy: { startedAt: 'desc' } }); }
   const used = done.length;
   const passed = !!result?.passed;
   const availability = unlock.unlocked ? await describeAvailability(topicId, rules) : null;
@@ -187,6 +195,8 @@ export async function getExamState(userId: string, topicId: string) {
     attempts: { used, remaining: Math.max(0, rules.maxAttempts - used), passed, bestPercentage: result?.bestPercentage ?? null, achievementTitle: result?.passed ? result.achievementTitle ?? rules.achievementTitle : null, availableAt: cooldownEnds && cooldownEnds.getTime() > clockNowMs() ? cooldownEnds.toISOString() : null },
     canStart: !!active || !blocked, blocked: active ? null : blocked,
     activeAttempt: active && active.status === 'in_progress' ? { id: active.id, ...timingView(active) } : null,
+    // submitted, but the result is not confirmed yet (being graded, or waiting for a teacher): the page shows "result pending", not a new start button
+    pendingResult: active && (active.status === 'grading' || active.status === 'pending_review') ? { attemptId: active.id, status: active.status } : null,
     lastAttempt: last ? { id: last.id, percentage: last.percentage, passed: last.passed, submittedAt: last.submittedAt?.toISOString() ?? null } : null,
     // display hint only (the page shows the developer panel when true); every /api/dev call is authorised again by the server
     devTools: await devToolsAllowedFor(userId),
@@ -208,7 +218,7 @@ export async function startExam(userId: string, topicId: string, opts: StartOpti
   const rules = isDev && opts.distributionOverride ? { ...baseRules, distribution: opts.distributionOverride } : baseRules;
 
   // an unfinished attempt is resumed, never duplicated (after settling it if its time already ran out)
-  const open = await prisma.examAttempt.findFirst({ where: { userId, topicId, isDevTest: isDev, status: { in: ['in_progress', 'grading'] } }, orderBy: { startedAt: 'desc' } });
+  const open = await prisma.examAttempt.findFirst({ where: { userId, topicId, isDevTest: isDev, status: { in: OPEN_STATUSES } }, orderBy: { startedAt: 'desc' } });
   if (open) {
     await settleIfDue(open.id);
     const again = await prisma.examAttempt.findUnique({ where: { id: open.id } });
@@ -247,7 +257,7 @@ export async function startExam(userId: string, topicId: string, opts: StartOpti
       const sh = shuffleOptions(q.options as { letter: string; text: string }[], String(q.correctAnswer).trim().toUpperCase());
       return { id: q.id, questionType: 'MCQ', question: q.question, subtopic: q.subtopic, options: sh.options, correctAnswer: sh.correctAnswer, maxScore: q.maxScore ?? 1 };
     }
-    return { id: q.id, questionType: q.questionType, question: q.question, subtopic: q.subtopic, expectedConcepts: (q.expectedConcepts as string[]).filter((c) => typeof c === 'string' && c.trim()), maxScore: q.maxScore ?? 1, ...(q.estimatedMinutes ? { estimatedMinutes: q.estimatedMinutes } : {}), ...(q.id.startsWith('bank:') ? { bankVersionId: q.id.slice(5) } : {}) };
+    return { id: q.id, questionType: q.questionType, question: q.question, subtopic: q.subtopic, expectedConcepts: (q.expectedConcepts as string[]).filter((c) => typeof c === 'string' && c.trim()), maxScore: q.maxScore ?? 1, ...(q.estimatedMinutes ? { estimatedMinutes: q.estimatedMinutes } : {}), ...(q.id.startsWith('bank:') ? { bankVersionId: q.id.slice(5), rubric: (q as unknown as { rubric?: FtCriterion[] }).rubric, reference: (q as unknown as { reference?: FtReference }).reference } : {}) };
   });
   const computed = computeFinalTestDuration(served.map((q) => ({ questionType: q.questionType, estimatedMinutes: q.estimatedMinutes })), rules.durationSeconds);
   const durationSeconds = opts.durationSecondsOverride && opts.durationSecondsOverride > 0 ? opts.durationSecondsOverride : computed.seconds;
@@ -257,7 +267,7 @@ export async function startExam(userId: string, topicId: string, opts: StartOpti
   const created = await prisma.$transaction(async (tx) => {
     // one writer per student+topic: the check-then-create below cannot race with a second tab/request
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${userId + ':' + topicId + ':' + (isDev ? 'dev' : 'real')}))`;
-    const existing = await tx.examAttempt.findFirst({ where: { userId, topicId, isDevTest: isDev, status: { in: ['in_progress', 'grading'] } } });
+    const existing = await tx.examAttempt.findFirst({ where: { userId, topicId, isDevTest: isDev, status: { in: OPEN_STATUSES } } });
     if (existing) return { id: existing.id, resumed: true };
     const n = await tx.examAttempt.count({ where: { userId, topicId, isDevTest: isDev, status: 'completed' } });
     const row = await tx.examAttempt.create({
@@ -288,7 +298,7 @@ export async function getAttemptView(userId: string, attemptId: string) {
   if (a.status === 'in_progress') {
     return { ...base, questions: served.map(clientQuestion), savedAnswers: savedMap(a), rev: a.rev, timing: timingView(a), tab: tabView(a), shortage: a.shortage };
   }
-  return { ...base, submitReason: a.submitReason, result: a.status === 'grading' ? null : await resultFor(a) };
+  return { ...base, submitReason: a.submitReason, result: a.status === 'grading' && !isQueued(a) ? null : await resultFor(a) };
 }
 
 // ------------------------------------------------------------------------------------------------------------
@@ -391,6 +401,7 @@ export async function answerWarning(userId: string, attemptId: string, choice: u
 export async function submitExam(userId: string, attemptId: string, finalAnswers: SaveItem[] = []): Promise<Result<{ result: unknown }>> {
   const a0 = await prisma.examAttempt.findUnique({ where: { id: attemptId } });
   if (!a0 || a0.userId !== userId) return fail(404, 'NOT_FOUND', 'Exam attempt not found.');
+  if (isAwaitingGrade(a0)) return { ok: true, result: await resultFor(a0) };   // a second click / retry: the same single provisional result, never a second grading
   if (a0.status === 'completed' || a0.status === 'expired') return { ok: true, result: await resultFor(a0) };
   if (a0.status === 'in_progress' && finalAnswers.length > 0) {
     // the last edits ride along with the submit; they obey the same deadline rules as an autosave
@@ -410,14 +421,38 @@ export async function submitExam(userId: string, attemptId: string, finalAnswers
   return fail(409, 'GRADING_IN_PROGRESS', 'Your exam is being graded. Please check again in a moment.');
 }
 
+/** The initial grading record of one written answer in semantic mode: blank = 0 marks; no usable rubric / provider not ready / review-only = straight to a human. */
+function queuedInitialGrading(q: ExamServedQ, text: string, mode: 'gemini' | 'review_only', gateReady: boolean, nowIso: string): AnswerGrading {
+  if (!text.trim()) return blankAnswerGrading(q.maxScore, nowIso);
+  const base = newPendingGrading(q.maxScore, nowIso);
+  if (!usableRubric(q.rubric, q.maxScore)) return needsReviewGrading(base, ['NO_USABLE_RUBRIC'], nowIso);
+  if (mode === 'review_only') return needsReviewGrading(base, ['REVIEW_ONLY_MODE'], nowIso);
+  if (!gateReady) return needsReviewGrading(base, [geminiDailyExhausted() ? 'QUOTA_EXHAUSTED' : 'PROVIDER_NOT_READY'], nowIso);
+  return base;
+}
+
+/** The graded list of a queued attempt, rebuilt from its STORED records (confirmed marks only) so completion never grades anything again. */
+function gradedFromStored(a: ExamAttempt, served: ExamServedQ[]) {
+  const stored = (a.results as unknown as Record<string, any>) || {};
+  return served.map((q) => {
+    const r = stored[q.id] || {};
+    if (r.notGraded) return { q, earned: 0, notGraded: true, result: r };
+    const g = r.grading as AnswerGrading | undefined;
+    const earned = g ? g.awarded ?? 0 : Number(r.earned) || 0;
+    const result = g ? { ...r, earned, feedback: g.feedback || r.feedback || '', source: g.provider === 'human' ? 'human' : g.provider === 'none' ? 'none' : 'llm', ...(g.provider && g.provider !== 'none' ? { provider: g.provider } : {}) } : r;
+    return { q, earned, notGraded: false, result };
+  });
+}
+
 function answersFromSaved(a: Pick<ExamAttempt, 'savedAnswers'>) {
   const out = new Map<string, { selectedAnswer?: string; answerText?: string }>();
   for (const [qid, v] of Object.entries((a.savedAnswers as unknown as Record<string, StoredAnswer>) || {})) out.set(qid, { selectedAnswer: v.selectedAnswer, answerText: v.answerText });
   return out;
 }
 
-export async function finalizeExam(attemptId: string, requested: SubmitReason): Promise<Result<{ result: unknown }>> {
-  const claim = await prisma.examAttempt.updateMany({ where: { id: attemptId, status: 'in_progress' }, data: { status: 'grading', gradingStartedAt: clockNow() } });
+export async function finalizeExam(attemptId: string, requested: SubmitReason, opts: { settled?: boolean } = {}): Promise<Result<{ result: unknown }>> {
+  // opts.settled: every answer of a queued attempt is now confirmed (by the grader or a human): complete it from the STORED grading records, no re-grading.
+  const claim = opts.settled ? { count: 1 } : await prisma.examAttempt.updateMany({ where: { id: attemptId, status: 'in_progress' }, data: { status: 'grading', gradingStartedAt: clockNow() } });
   if (claim.count !== 1) return fail(409, 'LOST', 'Another request is already finalising this exam.');
   try {
     const a = await prisma.examAttempt.findUniqueOrThrow({ where: { id: attemptId } });
@@ -427,10 +462,16 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason): 
     const answeredCount = countSavedAnswers(a.savedAnswers as never);
     const topic = await prisma.topic.findUnique({ where: { id: a.topicId }, select: { name: true, courseId: true } });
     const tab = { tabSwitchCount: a.tabSwitchCount, warningState: normalizeWarningState(a.warningState) as WarningState };
-    const common = { attemptId: a.id, topicId: a.topicId, topicName: topic?.name, attemptNumber: a.attemptNumber, isDevTest: a.isDevTest, ...tab, studentChoseSubmit: requested === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED', shortage: a.shortage };
+    const common0 = { attemptId: a.id, topicId: a.topicId, topicName: topic?.name, attemptNumber: a.attemptNumber, isDevTest: a.isDevTest, ...tab, studentChoseSubmit: requested === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED', shortage: a.shortage };
+    const common = (opts.settled && (a.resultSummary as { common?: unknown } | null)?.common ? (a.resultSummary as unknown as { common: typeof common0 }).common : common0);
+    // semantic grading is opt-in (FINAL_TEST_GRADING_PROVIDER); unset keeps the previous synchronous behaviour exactly
+    const gradingMode = finalTestGradingMode();
+    const queuedMode = gradingMode !== 'legacy' && served.some((q) => q.questionType === 'SHORT_ANSWER' || q.questionType === 'PROBLEM_SOLVING');
+    const nowIso = clockNow().toISOString();
+    const gateReady = isGeminiConfigured() && isGeminiVerified() && !geminiDailyExhausted();
 
     // automatic end with nothing saved: closed, not scored, no mastery / achievement / attempt used
-    if (isAuto(requested) && answeredCount === 0) {
+    if (!opts.settled && isAuto(requested) && answeredCount === 0) {
       const maxScore = served.reduce((x, q) => x + q.maxScore, 0);
       const payload = { ...common, status: 'expired', submitReason: 'EXPIRED_EMPTY', autoSubmitted: true, score: null, maxScore, percentage: null, passed: null, passPercentage: rules.passPercentage, notice: 'No answers were saved before the exam ended, so it was not scored and did not use one of your attempts.' };
       await prisma.examAttempt.update({ where: { id: a.id }, data: { status: 'expired', submittedAt: clockNow(), submitReason: 'EXPIRED_EMPTY', autoSubmitted: true, resultSummary: payload as never } });
@@ -440,7 +481,7 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason): 
 
     // grade
     const deadlineAt = Date.now() + GRADING_DEADLINE_MS;
-    const graded = await mapWithConcurrency(served, MAX_PARALLEL_GRADING, async (q) => {
+    const graded = opts.settled ? gradedFromStored(a, served) : await mapWithConcurrency(served, MAX_PARALLEL_GRADING, async (q) => {
       const sub = saved.get(q.id);
       if (q.questionType === 'CODING') {
         const g = await gradeCodingAnswer(q.id, q.maxScore, (a.savedAnswers as unknown as Record<string, { answerText?: string; language?: string }>)[q.id]);
@@ -451,6 +492,11 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason): 
         const sel = (sub?.selectedAnswer || '').trim().toUpperCase();
         const isCorrect = !!sel && sel === (q.correctAnswer || '').trim().toUpperCase();
         return { q, earned: isCorrect ? q.maxScore : 0, result: { questionType: q.questionType, selectedAnswer: sel || null, isCorrect, earned: isCorrect ? q.maxScore : 0, maxScore: q.maxScore } };
+      }
+      if (queuedMode) {   // semantic grading: nothing is graded inside this request; the answer is queued (or sent straight to review when it cannot be graded reliably)
+        const text0 = sub?.answerText || '';
+        const g = queuedInitialGrading(q, text0, gradingMode as 'gemini' | 'review_only', gateReady, nowIso);
+        return { q, earned: g.state === 'GRADED' ? g.awarded ?? 0 : 0, notGraded: false, result: { questionType: q.questionType, answerText: text0, earned: g.state === 'GRADED' ? g.awarded ?? 0 : null, maxScore: q.maxScore, feedback: g.feedback, source: g.state === 'GRADED' ? 'none' : 'queued', grading: g } };
       }
       const text = sub?.answerText || '';
       let earned = 0; let feedback = ''; let source: 'llm' | 'fallback' = 'fallback';
@@ -463,6 +509,23 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason): 
       }
       return { q, earned, result: { questionType: q.questionType, answerText: text, earned, maxScore: q.maxScore, feedback, source, ...(provider ? { provider } : {}) } };
     });
+
+    if (queuedMode && !opts.settled) {
+      const items = graded.filter((g) => !(g as { notGraded?: boolean }).notGraded).map((g) => { const gr = (g.result as { grading?: AnswerGrading }).grading; return gr ? { max: g.q.maxScore, awarded: gr.awarded, state: gr.state } : { max: g.q.maxScore, awarded: g.earned }; });
+      const t = totals(items);
+      if (t.pending > 0 || t.awaitingReview > 0) {
+        const queuedResults: Record<string, unknown> = {};
+        for (const g of graded) queuedResults[g.q.id] = g.result;
+        await prisma.examAttempt.update({ where: { id: a.id }, data: {
+          status: t.pending > 0 ? 'grading' : 'pending_review', results: queuedResults as never,
+          resultSummary: { queued: t.pending > 0, common, submitReason: requested, queuedAt: nowIso } as never,
+          submittedAt: clockNow(), submitReason: requested, autoSubmitted: isAuto(requested), gradingStartedAt: clockNow(),
+        } });
+        logEvent('info', 'exam.grading_queued', { attemptId: a.id, pending: t.pending, awaitingReview: t.awaitingReview, isDevTest: a.isDevTest });
+        return { ok: true, result: await resultFor(await prisma.examAttempt.findUniqueOrThrow({ where: { id: a.id } })) };
+      }
+      // everything settled at once (blank answers, multiple choice): complete normally below
+    }
 
     let earnedTotal = 0; let possibleTotal = 0;
     const results: Record<string, unknown> = {};
@@ -478,7 +541,11 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason): 
       t.earned += g.earned; t.possible += g.q.maxScore; t.total++; if (g.earned >= g.q.maxScore) t.correct++;
     }
     const percentage = possibleTotal > 0 ? Math.round((earnedTotal / possibleTotal) * 1000) / 10 : 0;
-    const passed = percentage >= rules.passPercentage;
+    // A written answer that only got the keyword estimate (AI unavailable) is NOT an official mark: like an ungraded coding question it makes the
+    // attempt provisional - no pass, no achievement, no best-result or mastery record.
+    const keywordEstimated = graded.filter((g) => (g.result as { provider?: string } | undefined)?.provider === 'keyword').length;
+    codingUngraded += keywordEstimated;
+    const passed = codingUngraded === 0 && percentage >= rules.passPercentage;
     const summary = summarizeResults(served.map((q) => ({ id: q.id, questionType: q.questionType, maxScore: q.maxScore })), results as never);
     const subtopicBreakdown = computeSubtopicBreakdown(entries);
     const weakSubtopics = identifyWeakSubtopics(subtopicBreakdown);
@@ -487,7 +554,7 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason): 
 
     // result + (for a real, passing attempt) achievement + the single mastery update, all or nothing
     const applied = await prisma.$transaction(async (tx) => {
-      const done = await tx.examAttempt.updateMany({ where: { id: a.id, status: 'grading' }, data: { status: 'completed' } });
+      const done = await tx.examAttempt.updateMany({ where: { id: a.id, status: { in: ['grading', 'pending_review'] } }, data: { status: 'completed' } });
       if (done.count !== 1) throw new Error('Exam attempt was not in the grading state when finalising.');
       let mastery: { previous: number | null; current: number; status: string } | null = null;
       let achievement: { title: string; message: string } | null = null;
@@ -519,10 +586,10 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason): 
         ...common, status: 'completed', submitReason: reason, autoSubmitted: isAuto(reason),
         score: Math.round(earnedTotal * 100) / 100, maxScore: possibleTotal, percentage, passed, passPercentage: rules.passPercentage,
         ...summary, byType, subtopicBreakdown, weakSubtopics, provisional: summary.isProvisional || codingUngraded > 0,
-        ...(codingUngraded > 0 ? { codingNotGraded: codingUngraded, notice: 'A coding question could not be graded because the code runner was unavailable. This result is provisional and no mastery or achievement was recorded.' } : {}),
+        ...(codingUngraded > 0 ? { codingNotGraded: codingUngraded - keywordEstimated, ...(keywordEstimated > 0 ? { keywordEstimated, gradingStatus: 'PROVISIONAL' } : {}), notice: keywordEstimated > 0 ? 'AI marking was unavailable for some written answers, so this result is a provisional estimate. No pass, mastery or achievement was recorded.' : 'A coding question could not be graded because the code runner was unavailable. This result is provisional and no mastery or achievement was recorded.' } : {}),
         achievement, mastery, masteryApplied: !a.isDevTest && passed && codingUngraded === 0,
       };
-      await tx.examAttempt.update({ where: { id: a.id }, data: { submittedAt: clockNow(), submitReason: reason, autoSubmitted: isAuto(reason), score: earnedTotal, maxScore: possibleTotal, percentage, passed, results: results as never, resultSummary: payload as never, masteryApplied: !a.isDevTest && passed } });
+      await tx.examAttempt.update({ where: { id: a.id }, data: { submittedAt: a.submittedAt ?? clockNow(), submitReason: reason, autoSubmitted: isAuto(reason), score: earnedTotal, maxScore: possibleTotal, percentage, passed, results: results as never, resultSummary: payload as never, masteryApplied: !a.isDevTest && passed } });
       return { payload, masteryChanged };
     }, { timeout: 15000 });
 
@@ -533,7 +600,7 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason): 
     logEvent('info', 'exam.finalized', { attemptId: a.id, percentage, passed, reason, isDevTest: a.isDevTest });
     return { ok: true, result: await resultFor(await prisma.examAttempt.findUniqueOrThrow({ where: { id: a.id } })) };
   } catch (err) {
-    await prisma.examAttempt.updateMany({ where: { id: attemptId, status: 'grading' }, data: { status: 'in_progress' } }).catch(() => undefined);
+    if (!opts.settled) await prisma.examAttempt.updateMany({ where: { id: attemptId, status: 'grading' }, data: { status: 'in_progress' } }).catch(() => undefined);   // a settled completion must never reopen the student's answers
     logEvent('error', 'exam.finalize_failed', { attemptId, errorMessage: err instanceof Error ? err.message : String(err) });
     throw err;
   }
@@ -547,6 +614,7 @@ export async function settleIfDue(attemptId: string, atMs = clockNowMs()): Promi
   const a = await prisma.examAttempt.findUnique({ where: { id: attemptId } });
   if (!a) return false;
   const cfg = timingConfig();
+  if (isAwaitingGrade(a)) return false; // queued for the semantic grader or waiting for a reviewer: owned by the grading worker, never handed back to the student
   if (a.status === 'grading' && a.gradingStartedAt && atMs - a.gradingStartedAt.getTime() > cfg.staleGradingMs) {
     await prisma.examAttempt.updateMany({ where: { id: a.id, status: 'grading' }, data: { status: 'in_progress' } }); // a crashed request: hand the claim back
     return settleIfDue(attemptId, atMs);
@@ -609,6 +677,7 @@ export async function resultFor(a: ExamAttempt) {
   const stored = (a.resultSummary as unknown as Record<string, unknown>) || {};
   const rules = a.configSnapshot as unknown as ExamRules;
   const testingSession = !!(a.configSnapshot as { testingOverrideId?: string } | null)?.testingOverrideId;   // a real student's Developer-granted testing session: never counted
+  if (isAwaitingGrade(a)) return provisionalResult(a, { testingSession, attempts: await attemptsInfo(a, rules), queue: await queueEstimate(a) });   // no percentage and no pass / fail until every answer is confirmed
   if (a.status === 'expired') return { ...stored, testingSession, reviewAvailable: false, attempts: await attemptsInfo(a, rules) };
   const info = await attemptsInfo(a, rules);
   const passed = a.passed === true;
@@ -625,14 +694,15 @@ export async function resultFor(a: ExamAttempt) {
     message: passed ? rules.passMessage : rules.supportMessage,
     achievement: passed && !testingSession ? { title: rules.achievementTitle, message: rules.passMessage } : null,
     improvement: passed ? [] : tips,
-    feedbackSource: 'AUTOMATIC',
+    feedbackSource: hasGradingRecords(a) ? 'AI_SEMANTIC' : 'AUTOMATIC',
+    ...(hasGradingRecords(a) ? { analysis: analysisFor(a), recommendations: await recommendationsFor(a) } : {}),
   };
 }
 
 export async function getReview(userId: string, attemptId: string): Promise<Result<{ review: unknown }>> {
   const a = await prisma.examAttempt.findUnique({ where: { id: attemptId } });
   if (!a || a.userId !== userId) return fail(404, 'NOT_FOUND', 'Exam attempt not found.');
-  if (a.status === 'in_progress' || a.status === 'grading') return fail(409, 'REVIEW_NOT_AVAILABLE', 'The review opens after you submit the exam.');
+  if (a.status === 'in_progress' || a.status === 'grading' || a.status === 'pending_review') return fail(409, 'REVIEW_NOT_AVAILABLE', 'The review opens after you submit the exam.');
   const rules = a.configSnapshot as unknown as ExamRules;
   const info = await attemptsInfo(a, rules);
   if (!reviewAllowed(rules, a, info.exhausted)) return fail(403, 'REVIEW_LOCKED', a.status === 'expired' ? 'This attempt was not scored, so there is nothing to review.' : 'The full answers and solutions open after you pass, or after you have used all of your attempts.');

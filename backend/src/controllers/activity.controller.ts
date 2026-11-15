@@ -31,9 +31,10 @@ export async function heartbeat(req: AuthenticatedRequest, res: Response) {
   if (!Number.isFinite(durationSeconds) || durationSeconds < 0) {
     return res.status(400).json({ error: 'durationSeconds must be a non-negative number.' });
   }
-  const row = await activity.heartbeatActivity(req.params.id, req.user.userId, durationSeconds);
-  if (!row) return res.status(404).json({ error: 'Activity not found.' });
-  return res.json({ id: row.id, durationSeconds: row.durationSeconds });
+  const out = await activity.heartbeatActivity(req.params.id, req.user.userId, durationSeconds);
+  if (!out) return res.status(404).json({ error: 'Activity not found.' });
+  // ignored = the span had already ended (a late or duplicate heartbeat): nothing was changed. clamped = the claim exceeded the real elapsed time.
+  return res.json({ id: out.row.id, durationSeconds: out.row.durationSeconds, ignored: out.ignored, clamped: out.clamped });
 }
 
 // POST /api/activity/:id/end  { durationSeconds }
@@ -43,9 +44,9 @@ export async function end(req: AuthenticatedRequest, res: Response) {
   if (!Number.isFinite(durationSeconds) || durationSeconds < 0) {
     return res.status(400).json({ error: 'durationSeconds must be a non-negative number.' });
   }
-  const row = await activity.endActivity(req.params.id, req.user.userId, durationSeconds);
-  if (!row) return res.status(404).json({ error: 'Activity not found.' });
-  return res.json({ id: row.id, durationSeconds: row.durationSeconds, endedAt: row.endedAt });
+  const out = await activity.endActivity(req.params.id, req.user.userId, durationSeconds);
+  if (!out) return res.status(404).json({ error: 'Activity not found.' });
+  return res.json({ id: out.row.id, durationSeconds: out.row.durationSeconds, endedAt: out.row.endedAt, ignored: out.ignored, clamped: out.clamped });
 }
 
 // POST /api/activity/instant  - one-shot event, no timer (external resource opened, AI interaction)

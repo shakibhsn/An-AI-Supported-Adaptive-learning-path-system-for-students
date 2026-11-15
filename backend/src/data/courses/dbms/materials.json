@@ -34,6 +34,33 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=dbms",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for Database Fundamentals.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "DBMS Complete Playlist ? Gate Smashers",
+      "description": "HI full-course playlist recommended for Database Fundamentals.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+      "provider": "YouTube (Gate Smashers)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for Database Fundamentals.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "ER Model": [
@@ -71,6 +98,24 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=dbms",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for ER Model.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for ER Model.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Relational Model": [
@@ -106,6 +151,33 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=dbms",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for Relational Model.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "DBMS Complete Playlist ? Gate Smashers",
+      "description": "HI full-course playlist recommended for Relational Model.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+      "provider": "YouTube (Gate Smashers)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for Relational Model.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "SQL": [
@@ -140,6 +212,33 @@
       "url": "https://leetcode.com/studyplan/top-sql-50/",
       "provider": "LeetCode",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for SQL.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "DBMS Complete Playlist ? Gate Smashers",
+      "description": "HI full-course playlist recommended for SQL.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+      "provider": "YouTube (Gate Smashers)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for SQL.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Relational Algebra": [
@@ -169,6 +268,24 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=dbms",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for Relational Algebra.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for Relational Algebra.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Functional Dependencies": [
@@ -204,6 +321,33 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=dbms",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for Functional Dependencies.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "DBMS Complete Playlist ? Gate Smashers",
+      "description": "HI full-course playlist recommended for Functional Dependencies.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+      "provider": "YouTube (Gate Smashers)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for Functional Dependencies.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Normalization": [
@@ -233,6 +377,24 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=dbms",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for Normalization.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for Normalization.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Transactions": [
@@ -268,6 +430,33 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=dbms",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for Transactions.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "DBMS Complete Playlist ? Gate Smashers",
+      "description": "HI full-course playlist recommended for Transactions.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+      "provider": "YouTube (Gate Smashers)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for Transactions.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Concurrency Control": [
@@ -305,6 +494,24 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=dbms",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for Concurrency Control.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for Concurrency Control.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Indexing": [
@@ -340,6 +547,33 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=dbms",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "DBMS Bangla Tutorials ? Complete Course",
+      "description": "BN full-course playlist recommended for Indexing.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "DBMS Complete Playlist ? Gate Smashers",
+      "description": "HI full-course playlist recommended for Indexing.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+      "provider": "YouTube (Gate Smashers)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
+    },
+    {
+      "title": "Database Management Systems ? Neso Academy",
+      "description": "EN full-course playlist recommended for Indexing.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static one-page frontend. Tailwind CSS is compiled at build time and embedded in index.html (no CDN at runtime).",
+  "scripts": {
+    "build:css": "node scripts/build-css.cjs",
+    "check:css": "node scripts/build-css.cjs --check",
+    "watch:css": "node scripts/build-css.cjs --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

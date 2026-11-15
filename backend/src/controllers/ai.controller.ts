@@ -92,9 +92,14 @@ export async function personalize(req: AuthenticatedRequest, res: Response) {
           orderBy: { sortOrder: 'asc' },
         })
       : Promise.resolve([]),
+    // Open Library lookups are spaced 1.1 s apart server-wide, so on a cold cache five of them would delay the plan by about 5 s. Each lookup gets a
+    // short budget; one that is not back in time is skipped for THIS plan but keeps running and fills the cache for the next one (no extra requests).
     Promise.all(bookLookupTopics.map(async (topicName) => ({
       topicName,
-      result: await searchBooksForTopic(course.name, topicName),
+      result: await Promise.race([
+        searchBooksForTopic(course.name, topicName),
+        new Promise<{ books: []; unavailable: true }>((resolve) => setTimeout(() => resolve({ books: [], unavailable: true }), Number(process.env.OPEN_LIBRARY_PLAN_BUDGET_MS) || 2500).unref?.()),
+      ]),
     }))),
   ]);
   const availableMaterials = [
@@ -363,10 +368,10 @@ export async function analyzeProgressEndpoint(req: AuthenticatedRequest, res: Re
 // unlocks or the learning path - it only reads progress and returns advice.
 export async function advisorEndpoint(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
-  const { courseId, refresh } = req.body as { courseId?: string; refresh?: boolean };
+  const { courseId, refresh, cacheOnly } = req.body as { courseId?: string; refresh?: boolean; cacheOnly?: boolean };
   if (!courseId || typeof courseId !== 'string') return res.status(400).json({ error: 'courseId is required.' });
 
-  const outcome = await getAdvisorReport({ userId: req.user.userId, courseId, refresh: refresh === true, requestId: req.id });
+  const outcome = await getAdvisorReport({ userId: req.user.userId, courseId, refresh: refresh === true, cacheOnly: cacheOnly === true, requestId: req.id });
   // insights = deterministic weak topics / next step from the student's OWN recorded results (no AI); present in every outcome but not_found.
   switch (outcome.kind) {
     case 'disabled':
@@ -375,6 +380,8 @@ export async function advisorEndpoint(req: AuthenticatedRequest, res: Response) 
       return res.status(404).json({ error: 'Course not found', requestId: req.id });
     case 'insufficient_data':
       return res.json({ success: true, enabled: true, report: null, message: outcome.insights.message, insights: outcome.insights, requestId: req.id });
+    case 'not_generated':
+      return res.json({ success: true, enabled: true, report: null, notGenerated: true, message: 'Press "Generate AI recommendations" for a personalised recommendation. Your priorities below come directly from your recorded results.', insights: outcome.insights, requestId: req.id });
     case 'rate_capped':
       return res.status(429).json({ success: false, enabled: true, code: 'ADVISOR_RATE_LIMITED', message: `You can generate up to ${outcome.limit} new recommendations per hour. Please try again later.`, insights: outcome.insights, requestId: req.id });
     case 'unavailable':

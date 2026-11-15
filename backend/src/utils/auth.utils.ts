@@ -4,8 +4,9 @@ import { passwordPool } from './passwordPool';
 
 const SALT_ROUNDS = 12;
 /**
- * Session (JWT) lifetime. Default 7 days. A pilot can shorten it without a schema change, e.g. JWT_EXPIRES_IN=12h, because logout does not yet
- * invalidate tokens server-side (that needs the proposed User.tokenVersion migration). Accepted: a number of seconds or <n>m / <n>h / <n>d.
+ * Session (JWT) lifetime. Default 7 days. A pilot can shorten it without a schema change, e.g. JWT_EXPIRES_IN=12h. Logout revokes the user's tokens
+ * server-side once the UserTokenVersion table exists (migration 20261114120000_token_revocation; see tokenRevocation.service); until then logout only
+ * discards the token on the device, so a shorter lifetime is the only server-side limit. Accepted: a number of seconds or <n>m / <n>h / <n>d.
  */
 export function jwtExpiresIn(): string | number {
   const v = (process.env.JWT_EXPIRES_IN || '').trim();
@@ -25,6 +26,8 @@ export async function verifyPassword(plain: string, hash: string): Promise<boole
 export interface JwtPayload {
   userId: string;
   email: string;
+  /** Token version the session was issued under (see tokenRevocation.service); missing = 0, so tokens issued before the feature stay valid until logout. */
+  tv?: number;
 }
 
 export function signToken(payload: JwtPayload): string {

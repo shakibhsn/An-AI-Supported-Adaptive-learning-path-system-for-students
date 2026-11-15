@@ -5,6 +5,7 @@ process.env.LLM_PROVIDER = 'xai';
 import { groqGradingProvider, groqTransport, mapAiError } from '../../src/services/v2/groqTransport';
 import { ProviderError } from '../../src/services/v2/gradingProvider';
 import { AiCallError } from '../../src/services/aiReliability';
+import { groqTpm } from '../../src/services/llm.service';
 import { rubricForMarks } from './fixtures';
 
 const realFetch = globalThis.fetch;
@@ -31,7 +32,8 @@ const say = origLog;
   check(sent.body.messages[1].content.includes('<student_answer>') && sent.body.max_tokens >= 600, 'the student answer is sent as quoted data with an output budget');
   check(sent.auth === 'Bearer DUMMY-KEY-FOR-TESTS-0123456789', 'the key is sent only in the Authorization header of the provider request');
 
-  const kind = async (status: number, body: unknown, headers: Record<string, string> = {}) => { calls = []; respond(status, body, headers); try { await groqTransport('s', 'u', 600); return 'no error'; } catch (e) { return `${(e as ProviderError).kind}${(e as ProviderError).retryAfterMs ? ':' + (e as ProviderError).retryAfterMs : ''}`; } };
+  // a 429 with retry-after now pauses every provider call until it has passed (no retry storm); each check here is independent, so the pause is cleared
+  const kind = async (status: number, body: unknown, headers: Record<string, string> = {}) => { calls = []; groqTpm.clearPause(); respond(status, body, headers); try { await groqTransport('s', 'u', 600); return 'no error'; } catch (e) { return `${(e as ProviderError).kind}${(e as ProviderError).retryAfterMs ? ':' + (e as ProviderError).retryAfterMs : ''}`; } };
   check((await kind(429, 'slow down', { 'retry-after': '7' })) === 'rate_limit:7000', 'HTTP 429 with retry-after 7 s becomes rate_limit with a 7000 ms wait');
   check((await kind(503, 'down')) === 'unavailable', 'HTTP 503 becomes unavailable');
   check((await kind(500, 'oops')) === 'unavailable', 'HTTP 500 becomes unavailable');

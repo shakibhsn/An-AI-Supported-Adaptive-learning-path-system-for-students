@@ -13,5 +13,6 @@ router.put('/assessment-attempts/:attemptId/answer', requireAuth, asyncHandler(a
 router.post('/assessment-attempts/:attemptId/visibility', requireAuth, asyncHandler(assessmentController.reportVisibility));
 router.post('/assessment-attempts/:attemptId/tab-warning', requireAuth, asyncHandler(assessmentController.confirmTabWarning));
 router.post('/assessment-attempts/:attemptId/submit', requireAuth, asyncHandler(assessmentController.submitAssessment));
+router.post('/assessment-attempts/:attemptId/regrade', requireAuth, asyncHandler(assessmentController.regradeAttemptHandler));
 
 export default router;

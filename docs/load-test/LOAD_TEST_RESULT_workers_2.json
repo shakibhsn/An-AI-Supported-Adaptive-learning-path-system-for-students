@@ -1,0 +1,297 @@
+{
+  "students": 30,
+  "wallSeconds": 23.5,
+  "requests": 1140,
+  "serverErrors5xx": 0,
+  "rateLimited429": 0,
+  "retriesAfter429": 0,
+  "networkErrors": 0,
+  "peakDbConnections": 11,
+  "fakeProviderCalls": 28,
+  "crossUserProbes": 120,
+  "leaks": 0,
+  "endpoints": [
+    {
+      "endpoint": "POST /auth/login",
+      "n": 30,
+      "p50": 16503,
+      "p95": 17440,
+      "max": 17444,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "POST /topics/:id/exam/start",
+      "n": 30,
+      "p50": 470,
+      "p95": 763,
+      "max": 776,
+      "statuses": {
+        "201": 30
+      }
+    },
+    {
+      "endpoint": "POST /assessment-attempts/:id/submit",
+      "n": 30,
+      "p50": 496,
+      "p95": 585,
+      "max": 608,
+      "statuses": {
+        "200": 28,
+        "409": 2
+      }
+    },
+    {
+      "endpoint": "POST /exam-attempts/:id/submit",
+      "n": 30,
+      "p50": 507,
+      "p95": 545,
+      "max": 546,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /progress",
+      "n": 30,
+      "p50": 449,
+      "p95": 528,
+      "max": 532,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "POST /assessment-attempts/:id/submit (duplicate)",
+      "n": 30,
+      "p50": 224,
+      "p95": 500,
+      "max": 509,
+      "statuses": {
+        "200": 2,
+        "409": 28
+      }
+    },
+    {
+      "endpoint": "POST /ai/chat",
+      "n": 90,
+      "p50": 297,
+      "p95": 482,
+      "max": 983,
+      "statuses": {
+        "200": 90
+      }
+    },
+    {
+      "endpoint": "GET /profile/focus",
+      "n": 30,
+      "p50": 355,
+      "p95": 420,
+      "max": 423,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /auth/me",
+      "n": 30,
+      "p50": 354,
+      "p95": 418,
+      "max": 419,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /profile/summary",
+      "n": 30,
+      "p50": 354,
+      "p95": 418,
+      "max": 420,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "POST /activity/:id/heartbeat",
+      "n": 30,
+      "p50": 108,
+      "p95": 414,
+      "max": 419,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /topics/:id/practice/next",
+      "n": 30,
+      "p50": 122,
+      "p95": 368,
+      "max": 447,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /profile/activity",
+      "n": 30,
+      "p50": 233,
+      "p95": 361,
+      "max": 362,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /courses",
+      "n": 30,
+      "p50": 229,
+      "p95": 349,
+      "max": 355,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /topics/:id/exam/state",
+      "n": 30,
+      "p50": 291,
+      "p95": 318,
+      "max": 324,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "POST /practice/submit",
+      "n": 30,
+      "p50": 269,
+      "p95": 317,
+      "max": 324,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "POST /diagnostic/submit",
+      "n": 30,
+      "p50": 182,
+      "p95": 280,
+      "max": 342,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "POST /assessment/start",
+      "n": 30,
+      "p50": 224,
+      "p95": 243,
+      "max": 246,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /courses/:id/materials",
+      "n": 30,
+      "p50": 151,
+      "p95": 242,
+      "max": 243,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "PUT /exam-attempts/:id/answer",
+      "n": 180,
+      "p50": 176,
+      "p95": 198,
+      "max": 209,
+      "statuses": {
+        "200": 180
+      }
+    },
+    {
+      "endpoint": "POST /activity/:id/end",
+      "n": 30,
+      "p50": 113,
+      "p95": 185,
+      "max": 223,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /exam-attempts/:id",
+      "n": 30,
+      "p50": 117,
+      "p95": 182,
+      "max": 200,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /courses/:id/diagnostic",
+      "n": 30,
+      "p50": 82,
+      "p95": 168,
+      "max": 170,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "GET /learning-path/:id",
+      "n": 30,
+      "p50": 107,
+      "p95": 166,
+      "max": 167,
+      "statuses": {
+        "404": 30
+      }
+    },
+    {
+      "endpoint": "GET /courses/:id/gaps",
+      "n": 30,
+      "p50": 103,
+      "p95": 164,
+      "max": 167,
+      "statuses": {
+        "400": 30
+      }
+    },
+    {
+      "endpoint": "POST /activity/start",
+      "n": 30,
+      "p50": 85,
+      "p95": 130,
+      "max": 131,
+      "statuses": {
+        "201": 30
+      }
+    },
+    {
+      "endpoint": "GET /courses/:id/topics",
+      "n": 30,
+      "p50": 95,
+      "p95": 112,
+      "max": 155,
+      "statuses": {
+        "200": 30
+      }
+    },
+    {
+      "endpoint": "cross-user probe",
+      "n": 120,
+      "p50": 7,
+      "p95": 9,
+      "max": 17,
+      "statuses": {
+        "404": 120
+      }
+    }
+  ]
+}

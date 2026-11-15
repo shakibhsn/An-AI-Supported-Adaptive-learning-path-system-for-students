@@ -1,0 +1,10 @@
+{ "source": "src/features/progress/pages/ProgressPage.tsx", "headerTo": 22, "removeSource": true, "parts": [
+  { "file": "src/features/progress/components/ProgressStats.tsx", "from": 24, "to": 58, "extra": [] },
+  { "file": "src/features/progress/components/PathHistorySection.tsx", "from": 60, "to": 84, "extra": [] },
+  { "file": "src/features/progress/components/LearningProfileSection.tsx", "from": 86, "to": 109, "extra": [] },
+  { "file": "src/features/progress/components/AnalyzeSection.tsx", "from": 111, "to": 132, "extra": [] },
+  { "file": "src/features/progress/pages/ProgressPage.next.tsx", "from": 134, "to": 191, "extra": [
+    "import { Stats } from '@/features/progress/components/ProgressStats';",
+    "import { PathHistorySection } from '@/features/progress/components/PathHistorySection';",
+    "import { LearningProfileSection } from '@/features/progress/components/LearningProfileSection';",
+    "import { AnalyzeSection } from '@/features/progress/components/AnalyzeSection';" ] } ] }

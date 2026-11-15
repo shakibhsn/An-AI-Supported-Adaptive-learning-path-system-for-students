@@ -4,6 +4,8 @@
  *
  *   npx tsx scripts/verifyGemini.ts                  (default: 60 s for the generation request)
  *   npx tsx scripts/verifyGemini.ts --timeout-ms=90000
+ *   Required for Google's real endpoint: --confirm-free-tier-project (Free Tier only; see the refusal message). Without it nothing is sent.
+ *   The generation request counts towards GEMINI_DAILY_REQUEST_LIMIT (default 100 per Pacific-time day).
  *
  * Stages are reported separately so a failure says exactly where it happened:
  *   1. model lookup (models.get, free): reachability, key accepted, model exists, generateContent supported, token limits;
@@ -18,6 +20,7 @@ import path from 'path';
 import { callGemini, geminiConfig } from '../src/services/geminiClient';
 import { verificationFilePath } from '../src/services/advisor.service';
 import { AiCallError } from '../src/services/aiReliability';
+import { geminiDailyLimit, isRealGeminiEndpoint } from '../src/services/geminiDailyBudget';
 
 const arg = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const LOOKUP_TIMEOUT_MS = 15000;
@@ -30,6 +33,14 @@ async function main() {
   const cfg = geminiConfig();
   if (!cfg.apiKey || !cfg.model) {
     console.error('GEMINI_API_KEY and GEMINI_MODEL must both be set in backend/.env.');
+    { process.exitCode = 2; return; }
+  }
+  // Free Tier only: refuse before ANY request unless the owner states the Google project was checked. This cannot prove the tier (no API call can);
+  // it forces the check. AI Studio -> Projects: the project behind this key must show the Free tier with no billing account linked.
+  if (isRealGeminiEndpoint(cfg.baseUrl) && !process.argv.includes('--confirm-free-tier-project')) {
+    console.error('REFUSING: no request was made. This project is meant to use the Gemini FREE TIER only.\n'
+      + 'Open AI Studio -> Projects and confirm the project behind this key shows the Free tier with NO billing account linked, then re-run with --confirm-free-tier-project.\n'
+      + `A local daily limit of ${geminiDailyLimit()} requests applies (GEMINI_DAILY_REQUEST_LIMIT), counting this script's generation request.`);
     { process.exitCode = 2; return; }
   }
   console.log(`Verifying Gemini model "${cfg.model}" at ${cfg.baseUrl.replace(/\?.*$/, '')}`);
@@ -83,6 +94,7 @@ async function main() {
     const where = kind === 'timeout'
       ? (/response timed out/.test(err!.message) ? 'Google started responding but the response did not finish in time (response stage)' : 'no response from Google arrived in time (request stage: connection or model still generating)')
       : kind === 'invalid_key' ? 'the key was rejected for generation'
+      : kind === 'quota_exhausted' ? 'the daily request limit is used up (our local GEMINI_DAILY_REQUEST_LIMIT, or Google\'s daily quota); try again after midnight Pacific time'
       : kind === 'rate_limited' ? 'quota or rate limit (HTTP 429)'
       : kind === 'unavailable' || kind === 'server_error' ? `Google returned a server error (HTTP ${err?.status ?? '?'})`
       : kind === 'bad_response' ? 'Google answered, but without usable text'

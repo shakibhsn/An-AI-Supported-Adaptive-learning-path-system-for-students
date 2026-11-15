@@ -4,7 +4,7 @@
  * line of defence; this service adds the rules the database cannot express (roles, checklist, daily cap, environment policy).
  */
 import { createHash } from 'crypto';
-import { Clock, SqlClient, fail, iso, newId, systemClock, tsOut } from './sql';
+import { Clock, ServiceError, SqlClient, fail, iso, newId, systemClock, tsOut } from './sql';
 import { normalizeText, validateRubric } from './rubric';
 
 export type ActorRole = 'DEVELOPER' | 'ADMIN';
@@ -45,6 +45,13 @@ function validateVersionInput(v: VersionInput, type: QuestionType): void {
   if (errs.length) fail('INVALID_RUBRIC', errs.join('; '));
   if (type === 'MCQ' && !(Array.isArray(v.options) && v.options.length >= 2)) fail('INVALID_OPTIONS', 'An MCQ needs at least two options.');
 }
+
+/** The SAME validation createQuestion runs, without writing anything (for import dry runs): the problem it would reject with, or [] when valid. */
+export function checkVersionInput(v: VersionInput, type: QuestionType): string[] {
+  try { validateVersionInput(v, type); return []; } catch (e) { return [e instanceof ServiceError ? `${e.code}: ${e.message}` : String((e as Error).message ?? e)]; }
+}
+/** The SAME stem fingerprint createQuestion uses for its per-course duplicate check. */
+export const stemHashOf = (s: string): string => hashStem(s);
 
 export async function createQuestion(db: SqlClient, actor: Actor, input: QuestionInput, clock: Clock = systemClock): Promise<{ questionId: string; versionId: string }> {
   needRole(actor);
@@ -257,6 +264,19 @@ export async function getVersion(db: SqlClient, versionId: string) {
   const r = await db.query<any>(`SELECT v.*, q."courseId", q."topicId", q."questionType", q.lifecycle FROM "ExamQuestionVersion" v JOIN "ExamQuestion" q ON q.id=v."questionId" WHERE v.id=$1`, [versionId]);
   if (!r.length) fail('NOT_FOUND', 'Version not found.', 404);
   return r[0];
+}
+
+/**
+ * Every review decision on ONE version, oldest first (read-only): who reviewed (the account's name when it is a real account), the outcome
+ * (APPROVED or CHANGES_REQUESTED), the note (the reason for a change request), the checklist and any audited exception. Also the author,
+ * because the author can never verify their own version.
+ */
+export async function reviewHistory(db: SqlClient, versionId: string) {
+  const v = await db.query<any>(`SELECT v.id, v."authorId", au.name AS "authorName", v."verificationStatus", v."publicationStatus", v."outlineStatus", v."outlineRef" FROM "ExamQuestionVersion" v LEFT JOIN "User" au ON au.id=v."authorId" WHERE v.id=$1`, [versionId]);
+  if (!v.length) fail('NOT_FOUND', 'Version not found.', 404);
+  const reviews = await db.query<any>(`SELECT r.outcome, r.note, r.checklist, r."exceptionId", r."reviewerId", u.name AS "reviewerName", ${tsOut('r.at', 'at')}
+    FROM "ExamQuestionVerification" r LEFT JOIN "User" u ON u.id=r."reviewerId" WHERE r."versionId"=$1 ORDER BY r.at, r.id`, [versionId]);
+  return { versionId, authorId: v[0].authorId, authorName: v[0].authorName ?? null, verificationStatus: v[0].verificationStatus, publicationStatus: v[0].publicationStatus, outlineStatus: v[0].outlineStatus, outlineRef: v[0].outlineRef ?? null, reviews };
 }
 
 export async function listVersions(db: SqlClient, questionId: string) {

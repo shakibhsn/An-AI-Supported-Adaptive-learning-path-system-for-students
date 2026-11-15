@@ -62,8 +62,14 @@ async function main() {
   check(k('https://youtu.be/').linkKind === 'CHANNEL' && k('https://www.youtube.com/watch').linkKind === 'CHANNEL', 'a YouTube URL with no id is not embeddable');
   check(k('https://www.geeksforgeeks.org/x').linkKind === 'EXTERNAL' && k('not a url').linkKind === 'EXTERNAL' && !k('https://evil.test/watch?v=1&u=youtube.com').embeddable, 'other sites and garbage: EXTERNAL, not embeddable');
   const NESO = 'https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O', GATE = 'https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p';
+  const REG_FILE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'materialLanguages.json'), 'utf8')) as { verified: Record<string, { language?: string; verifiedBy?: string; evidence?: string }> };
+  const OS_FILE = Object.values(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'courses', 'os', 'materials.json'), 'utf8')) as Record<string, { type: string; url: string; language?: string }[]>).flat();
+  const OS_LANG = new Map(OS_FILE.map((m) => [m.url, R.normalizeLanguage(m.language)] as const));
+  const expectLang = (url: string) => OS_LANG.get(url) ?? R.verifiedLanguageFor(url);   // a language written in the course data wins, otherwise a verified registry entry, otherwise none
+  const OS_TOTAL = OS_FILE.length, OS_PL = OS_FILE.filter((m) => m.type === 'PLAYLIST').length;   // expected numbers come from the course data itself
   R.setVerifiedLanguageRegistryForTests(null); // the real file on disk
-  check(R.verifiedLanguageFor(NESO) === null && R.verifiedLanguageFor(GATE) === null && R.verifiedLanguageFor('https://www.youtube.com/watch?v=anything') === null, 'the shipped registry is empty: no resource gets a language from its channel name (nothing is guessed)');
+  check(Object.values(REG_FILE.verified).every((e) => !!R.normalizeLanguage(e.language) && !!(e.verifiedBy || '').trim() && !!(e.evidence || '').trim()), 'every entry of the shipped registry has a valid language, a named verifier and the evidence used');
+  check(R.verifiedLanguageFor(NESO) === (R.normalizeLanguage(REG_FILE.verified[NESO]?.language) ?? null) && R.verifiedLanguageFor(GATE) === (R.normalizeLanguage(REG_FILE.verified[GATE]?.language) ?? null) && R.verifiedLanguageFor('https://www.youtube.com/watch?v=anything') === null, 'a language comes only from a verified registry entry for that exact URL; nothing is guessed from a channel name');
   R.setVerifiedLanguageRegistryForTests({
     [NESO]: { language: 'EN', verifiedBy: 'TEST FIXTURE', evidence: 'fixture' }, [GATE]: { language: 'HI', verifiedBy: 'TEST FIXTURE', evidence: 'fixture' },
     'u-no-verifier': { language: 'EN', verifiedBy: ' ', evidence: 'x' }, 'u-no-evidence': { language: 'EN', verifiedBy: 'me', evidence: '' }, 'u-bad-lang': { language: 'Klingon', verifiedBy: 'me', evidence: 'x' },
@@ -81,12 +87,12 @@ async function main() {
   const osData = loadAllCourses().find((c) => c.meta.code === 'OS')!;
   const os = await seedCourseContent(prisma, osData);
   const all = await api(`/api/courses/${os.courseId}/materials`, token);
-  check(all.status === 200 && all.json.flat.length === 36, 'OS materials load for a course seeded from its folder (36)');
+  check(all.status === 200 && all.json.flat.length === OS_TOTAL, 'OS materials load for a course seeded from its folder (every material of its data file)');
   check(all.json.flat.every((m: any) => 'language' in m && 'linkKind' in m && typeof m.embeddable === 'boolean'), 'every material reports language, linkKind and embeddable');
   const osVid = all.json.flat.filter((m: any) => m.type === 'PLAYLIST');
-  check(osVid.length === 18 && osVid.every((m: any) => m.linkKind === 'PLAYLIST' && m.embeddable), 'all 18 OS playlists are real playlists and embeddable');
-  const neso = osVid.filter((m: any) => /Neso/.test(m.provider)), gate = osVid.filter((m: any) => /Gate/.test(m.provider));
-  check(neso.every((m: any) => m.language === 'EN') && gate.every((m: any) => m.language === 'HI'), 'playlists with a verified registry entry are tagged (English / Hindi); seeded from the registry, not the channel');
+  check(osVid.length === OS_PL && osVid.every((m: any) => m.linkKind === 'PLAYLIST' && m.embeddable), 'every OS playlist is a real playlist and embeddable');
+  const neso = osVid.filter((m: any) => m.language === 'EN'), gate = osVid.filter((m: any) => m.language === 'HI'), bangla = osVid.filter((m: any) => m.language === 'BN');
+  check(osVid.every((m: any) => m.language === expectLang(m.url)), 'every playlist carries exactly the language written in the course data or given by a verified registry entry (or none); never guessed from the channel');
   check(all.json.flat.filter((m: any) => m.type === 'ARTICLE').every((m: any) => m.language === null), 'articles keep language null');
 
   const hi = await api(`/api/courses/${os.courseId}/materials?language=HI`, token);
@@ -94,7 +100,7 @@ async function main() {
   const bn = await api(`/api/courses/${os.courseId}/materials?language=BN`, token);
   check(hi.json.flat.length === gate.length && hi.json.flat.every((m: any) => m.language === 'HI'), 'Hindi filter returns only Hindi resources');
   check(en.json.flat.length === neso.length && en.json.flat.every((m: any) => m.language === 'EN'), 'English filter (given as a word) returns only English resources');
-  check(bn.status === 200 && bn.json.flat.length === 0 && bn.json.topics.length === 0, 'Bangla filter with no Bangla resources returns an empty list (no fake playlists)');
+  check(bn.status === 200 && bn.json.flat.length === bangla.length && bn.json.flat.every((m: any) => m.language === 'BN') && (bangla.length > 0 || bn.json.topics.length === 0), 'Bangla filter returns only the verified Bangla resources (an empty list when there are none: no fake playlists)');
   check((await api(`/api/courses/${os.courseId}/materials?language=klingon`, token)).status === 400, 'an unknown language is rejected (400)');
   check((await api(`/api/courses/${os.courseId}/materials`, null)).status === 401, 'unauthenticated: 401');
 
@@ -130,16 +136,16 @@ async function main() {
 
   const plan = await U.planChanges(prisma, true, ['OS']);
   const updates = plan.filter((c) => c.kind === 'UPDATE');
-  check(updates.length === 18 && plan.filter((c) => c.kind === 'INSERT').length === 0, 'dry run plans 18 in-place updates and no inserts for the stale OS slots');
+  check(updates.length === vids.length && plan.filter((c) => c.kind === 'INSERT').length === 0, 'dry run plans one in-place update per stale OS playlist slot and no inserts');
   const afterDry = await prisma.learningMaterial.count({ where: { courseId: os.courseId, url: { contains: 'playlist?list=' } } });
   check(afterDry === 0, 'a dry run writes nothing');
   check(!plan.some((c) => c.kind !== 'LANGUAGE' && (c as { id?: string }).id === spare.id), 'a valid hand-added link is never replaced (at most its empty language is filled)');
 
   await U.applyChanges(prisma, plan, true);
   const fixed = await prisma.learningMaterial.findMany({ where: { courseId: os.courseId, type: 'PLAYLIST' }, select: { id: true, url: true, language: true, provider: true } });
-  check(fixed.length === 18 && fixed.every((m) => R.classifyMaterialUrl(m.url).embeddable), 'after applying, all 18 OS playlists are embeddable playlists');
-  check(fixed.every((m) => (/Neso/.test(m.provider || '') ? m.language === 'EN' : m.language === 'HI')), 'and carry their language');
-  check(new Set(fixed.map((m) => m.id)).size === 18 && vids.every((v) => fixed.some((f) => f.id === v.id)), 'rows were updated in place (same ids)');
+  check(fixed.length === vids.length && fixed.every((m) => R.classifyMaterialUrl(m.url).embeddable), 'after applying, every OS playlist is an embeddable playlist');
+  check(fixed.every((m) => m.language === expectLang(m.url)), 'and carry their verified language (course data or registry)');
+  check(new Set(fixed.map((m) => m.id)).size === vids.length && vids.every((v) => fixed.some((f) => f.id === v.id)), 'rows were updated in place (same ids)');
   check((await prisma.learningMaterial.count({ where: { courseId: os.courseId } })) === beforeCount, 'no row was added or removed (no duplicates)');
   check((await prisma.materialCompletion.count({ where: { id: doneRow.id } })) === 1, "a student's completion stays attached");
   check(JSON.stringify(await prisma.learningMaterial.findMany({ where: { courseId: os.courseId, NOT: { type: { in: ['PLAYLIST', 'VIDEO'] } } }, orderBy: { id: 'asc' }, select: { id: true, title: true, url: true, language: true } })) === beforeNonVideo, 'articles / practice / documents are byte-identical');
@@ -157,7 +163,7 @@ async function main() {
   const ca = await seedCourseContent(prisma, caData);
   const caAll = (await api(`/api/courses/${ca.courseId}/materials`, token)).json.flat;
   const caChannels = caAll.filter((m: any) => m.linkKind === 'CHANNEL');
-  check(caAll.every((m: any) => m.language === null), 'CA seeded with the real (empty) registry: no resource received a guessed language');
+  check(caAll.every((m: any) => m.language === R.verifiedLanguageFor(m.url)), 'CA seeded with the real registry: no resource received a language that is not a verified entry (nothing guessed)');
   check(caChannels.length === 8 && caChannels.every((m: any) => !m.embeddable && (m.type === 'PLAYLIST' || m.type === 'VIDEO')), 'CA: the 8 unverified slots stay available as CHANNEL fallbacks (not embeddable, not presented as playlists)');
   check((await U.planChanges(prisma, true, ['CA'])).length === 0, 'CA seeded fresh from its folder has nothing stale');
 

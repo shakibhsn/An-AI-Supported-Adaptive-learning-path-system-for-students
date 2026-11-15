@@ -1,24 +1,33 @@
 import { Request, Response, NextFunction } from 'express';
 import { verifyToken, JwtPayload } from '../utils/auth.utils';
 import { logEvent } from '../utils/logger';
+import { isTokenRevoked } from '../services/tokenRevocation.service';
 
 export interface AuthenticatedRequest extends Request {
   user?: JwtPayload;
 }
 
-export function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+export async function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) {
     return res.status(401).json({ error: 'Unauthorized: missing bearer token' });
   }
 
   const token = header.slice('Bearer '.length);
+  let payload: JwtPayload;
   try {
-    req.user = verifyToken(token);
-    next();
+    payload = verifyToken(token);
   } catch {
     return res.status(401).json({ error: 'Unauthorized: invalid or expired token' });
   }
+  try {
+    // A logged-out session (its token version is older than the user's current one) is refused. No effect until the revocation table exists.
+    if (await isTokenRevoked(payload.userId, payload.tv)) return res.status(401).json({ error: 'Unauthorized: this session was signed out. Please log in again.' });
+  } catch (e) {
+    return next(e);   // the database could not be asked: do not guess (the error handler answers 503 for a database outage)
+  }
+  req.user = payload;
+  next();
 }
 
 export function errorHandler(err: Error, req: Request, res: Response, _next: NextFunction) {

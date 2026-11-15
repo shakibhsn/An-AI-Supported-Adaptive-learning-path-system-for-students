@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -7,6 +8,8 @@ import apiRoutes from './routes/index';
 import { errorHandler } from './middleware/auth.middleware';
 import { requestId } from './middleware/requestId.middleware';
 import { verifyToken } from './utils/auth.utils';
+import { staticGzip } from './utils/staticGzip';
+import { reactShellCsp } from './utils/csp';
 import { prisma } from './prisma';
 
 export const app = express();
@@ -23,11 +26,37 @@ if (process.env.TRUST_PROXY) {
 
 // Optional single-origin mode (SERVE_FRONTEND=true): the API also serves the one-page frontend at "/", so ONE tunnel (for example ngrok -> this port) carries
 // both the page and its /api calls, with no cross-origin traffic. Only index.html is served (no directory, no other files). Off by default.
-if (process.env.SERVE_FRONTEND === 'true') {
-  const frontendFile = path.join(process.env.FRONTEND_DIR ? path.resolve(process.env.FRONTEND_DIR) : path.resolve(process.cwd(), '..', 'frontend'), 'index.html');
+// React frontend (Phase 2), OFF BY DEFAULT: only when BOTH SERVE_FRONTEND=true and FRONTEND_MODE=react (and the build exists). The built app (frontend-react/dist, or
+// FRONTEND_REACT_DIR) is served at "/" with a fallback to its index.html for every non-API GET (client-side routes) and hashed /assets with a long cache. The classic page
+// stays reachable at /classic (same origin, same login token) so switching back is one environment variable. If the build is missing, the classic page is served as before.
+const reactDist = path.resolve(process.env.FRONTEND_REACT_DIR || path.join(process.cwd(), '..', 'frontend-react', 'dist'));
+const reactMode = process.env.SERVE_FRONTEND === 'true' && process.env.FRONTEND_MODE === 'react' && fs.existsSync(path.join(reactDist, 'index.html'));
+if (reactMode) {
+  const classicDir = process.env.FRONTEND_DIR ? path.resolve(process.env.FRONTEND_DIR) : path.resolve(process.cwd(), '..', 'frontend');
+  const pageHeaders = (res: express.Response) => { res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Referrer-Policy', 'no-referrer'); res.setHeader('X-Frame-Options', 'DENY'); };   // DENY: the login page and the app are never framed (clickjacking)
+  // The React shell gets a Content-Security-Policy. The classic page (inline script, Tailwind CDN) deliberately does NOT: it would break it.
+  const reactPageHeaders = (res: express.Response) => { pageHeaders(res); const csp = reactShellCsp(); if (csp) res.setHeader(process.env.CSP_REPORT_ONLY === 'true' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy', csp); };
+  app.get('/classic', (_req, res) => { pageHeaders(res); res.sendFile(path.join(classicDir, 'index.html')); });
+  for (const img of ['learnsight-logo.png', 'learnsight-mark.png']) app.get('/assets/' + img, (_req, res) => { res.setHeader('Cache-Control', 'public, max-age=86400'); res.sendFile(path.join(classicDir, 'assets', img)); });
+  app.use('/assets', staticGzip(path.join(reactDist, 'assets')));   // gzip of the hashed JS/CSS (zlib, cached); anything else falls through
+  app.use('/assets', express.static(path.join(reactDist, 'assets'), { index: false, immutable: true, maxAge: '1y' }));
+  app.get('/assets/*', (_req, res) => { res.status(404).json({ error: 'Not found' }); });   // a missing asset is a 404, never the app shell
+  app.get(/^\/(?!api(\/|$)|health(\/|$)|assets(\/|$)|classic$).*/,(_req, res) => { reactPageHeaders(res); res.sendFile(path.join(reactDist, 'index.html')); });
+}
+if (process.env.SERVE_FRONTEND === 'true' && !reactMode) {
+  const frontendDir = process.env.FRONTEND_DIR ? path.resolve(process.env.FRONTEND_DIR) : path.resolve(process.cwd(), '..', 'frontend');
+  const frontendFile = path.join(frontendDir, 'index.html');
   app.get(['/', '/index.html'], (_req, res) => {
     res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Referrer-Policy', 'no-referrer');   // the page needs inline script and the Tailwind CDN, so the API's strict CSP is not applied to this one file
     res.sendFile(frontendFile);
+  });
+  app.get('/assets/learnsight-logo.png', (_req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.sendFile(path.join(frontendDir, 'assets', 'learnsight-logo.png'));
+  });
+  app.get('/assets/learnsight-mark.png', (_req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.sendFile(path.join(frontendDir, 'assets', 'learnsight-mark.png'));
   });
 }
 

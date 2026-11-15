@@ -1,0 +1,7 @@
+{ "source": "src/features/admin/question-bank/DevBank.tsx", "headerTo": 9, "removeSource": true, "parts": [
+  { "file": "src/features/admin/question-bank/constants.ts", "from": 11, "to": 13, "extra": [] },
+  { "file": "src/features/admin/question-bank/Criteria.tsx", "from": 15, "to": 35, "extra": ["import { CHECKS, COMPLEXITY, type Crit } from '@/features/admin/question-bank/constants';"] },
+  { "file": "src/features/admin/question-bank/NewQuestion.tsx", "from": 37, "to": 60, "extra": ["import { CHECKS, COMPLEXITY, type Crit } from '@/features/admin/question-bank/constants';", "import { Criteria, toRubric } from '@/features/admin/question-bank/Criteria';"] },
+  { "file": "src/features/admin/question-bank/QuestionRow.tsx", "from": 62, "to": 189, "extra": ["import { CHECKS, COMPLEXITY, type Crit } from '@/features/admin/question-bank/constants';", "import { Criteria, toRubric } from '@/features/admin/question-bank/Criteria';", "import { OutlineForm } from '@/features/admin/question-bank/OutlineForm';"] },
+  { "file": "src/features/admin/question-bank/OutlineForm.tsx", "from": 191, "to": 200, "extra": [] },
+  { "file": "src/features/admin/question-bank/QuestionBankSection.tsx", "from": 202, "to": 231, "extra": ["import { NewQuestion } from '@/features/admin/question-bank/NewQuestion';", "import { QuestionRow } from '@/features/admin/question-bank/QuestionRow';"] } ] }

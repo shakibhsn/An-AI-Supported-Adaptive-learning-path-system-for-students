@@ -1,0 +1,3 @@
+{ "source": "src/app/layouts/AppShell.tsx", "headerTo": 13, "removeSource": true, "parts": [
+  { "file": "src/components/navigation/StudentNav.tsx", "from": 15, "to": 76, "extra": [] },
+  { "file": "src/app/layouts/AppShell.next.tsx", "from": 77, "to": 157, "extra": ["import { NavList, UserCard, sectionTitleFor } from '@/components/navigation/StudentNav';"] } ] }

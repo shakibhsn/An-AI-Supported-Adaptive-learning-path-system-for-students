@@ -24,6 +24,24 @@
       "url": "https://www.programiz.com/c-programming/c-data-types",
       "provider": "Programiz",
       "difficulty": "BEGINNER"
+    },
+    {
+      "title": "C Programming — Bangla (Bangla Coding Tutor)",
+      "description": "Beginner-friendly Bangla C programming playlist for the structured programming course.",
+      "type": "PLAYLIST",
+      "url": "https://youtube.com/playlist?list=PLdl6zXgLsy3zwNjSMiYlOZOr20sykTfgo",
+      "provider": "YouTube (Bangla Coding Tutor)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "C Language Tutorials — Hindi (CodeWithHarry)",
+      "description": "Beginner Hindi C programming lessons for the structured programming course.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLu0W_9lII9aiXlHcLx-mDH1Qul38wD3aR",
+      "provider": "YouTube (CodeWithHarry)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
     }
   ],
   "Pointers": [

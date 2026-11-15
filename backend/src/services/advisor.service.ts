@@ -156,15 +156,17 @@ export async function buildAdvisorDigest(userId: string, courseId: string): Prom
   if (!course) return null;
 
   const [topics, masteryRows, followUps, practice, week, activePath, assessments, finals, materials, completions] = await Promise.all([
-    prisma.topic.findMany({ where: { courseId }, include: { prerequisite: { select: { name: true } } } }),
-    prisma.topicMastery.findMany({ where: { userId, courseId } }),
-    prisma.followUpAttempt.findMany({ where: { userId, courseId }, orderBy: { completedAt: 'desc' } }),
+    // Every list below has a TOTAL order (ties broken by id). The digest is hashed to decide whether the evidence is unchanged, and Postgres does not
+    // guarantee row order, so an unordered or tied query could give the same evidence a different hash and cause a needless second provider call.
+    prisma.topic.findMany({ where: { courseId }, include: { prerequisite: { select: { name: true } } }, orderBy: [{ name: 'asc' }, { id: 'asc' }] }),
+    prisma.topicMastery.findMany({ where: { userId, courseId }, orderBy: [{ topicId: 'asc' }, { id: 'asc' }] }),
+    prisma.followUpAttempt.findMany({ where: { userId, courseId }, orderBy: [{ completedAt: 'desc' }, { id: 'desc' }] }),
     prisma.practiceQuestionAttempt.findMany({ where: { userId, topic: { courseId } }, select: { topicId: true, isCorrect: true } }),
     getActivitySummary(userId, { courseId, range: 'week' }),
     prisma.learningPath.findFirst({ where: { userId, courseId, status: 'active' }, include: { items: { include: { topic: { select: { name: true } } }, orderBy: { sequenceOrder: 'asc' } } } }),
     prisma.assessmentAttempt.findMany({ where: { userId, courseId, status: 'completed' }, select: { topicId: true, difficulty: true, percentage: true } }),
     prisma.examAttempt.findMany({ where: { userId, isDevTest: false, topic: { courseId }, status: 'completed' }, select: { topicId: true, percentage: true, passed: true } }),
-    prisma.learningMaterial.findMany({ where: { courseId, isActive: true }, orderBy: [{ topicId: 'asc' }, { sortOrder: 'asc' }], select: { id: true, topicId: true, title: true, type: true, difficulty: true, durationMinutes: true } }),
+    prisma.learningMaterial.findMany({ where: { courseId, isActive: true }, orderBy: [{ topicId: 'asc' }, { sortOrder: 'asc' }, { title: 'asc' }, { id: 'asc' }], select: { id: true, topicId: true, title: true, type: true, difficulty: true, durationMinutes: true } }),
     prisma.materialCompletion.findMany({ where: { userId, material: { courseId } }, select: { materialId: true } }),
   ]);
 
@@ -320,6 +322,7 @@ export type AdvisorOutcome =
   | { kind: 'insufficient_data'; insights: AdaptiveInsights }
   | { kind: 'rate_capped'; limit: number; insights: AdaptiveInsights }
   | { kind: 'unavailable'; insights: AdaptiveInsights }
+  | { kind: 'not_generated'; insights: AdaptiveInsights }
   | { kind: 'ok'; provider: 'gemini' | 'groq'; fallback: boolean; notice?: string; report: AdvisorReport; cached: boolean; unchanged?: boolean; generatedAt: string; interactionId: string; insights: AdaptiveInsights };
 
 const REFRESH_COOLDOWN_MS = 30 * 60 * 1000;          // same evidence: even "refresh" reuses a report this recent
@@ -332,7 +335,7 @@ const parseStored = (s: string): Stored | null => { try { const x = JSON.parse(s
 /** Older stored reports (before nextStep/materials existed) get the new fields as empty values. */
 const normalise = (rep: Partial<AdvisorReport>): AdvisorReport => ({ summary: rep.summary ?? '', nextStep: rep.nextStep ?? null, recommendedMaterials: rep.recommendedMaterials ?? [], nextGoal: rep.nextGoal ?? '', priorityTopics: rep.priorityTopics ?? [], weakTopicRelationships: rep.weakTopicRelationships ?? [], studyPlan: rep.studyPlan ?? [], encouragement: rep.encouragement ?? '' });
 
-export async function getAdvisorReport(opts: { userId: string; courseId: string; refresh?: boolean; requestId?: string }): Promise<AdvisorOutcome> {
+export async function getAdvisorReport(opts: { userId: string; courseId: string; refresh?: boolean; cacheOnly?: boolean; requestId?: string }): Promise<AdvisorOutcome> {
   const gate = advisorGate();
   // The student only ever sees their OWN evidence: userId comes from the verified session, never from the request body.
   const digest = await buildAdvisorDigest(opts.userId, opts.courseId);
@@ -352,6 +355,10 @@ export async function getAdvisorReport(opts: { userId: string; courseId: string;
   if (sameEvidence && sameStored && (!opts.refresh || Date.now() - sameEvidence.createdAt.getTime() < REFRESH_COOLDOWN_MS)) {
     return { kind: 'ok', provider: sameStored.provider, fallback: sameStored.fallback, notice: sameStored.fallback ? FALLBACK_NOTICE : undefined, report: normalise(sameStored.report), cached: true, unchanged: !!opts.refresh, generatedAt: sameEvidence.createdAt.toISOString(), interactionId: sameEvidence.id, insights };
   }
+
+  // Opening a page must never spend AI capacity: with cacheOnly the stored report is returned when there is one, otherwise only the free,
+  // result-based insights come back and the student chooses to generate the AI recommendation.
+  if (opts.cacheOnly) return { kind: 'not_generated', insights };
 
   const recent = await prisma.aIInteraction.count({ where: { userId: opts.userId, interactionType: 'advisor', createdAt: { gte: new Date(Date.now() - 60 * 60 * 1000) } } });
   if (recent >= HOURLY_CAP) return { kind: 'rate_capped', limit: HOURLY_CAP, insights };

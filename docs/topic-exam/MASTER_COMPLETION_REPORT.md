@@ -225,7 +225,7 @@ The first full run had 6 failures. The fixes were:
 - **Typecheck:** two browser globals were not declared in the new test file. They are now declared.
 - **Five browser suites:** `playlistUi`, `devExamE2e`, `realOriginE2e`, `finalTestBrowser` and `studentPortalBrowser` failed because the Tailwind CDN script did not load in time ("tailwind is not defined" / page-load timeouts). This was a network problem. Rerun results: 46/46, 27/27, 15/15, 49/49 and 39/39.
 
-**Risk to note:** the page depends on the Tailwind CDN at runtime. Before a pilot on campus Wi-Fi, consider bundling Tailwind locally (needs approval as a frontend build change).
+**Risk to note (resolved 2026-11-10):** the page depended on the Tailwind CDN at runtime. Tailwind is now compiled locally and embedded in `index.html`.
 
 ## 13. Files changed in this phase
 

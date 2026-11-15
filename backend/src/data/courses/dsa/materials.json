@@ -34,6 +34,24 @@
       "url": "https://leetcode.com/tag/array/",
       "provider": "LeetCode",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Full DSA Playlist — Bangla (Tamim Shahriar)",
+      "description": "Course-wide Bangla data structures and algorithms series; start from the first lesson.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLym69wpbTIIEOesltWGUsVnY9HDWbJit_",
+      "provider": "YouTube (Tamim Shahriar)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Data Structures and Algorithms Course — Hindi (CodeWithHarry)",
+      "description": "Structured Hindi DSA course covering core data structures and algorithms.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLu0W_9lII9ahIappRPN0MCAgtOu3lQjQi",
+      "provider": "YouTube (CodeWithHarry)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
     }
   ],
   "Linked Lists": [

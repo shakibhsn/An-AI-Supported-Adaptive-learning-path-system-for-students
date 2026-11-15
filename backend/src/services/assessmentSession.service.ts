@@ -189,13 +189,69 @@ export async function finalizeAttempt(input: FinalizeInput): Promise<FinalizeRes
   }
 }
 
+/** An answer result that was graded by the AI (or is an MCQ / empty answer) and therefore needs no review. */
+function isOfficialResult(r: unknown): boolean {
+  const x = r as { questionType?: string; source?: string; provisional?: boolean; answerText?: string } | undefined;
+  if (!x) return false;
+  if (x.provisional === true) return false;
+  if (x.questionType === 'MCQ') return true;
+  if (!x.answerText || !String(x.answerText).trim()) return true;   // nothing to grade: an empty answer is a real zero
+  return x.source === 'llm';
+}
+
+export type RegradeResult =
+  | { kind: 'not_found' }
+  | { kind: 'not_provisional'; status: string }
+  | { kind: 'busy' }
+  | { kind: 'graded'; payload: Record<string, unknown>; learningPath: unknown };
+
+const lastRegradeAt = new Map<string, number>();
+const REGRADE_COOLDOWN_MS = process.env.REGRADE_COOLDOWN_MS !== undefined && process.env.REGRADE_COOLDOWN_MS !== '' ? Math.max(0, Number(process.env.REGRADE_COOLDOWN_MS) || 0) : 20_000;
+
+/**
+ * Grades the provisional written answers of a 'pending_review' attempt again. Answers that were already AI-graded keep their grade.
+ * Safe to repeat: the claim pending_review -> grading is atomic (one caller wins, the rest get `busy`), the attempt is never duplicated,
+ * and mastery is blended exactly once - only when every answer is officially graded and the attempt becomes 'completed'.
+ * If the AI is still unavailable the attempt simply returns to 'pending_review' with the student's answers intact.
+ */
+export async function regradeAttempt(attemptId: string, userId: string, requestId?: string): Promise<RegradeResult> {
+  const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
+  if (!attempt || attempt.userId !== userId) return { kind: 'not_found' };
+  if (attempt.status !== 'pending_review') return { kind: 'not_provisional', status: attempt.status };
+  const nowT = Date.now();
+  const last = lastRegradeAt.get(attemptId) ?? 0;
+  if (nowT - last < REGRADE_COOLDOWN_MS) return { kind: 'busy' };
+
+  const claim = await prisma.assessmentAttempt.updateMany({ where: { id: attemptId, status: 'pending_review' }, data: { status: 'grading' } });
+  if (claim.count !== 1) return { kind: 'busy' };
+  lastRegradeAt.set(attemptId, nowT);
+  try {
+    const stored = ((attempt.answers as unknown as Record<string, { selectedAnswer?: string; answerText?: string }>) || {});
+    const answers: SubmittedAnswer[] = Object.entries(stored).map(([questionId, r]) => ({ questionId, ...(r.selectedAnswer !== undefined && r.selectedAnswer !== null ? { selectedAnswer: r.selectedAnswer } : {}), ...(r.answerText !== undefined ? { answerText: r.answerText } : {}) }));
+    const timing = await prisma.assessmentTiming.findUnique({ where: { attemptId } }).catch(() => null);
+    const tab: TabState = { count: timing?.tabSwitchCount ?? 0, warningState: normalizeWarningState(timing?.warningState) };
+    const reason = (timing?.submitReason as SubmitReason | null) ?? 'MANUAL';
+    const outcome = await gradeAndFinalize({ ...attempt, status: 'grading' }, answers, userId, { requestId, timing, reason, tab, reuse: stored as Record<string, unknown> });
+    let regen: Awaited<ReturnType<typeof regeneratePath>> | null = null;
+    if (outcome.masteryChanged) {
+      try { regen = await regeneratePath(attempt.userId, attempt.courseId); }
+      catch (err) { logEvent('error', 'assessment.path_regen_failed', { requestId, attemptId, errorMessage: err instanceof Error ? err.message : String(err) }); }
+    }
+    return { kind: 'graded', payload: outcome.payload, learningPath: regen && regen.status === 'ok' ? regen.path : null };
+  } catch (err) {
+    await prisma.assessmentAttempt.updateMany({ where: { id: attemptId, status: 'grading' }, data: { status: 'pending_review' } }).catch(() => undefined);
+    logEvent('error', 'assessment.regrade_failed', { requestId, attemptId, errorMessage: err instanceof Error ? err.message : String(err) });
+    throw err;
+  }
+}
+
 async function gradeAndFinalize(
   attempt: AssessmentAttempt,
   answers: SubmittedAnswer[],
   userId: string,
-  ctx: { requestId?: string; timing: AssessmentTiming | null; reason: SubmitReason; tab: TabState },
+  ctx: { requestId?: string; timing: AssessmentTiming | null; reason: SubmitReason; tab: TabState; reuse?: Record<string, unknown> },
 ) {
-  const { requestId, timing, reason, tab } = ctx;
+  const { requestId, timing, reason, tab, reuse } = ctx;
   const questionRows = await prisma.practiceQuestion.findMany({ where: { id: { in: attempt.questionIds as string[] } } });
   const dbById = new Map(questionRows.map((q) => [q.id, q])); // rubric only - unaffected by shuffle
   const servedList = (attempt.servedQuestions as ServedQ[]);
@@ -223,6 +279,12 @@ async function gradeAndFinalize(
 
     const answerText = submitted?.answerText || '';
     const expectedConcepts = ((q.expectedConcepts as string[]) || []);
+    // Regrade: an answer that was already officially AI-graded keeps its grade; only the provisional ones are sent again.
+    const kept = reuse?.[questionId];
+    if (kept && isOfficialResult(kept)) {
+      const k = kept as { earned: number };
+      return { maxScore, earned: Number(k.earned) || 0, subtopic: q.subtopic, result: kept };
+    }
     let earned = 0;
     let feedback = '';
     let source: 'llm' | 'fallback' = 'fallback';
@@ -241,12 +303,16 @@ async function gradeAndFinalize(
       } else {
         const fallback = keywordFallbackScore(answerText, expectedConcepts, maxScore);
         earned = fallback.earned;
-        feedback = 'AI evaluation was temporarily unavailable, so this was scored by keyword match against the expected concepts.';
+        feedback = 'AI marking was temporarily unavailable. This is a provisional estimate only; your answer is saved and will be marked properly when you request a re-check.';
         provider = 'keyword';
       }
     }
-    return { maxScore, earned, subtopic: q.subtopic, result: { questionType: q.questionType, answerText, earned, maxScore, feedback, source, ...(provider ? { provider } : {}) } as unknown };
+    const provisionalAnswer = !!answerText.trim() && source !== 'llm';
+    return { maxScore, earned, subtopic: q.subtopic, result: { questionType: q.questionType, answerText, earned, maxScore, feedback, source, ...(provider ? { provider } : {}), ...(provisionalAnswer ? { provisional: true } : {}) } as unknown };
   });
+  // Any written answer that the AI did not grade makes the WHOLE attempt provisional: it is saved and shown, but it is not an official
+  // result - no pass/unlock, no mastery change, no path change - until a re-check grades those answers.
+  const needsReview = graded.some((g) => !isOfficialResult(g.result));
 
   let earnedTotal = 0;
   let possibleTotal = 0;
@@ -267,7 +333,8 @@ async function gradeAndFinalize(
 
   const difficulty = attempt.difficulty as AssessDifficulty;
   const threshold = passThresholdFor(difficulty);
-  const passed = threshold === null ? null : percentage >= threshold;
+  // A provisional attempt has no official pass/fail and unlocks nothing; the real percentage is shown only as an estimate.
+  const passed = needsReview || threshold === null ? null : percentage >= threshold;
   const unlockedNext = passed ? nextDifficulty(difficulty) : null;
   const autoSubmitted = isAuto(reason);
   const topic = await prisma.topic.findUnique({ where: { id: attempt.topicId } });
@@ -276,9 +343,22 @@ async function gradeAndFinalize(
   const mastery = await prisma.$transaction(async (tx) => {
     const done = await tx.assessmentAttempt.updateMany({
       where: { id: attempt.id, status: 'grading' },
-      data: { status: 'completed', completedAt: clockNow(), score: earnedTotal, maxScore: possibleTotal, percentage, answers: perQuestionResults as never, subtopicBreakdown: subtopicBreakdown as never },
+      data: { status: needsReview ? 'pending_review' : 'completed', completedAt: clockNow(), score: earnedTotal, maxScore: possibleTotal, percentage, answers: perQuestionResults as never, subtopicBreakdown: subtopicBreakdown as never },
     });
     if (done.count !== 1) throw new Error('Assessment attempt was not in the grading state when finalising.');
+
+    if (needsReview) {
+      // PROVISIONAL: the answers and the estimate are stored, but mastery, unlocks and the learning path are untouched.
+      const payload = {
+        attemptId: attempt.id, topicId: attempt.topicId, topicName: topic?.name, difficulty, status: 'pending_review', gradingStatus: 'PROVISIONAL', official: false,
+        score: earnedTotal, maxScore: possibleTotal, percentage, passThreshold: threshold, passed: null, unlockedNextDifficulty: null,
+        subtopicBreakdown, weakSubtopics, results: perQuestionResults, masteryChanged: false, topicMastery: null,
+        notice: 'AI marking was unavailable for some written answers. Your answers are saved. This score is a provisional estimate and does not unlock the next level or change your mastery until the answers are marked. Use "Re-check marking" in a moment.',
+        ...(timing ? { submitReason: reason, resultFlag: autoSubmitted ? 'AUTO_SUBMITTED' : null, autoSubmitted, provisional: true, tabSwitchCount: tab.count, warningState: tab.warningState, studentChoseSubmit: reason === 'AUTO_SUBMITTED_TAB_SWITCH_CONFIRMATION_DECLINED', ...summary } : {}),
+      };
+      if (timing) await tx.assessmentTiming.update({ where: { id: timing.id }, data: { submitReason: reason, autoSubmitted, isProvisional: true, resultSummary: payload as never } });
+      return { masteryChanged: false, payload };
+    }
 
     const existingMastery = await tx.topicMastery.findUnique({ where: { userId_topicId: { userId, topicId: attempt.topicId } } });
     const previousMastery = existingMastery?.masteryPercentage ?? null;
@@ -292,7 +372,7 @@ async function gradeAndFinalize(
     });
 
     const payload = {
-      attemptId: attempt.id, topicId: attempt.topicId, topicName: topic?.name, difficulty, status: 'completed',
+      attemptId: attempt.id, topicId: attempt.topicId, topicName: topic?.name, difficulty, status: 'completed', gradingStatus: 'AI_GRADED', official: true,
       score: earnedTotal, maxScore: possibleTotal, percentage, passThreshold: threshold, passed, unlockedNextDifficulty: unlockedNext || null,
       subtopicBreakdown, weakSubtopics, results: perQuestionResults, masteryChanged,
       topicMastery: { previous: previousMastery, current: blended, status: classifyStatus(blended) },

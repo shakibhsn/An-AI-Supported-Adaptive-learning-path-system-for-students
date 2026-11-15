@@ -6,3 +6,6 @@ dist-test/
 DEMO_ACCOUNT.md
 .env.test
 .runtime/
+
+# staging run files (pid, log, local test credentials)
+staging/run/

@@ -1,4 +1,90 @@
 {
-  "_readme": "Verified spoken language per resource URL. A language is applied ONLY when an entry has a language (BN/HI/EN), a named verifier and the evidence used (e.g. 'listened to the first 3 videos'). Never add an entry from the channel name alone. Empty on purpose: nothing has been verified yet, so every resource's language stays NULL (shown only under 'All').",
-  "verified": {}
+  "_readme": "Verified spoken language per resource URL. A language is applied ONLY when an entry has a language (BN/HI/EN), a named verifier and the evidence used. Never add an entry from the channel name alone.",
+  "verified": {
+    "https://www.youtube.com/playlist?list=PLym69wpbTIIEOesltWGUsVnY9HDWbJit_": {
+      "language": "BN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "EbookFoundation free-courses-bn lists this exact 'Data Structures and Algorithms in Bangla' playlist by Tamim Shahriar; playlist title and language-specific catalog entry identify Bangla. https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-bn.md"
+    },
+    "https://www.youtube.com/playlist?list=PLu0W_9lII9ahIappRPN0MCAgtOu3lQjQi": {
+      "language": "HI",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "EbookFoundation free-courses-hi lists this exact 'Data Structures and Algorithms Course in Hindi' playlist by CodeWithHarry. https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-hi.md"
+    },
+    "https://www.youtube.com/playlist?list=PLy7uM3PHzMF1hnqhFGE4_A8qTUfFmZ_3y": {
+      "language": "BN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "EbookFoundation free-courses-bn lists this exact 'Object Oriented C++ | Bangla Tutorial' playlist by Online School. https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-bn.md"
+    },
+    "https://www.youtube.com/playlist?list=PLQEaRBV9gAFujcBWJhBT2XXsuMlIfETBy": {
+      "language": "HI",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "EbookFoundation free-courses-hi lists this exact 'Object Oriented Programming in C++' playlist by Coder Army under Hindi courses. https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-hi.md"
+    },
+    "https://youtube.com/playlist?list=PLdl6zXgLsy3zwNjSMiYlOZOr20sykTfgo": {
+      "language": "BN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "EbookFoundation free-courses-bn lists this exact 'C Programming Bangla Tutorial' playlist by Bangla Coding Tutor. https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-bn.md"
+    },
+    "https://www.youtube.com/playlist?list=PLu0W_9lII9aiXlHcLx-mDH1Qul38wD3aR": {
+      "language": "HI",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "EbookFoundation free-courses-hi lists this exact 'C Language Tutorials In Hindi' playlist by CodeWithHarry. https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-hi.md"
+    },
+    "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT": {
+      "language": "BN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "Playlist title identifies this as the complete Operating System course in Bangla. https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT"
+    },
+    "https://www.youtube.com/playlist?list=PLz8TdOA7NTzToibk7WXtD5qvBMnkZkwh7": {
+      "language": "BN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "Playlist title is DBMS/tutorials for beginners; Bengali course catalog lists a full DBMS Bangla playlist. https://www.coreknowledge.in/"
+    },
+    "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF": {
+      "language": "BN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "Playlist title is Computer organization and architecture; Bengali course catalog lists a complete Bangla Computer Architecture and Organization course. https://www.coreknowledge.in/"
+    },
+    "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O": {
+      "language": "EN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "Neso Academy's OS course is catalogued as English and links to this exact original playlist. https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O"
+    },
+    "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiyryTrbKHX1Sh9luYI0dhX": {
+      "language": "EN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "Neso Academy's DBMS course is explicitly catalogued as English and links to this exact original playlist. https://campusloop.space/courses/database-management-systems-dbms-neso-academy"
+    },
+    "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q": {
+      "language": "EN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "Neso Academy's COA course is catalogued as English and matches this exact playlist title. https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q"
+    },
+    "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p": {
+      "language": "HI",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "EbookFoundation free-courses-hi lists this exact Gate Smashers Operating System complete playlist under Hindi courses. https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-hi.md"
+    },
+    "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y": {
+      "language": "HI",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "Gate Smashers DBMS playlist is described as Hindi and this is its original playlist URL. https://campusloop.space/courses/dbms-database-management-system-complete-playlist-gate-smashers"
+    },
+    "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX": {
+      "language": "HI",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "EbookFoundation free-courses-hi lists this exact Gate Smashers Computer Organization and Architecture complete playlist under Hindi courses. https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-hi.md"
+    },
+    "https://www.youtube.com/playlist?list=PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR": {
+      "language": "EN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "This exact Neso Academy C Programming playlist is included in a programming resource catalogue as the English course. https://github.com/marcosgambeta/links"
+    },
+    "https://www.youtube.com/playlist?list=PLsyeobzWxl7oa1WO9n4cP3OY9nOtUcZIg": {
+      "language": "EN",
+      "verifiedBy": "LearnSight resource review (2026-11-13)",
+      "evidence": "This exact Telusko OOP in Java course is catalogued with English audio; its lessons cover class/object, encapsulation, inheritance and interfaces. https://donator.ge/en/courses/c/oop-in-java-tuczig"
+    }
+  }
 }

@@ -1,0 +1,8 @@
+{ "source": "src/features/profile/pages/ProfilePage.tsx", "headerTo": 25, "removeSource": true, "parts": [
+  { "file": "src/features/profile/utils/activity.ts", "from": 27, "to": 36, "extra": [] },
+  { "file": "src/features/profile/components/AccountSection.tsx", "from": 38, "to": 76, "extra": [] },
+  { "file": "src/features/profile/components/TopicMasterySection.tsx", "from": 78, "to": 105, "extra": [] },
+  { "file": "src/features/profile/pages/ProfilePage.next.tsx", "from": 107, "to": 210, "extra": [
+    "import { ACTIVITY_LABEL, dayLabelFor } from '@/features/profile/utils/activity';",
+    "import { AccountSection } from '@/features/profile/components/AccountSection';",
+    "import { TopicMasterySection } from '@/features/profile/components/TopicMasterySection';" ] } ] }

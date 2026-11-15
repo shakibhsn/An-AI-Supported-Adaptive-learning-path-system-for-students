@@ -4,6 +4,7 @@ import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import { getActivitySummary } from '../services/activity.service';
 import { reasonForWeakTopic, reasonForRevisionTopic } from '../services/recommendation.service';
 import { MasteryStatus } from '../services/mastery.service';
+import { getTopicCompletion } from '../services/topicCompletion.service';
 import { getPrerequisiteMap } from '../services/learningPath.service';
 import { MATERIAL_BASE_SELECT } from '../services/materialResource.service';
 
@@ -33,11 +34,14 @@ export async function getProfileSummary(req: AuthenticatedRequest, res: Response
     ? Math.round((masteryRows.reduce((sum, m) => sum + m.masteryPercentage, 0) / masteryRows.length) * 10) / 10
     : null;
 
+  const completion = await getTopicCompletion(userId);
   const coursesStudied = new Set(coursesTouched.flat().map((c) => c.courseId)).size;
   const topicsMastered = masteryRows.filter((m) => m.status === 'Mastered').length;
 
   return res.json({
-    overallProgress, // null if no mastery data yet - never fabricated
+    topicsCompleted: completion.overall.completed, // topics whose Final Test the student passed (existing completion rule)
+    topicsTotal: completion.overall.total,
+    overallProgress, // kept for API compatibility (the pages no longer show it); null if no mastery data yet - never fabricated
     learningTimeSeconds: activity.totalSeconds,
     coursesStudied,
     topicsStudied: masteryRows.length,

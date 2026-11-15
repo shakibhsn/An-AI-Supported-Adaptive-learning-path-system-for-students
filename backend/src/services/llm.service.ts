@@ -15,7 +15,8 @@
  */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { AiCallError, CircuitBreaker, ConcurrencyGate, RetryPolicy, classifyHttpStatus, clientCodeFor, parseRetryAfter, withRetry, RequestRateLimiter } from './aiReliability';
+import { createHash } from 'crypto';
+import { AiCallError, CircuitBreaker, ConcurrencyGate, InflightCoalescer, RetryPolicy, TokenRateLimiter, classifyHttpStatus, clientCodeFor, estimateTokens, parseLimitEnv, parseRetryAfter, withRetry, RequestRateLimiter } from './aiReliability';
 import { logEvent } from '../utils/logger';
 import { callGemini, geminiAdaptiveGate, isGeminiConfigured, isGeminiVerified } from './geminiClient';
 import { trimToCompleteSection, wantsBangla } from '../utils/textCompleteness';
@@ -134,6 +135,21 @@ const HEALTH_FAILURES = new Set(['timeout', 'unavailable', 'server_error', 'netw
 export const groqRpm = new RequestRateLimiter(process.env.GROQ_RPM_LIMIT !== undefined && process.env.GROQ_RPM_LIMIT !== '' ? Number(process.env.GROQ_RPM_LIMIT) : 28);
 const GRADING_TASKS = new Set<LlmTask>(['short_answer_eval', 'rubric_grade']);
 const gradingReserve = () => Math.ceil(groqRpm.limit * (1 - Math.min(1, Math.max(0, Number(process.env.GROQ_GRADING_SHARE ?? 0.75)))));
+const gradingShare = () => Math.min(1, Math.max(0, Number(process.env.GROQ_GRADING_SHARE ?? 0.75)));
+/**
+ * Provider-wide TOKEN budget per minute (GROQ_TPM_LIMIT; unset/0 = not configured). The live quota is NOT assumed: when unset, the limit the provider
+ * itself reports in `x-ratelimit-limit-tokens` is learned from its responses. Same grading share as the request budget.
+ */
+export const groqTpm = new TokenRateLimiter(parseLimitEnv(process.env.GROQ_TPM_LIMIT));
+/** Share of the output budget (maxTokens) assumed for the up-front token reservation; the real usage replaces it as soon as the reply arrives. */
+const OUT_RESERVE_FACTOR = (() => { const n = Number(process.env.GROQ_TPM_OUT_FACTOR); return Number.isFinite(n) && n > 0 && n <= 1 ? n : 0.5; })();
+/** Queue priority per task (0 = most important): active grading, then a student's own chat, then an explicit plan, then background analysis/advice. */
+export const TASK_PRIORITY: Record<LlmTask, number> = { short_answer_eval: 0, rubric_grade: 0, chat: 1, personalize: 2, adaptive_recommendation: 3, analyze: 3, advisor_fallback: 3 };
+/** Identical requests that are in flight at the same moment share ONE provider call (a double-click, a re-render, two tabs). */
+const inflight = new InflightCoalescer();
+export function aiCapacitySnapshot() {
+  return { rpm: { used: groqRpm.used(), limit: groqRpm.limit }, tpm: { used: groqTpm.used(), limit: groqTpm.limit, source: groqTpm.source, pausedMs: groqTpm.pausedForMs() }, inFlight: groqGate.inFlight, queued: groqGate.queued, coalescing: inflight.size, breaker: groqBreaker.state };
+}
 
 /**
  * Makes one non-streaming completion call to the configured provider.
@@ -142,6 +158,12 @@ const gradingReserve = () => Math.ceil(groqRpm.limit * (1 - Math.min(1, Math.max
  * It NEVER switches provider on failure.
  */
 export async function callLlm(req: LlmRequest): Promise<LlmResponse> {
+  const key = `${req.task}:${createHash('sha1').update(JSON.stringify([req.system, req.user, req.history ?? [], req.maxTokens, !!req.jsonMode])).digest('hex')}`;
+  if ((process.env.AI_COALESCE || '').toLowerCase() === 'off') return callLlmUncoalesced(req);   // measurement switch: synthetic load sends identical prompts that real students would not
+  return inflight.run(key, () => callLlmUncoalesced(req));
+}
+
+async function callLlmUncoalesced(req: LlmRequest): Promise<LlmResponse> {
   if (getProvider() === 'anthropic') return { ...(await callAnthropic(req)), provider: 'anthropic' };
   // Adaptive Learning Intelligence: once Gemini is enabled + verified, the learning-plan and progress-analysis tasks are Gemini's.
   if (ADAPTIVE_TASKS.has(req.task) && adaptiveProvider() === 'gemini' && geminiAdaptiveGate().ready) return callAdaptiveGemini(req);
@@ -255,11 +277,23 @@ async function callXai(req: LlmRequest): Promise<LlmResponse> {
   let attempts = 0;
 
   try {
-    if (!groqRpm.tryTake(GRADING_TASKS.has(req.task) ? gradingReserve() : 0)) throw new AiCallError('busy', 'AI request budget for this minute is used up');
+    // A provider that just said "rate limited, retry after N s" is left alone until then: callers fall back immediately instead of piling retries on it.
+    if (groqTpm.pausedForMs() > 0) throw new AiCallError('busy', `AI provider asked us to slow down; paused for ${Math.ceil(groqTpm.pausedForMs() / 1000)}s`);
+    const isGrading = GRADING_TASKS.has(req.task);
+    const promptTokens = estimateTokens(req.system + req.user + (req.history ?? []).map((h) => h.content).join(''));
+    const reserveTokens = promptTokens + Math.ceil(req.maxTokens * OUT_RESERVE_FACTOR);
+    if (!groqRpm.tryTake(isGrading ? gradingReserve() : 0)) throw new AiCallError('busy', 'AI request budget for this minute is used up');
     const response = await groqGate.run(async () => {
       groqBreaker.guard();
       return withRetry(async (attempt, remainingMs) => {
         attempts = attempt + 1;
+        // EVERY provider request counts against the budgets - a retry is a new request, not a free one (the first attempt already took its request slot above).
+        if (attempt > 0 && !groqRpm.tryTake(isGrading ? gradingReserve() : 0)) throw new AiCallError('busy', 'AI request budget for this minute is used up (retry not allowed)');
+        if (groqTpm.pausedForMs() > 0) throw new AiCallError('busy', 'AI provider asked us to slow down');
+        const reservation = groqTpm.tryReserve(reserveTokens, isGrading ? 1 - gradingShare() : 0);
+        if (!reservation) throw new AiCallError('busy', 'AI token budget for this minute is used up');
+        let settled = false;
+        const settle = (actual: number | null) => { if (!settled) { settled = true; groqTpm.settle(reservation, actual); } };
         const timeoutMs = Math.min(cfg.attemptTimeoutMs, Math.max(1000, remainingMs));
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -279,13 +313,16 @@ async function callXai(req: LlmRequest): Promise<LlmResponse> {
               signal: controller.signal,
             });
           } catch (err) {
-            if (controller.signal.aborted) throw new AiCallError('timeout', `Groq request timed out after ${timeoutMs}ms`);
+            if (controller.signal.aborted) { settle(reserveTokens); throw new AiCallError('timeout', `Groq request timed out after ${timeoutMs}ms`); }   // the provider may have counted it: keep the reservation
             throw new AiCallError('network', `Groq network error: ${err instanceof Error ? err.message : String(err)}`);
           }
+          groqTpm.observe(Number(res.headers.get('x-ratelimit-limit-tokens')) || undefined);
 
           if (!res.ok) {
             const detail = await res.text().catch(() => '');
-            throw classifyHttpStatus('Groq', res.status, detail, parseRetryAfter(res.headers.get('retry-after')));
+            const ra = parseRetryAfter(res.headers.get('retry-after'));
+            if (res.status === 429 && ra) groqTpm.pause(ra);   // the provider said when we may call again: nobody calls it before then (bounded to 60 s); without a retry-after the normal backoff applies
+            throw classifyHttpStatus('Groq', res.status, detail, ra);
           }
 
           let data: { choices?: { message?: { content?: string }; finish_reason?: string }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } };
@@ -297,6 +334,7 @@ async function callXai(req: LlmRequest): Promise<LlmResponse> {
           }
           const text = data.choices?.[0]?.message?.content;
           const finishReason = data.choices?.[0]?.finish_reason ?? null;
+          if (data.usage && (data.usage.prompt_tokens !== undefined || data.usage.completion_tokens !== undefined)) settle((data.usage.prompt_tokens ?? promptTokens) + (data.usage.completion_tokens ?? 0));   // real usage replaces the estimate
           if (!text || !text.trim()) throw new AiCallError('bad_response', `Groq response contained no message content (finish=${finishReason})`);
           logEvent('info', 'ai.call', { requestId: req.requestId, task: req.task, provider: 'groq', model: XAI_MODEL, attempts: attempt + 1, latencyMs: Date.now() - started, finishReason, inputTokens: data.usage?.prompt_tokens, outputTokens: data.usage?.completion_tokens });
           const num = (h: string) => { const v = Number(res.headers.get(h)); return res.headers.get(h) !== null && Number.isFinite(v) ? v : undefined; };
@@ -306,11 +344,12 @@ async function callXai(req: LlmRequest): Promise<LlmResponse> {
             rateHeaders: { limitTokens: num('x-ratelimit-limit-tokens'), remainingTokens: num('x-ratelimit-remaining-tokens') } } as LlmResponse;
         } finally {
           clearTimeout(timer);
+          settle(null);   // no-op when the real usage (or a kept reservation) was already recorded; otherwise the failed request releases its tokens
         }
       }, cfg.policy, {
         onRetry: ({ attempt, delayMs, error }) => logEvent('warn', 'ai.retry', { requestId: req.requestId, task: req.task, provider: 'groq', attempt: attempt + 1, delayMs, kind: error.kind, status: error.status }),
       });
-    });
+    }, TASK_PRIORITY[req.task] ?? 1);
     groqBreaker.recordSuccess();
     return response;
   } catch (err) {
@@ -407,7 +446,7 @@ const CHAT_STYLE_INSTRUCTIONS: Record<string, string> = {
 // rubric. Additive use of the SAME callLlm/provider transport already used
 // by personalize/chat/analyzeProgress above - no new provider, no change to
 // those three functions.
-const SHORT_ANSWER_EVAL_SYSTEM_PROMPT = `You are grading a student's short written answer to a computer science question, against a rubric of expected concepts.
+export const SHORT_ANSWER_EVAL_SYSTEM_PROMPT = `You are grading a student's short written answer to a computer science question, against a rubric of expected concepts.
 
 Score strictly based on how many of the expected concepts the student's answer actually demonstrates understanding of - do not reward answers that merely restate the question, and do not penalize different wording that still conveys the same concept.
 
@@ -688,6 +727,21 @@ export interface ShortAnswerEvalResult {
   errorCode?: ReturnType<typeof clientCodeFor>;
 }
 
+/** Strict structural check of a grading reply. Exported for tests. A tiny float overshoot (<= 1e-6) is tolerated; anything else outside the range is rejected. */
+export function validateShortAnswerReply(data: unknown, maxScore: number):
+  | { ok: true; earnedScore: number; matchedConcepts: string[]; feedback: string }
+  | { ok: false; problem: string } {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return { ok: false, problem: 'not an object' };
+  const d = data as { earnedScore?: unknown; matchedConcepts?: unknown; feedback?: unknown };
+  const raw = d.earnedScore;
+  const score = typeof raw === 'number' ? raw : typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : NaN;
+  if (!Number.isFinite(score)) return { ok: false, problem: 'earnedScore missing or not numeric' };
+  if (score < -1e-6 || score > maxScore + 1e-6) return { ok: false, problem: 'earnedScore outside the allowed range' };
+  if (typeof d.feedback !== 'string') return { ok: false, problem: 'feedback missing' };
+  if (!Array.isArray(d.matchedConcepts) || d.matchedConcepts.some((c) => typeof c !== 'string')) return { ok: false, problem: 'matchedConcepts missing or malformed' };
+  return { ok: true, earnedScore: Math.max(0, Math.min(maxScore, score)), matchedConcepts: d.matchedConcepts as string[], feedback: d.feedback };
+}
+
 export async function evaluateShortAnswer(input: ShortAnswerEvalInput, opts: LlmCallOptions = {}): Promise<ShortAnswerEvalResult> {
   try {
     const res = await callLlm({
@@ -701,14 +755,17 @@ export async function evaluateShortAnswer(input: ShortAnswerEvalInput, opts: Llm
     // A graded-JSON cut off mid-object must never be used as a score: report failure so the existing keyword fallback applies.
     if (res.truncated) throw new AiCallError('truncated_json', 'Grading response was cut off by the output limit');
     const data = extractJson(res.text) as { earnedScore?: number; matchedConcepts?: string[]; feedback?: string };
-    const earnedScore = Math.max(0, Math.min(input.maxScore, Number(data.earnedScore) || 0));
+    // A malformed reply is a grading FAILURE, never a successful zero (or a clamped guess): the caller marks the answer
+    // provisional and it can be graded again. Required: a finite numeric score inside [0, maxScore], a feedback string and a concepts array.
+    const validated = validateShortAnswerReply(data, input.maxScore);
+    if (!validated.ok) throw new AiCallError('bad_response', `Grading response was invalid: ${validated.problem}`);
     return {
       success: true,
       source: 'llm',
       provider: res.provider ?? 'groq',
-      earnedScore,
-      matchedConcepts: Array.isArray(data.matchedConcepts) ? data.matchedConcepts : [],
-      feedback: data.feedback || '',
+      earnedScore: validated.earnedScore,
+      matchedConcepts: validated.matchedConcepts,
+      feedback: validated.feedback,
     };
   } catch (err) {
     // Section 7: an AI failure must never break the assessment - the

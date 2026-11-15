@@ -7,6 +7,9 @@
  */
 
 import './integration/testEnv';
+// Every provider request (retries included) now counts against GROQ_RPM_LIMIT; this suite makes far more than 28 mock requests a minute and has no RPM
+// assertions (the limiter has its own tests: reliability.test.ts, aiCapacity.test.ts).
+if (process.env.GROQ_RPM_LIMIT === undefined) process.env.GROQ_RPM_LIMIT = '0';
 import fs from 'fs';
 import http from 'http';
 import express from 'express';

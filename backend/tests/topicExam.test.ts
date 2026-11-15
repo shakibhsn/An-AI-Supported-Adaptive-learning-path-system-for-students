@@ -6,6 +6,7 @@
  * Run: npm run test:exam
  */
 import './integration/testEnv';
+import './helpers/mockGradingProvider';   // AI marking is mocked (a keyword estimate is only provisional now)
 import http from 'http';
 import type { AddressInfo } from 'net';
 delete process.env.TIMED_ASSESSMENT_ENABLED;

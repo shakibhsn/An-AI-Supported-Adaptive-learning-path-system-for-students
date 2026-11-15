@@ -42,7 +42,7 @@ The audit script is `backend/scripts/pretestReadOnlyAudit.ts`. Every query runs 
 | Practice questions / active materials | 2,134 / 200 | 0 / 0 |
 | **Final Test question bank** | **empty: 0 published, 0 topics with a Final Test** | test fixtures |
 | Isolation checks | 0 official attempts by developers, 0 stuck in-progress attempts, 0 completed without a score | same |
-| Active testing grants | 10 topic-assessment + **1 course-exam** (left from earlier work) | 0 |
+| Active testing grants | 10 topic-assessment + **1 course-exam** (left from earlier work). **Correction (closure audit):** all 11 are stored as ACTIVE but have **expired** and were never used, so none can start a session. See `PRE_TESTING_CLOSURE.md` §5. | 0 |
 | Scratch databases | 12 `minova_restore_check_*` / `minova_exam_migration_check_*` copies (deleting them needs approval) | — |
 
 **Already covered by passing suites:**
@@ -132,7 +132,7 @@ Then: verify (a second Developer), set the outline status, and publish explicitl
 
 **Not claimed:** any capacity on a hosted server. Only the local 100-user test exists.
 
-**Campus-network risk:** Tailwind comes from an unversioned development build at `www.gstatic.com/antigravity/web/dev/tailwindcss.min.js`. If it's blocked or slow, pages are unstyled; this happened once in the regression run. Fonts come from Google Fonts and videos from the YouTube API. The planned Vite + Tailwind build removes the Tailwind runtime dependency.
+**Campus-network risk (resolved for Tailwind, 2026-11-10):** the page used to load Tailwind from an unversioned development build at `www.gstatic.com/antigravity/web/dev/tailwindcss.min.js`; if that was blocked or slow, pages were unstyled (this happened once in a regression run). Tailwind 3.4.17 is now compiled locally and embedded in `index.html`. Still external: Google Fonts (system-font fallback) and the YouTube player (link fallback).
 
 ## 6. Pilot readiness (Phase F): checklists only, nothing created
 

@@ -1,0 +1,12 @@
+{
+  "source": "src/features/admin/testing-access/DevTesting.tsx",
+  "headerTo": 4,
+  "removeSource": true,
+  "parts": [
+    { "file": "src/features/admin/testing-access/constants.ts", "from": 6, "to": 11, "extra": [] },
+    { "file": "src/features/admin/testing-access/AskInline.tsx", "from": 13, "to": 26, "extra": [] },
+    { "file": "src/features/admin/testing-access/TestingMonitor.tsx", "from": 27, "to": 90, "extra": ["import { DURATIONS, LEVELS, STATE_LABEL, STATE_TONE, idLine, lbl } from '@/features/admin/testing-access/constants';", "import { Ask } from '@/features/admin/testing-access/AskInline';"] },
+    { "file": "src/features/admin/testing-access/TestingAccessSection.tsx", "from": 91, "to": 209, "extra": ["import { DURATIONS, LEVELS, STATE_LABEL, STATE_TONE, idLine, lbl } from '@/features/admin/testing-access/constants';", "import { Ask } from '@/features/admin/testing-access/AskInline';", "import { Monitor } from '@/features/admin/testing-access/TestingMonitor';", "import { QuickGrant } from '@/features/admin/testing-access/QuickGrant';"] },
+    { "file": "src/features/admin/testing-access/QuickGrant.tsx", "from": 210, "to": 267, "extra": ["import { DURATIONS, LEVELS, STATE_LABEL, STATE_TONE, idLine, lbl } from '@/features/admin/testing-access/constants';", "import { Ask } from '@/features/admin/testing-access/AskInline';"] }
+  ]
+}

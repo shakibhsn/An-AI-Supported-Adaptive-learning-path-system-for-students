@@ -6,6 +6,7 @@ import {
   getExamState, startExam, getAttemptView, applyExamSaves, recordVisibility, answerWarning, submitExam, resultFor, getReview, SaveItem,
 } from '../services/exam.service';
 import { nowMs } from '../utils/clock';
+import { isAwaitingGrade } from '../services/finalTestResult.service';
 
 const UNAVAILABLE = 'The Full Topic Exam is not available yet. Nothing has been changed and your progress is safe. Please try again later.';
 
@@ -105,7 +106,7 @@ export async function result(req: AuthenticatedRequest, res: Response) {
   if (!(await ready(res))) return;
   const a = await prisma.examAttempt.findUnique({ where: { id: req.params.attemptId } });
   if (!a || a.userId !== req.user.userId) return res.status(404).json({ error: 'Exam attempt not found.' });
-  if (a.status !== 'completed' && a.status !== 'expired') return res.status(409).json({ code: 'RESULT_NOT_AVAILABLE', error: 'The result is available after you submit the exam.' });
+  if (a.status !== 'completed' && a.status !== 'expired' && !isAwaitingGrade(a)) return res.status(409).json({ code: 'RESULT_NOT_AVAILABLE', error: 'The result is available after you submit the exam.' });
   res.setHeader('Cache-Control', 'no-store');
   return res.json(await resultFor(a));
 }

@@ -134,7 +134,7 @@ const chatInput = { course: 'DSA', topic: 'Graphs', mastery: 40, learningPath: [
   geminiText = '{"earnedScore": 99, "matchedConcepts": [], "feedback": "too many"}';
   reset({ status: 503 }, { status: 200 });
   r = await llm.evaluateShortAnswer(SA);
-  check(r.success && r.provider === 'gemini' && r.earnedScore === SA.maxScore, 'SAFEGUARD: a Gemini score above the maximum is clamped exactly like a Groq score (5 of 5)');
+  check(!r.success, 'SAFEGUARD: a Gemini score above the maximum is rejected (a grading failure, not a guessed or clamped mark) exactly like a Groq score');
   geminiText = '{"earnedScore": 3, "matchedConcepts": ["b"], "feedback": "gemini ok"}';
   reset({ status: 503 }, { status: 200, body: { candidates: [{ content: { parts: [{ text: '{"earnedScore": 2' }] }, finishReason: 'MAX_TOKENS' }] } });
   geminiMode = { status: 200 }; const saveText = geminiText; geminiText = '{"earnedScore": 2';
@@ -196,7 +196,7 @@ const chatInput = { course: 'DSA', topic: 'Graphs', mastery: 40, learningPath: [
   // ================= budget + concurrency
   enable('short_answer_eval', { GEMINI_FALLBACK_RPM_LIMIT: '5' });
   reset({ status: 429 }, { status: 200, delayMs: 100 });
-  const many = await Promise.all(Array.from({ length: 20 }, () => llm.evaluateShortAnswer(SA)));
+  const many = await Promise.all(Array.from({ length: 20 }, (_, i) => llm.evaluateShortAnswer({ ...SA, studentAnswer: `${SA.studentAnswer} (student ${i})` })));   // distinct answers: identical in-flight requests are now shared
   const byGemini = many.filter((x) => x.success && x.provider === 'gemini').length, failedSafe = many.filter((x) => !x.success && x.source === 'fallback').length;
   check(calls.gemini === 5 && byGemini === 5 && failedSafe === 15, 'BUDGET: 20 concurrent gradings with Groq rate-limited -> exactly 5 Gemini calls (GEMINI_FALLBACK_RPM_LIMIT=5); the other 15 get the existing keyword path', JSON.stringify({ gem: calls.gemini, byGemini, failedSafe }));
   check(llm.groqRpm.limit === 0, 'GROQ UNCHANGED: the Groq per-minute limiter is untouched by the Gemini settings');

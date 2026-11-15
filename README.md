@@ -1,5 +1,8 @@
 An AI-Supported Adaptive Learning Path System for Students
 
+> **Product name: LearnSight. An AI Adaptive Learning Path System for Students** (United International University, Department of Computer Science & Engineering).
+> Setup, the 2026-11-11 UI update, the colour palette and the frontend rollback guide: [`docs/LEARNSIGHT_UI_AND_SETUP.md`](docs/LEARNSIGHT_UI_AND_SETUP.md).
+
 A real, working full-stack application: a student signs up, takes a diagnostic, gets a
 deterministically-computed adaptive learning path, studies curated materials, practices
 at a difficulty that adapts to their real performance, chats with a real LLM tutor, and

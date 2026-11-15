@@ -35,6 +35,24 @@
       "difficulty": "BEGINNER",
       "verifiedOn": "2026-11-04",
       "verifiedAs": "oEmbed: \"Computer Organization and Architecture (Complete Playlist)\" by Gate Smashers"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for Computer Organization Fundamentals.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for Computer Organization Fundamentals.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Number Systems and Data Representation": [
@@ -69,6 +87,33 @@
       "url": "https://www.geeksforgeeks.org/quizzes/computer-organization-and-architecture-gq/",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for Number Systems and Data Representation.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Gate Smashers",
+      "description": "HI full-course playlist recommended for Number Systems and Data Representation.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
+      "provider": "YouTube (Gate Smashers)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for Number Systems and Data Representation.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Digital Logic and Boolean Concepts": [
@@ -103,6 +148,33 @@
       "url": "https://www.geeksforgeeks.org/quizzes/computer-organization-and-architecture-gq/",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for Digital Logic and Boolean Concepts.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Gate Smashers",
+      "description": "HI full-course playlist recommended for Digital Logic and Boolean Concepts.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
+      "provider": "YouTube (Gate Smashers)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for Digital Logic and Boolean Concepts.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "CPU Organization": [
@@ -139,6 +211,24 @@
       "url": "https://www.geeksforgeeks.org/quizzes/computer-organization-and-architecture-gq/",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for CPU Organization.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for CPU Organization.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Instruction Set Architecture": [
@@ -175,6 +265,33 @@
       "url": "https://www.geeksforgeeks.org/quizzes/computer-organization-and-architecture-gq/",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for Instruction Set Architecture.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Gate Smashers",
+      "description": "HI full-course playlist recommended for Instruction Set Architecture.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX",
+      "provider": "YouTube (Gate Smashers)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for Instruction Set Architecture.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Memory Hierarchy": [
@@ -211,6 +328,24 @@
       "url": "https://www.geeksforgeeks.org/quizzes/computer-organization-and-architecture-gq/",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for Memory Hierarchy.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for Memory Hierarchy.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Cache Memory": [
@@ -247,6 +382,24 @@
       "url": "https://www.geeksforgeeks.org/quizzes/computer-organization-and-architecture-gq/",
       "provider": "GeeksforGeeks",
       "difficulty": "ADVANCED"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for Cache Memory.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for Cache Memory.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "I/O Organization": [
@@ -283,6 +436,24 @@
       "difficulty": "INTERMEDIATE",
       "verifiedOn": "2026-11-04",
       "verifiedAs": "oEmbed: \"Computer Organization and Architecture (Complete Playlist)\" by Gate Smashers"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for I/O Organization.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for I/O Organization.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Pipelining": [
@@ -319,6 +490,24 @@
       "url": "https://www.geeksforgeeks.org/quizzes/computer-organization-and-architecture-gq/",
       "provider": "GeeksforGeeks",
       "difficulty": "ADVANCED"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for Pipelining.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for Pipelining.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ],
   "Performance and Parallelism": [
@@ -355,6 +544,24 @@
       "url": "https://www.geeksforgeeks.org/quizzes/computer-organization-and-architecture-gq/",
       "provider": "GeeksforGeeks",
       "difficulty": "ADVANCED"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Bangla Tutorials",
+      "description": "BN full-course playlist recommended for Performance and Parallelism.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLz8TdOA7NTzQNlzLxRfsv2KexBzRSn3MF",
+      "provider": "YouTube",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Computer Organization and Architecture ? Neso Academy",
+      "description": "EN full-course playlist recommended for Performance and Parallelism.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "provider": "YouTube (Neso Academy)",
+      "difficulty": "BEGINNER",
+      "language": "EN"
     }
   ]
 }

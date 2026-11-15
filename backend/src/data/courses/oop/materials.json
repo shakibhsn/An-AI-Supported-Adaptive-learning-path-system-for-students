@@ -24,6 +24,24 @@
       "url": "https://www.programiz.com/java-programming/encapsulation",
       "provider": "Programiz",
       "difficulty": "BEGINNER"
+    },
+    {
+      "title": "Object-Oriented C++ — Bangla (Online School)",
+      "description": "Course-wide Bangla OOP playlist covering object-oriented C++ concepts.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLy7uM3PHzMF1hnqhFGE4_A8qTUfFmZ_3y",
+      "provider": "YouTube (Online School)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
+    },
+    {
+      "title": "Object-Oriented Programming in C++ — Hindi (Coder Army)",
+      "description": "Hindi playlist focused on object-oriented programming in C++.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLQEaRBV9gAFujcBWJhBT2XXsuMlIfETBy",
+      "provider": "YouTube (Coder Army)",
+      "difficulty": "BEGINNER",
+      "language": "HI"
     }
   ],
   "Access Modifiers": [

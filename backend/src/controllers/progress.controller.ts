@@ -1,11 +1,13 @@
 import { Request, Response } from 'express';
 import { prisma } from '../prisma';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
+import { getTopicCompletion } from '../services/topicCompletion.service';
 
 export async function getOverallProgress(req: AuthenticatedRequest, res: Response) {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
 
   const courses = await prisma.course.findMany();
+  const completion = await getTopicCompletion(req.user.userId);
   const results = [];
   for (const course of courses) {
     const mastery = await prisma.topicMastery.findMany({
@@ -28,6 +30,8 @@ export async function getOverallProgress(req: AuthenticatedRequest, res: Respons
       courseName: course.name,
       averageMastery: avg,
       topicsAssessed: mastery.length,
+      topicsCompleted: completion.byCourse[course.id]?.completed ?? 0,   // passed the topic's Final Test (existing completion rule)
+      topicsTotal: completion.byCourse[course.id]?.total ?? 0,
       materialsCompleted,
       diagnosticAttempts,
       practiceAttempts,

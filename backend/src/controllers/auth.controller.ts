@@ -4,8 +4,20 @@ import { hashPassword, verifyPassword, signToken } from '../utils/auth.utils';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import { planRegistration } from '../utils/registration';
 import { getRole } from '../services/userRole.service';
+import { currentTokenVersion, revokeAllTokens } from '../services/tokenRevocation.service';
 
 export async function register(req: Request, res: Response) {
+  // Public registration only creates student accounts. A role supplied by a
+  // client is never trusted; reject privileged-role requests with a clear
+  // message instead of silently creating a student account.
+  const requestedRole = typeof req.body?.role === 'string' ? req.body.role.trim().toUpperCase() : '';
+  if (requestedRole === 'DEVELOPER' || requestedRole === 'ADMIN') {
+    return res.status(409).json({
+      code: 'PRIVILEGED_ACCOUNT_EXISTS',
+      error: 'A Developer/Admin account is already configured. Public sign-up is for student accounts only.',
+    });
+  }
+
   const plan = planRegistration(req.body);
   if (!plan.ok) return res.status(400).json({ error: plan.error });
   const { name, studentId, email } = plan;
@@ -33,7 +45,7 @@ export async function register(req: Request, res: Response) {
     throw e;
   }
 
-  const token = signToken({ userId: user.id, email: user.email });
+  const token = signToken({ userId: user.id, email: user.email, tv: await currentTokenVersion(user.id) });
   return res.status(201).json({
     token,
     user: { id: user.id, name: user.name, studentId: user.studentId, email: user.email, role: await getRole(user.id) },
@@ -56,7 +68,7 @@ export async function login(req: Request, res: Response) {
     return res.status(401).json({ error: 'Invalid email or password.' });
   }
 
-  const token = signToken({ userId: user.id, email: user.email });
+  const token = signToken({ userId: user.id, email: user.email, tv: await currentTokenVersion(user.id) });
   return res.json({
     token,
     user: { id: user.id, name: user.name, studentId: user.studentId, email: user.email, role: await getRole(user.id) },
@@ -71,11 +83,12 @@ export async function me(req: AuthenticatedRequest, res: Response) {
   return res.json({ id: user.id, name: user.name, studentId: user.studentId, email: user.email, role: await getRole(user.id) });
 }
 
-export async function logout(_req: Request, res: Response) {
-  // JWTs are stateless - "logout" is a frontend concern (discard the
-  // token). This endpoint exists for API-shape completeness per the spec
-  // and as a hook point if a token-blocklist is added later.
-  return res.json({ message: 'Logged out.' });
+export async function logout(req: AuthenticatedRequest, res: Response) {
+  // The page discards its token; the server ALSO revokes this user's tokens (every device) once the UserTokenVersion table exists, so a copied or
+  // leaked token stops working. Before that migration this is the previous behaviour (the response is the same either way).
+  let revoked = false;
+  if (req.user) { try { revoked = (await revokeAllTokens(req.user.userId)) !== null; } catch { /* logout must always succeed for the student */ } }
+  return res.json({ message: 'Logged out.', revoked });
 }
 
 // Student Profile - change password. Reuses the exact same

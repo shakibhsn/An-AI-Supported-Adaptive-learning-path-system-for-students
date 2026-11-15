@@ -15,6 +15,7 @@ import fs from 'fs';
 import path from 'path';
 import { AiCallError, CircuitBreaker, ConcurrencyGate, RequestRateLimiter, RetryPolicy, classifyHttpStatus, parseRetryAfter, withRetry } from './aiReliability';
 import { logEvent } from '../utils/logger';
+import { geminiDailyLimit, isDailyQuota429, markGeminiDailyExhausted, takeGeminiDaily } from './geminiDailyBudget';
 
 export interface GeminiRequest {
   system: string;
@@ -113,6 +114,8 @@ export async function callGemini(req: GeminiRequest): Promise<GeminiResponse> {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
+          // Free Tier safeguard: every real request (retries included) is counted, and none is sent once the day's budget is used up
+          if (!takeGeminiDaily()) throw new AiCallError('quota_exhausted', `Gemini daily request limit (${geminiDailyLimit()}) reached; no more requests until the next Pacific-time day.`);
           let res: Response;
           try {
             res = await fetch(`${cfg.baseUrl}/models/${encodeURIComponent(cfg.model as string)}:generateContent`, {
@@ -133,7 +136,15 @@ export async function callGemini(req: GeminiRequest): Promise<GeminiResponse> {
             if (controller.signal.aborted) throw new AiCallError('timeout', `Gemini request timed out after ${timeoutMs}ms`);
             throw new AiCallError('network', `Gemini network error: ${err instanceof Error ? err.message : String(err)}`);
           }
-          if (!res.ok) throw classifyHttpStatus('Gemini', res.status, await res.text().catch(() => ''), parseRetryAfter(res.headers.get('retry-after')));
+          if (!res.ok) {
+            const errBody = await res.text().catch(() => '');
+            // HTTP 429: a DAILY quota is gone -> stop at once and for the rest of the day; a per-minute limit stays a retryable rate limit
+            if (res.status === 429 && isDailyQuota429(errBody)) {
+              markGeminiDailyExhausted();
+              throw new AiCallError('quota_exhausted', 'Gemini daily quota exhausted (HTTP 429); no more requests until the next Pacific-time day.', 429);
+            }
+            throw classifyHttpStatus('Gemini', res.status, errBody, parseRetryAfter(res.headers.get('retry-after')));
+          }
 
           let data: {
             candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[];

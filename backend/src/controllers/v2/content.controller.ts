@@ -51,6 +51,8 @@ export const listQuestions = h(async (req, res) => {
 });
 export const getVersion = h(async (req, res) => { const v: any = await qb.getVersion(db, req.params.versionId); res.json({ ...v, complexity: classifyComplexity(v.expectedMinutes), complexityThresholds: complexityThresholds() }); });
 export const versions = h(async (req, res) => res.json({ versions: await qb.listVersions(db, req.params.questionId) }));
+// GET /api/dev/question-bank/versions/:versionId/reviews  (read-only review history: reviewer, outcome, reason, checklist, exception)
+export const reviewHistory = h(async (req, res) => res.json(await qb.reviewHistory(db, req.params.versionId)));
 export const coverage = h(async (req, res) => {
   const cid = await courseId(String(req.query.course));
   const rows = await qb.coverage(db, cid); const { rules } = await ce.getRules(db, cid);

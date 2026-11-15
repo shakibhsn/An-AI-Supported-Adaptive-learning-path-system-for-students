@@ -35,6 +35,15 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=operating-systems",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Operating System (OS) Bangla Tutorial ? Lecturelia",
+      "description": "BN full-course playlist recommended for OS Fundamentals.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT",
+      "provider": "YouTube (Lecturelia)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
     }
   ],
   "Processes": [
@@ -73,6 +82,15 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=operating-systems",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Operating System (OS) Bangla Tutorial ? Lecturelia",
+      "description": "BN full-course playlist recommended for Processes.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT",
+      "provider": "YouTube (Lecturelia)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
     }
   ],
   "Threads": [
@@ -111,6 +129,15 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=operating-systems",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Operating System (OS) Bangla Tutorial ? Lecturelia",
+      "description": "BN full-course playlist recommended for Threads.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT",
+      "provider": "YouTube (Lecturelia)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
     }
   ],
   "CPU Scheduling": [
@@ -149,6 +176,15 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=operating-systems",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Operating System (OS) Bangla Tutorial ? Lecturelia",
+      "description": "BN full-course playlist recommended for CPU Scheduling.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT",
+      "provider": "YouTube (Lecturelia)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
     }
   ],
   "Synchronization": [
@@ -187,6 +223,15 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=operating-systems",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Operating System (OS) Bangla Tutorial ? Lecturelia",
+      "description": "BN full-course playlist recommended for Synchronization.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT",
+      "provider": "YouTube (Lecturelia)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
     }
   ],
   "Deadlocks": [
@@ -225,6 +270,15 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=operating-systems",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Operating System (OS) Bangla Tutorial ? Lecturelia",
+      "description": "BN full-course playlist recommended for Deadlocks.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT",
+      "provider": "YouTube (Lecturelia)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
     }
   ],
   "Memory Management": [
@@ -263,6 +317,15 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=operating-systems",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Operating System (OS) Bangla Tutorial ? Lecturelia",
+      "description": "BN full-course playlist recommended for Memory Management.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT",
+      "provider": "YouTube (Lecturelia)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
     }
   ],
   "Virtual Memory": [
@@ -301,6 +364,15 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=operating-systems",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Operating System (OS) Bangla Tutorial ? Lecturelia",
+      "description": "BN full-course playlist recommended for Virtual Memory.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT",
+      "provider": "YouTube (Lecturelia)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
     }
   ],
   "File Systems": [
@@ -339,6 +411,15 @@
       "url": "https://www.geeksforgeeks.org/quizzes/?category=operating-systems",
       "provider": "GeeksforGeeks",
       "difficulty": "INTERMEDIATE"
+    },
+    {
+      "title": "Operating System (OS) Bangla Tutorial ? Lecturelia",
+      "description": "BN full-course playlist recommended for File Systems.",
+      "type": "PLAYLIST",
+      "url": "https://www.youtube.com/playlist?list=PLncy2sD7w4Yr3ZbiP_ipAjgjDRn86N_tT",
+      "provider": "YouTube (Lecturelia)",
+      "difficulty": "BEGINNER",
+      "language": "BN"
     }
   ]
 }

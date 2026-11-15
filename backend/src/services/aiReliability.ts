@@ -19,6 +19,7 @@ export type AiErrorKind =
   | 'network'
   | 'bad_response'
   | 'truncated_json'
+  | 'quota_exhausted' // the DAILY request budget is used up (our own limit, or Google's daily quota): never retried
   | 'busy' // local concurrency gate full / waited too long
   | 'circuit_open';
 
@@ -141,20 +142,84 @@ export class RequestRateLimiter {
   }
 }
 
+// --- tokens-per-minute budget -----------------------------------------------------
+
+/**
+ * Sliding-window TOKEN budget for the provider account (providers limit tokens per minute as well as requests per minute, and a few long
+ * prompts exhaust the token budget long before the request budget). A call RESERVES its estimated tokens up front (tryReserve) and is settled with
+ * the real usage afterwards (settle). Never waits: when the minute's budget is gone the caller gets 'busy' at once and uses its own fallback.
+ *
+ * The limit comes from configuration (GROQ_TPM_LIMIT; 0 = unset). No provider quota is assumed: when it is unset, the limit LEARNED from the
+ * provider's own `x-ratelimit-limit-tokens` header (observe) is used instead, if the provider sends one. A 429 pauses every call until its
+ * retry-after, so a rate-limited provider is not hammered by retries (pause / pausedForMs).
+ */
+export class TokenRateLimiter {
+  private entries: { t: number; tokens: number }[] = [];
+  private learned = 0;
+  private pausedUntil = 0;
+  constructor(private configuredPerMinute: number, private now: () => number = Date.now) {}
+
+  get limit(): number { return this.configuredPerMinute > 0 ? this.configuredPerMinute : this.learned; }
+  get source(): 'configured' | 'learned' | 'none' { return this.configuredPerMinute > 0 ? 'configured' : this.learned > 0 ? 'learned' : 'none'; }
+  used(): number { const t = this.now(); while (this.entries.length && t - this.entries[0].t >= 60000) this.entries.shift(); return this.entries.reduce((a, e) => a + e.tokens, 0); }
+  /** Reserves `tokens`; returns a handle for settle(), or null when the minute's budget cannot take it. Limit unknown = always allowed. */
+  tryReserve(tokens: number, reserveFraction = 0): { t: number; tokens: number } | null {
+    const lim = this.limit;
+    const entry = { t: this.now(), tokens: Math.max(0, Math.round(tokens)) };
+    if (lim > 0) {
+      const ceiling = lim * (1 - Math.min(1, Math.max(0, reserveFraction)));
+      // A single request larger than the whole budget could never be served: let it through alone rather than starving it forever.
+      if (this.used() + entry.tokens > ceiling && this.used() > 0) return null;
+    }
+    this.entries.push(entry); return entry;
+  }
+  /** Replaces the reservation by the real usage (or releases it entirely when the call never reached the provider). */
+  settle(entry: { t: number; tokens: number } | null, actualTokens: number | null): void {
+    if (!entry) return;
+    if (actualTokens === null) { this.entries = this.entries.filter((e) => e !== entry); return; }
+    entry.tokens = Math.max(0, Math.round(actualTokens));
+  }
+  /** Learn the provider's own per-minute token limit from its response headers (only used while GROQ_TPM_LIMIT is unset). */
+  observe(limitTokens?: number): void {
+    if (limitTokens && Number.isFinite(limitTokens) && limitTokens > 0) this.learned = Math.floor(limitTokens * 0.95);
+  }
+  /** Test hook: end any pause at once. */
+  clearPause(): void { this.pausedUntil = 0; }
+  pause(ms: number): void { this.pausedUntil = Math.max(this.pausedUntil, this.now() + Math.max(0, Math.min(ms, 60000))); }
+  /** Milliseconds the pause still lasts (a remainder under 50 ms counts as over, so a retry scheduled exactly at retry-after is not refused by timer jitter). */
+  pausedForMs(): number { const r = this.pausedUntil - this.now(); return r > 50 ? r : 0; }
+}
+
+/** Parses a token-limit env var: unset / empty / invalid / negative => 0 (off). */
+export function parseLimitEnv(v: string | undefined): number {
+  if (v === undefined || v.trim() === '') return 0;
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
+
+/** Rough token estimate of a prompt (about 4 characters per token). */
+export const estimateTokens = (text: string): number => Math.ceil(text.length / 4);
+
 // --- bounded concurrency ------------------------------------------------------
 
-/** At most `max` in flight; up to `maxQueue` waiters, each waiting at most `maxWaitMs`; otherwise a clear 'busy' error. */
+/**
+ * At most `max` in flight; up to `maxQueue` waiters, each waiting at most `maxWaitMs`; otherwise a clear 'busy' error.
+ * Waiters are served by PRIORITY (0 = most important), first come first served within a priority. A waiting request gains one priority level for
+ * every `agingMs` it has waited, so a low-priority request is never starved forever by a stream of important ones. When the queue is full a more
+ * important request displaces the least important queued one (which gets 'busy') instead of being refused itself.
+ */
 export class ConcurrencyGate {
   private active = 0;
-  private waiters: { grant: () => void; timer: NodeJS.Timeout }[] = [];
+  private waiters: { grant: () => void; reject: (e: Error) => void; timer: NodeJS.Timeout; priority: number; at: number; seq: number }[] = [];
+  private seq = 0;
 
-  constructor(private max: number, private maxQueue: number, private maxWaitMs: number) {}
+  constructor(private max: number, private maxQueue: number, private maxWaitMs: number, private agingMs = 5000, private now: () => number = Date.now) {}
 
   get inFlight() { return this.active; }
   get queued() { return this.waiters.length; }
 
-  async run<T>(fn: () => Promise<T>): Promise<T> {
-    await this.acquire();
+  async run<T>(fn: () => Promise<T>, priority = 1): Promise<T> {
+    await this.acquire(priority);
     try {
       return await fn();
     } finally {
@@ -162,14 +227,34 @@ export class ConcurrencyGate {
     }
   }
 
-  private acquire(): Promise<void> {
+  private effective(w: { priority: number; at: number }): number { return w.priority - Math.floor((this.now() - w.at) / this.agingMs); }
+  private pickIndex(): number {
+    let best = 0;
+    for (let i = 1; i < this.waiters.length; i++) {
+      const a = this.waiters[i], b = this.waiters[best];
+      const ea = this.effective(a), eb = this.effective(b);
+      if (ea < eb || (ea === eb && a.seq < b.seq)) best = i;
+    }
+    return best;
+  }
+
+  private acquire(priority: number): Promise<void> {
     if (this.active < this.max) {
       this.active++;
       return Promise.resolve();
     }
-    if (this.waiters.length >= this.maxQueue) return Promise.reject(new AiCallError('busy', 'AI service is busy (queue full)'));
+    if (this.waiters.length >= this.maxQueue) {
+      // displace the least important queued request, if this one matters more
+      let worst = -1;
+      for (let i = 0; i < this.waiters.length; i++) if (worst < 0 || this.effective(this.waiters[i]) > this.effective(this.waiters[worst]) || (this.effective(this.waiters[i]) === this.effective(this.waiters[worst]) && this.waiters[i].seq > this.waiters[worst].seq)) worst = i;
+      if (worst < 0 || !(priority < this.effective(this.waiters[worst]))) return Promise.reject(new AiCallError('busy', 'AI service is busy (queue full)'));
+      const [victim] = this.waiters.splice(worst, 1);
+      clearTimeout(victim.timer);
+      victim.reject(new AiCallError('busy', 'AI service is busy (queue full; a more urgent request took the place)'));
+    }
     return new Promise<void>((resolve, reject) => {
       const waiter = {
+        priority, at: this.now(), seq: this.seq++, reject,
         grant: () => { clearTimeout(waiter.timer); resolve(); },
         timer: setTimeout(() => {
           this.waiters = this.waiters.filter((w) => w !== waiter);
@@ -181,9 +266,22 @@ export class ConcurrencyGate {
   }
 
   private release() {
-    const next = this.waiters.shift();
-    if (next) next.grant(); // hand the slot over directly; active count unchanged
-    else this.active--;
+    if (this.waiters.length === 0) { this.active--; return; }
+    const [next] = this.waiters.splice(this.pickIndex(), 1);
+    next.grant(); // hand the slot over directly; active count unchanged
+  }
+}
+
+/** Shares ONE in-flight execution between identical concurrent requests (same key); the entry is removed as soon as it settles. */
+export class InflightCoalescer {
+  private map = new Map<string, Promise<unknown>>();
+  get size() { return this.map.size; }
+  run<T>(key: string, fn: () => Promise<T>): Promise<T> {
+    const existing = this.map.get(key);
+    if (existing) return existing as Promise<T>;
+    const p = fn().finally(() => { if (this.map.get(key) === p) this.map.delete(key); });
+    this.map.set(key, p);
+    return p;
   }
 }
 

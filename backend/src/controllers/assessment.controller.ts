@@ -20,6 +20,7 @@ import {
   tabSwitchView,
   timerInfrastructureReady,
   logTimerInfrastructureMissing,
+  regradeAttempt,
 } from '../services/assessmentSession.service';
 import {
   timedAssessmentEnabled,
@@ -85,6 +86,9 @@ function refuseTimerUnavailable(res: Response, requestId?: string) {
   return res.status(503).json({ code: 'TIMER_UNAVAILABLE', error: TIMER_UNAVAILABLE_MESSAGE, requestId });
 }
 
+/** An attempt that is no longer open for answers: finished, expired, or saved as provisional (waiting for AI marking). */
+const isEndedStatus = (s: string) => s === 'completed' || s === 'expired' || s === 'pending_review';
+
 /** Respond for a FinalizeResult; when this request lost the claim, replay the winner's stored result or report "still grading". */
 async function respondFinalized(res: Response, attemptId: string, result: FinalizeResult, requestId?: string) {
   if (result.kind === 'graded') return res.json({ ...result.payload, learningPath: result.learningPath });
@@ -92,7 +96,7 @@ async function respondFinalized(res: Response, attemptId: string, result: Finali
   const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } });
   const timing = await loadTiming(attemptId);
   const stored = storedResult(timing);
-  if (attempt && (attempt.status === 'completed' || attempt.status === 'expired') && stored) return res.json({ ...stored, learningPath: null, alreadySubmitted: true });
+  if (attempt && isEndedStatus(attempt.status) && stored) return res.json({ ...stored, learningPath: null, alreadySubmitted: true });
   return res.status(202).json({ status: 'grading', attemptId, message: 'Your assessment is being scored.', requestId });
 }
 
@@ -128,7 +132,7 @@ export async function getAssessmentState(req: AuthenticatedRequest, res: Respons
   }
 
   const unlockState = await computeUnlockState(req.user.userId, topicId);
-  const finished = await prisma.assessmentAttempt.findMany({ where: { userId: req.user.userId, topicId, status: { in: ['completed', 'expired'] } }, orderBy: { startedAt: 'desc' }, select: { id: true, difficulty: true } });
+  const finished = await prisma.assessmentAttempt.findMany({ where: { userId: req.user.userId, topicId, status: { in: ['completed', 'expired', 'pending_review'] } }, orderBy: { startedAt: 'desc' }, select: { id: true, difficulty: true } });
   const lastAttempts: Record<string, string | null> = { EASY: null, MEDIUM: null, HARD: null };
   for (const a of finished) if (lastAttempts[a.difficulty] === null) lastAttempts[a.difficulty] = a.id;
 
@@ -341,7 +345,7 @@ async function submitTimed(req: AuthenticatedRequest, res: Response, attempt: As
   const at = nowMs();
 
   // Already ended (by me earlier, the timer, a tab-switch rule or the sweeper): idempotent replay, nothing is graded twice.
-  if (attempt.status === 'completed' || attempt.status === 'expired') {
+  if (isEndedStatus(attempt.status)) {
     const stored = storedResult(timing);
     if (stored) return res.json({ ...stored, learningPath: null, alreadySubmitted: true });
     return res.status(409).json({ error: 'This assessment attempt has already been submitted.', requestId: req.id });
@@ -426,7 +430,7 @@ export async function reportVisibility(req: AuthenticatedRequest, res: Response)
   if (!timing) return res.status(409).json({ code: 'NOT_TIMED', error: 'This assessment is not timed.' });
   const at = nowMs();
 
-  if (attempt.status === 'completed' || attempt.status === 'expired') {
+  if (isEndedStatus(attempt.status)) {
     const stored = storedResult(timing);
     return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended.', autoSubmitted: timing.autoSubmitted, submitReason: normalizeSubmitReason(timing.submitReason), result: stored });
   }
@@ -462,7 +466,7 @@ export async function confirmTabWarning(req: AuthenticatedRequest, res: Response
     const fresh = await loadTiming(attempt.id);
     return res.status(409).json({ code: 'ATTEMPT_CLOSED', error: 'The assessment has ended.', autoSubmitted: fresh?.autoSubmitted ?? false, submitReason: normalizeSubmitReason(fresh?.submitReason), result: storedResult(fresh) });
   };
-  if (attempt.status === 'completed' || attempt.status === 'expired') return closedReply();
+  if (isEndedStatus(attempt.status)) return closedReply();
   const settled = await settleIfDue(attempt, timing, at, req.id);
   if (settled.settled) return respondAutoEnded(res, attempt.id, settled.result, settled.reason);
   if (attempt.status !== 'in_progress') return res.status(202).json({ status: 'grading', attemptId: attempt.id });
@@ -488,7 +492,7 @@ export async function getAttempt(req: AuthenticatedRequest, res: Response) {
     attempt = (await prisma.assessmentAttempt.findUnique({ where: { id: attemptId } })) || attempt;
     timing = (await loadTiming(attempt.id)) || timing;
   }
-  const ended = attempt.status === 'completed' || attempt.status === 'expired';
+  const ended = isEndedStatus(attempt.status);
   return res.json({
     attemptId: attempt.id,
     topicId: attempt.topicId,
@@ -510,7 +514,7 @@ export async function getAttemptReview(req: AuthenticatedRequest, res: Response)
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
   const attempt = await prisma.assessmentAttempt.findUnique({ where: { id: req.params.attemptId } });
   if (!attempt || attempt.userId !== req.user.userId) return res.status(404).json({ error: 'Assessment attempt not found.' });
-  if (attempt.status !== 'completed' && attempt.status !== 'expired') {
+  if (!isEndedStatus(attempt.status)) {
     return res.status(409).json({ code: 'REVIEW_NOT_AVAILABLE', error: 'The answer review opens after you submit the assessment.' });
   }
 
@@ -536,5 +540,16 @@ export async function getAttemptReview(req: AuthenticatedRequest, res: Response)
   const topic = await prisma.topic.findUnique({ where: { id: attempt.topicId }, select: { name: true } });
 
   res.setHeader('Cache-Control', 'no-store');
-  return res.json({ ...review, subtopicBreakdown: (attempt.subtopicBreakdown as unknown as Record<string, unknown> | null) ?? {}, topicId: attempt.topicId, topicName: topic?.name ?? null, completedAt: attempt.completedAt, mastery, nextAction: nextAction(review) });
+  return res.json({ ...review, subtopicBreakdown: (attempt.subtopicBreakdown as unknown as Record<string, unknown> | null) ?? {}, topicId: attempt.topicId, topicName: topic?.name ?? null, completedAt: attempt.completedAt, mastery, nextAction: nextAction(review), gradingStatus: attempt.status === 'pending_review' ? 'PROVISIONAL' : 'AI_GRADED' });
+}
+
+// POST /api/assessment-attempts/:attemptId/regrade
+// Marks the provisional written answers of a 'pending_review' attempt again. Idempotent and safe to repeat (see regradeAttempt).
+export async function regradeAttemptHandler(req: AuthenticatedRequest, res: Response) {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  const out = await regradeAttempt(req.params.attemptId, req.user.userId, req.id);
+  if (out.kind === 'not_found') return res.status(404).json({ error: 'Assessment attempt not found.' });
+  if (out.kind === 'not_provisional') return res.status(409).json({ code: 'NOT_PROVISIONAL', error: 'This attempt does not need re-checking.', status: out.status });
+  if (out.kind === 'busy') return res.status(429).json({ code: 'REGRADE_BUSY', error: 'A re-check is already running or was requested a moment ago. Please wait a few seconds and try again.' });
+  return res.json({ ...out.payload, learningPath: out.learningPath });
 }
