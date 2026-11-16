@@ -127,6 +127,7 @@ export function buildReview(input: ReviewAttemptInput, bank: Map<string, BankFor
 /** A plain, deterministic next step (no AI): what the saved result implies. */
 export function nextAction(review: ReturnType<typeof buildReview>): { type: string; message: string } {
   const s = review.summary;
+  if (review.status === 'pending_review') return { type: 'RECHECK', message: 'Your answers are saved, but some written answers have not been marked by the AI yet. Use "Re-check marking" at the top of this page to get your official result.' };
   if (!review.scored) return { type: 'RETRY', message: 'This attempt was not scored. Start a new attempt when you are ready.' };
   if (s.unlockedNextDifficulty) {
     const name = s.unlockedNextDifficulty.charAt(0) + s.unlockedNextDifficulty.slice(1).toLowerCase();

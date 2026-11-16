@@ -71,14 +71,14 @@ export function QuestionCard({ q, exam }: { q: ReviewQuestion & { official?: boo
 /** The read-only answer review of a finished attempt (the classic renderAssessReview): everything comes from the saved attempt; nothing is recomputed here. */
 export default function AssessmentReviewView({ rv, submitResult }: { rv: AssessmentReview; submitResult?: AssessmentResult | null }) {
   const s = rv.summary;
-  const lvl = !rv.scored ? 'This attempt was not scored.' : s.passThreshold === null ? 'Hard level result recorded.' : s.passed ? `Level result: passed (threshold ${s.passThreshold}%).` : `Level result: below the ${s.passThreshold}% threshold.`;
+  const lvl = rv.status === 'pending_review' ? 'Result pending: some written answers are not marked yet.' : !rv.scored ? 'This attempt was not scored.' : s.passThreshold === null ? 'Hard level result recorded.' : s.passed ? `Level result: passed (threshold ${s.passThreshold}%).` : `Level result: below the ${s.passThreshold}% threshold.`;
   const tm = submitResult?.topicMastery ?? rv.mastery;
   const mLabel = submitResult?.topicMastery ? 'Updated mastery' : 'Current mastery';
   return (
     <section className="space-y-4" aria-labelledby="reviewHeading" data-testid="assess-review">
       <h3 id="reviewHeading" className="text-base font-bold text-slate-900">Answer review</h3>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-        <Tile label="Score" value={rv.scored ? `${s.score}/${s.maxScore} (${s.percentage}%)` : 'Not scored'} />
+        <Tile label="Score" value={rv.scored ? `${s.score}/${s.maxScore} (${s.percentage}%)` : rv.status === 'pending_review' ? 'Pending' : 'Not scored'} />
         <Tile label="Correct" value={String(s.correct)} />
         <Tile label="Incorrect" value={String(s.incorrect)} />
         {s.partial > 0 && <Tile label="Partly correct" value={String(s.partial)} />}
