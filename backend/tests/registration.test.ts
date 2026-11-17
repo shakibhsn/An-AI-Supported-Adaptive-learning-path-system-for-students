@@ -56,8 +56,13 @@ const env = { STAFF_SIGNUP_EMAILS: 'DevTest@uiu.ac.bd, other.staff@uiu.ac.bd' };
   const dup2 = await post({ ...base, universityEmail: `stu2-${tag}@uiu.ac.bd`, studentId: `R${tag}` });
   check(dup2.status === 409, 'HTTP: a duplicate Student ID is still refused (409)');
   const sneaky = await post({ ...base, universityEmail: `sneaky-${tag}@uiu.ac.bd`, studentId: `Q${tag}`, role: 'DEVELOPER', userRole: 'ADMIN', isDeveloper: true });
-  check(sneaky.status === 201 && (await roleCount(`sneaky-${tag}@uiu.ac.bd`)) === 0, 'HTTP: role fields in the sign-up body are ignored; the account gets no role');
-  const token = sneaky.json.token as string;
+  // Current rule (auth.controller.register): a sign-up that asks for a DEVELOPER / ADMIN role is REFUSED with 409 and a clear message - it is no longer silently turned into a student account.
+  const sneakyUser = await prisma.user.findUnique({ where: { email: `sneaky-${tag}@uiu.ac.bd` } });
+  check(sneaky.status === 409 && sneaky.json.code === 'PRIVILEGED_ACCOUNT_EXISTS' && sneakyUser === null && !sneaky.json.token, 'HTTP: a sign-up asking for a Developer/Admin role is refused (409): no account, no token, no role');
+  // a harmless extra field (isDeveloper / userRole without a privileged `role`) still cannot grant anything
+  const quiet = await post({ ...base, universityEmail: `quiet-${tag}@uiu.ac.bd`, studentId: `U${tag}`, userRole: 'ADMIN', isDeveloper: true });
+  check(quiet.status === 201 && (await roleCount(`quiet-${tag}@uiu.ac.bd`)) === 0, 'HTTP: other role-like fields in the body are ignored; the new student account gets no role');
+  const token = quiet.json.token as string;
   const dev = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/api/dev/question-bank/questions`, { headers: { Authorization: `Bearer ${token}` } });
   check(dev.status === 404, 'HTTP: that account cannot reach Developer routes (404)');
   const stranger = await post({ ...base, universityEmail: `stranger-${tag}@uiu.ac.bd` });

@@ -209,8 +209,10 @@ export default function FloatingAssistant({ courses }: { courses: Course[] }) {
             </div>
           </div>
 
-          <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto pt-3 md:grid-cols-2 md:overflow-hidden">
-          <section className="flex flex-col gap-3 md:min-h-0 md:overflow-y-auto md:pr-2">
+          {/* Phone: the controls get at most ~40% of the panel and scroll on their own; the chat takes the rest and keeps its question box pinned at the bottom,
+              so the box is visible the moment the panel opens (the whole area still scrolls as a fallback on very short screens). md and up: two columns, as before. */}
+          <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pt-3 md:grid md:grid-cols-2 md:gap-4 md:overflow-hidden">
+          <section className="flex max-h-[40%] shrink-0 flex-col gap-3 overflow-y-auto pr-1 md:max-h-none md:min-h-0 md:shrink md:pr-2">
           <div className="grid grid-cols-3 gap-2 text-[10px]">
             {([['Mastery', ctxSummary.mastery, Gauge], ['Weak Areas', ctxSummary.weak, AlertTriangle], ['Recommended Focus', ctxSummary.focus, Target]] as const).map(([k, v, Icon]) => (
               <div key={k} className="min-w-0 rounded-xl border border-slate-100 bg-slate-50 px-2.5 py-2">
@@ -248,7 +250,7 @@ export default function FloatingAssistant({ courses }: { courses: Course[] }) {
           </div>
 
           </section>
-          <section className="flex min-h-[18rem] min-w-0 flex-col md:min-h-0">
+          <section className="flex min-h-[11rem] min-w-0 flex-1 flex-col md:min-h-0">
           <div ref={logRef} id="aiChatLog" className="min-h-0 flex-1 space-y-3 overflow-y-auto border-t border-slate-100 py-3 text-xs" aria-live="polite">
             <div className="flex items-start gap-2">
               {orb('mt-0.5 h-7 w-7')}

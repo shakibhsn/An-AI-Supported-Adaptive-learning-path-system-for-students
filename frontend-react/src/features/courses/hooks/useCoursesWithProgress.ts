@@ -4,6 +4,7 @@ import { useCourses } from '@/features/courses/CoursesContext';
 import { useApiData } from '@/hooks/useApiData';
 import type { Course, CourseProgress, GapsResponse } from '@/types/api';
 import { learnerApi } from '@/services/api/learnerApi';
+import { onboardingApi } from '@/services/api/onboardingApi';
 
 export interface CoursesWithProgress {
   /** every course in the catalogue (course tabs and deep links use this) */
@@ -34,6 +35,8 @@ export function useCoursesWithProgress(): CoursesWithProgress {
   useEffect(() => { setAdded(readAddedCourses(user?.id)); const h = () => setAdded(readAddedCourses(user?.id)); window.addEventListener('learnsight:my-courses', h); return () => window.removeEventListener('learnsight:my-courses', h); }, [user?.id]);
   const addCourse = useCallback((id: string) => addCoursesFor(user?.id, [id]), [user?.id]);
   const progress = useApiData(() => learnerApi.getProgress<CourseProgress[]>(), []);
+  // courses the student enrolled in during onboarding are saved on the server (a failure here must never break the course list: it just adds nothing)
+  const enrolled = useApiData(() => onboardingApi.getState().then((s) => s.enrolledCourseIds).catch(() => [] as string[]), []);
   const [gapsById, setGaps] = useState<Record<string, string[] | null>>({});
   const progById = Object.fromEntries((Array.isArray(progress.data) ? progress.data : []).map((p) => [p.courseId, p]));
   const assessedKey = (Array.isArray(progress.data) ? progress.data : []).filter((p) => p.topicsAssessed > 0).map((p) => p.courseId).join(',');
@@ -47,6 +50,6 @@ export function useCoursesWithProgress(): CoursesWithProgress {
     return () => { cancelled = true; };
   }, [assessedKey]);
 
-  const { mine, available } = useMemo(() => { const m: Course[] = []; const a: Course[] = []; courses.forEach((c) => (started(progById[c.id]) || added.includes(c.id) ? m : a).push(c)); return { mine: m, available: a }; }, [courses, progById, added]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const { mine, available } = useMemo(() => { const m: Course[] = []; const a: Course[] = []; courses.forEach((c) => (started(progById[c.id]) || added.includes(c.id) || (enrolled.data ?? []).includes(c.id) ? m : a).push(c)); return { mine: m, available: a }; }, [courses, progById, added, enrolled.data]);   // eslint-disable-line react-hooks/exhaustive-deps
   return { courses, mine, available, addCourse, progById, gapsById, loading: cLoading || progress.loading, error: cError || progress.error, reload: () => { cReload(); progress.reload(); } };
 }

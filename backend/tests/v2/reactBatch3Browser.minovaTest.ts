@@ -76,24 +76,30 @@ async function main() {
     // ================================================================ first-time setup (desktop)
     const A = await openApp(browser, { width: 1280, height: 900 }); const p = A.page;
     await login(p, email);
-    check(await p.waitForSelector('[data-testid=welcome]', { timeout: 10000 }).then(() => true).catch(() => false), 'ONBOARDING: a brand-new student is taken to "Welcome to LearnSight" after signing in');
-    const w = await text(p, '[data-testid=welcome]');
-    check(/Welcome to LearnSight/.test(w) && /Assessment/.test(w) && /Topic Mastery/.test(w) && /Practice Performance/.test(w) && /Learning Progress/.test(w), 'ONBOARDING: the welcome step shows what the learning path is based on');
+    // First-time setup is the personalized onboarding (course, self-reported topics, initial path). No diagnostic is required; it stays optional.
+    check(await p.waitForSelector('[data-testid=onb-step-course]', { timeout: 10000 }).then(() => true).catch(() => false), 'ONBOARDING: a brand-new student is taken to the first-time setup (choose a course) after signing in');
     check(!(await p.$("button[aria-controls=aiAssistantPanel]")) && !(await p.$("#askAiChip")), "ASSISTANT: not offered during first-time setup (as in the classic app)");
-    await p.click('text=Get Started →');
-    await p.waitForSelector('[data-testid=choose-courses]');
-    const boxes = await p.$$eval('[data-testid=choose-courses] input[type=checkbox]', (b: any[]) => b.map((x) => x.checked));
-    check(boxes.length === 3 && boxes.every((x) => !x), 'ONBOARDING: every real course is listed and NONE is chosen by default (no automatic enrollment)');
-    await p.check('input[aria-label^="DSA"]');
-    await p.check('input[aria-label^="OOP"]');
-    await p.click('text=Continue →');
-    await p.waitForSelector('[data-testid=diag-intro]');
-    check((await urlOf(p)) === '/onboarding/diagnostic' && /DSA/.test(await text(p, '[data-testid=diag-intro]')) && /2 diagnostics left/.test(await text(p, '[data-testid=diag-intro]')), 'ONBOARDING: the first chosen course\'s diagnostic is next (2 left)');
+    const radios = await p.$$eval('[data-testid=onb-step-course] input[type=radio]', (b: any[]) => b.map((x) => x.checked));
+    check(radios.length === 3 && radios.every((x) => !x) && await p.isDisabled('#onbContinue'), 'ONBOARDING: every real course is listed and NONE is chosen by default (no automatic enrollment)');
+    await p.click('[data-course-code=dsa]'); await p.click('#onbContinue');
+    await p.waitForSelector('[data-testid=onb-step-topics] [data-topic-name="Linked List"]', { timeout: 10000 });
+    await p.click('[data-topic-name="Linked List"] input'); await p.click('#onbContinue');
+    check(await waitText(p, '[data-testid=onb-step-path]', /Your Personalized DSA Learning Path/) && /Linked List/.test(await text(p, '#onbSelfReported')), 'ONBOARDING: the initial path is shown with the self-reported topic');
     await p.reload({ waitUntil: 'domcontentloaded' });
-    check(await waitText(p, '[data-testid=diag-intro]', /2 diagnostics left/), 'ONBOARDING: the setup survives a browser refresh');
+    check(await waitText(p, '[data-testid=onb-step-path]', /Your Personalized DSA Learning Path/), 'ONBOARDING: the setup survives a browser refresh');
+    await p.click('#onbSave');
+    check(await waitText(p, '[data-testid=onb-step-done]', /Your learning path is ready/), 'ONBOARDING: saving the path finishes the setup');
+    check(!!(await prisma.learningPath.findFirst({ where: { userId: stu.id, courseId: dsa.id, status: 'active' } })) && (await prisma.diagnosticAttempt.count({ where: { userId: stu.id } })) === 0, 'ONBOARDING: the initial DSA learning path is saved and no diagnostic was needed');
+    await go(p, '/');
+    check(await waitText(p, '#dashGreeting', /Nadia/) && !(await p.$('#onboardingNotice')), 'ONBOARDING: after setup the dashboard has no onboarding notice');
+    await p.reload({ waitUntil: 'domcontentloaded' }); await waitText(p, '#dashGreeting', /Nadia/); await sleep(800);
+    check((await urlOf(p)) === '/', 'ONBOARDING: once set up, a refresh stays on the dashboard');
+
+    // ================================================================ the optional diagnostic
+    await go(p, '/diagnostic/dsa'); await p.waitForSelector('[data-testid=diag-intro]');
     await p.click('text=Start Diagnostic →');
     await p.waitForSelector('[data-testid=diag-quiz]');
-    check((await urlOf(p)) === '/diagnostic/dsa?start=1' && /Question 1 of 6/.test(await text(p, '#diagCounter')), 'DIAGNOSTIC: the questions open directly from the setup step (Question 1 of 6)');
+    check(/Question 1 of 6/.test(await text(p, '#diagCounter')), 'DIAGNOSTIC: the optional diagnostic is still available after setup (Question 1 of 6)');
     await sleep(600);
     check(!(await p.$('button[aria-controls=aiAssistantPanel]')) && !(await p.$('#askAiChip')), 'ASSISTANT: not offered while the diagnostic questions are open (integrity, as in the classic app)');
     const quizSpan = await prisma.learningActivity.findFirst({ where: { userId: stu.id, activityType: 'QUIZ', courseId: dsa.id } });
@@ -128,21 +134,15 @@ async function main() {
     await sleep(500);
     const ended = await prisma.learningActivity.findUnique({ where: { id: quizSpan!.id } });
     check(!!ended?.endedAt, 'STUDYGUARD: leaving the questions closes the QUIZ span');
-    check(/Continue Setup →/.test(r), 'ONBOARDING: during setup the result offers "Continue Setup" (another course is queued)');
-    await p.click('button:has-text("Continue Setup →")');
-    await p.waitForSelector('[data-testid=diag-intro]');
-    check(/OOP/.test(await text(p, '[data-testid=diag-intro]')) && /1 diagnostic left/.test(await text(p, '[data-testid=diag-intro]')), 'ONBOARDING: the next course (OOP) follows');
-    check(!!(await prisma.learningPath.findFirst({ where: { userId: stu.id, courseId: dsa.id, status: 'active' } })), 'ONBOARDING: "Continue Setup" generated the real DSA learning path');
+    check(/View Learning Gap Analysis/.test(r) && !/Continue Setup|Finish Setup/.test(r), 'RESULT: the optional diagnostic is not part of setup - the result leads to the gap analysis');
+    // a second course's optional diagnostic (OOP), perfect score
+    await go(p, '/diagnostic/oop'); await p.waitForSelector('[data-testid=diag-intro]');
     await p.click('text=Start Diagnostic →'); await p.waitForSelector('[data-testid=diag-quiz]');
     await choose(p, 'I1 right'); await p.click('button:has-text("Next Question →")'); await choose(p, 'I2 right');
     await p.click('button:has-text("Submit Diagnostic Assessment →")'); await p.waitForSelector('[data-testid=diag-result]');
-    check(/2 \/ 2/.test(await text(p, '[data-testid=diag-result]')) && /Great work - no critical weak areas/.test(await text(p, '[data-testid=diag-result]')) && /Finish Setup →/.test(await text(p, '[data-testid=diag-result]')), 'ONBOARDING: the last course\'s result offers "Finish Setup"; a perfect score shows the no-weak-areas summary');
-    await p.click('button:has-text("Finish Setup →")');
-    await p.waitForSelector('[data-testid=path-ready]');
-    await p.click('text=View Learning Path →');
-    check(await waitText(p, '#dashGreeting', /Nadia/) && await waitText(p, '[data-testid=focus-card]', /Linked List/) && !(await p.$('#onboardingNotice')), 'ONBOARDING: setup ends on the dashboard with the real learning target (DSA Linked List) and no onboarding notice');
-    await p.reload({ waitUntil: 'domcontentloaded' }); await waitText(p, '#dashGreeting', /Nadia/);
-    check((await urlOf(p)) === '/', 'ONBOARDING: once set up, a refresh stays on the dashboard');
+    check(/2 \/ 2/.test(await text(p, '[data-testid=diag-result]')) && /Great work - no critical weak areas/.test(await text(p, '[data-testid=diag-result]')), 'RESULT: a perfect score shows the no-weak-areas summary');
+    await go(p, '/');
+    check(await waitText(p, '#dashGreeting', /Nadia/) && await waitText(p, '[data-testid=focus-card]', /DSA|Linked List|Arrays|Stack/) && !(await p.$('#onboardingNotice')), 'DASHBOARD: shows a real learning target and no onboarding notice');
 
     // ================================================================ gaps
     await go(p, '/gaps?course=dsa');
@@ -206,7 +206,7 @@ async function main() {
     await login(p, email); await p.waitForFunction(() => location.pathname !== '/login', null, { timeout: 10000 }); await sleep(1200);
     check((await urlOf(p)) === '/diagnostic/nope', 'SESSION: signing in again returns to the page the student was on', await urlOf(p));
     await go(p, '/'); await waitText(p, '#dashGreeting', /Nadia/); await sleep(800);
-    check((await urlOf(p)) === '/', 'SESSION: a student who has set up is not sent to the welcome step again');
+    check((await urlOf(p)) === '/', 'SESSION: a student who has set up is not sent to the first-time setup again');
     await go(p, '/diagnostic/dsa/result'); check(await waitText(p, 'main', /No recent DSA diagnostic result/), 'SESSION: a new session does not show the previous session\'s result');
     await A.ctx.close();
 
@@ -226,16 +226,16 @@ async function main() {
       pages.push(['result', '[data-testid=diag-result]']);
       check((await overflowX(page)) <= 1, `${vp.n} LAYOUT: the result has no horizontal scroll`);
       if (process.env.LS_SHOTS && vp.n !== 'tablet') await page.screenshot({ path: `${process.env.LS_SHOTS}/b3-${vp.n}-result.png`, fullPage: true });
-      for (const [path, sel] of [['/gaps?course=oop', '#gapsList'], ['/study-plan?course=oop', '#planContent'], ['/welcome', '[data-testid=welcome]'], ['/onboarding/courses', '[data-testid=choose-courses] input']] as const) {
-        await go(page, path); await page.waitForSelector(sel, { timeout: 10000 }); await sleep(400);
+      for (const [path, sel] of [['/gaps?course=oop', '#gapsList'], ['/study-plan?course=oop', '#planContent'], ['/onboarding', '[data-testid=onb-step-course] input']] as const) {
+        await go(page, path); await page.waitForSelector(sel, { timeout: 10000, state: 'attached' }); await sleep(400);
         check((await overflowX(page)) <= 1, `${vp.n} LAYOUT: ${path} has no horizontal scroll`);
         if (process.env.LS_SHOTS && vp.n !== 'tablet') await page.screenshot({ path: `${process.env.LS_SHOTS}/b3-${vp.n}-${path.replace(/[^a-z]/g, '')}.png`, fullPage: true });
       }
       if (vp.n === 'desktop') {
         for (const dark of [false, true]) {
           if (dark) { await page.click('#themeToggle'); await sleep(700); }
-          for (const [path, sel] of [['/diagnostic/oop/result', '[data-testid=diag-result]'], ['/gaps?course=oop', '#gapsList'], ['/study-plan?course=oop', '#planContent'], ['/welcome', '[data-testid=welcome]'], ['/onboarding/courses', '[data-testid=choose-courses] input']] as const) {
-            await go(page, path); await page.waitForSelector(sel, { timeout: 10000 }); await sleep(800);
+          for (const [path, sel] of [['/diagnostic/oop/result', '[data-testid=diag-result]'], ['/gaps?course=oop', '#gapsList'], ['/study-plan?course=oop', '#planContent'], ['/onboarding', '[data-testid=onb-step-course] input']] as const) {
+            await go(page, path); await page.waitForSelector(sel, { timeout: 10000, state: 'attached' }); await sleep(800);
             const c = await page.evaluate(CONTRAST_JS) as { bad: string[] };
             check(c.bad.length === 0, `CONTRAST (${dark ? 'dark' : 'light'}) ${path}: text meets WCAG AA`, c.bad.slice(0, 4).join(' | '));
           }

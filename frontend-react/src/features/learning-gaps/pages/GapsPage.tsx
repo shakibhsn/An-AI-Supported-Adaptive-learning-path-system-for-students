@@ -2,6 +2,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 import { ApiError } from '@/services/api/client';
 import { useCourses } from '@/features/courses';
+import { InitialPathCard } from '@/features/onboarding';
 import { useApiData } from '@/hooks/useApiData';
 import CourseTabs from '@/components/shared/CourseTabs';
 import StatusBadge from '@/components/shared/StatusBadge';
@@ -50,10 +51,11 @@ export default function GapsPage() {
           {gaps.error && <ErrorState message={`Could not load learning gaps: ${gaps.error}`} onRetry={gaps.reload} />}
           {gaps.data === 'NO_DIAGNOSTIC' && (
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-              <p className="text-sm text-slate-700">No diagnostic results found for {upper}. Take the diagnostic quiz first.</p>
+              <p className="text-sm text-slate-700">No diagnostic results found for {upper}. A diagnostic is optional: it makes your recommendations more precise, and you can keep studying without it.</p>
               <Link to={`/diagnostic/${lower}`} className={buttonVariants({ size: 'sm' }) + ' mt-3'}>Take the {upper} diagnostic →</Link>
             </div>
           )}
+          {gaps.data === 'NO_DIAGNOSTIC' && <InitialPathCard courseId={course.id} courseCode={course.code} />}
           {data && data.ranked.length === 0 && <p className="text-sm text-slate-600">No weak topics identified - great work!</p>}
           {data?.ranked.map((t, i) => (
             <div key={t.topic} className="rounded-xl border border-red-200 bg-red-50/30 p-5">

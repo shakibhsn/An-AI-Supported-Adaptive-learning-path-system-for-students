@@ -11,7 +11,8 @@ if (process.env.GROQ_RPM_LIMIT === undefined) process.env.GROQ_RPM_LIMIT = '0'; 
 const { keywordFallbackScore } = require('../../src/services/assessment.service') as typeof import('../../src/services/assessment.service');
 
 const realFetch = globalThis.fetch;
-export const mockGrader = { calls: 0, down: false };
+/** `failWhen`: when set, a grading request whose question text matches is answered 503 (the others succeed) - for tests where only some answers cannot be marked. */
+export const mockGrader: { calls: number; down: boolean; failWhen: ((question: string) => boolean) | null; graded: string[] } = { calls: 0, down: false, failWhen: null, graded: [] };
 
 globalThis.fetch = (async (input: any, init?: any) => {
   const u = typeof input === 'string' ? input : input?.url ?? String(input);
@@ -23,6 +24,8 @@ globalThis.fetch = (async (input: any, init?: any) => {
   const user = String(req.messages?.[1]?.content ?? '{}');
   let q: any = {}; try { q = JSON.parse(user); } catch { /* */ }
   if (typeof q.studentAnswer !== 'string') return json(200, { choices: [{ message: { content: 'Mock reply.' }, finish_reason: 'stop' }], usage: { prompt_tokens: 5, completion_tokens: 5 } });
+  if (mockGrader.failWhen && mockGrader.failWhen(String(q.question ?? ''))) return json(503, { error: { message: 'unavailable' } });
+  mockGrader.graded.push(String(q.question ?? ''));
   const k = keywordFallbackScore(q.studentAnswer, q.expectedConcepts || [], q.maxScore);
   return json(200, { choices: [{ message: { content: JSON.stringify({ earnedScore: k.earned, matchedConcepts: k.matchedConcepts, feedback: 'Mock AI feedback.' }) }, finish_reason: 'stop' }], usage: { prompt_tokens: 20, completion_tokens: 20 } });
 }) as typeof fetch;

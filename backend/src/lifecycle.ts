@@ -81,13 +81,15 @@ export function installProcessSafety(opts: LifecycleOptions = {}): Lifecycle {
   const onSigint = () => { void shutdown('SIGINT', 0); };
   const onUncaught = (e: unknown) => { logEvent('error', 'process.uncaught_exception', errInfo(e)); void shutdown('uncaughtException', 1); };
   const onRejection = (e: unknown) => { logEvent('error', 'process.unhandled_rejection', errInfo(e)); void shutdown('unhandledRejection', 1); };
-  proc.on('SIGTERM', onSigterm); proc.on('SIGINT', onSigint);
+  // PM2 on Windows cannot deliver POSIX signals; with `shutdown_with_message: true` it sends the string 'shutdown' over the IPC channel instead, then waits kill_timeout.
+  const onMessage = (m: unknown) => { if (m === 'shutdown') void shutdown('pm2 shutdown message', 0); };
+  proc.on('SIGTERM', onSigterm); proc.on('SIGINT', onSigint); proc.on('message', onMessage);
   proc.on('uncaughtException', onUncaught); proc.on('unhandledRejection', onRejection);
 
   installed = {
     shutdown,
     get shuttingDown() { return shuttingDown; },
-    dispose: () => { proc.off('SIGTERM', onSigterm); proc.off('SIGINT', onSigint); proc.off('uncaughtException', onUncaught); proc.off('unhandledRejection', onRejection); installed = null; },
+    dispose: () => { proc.off('SIGTERM', onSigterm); proc.off('SIGINT', onSigint); proc.off('message', onMessage); proc.off('uncaughtException', onUncaught); proc.off('unhandledRejection', onRejection); installed = null; },
   };
   return installed;
 }

@@ -42,7 +42,19 @@ import { geminiDailyExhausted } from './geminiDailyBudget';
 
 const MAX_PARALLEL_GRADING = 3;
 /** An attempt in any of these states is still open: a student cannot start another one beside it. 'pending_review' = submitted, waiting for a human to confirm some marks. */
-const OPEN_STATUSES = ['in_progress', 'grading', 'pending_review'];
+const OPEN_STATUSES = ['in_progress', 'grading', 'pending_review', 'pending_regrade', 'regrading'];
+/**
+ * Legacy (synchronous) grading, AI unavailable: a written answer that only got the keyword estimate is NOT an official mark. The attempt is submitted and kept as
+ * 'pending_regrade' - the answers are stored, no percentage / pass / achievement / mastery / best-result exists, and it does NOT use up one of the student's attempts
+ * (attempts are counted from 'completed' only). The student presses "Re-check marking" when the AI is back: the claim 'pending_regrade' -> 'regrading' is atomic, only the
+ * provisional answers are marked again (confirmed AI marks are kept), and the attempt completes through the normal transaction exactly once. 'regrading' is a different
+ * status from 'grading' on purpose, so the Final Test queue worker and the stale-claim sweeper never treat these attempts as theirs.
+ */
+export const PENDING_REGRADE = 'pending_regrade';
+export const REGRADING = 'regrading';
+export const isRegradeState = (s: string) => s === PENDING_REGRADE || s === REGRADING;
+const REGRADE_COOLDOWN_MS = process.env.EXAM_REGRADE_COOLDOWN_MS !== undefined && process.env.EXAM_REGRADE_COOLDOWN_MS !== '' ? Math.max(0, Number(process.env.EXAM_REGRADE_COOLDOWN_MS) || 0) : 20_000;
+const lastRegradeAt = new Map<string, number>();
 const GRADING_DEADLINE_MS = 60000;
 
 export interface ExamServedQ {
@@ -196,7 +208,7 @@ export async function getExamState(userId: string, topicId: string) {
     canStart: !!active || !blocked, blocked: active ? null : blocked,
     activeAttempt: active && active.status === 'in_progress' ? { id: active.id, ...timingView(active) } : null,
     // submitted, but the result is not confirmed yet (being graded, or waiting for a teacher): the page shows "result pending", not a new start button
-    pendingResult: active && (active.status === 'grading' || active.status === 'pending_review') ? { attemptId: active.id, status: active.status } : null,
+    pendingResult: active && (active.status === 'grading' || active.status === 'pending_review' || isRegradeState(active.status)) ? { attemptId: active.id, status: active.status, ...(isRegradeState(active.status) ? { canRegrade: true } : {}) } : null,
     lastAttempt: last ? { id: last.id, percentage: last.percentage, passed: last.passed, submittedAt: last.submittedAt?.toISOString() ?? null } : null,
     // display hint only (the page shows the developer panel when true); every /api/dev call is authorised again by the server
     devTools: await devToolsAllowedFor(userId),
@@ -298,7 +310,7 @@ export async function getAttemptView(userId: string, attemptId: string) {
   if (a.status === 'in_progress') {
     return { ...base, questions: served.map(clientQuestion), savedAnswers: savedMap(a), rev: a.rev, timing: timingView(a), tab: tabView(a), shortage: a.shortage };
   }
-  return { ...base, submitReason: a.submitReason, result: a.status === 'grading' && !isQueued(a) ? null : await resultFor(a) };
+  return { ...base, submitReason: a.submitReason, result: a.status === 'grading' && !isQueued(a) ? null : await resultFor(a) };   // (a pending_regrade attempt shows its provisional view)
 }
 
 // ------------------------------------------------------------------------------------------------------------
@@ -401,7 +413,7 @@ export async function answerWarning(userId: string, attemptId: string, choice: u
 export async function submitExam(userId: string, attemptId: string, finalAnswers: SaveItem[] = []): Promise<Result<{ result: unknown }>> {
   const a0 = await prisma.examAttempt.findUnique({ where: { id: attemptId } });
   if (!a0 || a0.userId !== userId) return fail(404, 'NOT_FOUND', 'Exam attempt not found.');
-  if (isAwaitingGrade(a0)) return { ok: true, result: await resultFor(a0) };   // a second click / retry: the same single provisional result, never a second grading
+  if (isAwaitingGrade(a0) || isRegradeState(a0.status)) return { ok: true, result: await resultFor(a0) };   // a second click / retry: the same single provisional result, never a second grading
   if (a0.status === 'completed' || a0.status === 'expired') return { ok: true, result: await resultFor(a0) };
   if (a0.status === 'in_progress' && finalAnswers.length > 0) {
     // the last edits ride along with the submit; they obey the same deadline rules as an autosave
@@ -450,9 +462,10 @@ function answersFromSaved(a: Pick<ExamAttempt, 'savedAnswers'>) {
   return out;
 }
 
-export async function finalizeExam(attemptId: string, requested: SubmitReason, opts: { settled?: boolean } = {}): Promise<Result<{ result: unknown }>> {
+export async function finalizeExam(attemptId: string, requested: SubmitReason, opts: { settled?: boolean; regrade?: boolean } = {}): Promise<Result<{ result: unknown }>> {
   // opts.settled: every answer of a queued attempt is now confirmed (by the grader or a human): complete it from the STORED grading records, no re-grading.
-  const claim = opts.settled ? { count: 1 } : await prisma.examAttempt.updateMany({ where: { id: attemptId, status: 'in_progress' }, data: { status: 'grading', gradingStartedAt: clockNow() } });
+  // opts.regrade: called by regradeExam, which has ALREADY claimed the attempt (pending_regrade -> regrading); confirmed AI marks are kept, only provisional answers are marked again.
+  const claim = opts.settled || opts.regrade ? { count: 1 } : await prisma.examAttempt.updateMany({ where: { id: attemptId, status: 'in_progress' }, data: { status: 'grading', gradingStartedAt: clockNow() } });
   if (claim.count !== 1) return fail(409, 'LOST', 'Another request is already finalising this exam.');
   try {
     const a = await prisma.examAttempt.findUniqueOrThrow({ where: { id: attemptId } });
@@ -471,7 +484,7 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason, o
     const gateReady = isGeminiConfigured() && isGeminiVerified() && !geminiDailyExhausted();
 
     // automatic end with nothing saved: closed, not scored, no mastery / achievement / attempt used
-    if (!opts.settled && isAuto(requested) && answeredCount === 0) {
+    if (!opts.settled && !opts.regrade && isAuto(requested) && answeredCount === 0) {
       const maxScore = served.reduce((x, q) => x + q.maxScore, 0);
       const payload = { ...common, status: 'expired', submitReason: 'EXPIRED_EMPTY', autoSubmitted: true, score: null, maxScore, percentage: null, passed: null, passPercentage: rules.passPercentage, notice: 'No answers were saved before the exam ended, so it was not scored and did not use one of your attempts.' };
       await prisma.examAttempt.update({ where: { id: a.id }, data: { status: 'expired', submittedAt: clockNow(), submitReason: 'EXPIRED_EMPTY', autoSubmitted: true, resultSummary: payload as never } });
@@ -481,8 +494,11 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason, o
 
     // grade
     const deadlineAt = Date.now() + GRADING_DEADLINE_MS;
+    const prior = opts.regrade ? ((a.results as unknown as Record<string, any>) || {}) : {};   // a regrade keeps every mark that was officially confirmed the first time
     const graded = opts.settled ? gradedFromStored(a, served) : await mapWithConcurrency(served, MAX_PARALLEL_GRADING, async (q) => {
       const sub = saved.get(q.id);
+      const kept = prior[q.id];
+      if (kept && (kept.source === 'llm' || kept.source === 'tests') && kept.provider !== 'keyword') return { q, earned: Number(kept.earned) || 0, notGraded: false, result: kept };
       if (q.questionType === 'CODING') {
         const g = await gradeCodingAnswer(q.id, q.maxScore, (a.savedAnswers as unknown as Record<string, { answerText?: string; language?: string }>)[q.id]);
         if (!g.graded) return { q, earned: 0, notGraded: true, result: { questionType: q.questionType, notGraded: true, reason: g.reason, answerText: sub?.answerText || '', earned: 0, maxScore: q.maxScore } };
@@ -527,6 +543,22 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason, o
       // everything settled at once (blank answers, multiple choice): complete normally below
     }
 
+    // AI unavailable for some written answer (legacy synchronous grading): NOT an official result. Keep the attempt as 'pending_regrade' with the answers stored; it does
+    // not use an attempt, has no percentage / pass / achievement / mastery, and can be marked again later (regradeExam). Developer test attempts keep their own provisional path.
+    const keywordPending = graded.filter((g) => (g.result as { provider?: string } | undefined)?.provider === 'keyword').length;
+    if (keywordPending > 0 && !a.isDevTest) {
+      const pendingResults: Record<string, unknown> = {};
+      for (const g of graded) pendingResults[g.q.id] = g.result;
+      const moved = await prisma.examAttempt.updateMany({ where: { id: a.id, status: { in: ['grading', 'regrading'] } }, data: {
+        status: PENDING_REGRADE, results: pendingResults as never,
+        submittedAt: a.submittedAt ?? clockNow(), ...(opts.regrade ? {} : { submitReason: requested, autoSubmitted: isAuto(requested) }),
+        resultSummary: { common, regradePending: true, keywordAnswers: keywordPending, savedAt: nowIso } as never,
+      } });
+      if (moved.count !== 1) throw new Error('Exam attempt was not in a grading state when moving to pending_regrade.');
+      logEvent('info', 'exam.pending_regrade', { attemptId: a.id, keywordAnswers: keywordPending, regrade: !!opts.regrade });
+      return { ok: true, result: await resultFor(await prisma.examAttempt.findUniqueOrThrow({ where: { id: a.id } })) };
+    }
+
     let earnedTotal = 0; let possibleTotal = 0;
     const results: Record<string, unknown> = {};
     const entries: { subtopic: string | null; earned: number; possible: number }[] = [];
@@ -554,7 +586,7 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason, o
 
     // result + (for a real, passing attempt) achievement + the single mastery update, all or nothing
     const applied = await prisma.$transaction(async (tx) => {
-      const done = await tx.examAttempt.updateMany({ where: { id: a.id, status: { in: ['grading', 'pending_review'] } }, data: { status: 'completed' } });
+      const done = await tx.examAttempt.updateMany({ where: { id: a.id, status: { in: ['grading', 'pending_review', 'regrading'] } }, data: { status: 'completed' } });
       if (done.count !== 1) throw new Error('Exam attempt was not in the grading state when finalising.');
       let mastery: { previous: number | null; current: number; status: string } | null = null;
       let achievement: { title: string; message: string } | null = null;
@@ -600,10 +632,34 @@ export async function finalizeExam(attemptId: string, requested: SubmitReason, o
     logEvent('info', 'exam.finalized', { attemptId: a.id, percentage, passed, reason, isDevTest: a.isDevTest });
     return { ok: true, result: await resultFor(await prisma.examAttempt.findUniqueOrThrow({ where: { id: a.id } })) };
   } catch (err) {
-    if (!opts.settled) await prisma.examAttempt.updateMany({ where: { id: attemptId, status: 'grading' }, data: { status: 'in_progress' } }).catch(() => undefined);   // a settled completion must never reopen the student's answers
+    if (opts.regrade) await prisma.examAttempt.updateMany({ where: { id: attemptId, status: REGRADING }, data: { status: PENDING_REGRADE } }).catch(() => undefined);   // a failed regrade goes back to waiting; the answers are never reopened
+    else if (!opts.settled) await prisma.examAttempt.updateMany({ where: { id: attemptId, status: 'grading' }, data: { status: 'in_progress' } }).catch(() => undefined);   // a settled completion must never reopen the student's answers
     logEvent('error', 'exam.finalize_failed', { attemptId, errorMessage: err instanceof Error ? err.message : String(err) });
     throw err;
   }
+}
+
+// ------------------------------------------------------------------------------------------------------------
+// Regrading an attempt that was saved as pending_regrade (the AI could not mark some written answers)
+// ------------------------------------------------------------------------------------------------------------
+
+/**
+ * "Re-check marking". Safe to repeat: an already completed attempt just returns its (single) official result; two simultaneous requests cannot both grade (the claim
+ * pending_regrade -> regrading is atomic); confirmed AI marks are kept; if the AI is still unavailable the attempt returns to pending_regrade with the answers intact; when every
+ * answer is confirmed it completes through the normal transaction, which is the ONLY place a percentage, pass, achievement, best result, mastery and attempt count are written.
+ */
+export async function regradeExam(userId: string, attemptId: string): Promise<Result<{ result: unknown }>> {
+  const a0 = await prisma.examAttempt.findUnique({ where: { id: attemptId } });
+  if (!a0 || a0.userId !== userId || a0.isDevTest) return fail(404, 'NOT_FOUND', 'Exam attempt not found.');
+  if (a0.status === 'completed') return { ok: true, result: await resultFor(a0) };
+  if (a0.status === REGRADING) return fail(409, 'REGRADE_BUSY', 'The marking is already being re-checked. Please wait a moment.');
+  if (a0.status !== PENDING_REGRADE) return fail(409, 'NOT_PENDING_REGRADE', 'This attempt does not need re-checking.');
+  const last = lastRegradeAt.get(attemptId) ?? 0;
+  if (Date.now() - last < REGRADE_COOLDOWN_MS) return fail(429, 'REGRADE_BUSY', 'A re-check was requested a moment ago. Please wait a few seconds and try again.');
+  const claim = await prisma.examAttempt.updateMany({ where: { id: attemptId, userId, status: PENDING_REGRADE }, data: { status: REGRADING, gradingStartedAt: clockNow() } });
+  if (claim.count !== 1) return fail(409, 'REGRADE_BUSY', 'The marking is already being re-checked. Please wait a moment.');
+  lastRegradeAt.set(attemptId, Date.now());
+  return finalizeExam(attemptId, ((a0.submitReason as SubmitReason | null) ?? 'MANUAL'), { regrade: true });
 }
 
 // ------------------------------------------------------------------------------------------------------------
@@ -615,6 +671,10 @@ export async function settleIfDue(attemptId: string, atMs = clockNowMs()): Promi
   if (!a) return false;
   const cfg = timingConfig();
   if (isAwaitingGrade(a)) return false; // queued for the semantic grader or waiting for a reviewer: owned by the grading worker, never handed back to the student
+  if (isRegradeState(a.status)) {   // waiting for the student's "Re-check marking": never handed back to in_progress; a regrade that died mid-way goes back to waiting
+    if (a.status === REGRADING && a.gradingStartedAt && atMs - a.gradingStartedAt.getTime() > cfg.staleGradingMs) await prisma.examAttempt.updateMany({ where: { id: a.id, status: REGRADING }, data: { status: PENDING_REGRADE } });
+    return false;
+  }
   if (a.status === 'grading' && a.gradingStartedAt && atMs - a.gradingStartedAt.getTime() > cfg.staleGradingMs) {
     await prisma.examAttempt.updateMany({ where: { id: a.id, status: 'grading' }, data: { status: 'in_progress' } }); // a crashed request: hand the claim back
     return settleIfDue(attemptId, atMs);
@@ -628,7 +688,7 @@ export async function settleIfDue(attemptId: string, atMs = clockNowMs()): Promi
 
 export async function sweepExams(atMs = clockNowMs()): Promise<number> {
   const cutoff = new Date(atMs - timingConfig().graceMs);
-  const due = await prisma.examAttempt.findMany({ where: { OR: [{ status: 'in_progress', deadlineAt: { lte: cutoff } }, { status: 'grading' }] }, select: { id: true }, take: 50 });
+  const due = await prisma.examAttempt.findMany({ where: { OR: [{ status: 'in_progress', deadlineAt: { lte: cutoff } }, { status: 'grading' }, { status: REGRADING }] }, select: { id: true }, take: 50 });
   let n = 0;
   for (const d of due) if (await settleIfDue(d.id, atMs)) n++;
   return n;
@@ -678,6 +738,25 @@ export async function resultFor(a: ExamAttempt) {
   const rules = a.configSnapshot as unknown as ExamRules;
   const testingSession = !!(a.configSnapshot as { testingOverrideId?: string } | null)?.testingOverrideId;   // a real student's Developer-granted testing session: never counted
   if (isAwaitingGrade(a)) return provisionalResult(a, { testingSession, attempts: await attemptsInfo(a, rules), queue: await queueEstimate(a) });   // no percentage and no pass / fail until every answer is confirmed
+  if (isRegradeState(a.status)) {
+    // AI marking was unavailable: the answers are saved, nothing is official, no attempt was used. Only marks the AI/auto-marking really confirmed are shown.
+    const served = a.servedQuestions as unknown as ExamServedQ[]; const res = (a.results as unknown as Record<string, any>) || {};
+    let confirmedScore = 0; let confirmedOutOf = 0; let totalMax = 0; let waiting = 0;
+    for (const q of served) {
+      totalMax += q.maxScore; const r = res[q.id] || {};
+      const written = q.questionType === 'SHORT_ANSWER' || q.questionType === 'PROBLEM_SOLVING';
+      const confirmed = !written || !String(r.answerText ?? '').trim() || (r.provider && r.provider !== 'keyword');
+      if (confirmed) { confirmedScore += Number(r.earned) || 0; confirmedOutOf += q.maxScore; } else waiting++;
+    }
+    return {
+      attemptId: a.id, topicId: a.topicId, topicName: ((stored.common || {}) as { topicName?: string }).topicName ?? null, attemptNumber: a.attemptNumber, isDevTest: a.isDevTest, testingSession,
+      status: a.status, provisional: true, awaitingGrade: true, gradingStatus: 'PENDING_REGRADE', canRegrade: true, outcome: 'PENDING', passed: null, percentage: null, score: null, maxScore: totalMax,
+      confirmed: { score: Math.round(confirmedScore * 100) / 100, outOf: confirmedOutOf }, beingGraded: a.status === REGRADING ? waiting : 0, awaitingReview: 0, passPercentage: rules.passPercentage,
+      headline: 'Your answers are saved. AI marking was not available.',
+      message: 'This is not an official result and it has not used one of your attempts. Press "Re-check marking" when you are ready; only the written answers that are not marked yet are marked again, and you cannot start another attempt until this one is marked.',
+      attempts: await attemptsInfo(a, rules),
+    };
+  }
   if (a.status === 'expired') return { ...stored, testingSession, reviewAvailable: false, attempts: await attemptsInfo(a, rules) };
   const info = await attemptsInfo(a, rules);
   const passed = a.passed === true;
@@ -702,7 +781,7 @@ export async function resultFor(a: ExamAttempt) {
 export async function getReview(userId: string, attemptId: string): Promise<Result<{ review: unknown }>> {
   const a = await prisma.examAttempt.findUnique({ where: { id: attemptId } });
   if (!a || a.userId !== userId) return fail(404, 'NOT_FOUND', 'Exam attempt not found.');
-  if (a.status === 'in_progress' || a.status === 'grading' || a.status === 'pending_review') return fail(409, 'REVIEW_NOT_AVAILABLE', 'The review opens after you submit the exam.');
+  if (a.status === 'in_progress' || a.status === 'grading' || a.status === 'pending_review' || isRegradeState(a.status)) return fail(409, 'REVIEW_NOT_AVAILABLE', 'The review opens after you submit the exam and it has been marked.');
   const rules = a.configSnapshot as unknown as ExamRules;
   const info = await attemptsInfo(a, rules);
   if (!reviewAllowed(rules, a, info.exhausted)) return fail(403, 'REVIEW_LOCKED', a.status === 'expired' ? 'This attempt was not scored, so there is nothing to review.' : 'The full answers and solutions open after you pass, or after you have used all of your attempts.');

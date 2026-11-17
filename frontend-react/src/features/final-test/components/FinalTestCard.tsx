@@ -89,7 +89,7 @@ export default function FinalTestCard({ topicId, topicName, courseCode }: { topi
           <div className="flex flex-wrap items-center gap-3">
             {s.pendingResult ? (
               <>
-                <span className="text-xs font-semibold text-amber-800">{s.pendingResult.status === 'pending_review' ? 'Your Final Test is submitted. A teacher is confirming some marks; the result will appear here.' : 'Your Final Test is submitted and is being graded.'}</span>
+                <span className="text-xs font-semibold text-amber-800">{s.pendingResult.status === 'pending_review' ? 'Your Final Test is submitted. A teacher is confirming some marks; the result will appear here.' : s.pendingResult.canRegrade ? 'Your Final Test is saved, but AI marking was not available, so it is not marked yet. It has not used one of your attempts. Open it and press "Re-check marking".' : 'Your Final Test is submitted and is being graded.'}</span>
                 <Button size="sm" onClick={() => open(s.pendingResult!.attemptId)} id="ftPendingBtn">View result status</Button>
               </>
             ) : s.activeAttempt ? (

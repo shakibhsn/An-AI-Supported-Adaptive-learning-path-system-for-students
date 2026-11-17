@@ -14,5 +14,5 @@ export const appConfig = {
     departmentShort: env.VITE_DEPARTMENT_SHORT || 'CSE Department',
     emailExample: env.VITE_EMAIL_EXAMPLE || 'yourname@bscse.uiu.ac.bd',
   },
-  term: env.VITE_CURRENT_TERM || 'Fall Semester 2026',
+  term: env.VITE_CURRENT_TERM || 'Trimester: Fall 26',
 } as const;

@@ -1,8 +1,8 @@
 # In-memory verification of the proposed v2 migrations (PGlite, throwaway; no real database touched)
-Run: 2026-11-14. Result: **90 passed, 0 failed**.
-Method: empty in-memory PostgreSQL -> the repository's 10 existing migrations -> M4a, M4b, M5 -> behaviour tests -> rollbacks -> re-apply. Caveat: PGlite is real PostgreSQL compiled to WASM, but a rehearsal on a restore of the real dev database (needs approval) is still required before any real application.
+Run: 2026-11-17. Result: **90 passed, 0 failed**.
+Method: empty in-memory PostgreSQL -> the repository's 11 existing migrations -> M4a, M4b, M5 -> behaviour tests -> rollbacks -> re-apply. Caveat: PGlite is real PostgreSQL compiled to WASM, but a rehearsal on a restore of the real dev database (needs approval) is still required before any real application.
 
-- PASS: applied 10 existing migrations to an empty in-memory database
+- PASS: applied 11 existing migrations to an empty in-memory database
 - PASS: applied proposed migration 20261110090000_question_bank
 - PASS: applied proposed migration 20261111090000_course_exam
 - PASS: applied proposed migration 20261112090000_testing

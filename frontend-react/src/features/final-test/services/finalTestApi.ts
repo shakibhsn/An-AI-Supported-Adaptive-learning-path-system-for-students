@@ -22,6 +22,8 @@ export const finalTestApi = {
   saveAnswerRaw: <T = unknown>(attemptId: string, options: Omit<RawOptions, 'method'> = {}) => apiFetchRaw<T>(`/exam-attempts/${encodeURIComponent(String(attemptId))}/answer`, { ...options, method: 'PUT' }),
   /** POST /topics/:topicId/exam/start - start (or resume) an attempt. */
   startRaw: <T = unknown>(topicId: string, options: Omit<RawOptions, 'method'> = {}) => apiFetchRaw<T>(`/topics/${encodeURIComponent(String(topicId))}/exam/start`, { ...options, method: 'POST' }),
+  /** POST /exam-attempts/:attemptId/regrade - "Re-check marking" for an attempt saved as pending_regrade (the AI could not mark some written answers). */
+  regradeRaw: <T = unknown>(attemptId: string, options: Omit<RawOptions, 'method'> = {}) => apiFetchRaw<T>(`/exam-attempts/${encodeURIComponent(String(attemptId))}/regrade`, { ...options, method: 'POST' }),
   /** POST /exam-attempts/:attemptId/submit - submit the attempt. */
   submitRaw: <T = unknown>(attemptId: string, options: Omit<RawOptions, 'method'> = {}) => apiFetchRaw<T>(`/exam-attempts/${encodeURIComponent(String(attemptId))}/submit`, { ...options, method: 'POST' }),
 };

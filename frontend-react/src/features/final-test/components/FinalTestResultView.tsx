@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -60,11 +60,23 @@ export default function FinalTestResultView({ r, courseCode, topicId, onUpdate, 
 }) {
   const back = `/assessments/${encodeURIComponent(topicId)}?course=${courseCode}`;
   const pending = !!r.awaitingGrade;
+  const regradeWait = r.status === 'pending_regrade' || r.status === 'regrading';   // the AI could not mark some answers: saved, not official, no attempt used
+  const [rechecking, setRechecking] = useState(false);
+  const [recheckMsg, setRecheckMsg] = useState<string | null>(null);
   const checkAgain = async () => {
     try { const x = await finalTestApi.getResultRaw<ExamResult>(r.attemptId); if (x.ok) onUpdate(x.data); } catch { /* next time */ }
   };
+  const recheck = async () => {
+    setRechecking(true); setRecheckMsg(null);
+    try {
+      const x = await finalTestApi.regradeRaw<ExamResult & { error?: string }>(r.attemptId);
+      if (x.ok) { onUpdate(x.data); if (x.data.status === 'pending_regrade') setRecheckMsg('AI marking is still unavailable. Your answers are safe and no attempt was used; please try again in a minute.'); }
+      else setRecheckMsg(x.data.error || 'The re-check could not be completed. Please try again shortly.');
+    } catch (e) { setRecheckMsg(e instanceof Error ? e.message : 'The re-check could not be completed. Please try again shortly.'); }
+    finally { setRechecking(false); }
+  };
   useEffect(() => {
-    if (!pending || r.status === 'pending_review') return;
+    if (!pending || r.status === 'pending_review' || r.status === 'pending_regrade') return;
     const h = setInterval(async () => {
       try {
         const x = await finalTestApi.getResultRaw<ExamResult>(r.attemptId);
@@ -79,7 +91,7 @@ export default function FinalTestResultView({ r, courseCode, topicId, onUpdate, 
     return (
       <div className="mx-auto max-w-3xl space-y-4" data-testid="ft-result" data-outcome="PENDING">
         <Card className="space-y-3 border-amber-200 bg-amber-50/60 p-6 md:p-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-amber-800">{review ? 'Waiting for a teacher' : 'Grading in progress'}</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-800">{regradeWait ? 'Saved - marking pending' : review ? 'Waiting for a teacher' : 'Grading in progress'}</span>
           <h1 className="text-2xl font-bold text-slate-900">{r.headline || 'Your answers are being graded.'}</h1>
           <p className="text-sm text-slate-700">{r.message || ''}</p>
         </Card>
@@ -94,8 +106,10 @@ export default function FinalTestResultView({ r, courseCode, topicId, onUpdate, 
         )}
         <p className="text-xs text-slate-600">Your percentage and your pass result appear only when every answer is confirmed. The pass mark is {r.passPercentage}%.</p>
         {!!r.analysis?.length && <Analysis items={r.analysis} />}
+        {recheckMsg && <p role="alert" className="text-xs font-semibold text-amber-900" id="ftRecheckMsg">{recheckMsg}</p>}
         <div className="flex flex-wrap gap-3 pt-2">
-          <Button size="sm" onClick={() => void checkAgain()} id="ftCheckAgain">Check again</Button>
+          {regradeWait && r.canRegrade && <Button size="sm" disabled={rechecking || r.status === 'regrading'} onClick={() => void recheck()} id="ftRecheck">{rechecking || r.status === 'regrading' ? 'Checking…' : 'Re-check marking'}</Button>}
+          <Button size="sm" variant={regradeWait ? 'outline' : 'primary'} onClick={() => void checkAgain()} id="ftCheckAgain">Check again</Button>
           <Link to={back} className={buttonVariants({ variant: 'outline', size: 'sm' })}>Back to topic</Link>
         </div>
       </div>

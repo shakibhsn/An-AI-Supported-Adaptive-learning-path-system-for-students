@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { consumeJustSignedIn } from '@/services/auth/signInFlag';
+import { onboardingSkipped, useOnboardingState } from '@/features/onboarding';
 import { useAuth } from '@/features/auth';
 import { useApiData } from '@/hooks/useApiData';
 import { useCoursesWithProgress } from '@/features/courses';
@@ -61,14 +62,21 @@ export default function DashboardPage() {
   const { courses, progById, gapsById, loading, error, reload } = useCoursesWithProgress();
   const summary = useApiData(() => learnerApi.getSummary<ProfileSummary>(), []);
   const anyAssessed = Object.values(progById).some((p) => p.topicsAssessed > 0);
-  const newStudent = !loading && !error && courses.length > 0 && !anyAssessed;      // a student with no diagnostic anywhere (Classic sends them to onboarding)
+  const { user } = useAuth();
+  const onboarding = useOnboardingState();
+  const ob = onboarding.data;
+  // First-time setup (course, topics, initial path): needed when the SERVER says so - the student has no onboarding record and no learning activity at all (an existing
+  // student is never forced into it). Until it is done the student is taken to it; "Skip for now" lasts for this tab only.
+  const needsSetup = !!ob && ob.available && ob.needsOnboarding;
+  // Server without the onboarding tables (not migrated yet): the previous behaviour - a note for a student with no diagnostic anywhere, and no forced redirect.
+  const legacyNew = !loading && !error && courses.length > 0 && !anyAssessed && !!onboarding.data && !onboarding.data.available;
+  const newStudent = needsSetup || legacyNew;
   const navigate = useNavigate();
-  // right after signing in (not on later visits), a brand-new student is taken to the first-time setup, as in Classic
   useEffect(() => {
-    if (loading || error) return;
-    const just = consumeJustSignedIn();
-    if (just && newStudent) navigate('/welcome', { replace: true });
-  }, [loading, error, newStudent, navigate]);
+    if (onboarding.loading || onboarding.error) return;
+    consumeJustSignedIn();                                  // (kept: clears the one-shot sign-in flag)
+    if (needsSetup && !onboardingSkipped(user?.id)) navigate('/onboarding', { replace: true });
+  }, [onboarding.loading, onboarding.error, needsSetup, navigate, user?.id]);
 
   const s = summary.data;
   const tiles: { label: string; value: ReactNode }[] = s ? [
@@ -84,8 +92,8 @@ export default function DashboardPage() {
 
       {newStudent && (
         <Card className="flex flex-col items-start justify-between gap-4 border-brand-200 bg-brand-50/60 p-5 sm:flex-row sm:items-center" role="note" id="onboardingNotice">
-          <div><h2 className="text-base font-bold text-slate-900">Welcome to LearnSight</h2><p className="mt-1 text-sm text-slate-600">Take a short diagnostic to get your personalised learning path. Until then your dashboard has nothing to show.</p></div>
-          <Link to="/welcome" className={cn(buttonVariants({ size: 'md' }), 'shrink-0')}>Get Started →</Link>
+          <div><h2 className="text-base font-bold text-slate-900">Welcome to LearnSight</h2><p className="mt-1 text-sm text-slate-600">{needsSetup ? 'Choose your course and the topics you want to improve to get a personalised learning path. It only takes a minute and no test is needed.' : 'Take a short diagnostic to get your personalised learning path. Until then your dashboard has nothing to show.'}</p></div>
+          <Link to={needsSetup ? '/onboarding' : '/diagnostic'} className={cn(buttonVariants({ size: 'md' }), 'shrink-0')}>{needsSetup ? 'Set up my learning path →' : 'Get Started →'}</Link>
         </Card>
       )}
 
@@ -95,10 +103,10 @@ export default function DashboardPage() {
           <Link to="/courses" className="shrink-0 text-xs font-bold text-brand-600 transition hover:text-brand-800">View All Courses &rarr;</Link>
         </div>
         <p className="mb-4 text-xs text-slate-600">A quick look at a few of your courses - see the full list on the My Courses page.</p>
-        {loading && <div className="grid gap-6 md:grid-cols-3"><CardSkeleton rows={4} label="Loading your courses…" /><CardSkeleton rows={4} className="hidden md:block" /></div>}
+        {loading && <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"><CardSkeleton rows={4} label="Loading your courses…" /><CardSkeleton rows={4} className="hidden sm:block" /></div>}
         {error && <ErrorState message={`Could not load your courses: ${error}`} onRetry={reload} />}
         {!loading && !error && courses.length === 0 && <EmptyState>No courses are available for your account yet.</EmptyState>}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3" id="dashCourseGrid">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" id="dashCourseGrid">
           {courses.slice(0, PREVIEW_LIMIT).map((c) => <CourseCard key={c.id} course={c} progress={progById[c.id]} weak={gapsById[c.id]} />)}
         </div>
       </section>

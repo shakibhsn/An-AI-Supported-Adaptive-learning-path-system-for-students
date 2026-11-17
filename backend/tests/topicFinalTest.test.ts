@@ -4,6 +4,7 @@
  * snapshots when a question is later edited (new version). Run: npx tsx tests/topicFinalTest.test.ts
  */
 import './integration/testEnv';
+import './helpers/mockGradingProvider';   // AI marking is mocked: with no AI a written answer is held as pending_regrade, not completed (see examRegrade.test.ts)
 process.env.FINAL_TEST_SOURCE = 'bank'; process.env.FINAL_TEST_DURATION_MODE = 'complexity'; process.env.FINAL_TEST_BUFFER_PERCENT = '10';
 delete process.env.TIMED_ASSESSMENT_ENABLED;
 import http from 'http';

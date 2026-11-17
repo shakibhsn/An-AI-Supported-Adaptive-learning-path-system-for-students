@@ -37,6 +37,16 @@ export async function getPrerequisiteMap(courseId: string): Promise<Record<strin
   return map;
 }
 
+/** Names of the student's self-reported weak topics for this course that have no mastery record yet ([] when onboarding tables do not exist). */
+async function selfReportedUnassessedTopicNames(userId: string, courseId: string, assessed: Set<string>): Promise<string[]> {
+  try {
+    const ok = await prisma.$queryRaw<{ ok: boolean }[]>`SELECT to_regclass('public."StudentSelfReportedTopic"') IS NOT NULL AS ok`;
+    if (!ok[0]?.ok) return [];
+    const rows = await prisma.$queryRaw<{ name: string }[]>`SELECT t."name" FROM "StudentSelfReportedTopic" s JOIN "Topic" t ON t."id" = s."topicId" WHERE s."userId" = ${userId} AND s."courseId" = ${courseId} ORDER BY t."id"`;
+    return rows.map((r) => r.name).filter((n) => !assessed.has(n));
+  } catch { return []; }
+}
+
 export async function regeneratePath(userId: string, courseId: string): Promise<RegenerateResult> {
   const course = await prisma.course.findUnique({ where: { id: courseId } });
   if (!course) return { status: 'no_mastery' };
@@ -58,6 +68,14 @@ export async function regeneratePath(userId: string, courseId: string): Promise<
   );
   const weakTopics = rankWeakTopics(shaped);
 
+  // Self-reported weak topics (onboarding) that have NO assessed result yet stay in the path, so the first assessment does not silently drop what the student asked
+  // for. The engine treats a topic without a mastery record as "needs attention" (its existing rule) and still places every prerequisite first; no mastery value is
+  // stored or shown for these topics. No effect at all when onboarding has not been migrated or the student reported nothing.
+  const selfNames = await selfReportedUnassessedTopicNames(userId, courseId, new Set(allMastery.map((m) => m.topic)));
+  for (const name of selfNames) {
+    if (!weakTopics.some((w) => w.topic === name)) weakTopics.push({ topic: name, score: 100, status: 'Developing' });
+  }
+
   // Supersede whatever path is active now, regardless of outcome. Held as a lazy
   // Prisma operation so that, when a new path is created, "supersede old" and
   // "create new" commit together in ONE transaction (two concurrent regenerations
@@ -75,6 +93,13 @@ export async function regeneratePath(userId: string, courseId: string): Promise<
   const prereqMap = await getPrerequisiteMap(courseId);
   const pathItems = generateLearningPath(prereqMap, weakTopics, allMastery);
   const topicByName = new Map(masteryRows.map((m) => [m.topic.name, m.topic]));
+  // A path item needs a Topic row. Topics that were never assessed have no mastery row, so the self-reported ones (and the prerequisites they need) are looked up
+  // here and ONLY here; a student without self-reported topics gets exactly the path they always got.
+  if (selfNames.length) {
+    const wanted = new Set<string>();
+    for (const n of selfNames) { let cur: string | null = n; while (cur && !wanted.has(cur)) { wanted.add(cur); cur = prereqMap[cur] ?? null; } }
+    for (const t of await prisma.topic.findMany({ where: { courseId, name: { in: [...wanted] } } })) if (!topicByName.has(t.name)) topicByName.set(t.name, t);
+  }
 
   await prisma.$transaction([
     supersedeActive,

@@ -99,7 +99,8 @@ async function api(method: string, p: string, token: string, body?: unknown) {
   geminiStatus = 503;
   const r2 = await runAttempt('two');
   const res2 = r2.a.results as any;
-  check(r2.a.status === 'completed' && r2.answered.every((q) => res2[q.id]?.provider === 'keyword' && res2[q.id]?.source === 'fallback' && /keyword/i.test(res2[q.id]?.feedback || '')), 'BOTH DOWN: the attempt still completes; answers are keyword-graded and recorded as provider "keyword" / source "fallback"', JSON.stringify(r2.answered.map((q) => res2[q.id])));
+  // (new rule) a keyword estimate is not an official mark: the attempt is SAVED as pending_regrade (answers kept, no attempt used) instead of completing; the estimate is still recorded as provider "keyword" / source "fallback"
+  check(r2.a.status === 'pending_regrade' && r2.answered.every((q) => res2[q.id]?.provider === 'keyword' && res2[q.id]?.source === 'fallback' && /keyword/i.test(res2[q.id]?.feedback || '')), 'BOTH DOWN: the attempt is held as pending_regrade (not completed); answers are keyword-estimated and recorded as provider "keyword" / source "fallback"', JSON.stringify(r2.answered.map((q) => res2[q.id])));
 
   // 3. historical compatibility: a result stored before this change (no provider) still loads for the student
   const legacy = Object.fromEntries(Object.entries(res1).map(([k, v]: [string, any]) => { const { provider: _p, ...rest } = v || {}; return [k, rest]; }));

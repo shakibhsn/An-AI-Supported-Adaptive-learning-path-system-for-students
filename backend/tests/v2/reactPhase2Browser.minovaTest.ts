@@ -122,7 +122,7 @@ async function main() {
       await shot('dashboard');
       // ---- dashboard
       const intro = await page.evaluate(() => (document.getElementById('dashIntro')!.textContent || '').replace(/\s+/g, ' '));
-      check(/Nadia Rahman/.test(intro) && /0112310001/.test(intro) && /react\.student@example\.test/.test(intro) && /Fall Semester 2026/i.test(intro) && /overview of your learning journey/.test(intro) && /UNITED INTERNATIONAL UNIVERSITY/.test(intro) && /Department of Computer Science & Engineering/.test(intro) && /LearnSight/.test(intro), `${vp.n} DASHBOARD: one introduction card with the real account, semester, journey text and both identities`, intro.slice(0, 160));
+      check(/Nadia Rahman/.test(intro) && /0112310001/.test(intro) && /react\.student@example\.test/.test(intro) && /Trimester: Fall 26/i.test(intro) && /overview of your learning journey/.test(intro) && /UNITED INTERNATIONAL UNIVERSITY/.test(intro) && /Department of Computer Science & Engineering/.test(intro) && /LearnSight/.test(intro), `${vp.n} DASHBOARD: one introduction card with the real account, semester, journey text and both identities`, intro.slice(0, 160));
       check(await waitText(page, '#dashCourseGrid', /1 \/ 3 Topics/), `${vp.n} DASHBOARD: Topics Completed comes from real passes (DSA 1 / 3; a course not started is not listed under My Courses)`);
       check(await waitText(page, 'body', /Topics Completed[\s\S]*1 \/ 4 Topics/), `${vp.n} DASHBOARD: the Learning Summary shows the overall Topics Completed (1 / 4)`);
       if (vp.n === 'desktop') {

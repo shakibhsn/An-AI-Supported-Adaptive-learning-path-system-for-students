@@ -13,11 +13,7 @@ Written 2026-11-14 for the person who runs the server during the student pilot. 
 | What happens to students | An assessment that was being graded when the process stopped is handed back automatically after the stale-claim window and is graded again; saved answers are in the database. A student whose request was cut sees the page's normal "try again". |
 | Port already in use | The server prints `Could not start the server on port N: the port is already in use` and exits 1. |
 
-**There is no process supervisor on this machine** (no pm2, systemd or Docker config exists in the project). Nothing was installed. Because a crash now ends in a clean exit 1, any of these will restart it automatically; pick one only after checking it fits the PC:
-- *pm2* (`npm i -g pm2`, `pm2 start "npm start" --name learnsight --cwd backend`, `pm2 save`): simplest. Needs the owner's approval to install.
-- *Windows Task Scheduler* "restart on failure" action, or a Windows service wrapper such as NSSM.
-- *Docker* `restart: unless-stopped`, if the project is ever containerised.
-Until then: someone must watch the terminal during a lab session.
+**Process supervisor: PM2 is installed and configured (2026-11-17) but the live server is not switched over yet.** `ecosystem.config.cjs` at the project root runs the backend with auto-restart, a crash-loop limit and graceful stop; it was verified on a test port. The full commands, the cut-over steps and the rollback are in **`docs/PM2_RUNBOOK.md`**. Until you do the cut-over (a ~1-minute step between lab sessions), the live server is still the `npm run dev` terminal process and someone must watch it during a lab session. PM2 does not start itself at Windows boot (see the PM2 runbook, section 5).
 
 The AI queue and budgets live **inside this one Node process** (no cluster is used). If several worker processes are ever started, divide `GROQ_RPM_LIMIT` / `GROQ_TPM_LIMIT` between them: there is no counter shared across processes.
 
@@ -40,7 +36,8 @@ What a student sees when capacity runs out: a written answer that could not be A
 
 The tool already exists: `backend/scripts/backupAndVerifyDev.ts` (read-only `pg_dump`, never overwrites a file, restore-checks into a brand-new scratch database, never touches the live one). Commands are in `docs/topic-exam/BACKUP_AND_RECOVERY_READINESS.md` section 2.
 
-**No scheduled backup exists. None was taken or restored during this remediation** (a backup of the live database needs the owner's go-ahead).
+**No scheduled backup exists.** A verified backup was taken on 2026-11-17 with the owner's approval, immediately before the session-revocation migration:
+`E:/trimester 12/fydp 2/db-backups/studyguard/studyguard__pre-pilot-migration-pm2__2026-11-16T18-06-42-514Z.dump` (697,002 bytes, read-only; SHA-256 `681076c8186c112de0ff5d7c56d76f56b9f754fce7879806a51ec5f9fc10921d`, with `.sha256` and `.report.json` beside it). The restore check passed: 45 tables, 4,501 rows, schema and content checksums identical. (The file name carries the UTC time, which is the evening of the 16th local time.) No existing backup was overwritten or deleted.
 
 Recommended practice for the pilot:
 1. **When:** immediately before each lab session, before applying any migration, and after the last session of the day. A backup older than the last student activity is stale.
@@ -50,14 +47,27 @@ Recommended practice for the pilot:
 5. **Restore:** never over the live database: restore into a NEW database, verify (counts, latest migration, one test login), then change only the database name in `DATABASE_URL` and restart. The old database stays as evidence. Recovery checklist: stop backend -> create new database -> `pg_restore` -> verify -> point `.env` at it -> start -> log what was lost (everything after the dump time) -> tell the instructor.
 6. **Scheduling** (optional, needs the owner): Windows Task Scheduler running the `--confirm` command above once a day.
 
-## 4. Applying the session-revocation migration (owner step, not yet applied)
+## 4. Session-revocation migration: APPLIED to the live database on 2026-11-17
 
-`backend/prisma/migrations/20261114120000_token_revocation/migration.sql` adds one small table, `UserTokenVersion`. It changes no existing table or row, needs no downtime, and until it exists the server behaves exactly as before (the code checks for the table). With it, **logout revokes every older token of that student** (all devices).
-1. Take a backup (section 3).
-2. Run the SQL file against the live database (for example `psql "$DATABASE_URL" -f prisma/migrations/20261114120000_token_revocation/migration.sql`, or `npx prisma migrate deploy`).
-3. Within about 30 seconds the running server notices the table (no restart needed). Check: log in, log out, then re-use the old token: it must answer 401.
-4. Rollback: `prisma/proposed/v2/token_revocation_rollback.sql` (drops the table; nobody is logged out; logout goes back to discarding the token on the device).
-Tokens issued before the migration keep working until that student logs out. Changing a password does **not** revoke sessions yet.
+`backend/prisma/migrations/20261114120000_token_revocation/migration.sql` added one small table, `UserTokenVersion`, to the live `studyguard` database with `npx prisma migrate deploy`, after the verified backup above. It changed no existing table or row. Evidence: tables 46 → 47; users 158 → 158, assessment attempts 66 → 66, mastery rows 346 → 346; the only existing table whose row count changed was `_prisma_migrations` (the record of the migration itself); `UserTokenVersion` has 0 rows. The migration was first rehearsed on the restored copy and the full login / logout / revocation behaviour was verified there against the 158 real user rows (12/12 checks: `npx tsx scripts/verifyRevocationOnCopy.ts <restore-check database>`). On the live server only non-invasive checks were made (a bogus login answers 401; a validly signed token for an unknown user passes the new check and gets 404, not an error), so no real student was signed out.
+
+**Effect now:** logging out revokes every older token of that student (all devices). Tokens issued before the migration keep working until that student logs out. Changing a password does **not** revoke sessions yet. The running server noticed the table within ~30 seconds without a restart.
+
+**Rollback** (only if ever needed): `backend/prisma/proposed/v2/token_revocation_rollback.sql` drops the table (nobody is logged out; logout returns to discarding the token on the device), then `DELETE FROM "_prisma_migrations" WHERE migration_name = '20261114120000_token_revocation'` so a future `migrate deploy` can re-apply it. Restoring the backup above is the full-undo path (restore into a new database, never over the live one).
+
+## 4a. Student-onboarding migration: APPLIED to the live database on 2026-11-17 (owner's request)
+
+`backend/prisma/migrations/20261117100000_student_onboarding/migration.sql` added four empty tables (`StudentOnboarding`, `StudentCourseEnrollment`, `StudentCoursePreference`, `StudentSelfReportedTopic`) with `npx prisma migrate deploy`, immediately after a verified backup:
+`E:/trimester 12/fydp 2/db-backups/studyguard/studyguard__pre-onboarding-migration__2026-11-17T13-33-38-148Z.dump` (698,597 bytes, read-only; SHA-256 `8801bfc250db5e8e484b81bd384262c4cfb3068acf2318267128a75310cf2790`; restore check PASS, content identical).
+Evidence: tables 47 → 51; every existing table kept its row count (users 158, assessment attempts 66, mastery rows 346) except `_prisma_migrations` 14 → 15. Live checks were read-only (a token for a made-up user ID: `GET /api/onboarding/state` → `available: true`; `POST /api/onboarding/complete` with an unknown course → 404 `COURSE_UNAVAILABLE`, nothing written). The running server noticed the tables within ~30 seconds without a restart.
+
+**Effect now:** a student with no onboarding record AND no learning activity at all is taken to `/onboarding` (course → self-reported topics → initial path; no diagnostic, no AI). Students who already have activity are never forced into it. Onboarding makes no Groq or Gemini call.
+
+**Rollback** (only if ever needed): `backend/prisma/proposed/v2/student_onboarding_rollback.sql` drops the four tables (the app returns to the previous behaviour automatically within ~30 seconds), then `DELETE FROM "_prisma_migrations" WHERE migration_name = '20261117100000_student_onboarding'`. Initial learning paths already created stay as ordinary `LearningPath` rows. Full undo: restore the backup above into a new database, never over the live one.
+
+## 4b. Legacy per-topic exam: "Re-check marking" (added 2026-11-17)
+
+If the AI cannot mark a written answer when a student submits the per-topic exam, the attempt is saved as `pending_regrade`: answers kept, no percentage, no pass, no achievement, no mastery, and **it does not use one of the student's attempts**. The student presses **Re-check marking** (`POST /api/exam-attempts/:id/regrade`) when the AI is back; confirmed marks are kept, only the unmarked answers are marked again, and the attempt completes officially exactly once (an already-completed attempt just returns its result). While an attempt is pending the student cannot start another one. This path is separate from the Final Test teacher-review queue. Tests: `npm run test:exam-regrade` (27 checks).
 
 ## 5. Known limits still open
 

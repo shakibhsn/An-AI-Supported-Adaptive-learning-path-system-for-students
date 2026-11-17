@@ -272,12 +272,12 @@ async function main() {
     // ---- a brand-new student
     const N = await openApp(browser, { width: 1280, height: 900 });
     await login(N.page, email2);
-    // Batch 3: right after signing in, a brand-new student is taken to the first-time setup (the classic app does the same); the dashboard notice remains for later visits
-    check(await N.page.waitForSelector('[data-testid=welcome]', { timeout: 10000 }).then(() => true).catch(() => false), 'NEW STUDENT: signing in opens the first-time setup (Welcome to LearnSight)');
-    await N.page.goto('http://app.test/', { waitUntil: 'domcontentloaded' });
+    // A brand-new student is taken to first-time setup (onboarding: course, topics, path - no diagnostic). "Skip for now" opens the dashboard, which keeps a notice.
+    check(await N.page.waitForSelector('[data-testid=onb-step-course]', { timeout: 10000 }).then(() => true).catch(() => false), 'NEW STUDENT: signing in opens the first-time setup (choose a course)');
+    await N.page.click('#onbSkip');
     await waitText(N.page, '#dashGreeting', /Fresh/);
     check(await N.page.waitForSelector('#onboardingNotice', { timeout: 10000 }).then(() => true).catch(() => false), 'NEW STUDENT: the dashboard offers "Get Started" instead of an empty page');
-    check((await N.page.getAttribute('#onboardingNotice a', 'href')) === '/welcome' && /Complete a diagnostic assessment/.test(await N.page.textContent('#ovCurrentTarget') || '') && /No activity yet/.test(await N.page.textContent('#ovRecentActivity') || ''), 'NEW STUDENT: onboarding link, the diagnostic prompt and the empty-activity message are shown');
+    check((await N.page.getAttribute('#onboardingNotice a', 'href')) === '/onboarding' && /Complete a diagnostic assessment/.test(await N.page.textContent('#ovCurrentTarget') || '') && /No activity yet/.test(await N.page.textContent('#ovRecentActivity') || ''), 'NEW STUDENT: onboarding link, the diagnostic prompt and the empty-activity message are shown');
     check(!(await N.page.$('[data-testid=focus-card]')), 'NEW STUDENT: no invented learning target');
     await N.ctx.close();
 

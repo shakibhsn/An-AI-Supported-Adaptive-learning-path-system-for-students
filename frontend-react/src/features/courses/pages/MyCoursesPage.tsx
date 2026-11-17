@@ -42,9 +42,9 @@ export default function MyCoursesPage() {
           {STATUS_OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       </Card>
-      {loading && <div className="grid gap-6 md:grid-cols-3"><CardSkeleton rows={4} label="Loading your courses…" /><CardSkeleton rows={4} className="hidden md:block" /><CardSkeleton rows={4} className="hidden md:block" /></div>}
+      {loading && <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"><CardSkeleton rows={4} label="Loading your courses…" /><CardSkeleton rows={4} className="hidden sm:block" /><CardSkeleton rows={4} className="hidden lg:block" /></div>}
       {error && <ErrorState message={`Could not load your courses: ${error}`} onRetry={reload} />}
-      <div id="myCoursesGrid" className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div id="myCoursesGrid" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((c) => <CourseCard key={c.id} course={c} progress={progById[c.id]} weak={gapsById[c.id]} headingLevel="h2" />)}
       </div>
       {!loading && !error && courses.length > 0 && filtered.length === 0 && <p id="myCoursesEmpty" className="py-8 text-center text-sm text-slate-600">No courses match your search/filter.</p>}

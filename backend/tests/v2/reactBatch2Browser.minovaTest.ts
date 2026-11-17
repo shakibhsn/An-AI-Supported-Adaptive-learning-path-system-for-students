@@ -97,6 +97,7 @@ async function main() {
       await go(page, '/courses');
       await page.waitForFunction(() => document.querySelectorAll('#myCoursesGrid [data-course-code]').length === 4, null, { timeout: 10000 });
       check((await page.$$('#myCoursesGrid [data-course-code]')).length === 4 && !(await page.$('#availableCoursesGrid')), `${vp.n} MY COURSES: every course is listed, as in Classic (the course list comes from the API, nothing is hard-coded)`);
+      await waitText(page, '#myCoursesGrid [data-course-code=dsa]', /Weak: Linked List/, 10000);   // the weak-topic line arrives a moment after the progress figures
       const dsaCard = await text(page, '#myCoursesGrid [data-course-code=dsa]');
       check(/1 \/ 3 Topics/.test(dsaCard) && /Weak: Linked List/.test(dsaCard) && /2 topics assessed/.test(dsaCard) && /Needs Improvement/.test(dsaCard), `${vp.n} MY COURSES: a card shows Topics Completed, the weak-topic line, topics assessed and the status`, dsaCard.slice(0, 200));
       await page.fill('#myCoursesSearch', 'oper'); check((await page.$$('#myCoursesGrid [data-course-code]')).length === 1 && /Operating Systems/.test(await text(page, '#myCoursesGrid')), `${vp.n} MY COURSES: search by name finds Operating Systems`);

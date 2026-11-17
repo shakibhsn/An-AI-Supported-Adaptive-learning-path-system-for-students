@@ -52,6 +52,11 @@ async function main() {
   check(/inflightAtClose:0/.test(c.out), 'SIGTERM: the database closer ran only AFTER the last in-flight request finished', c.out.trim().slice(0, 200));
   check(((await get(c.port, '/')) as any).error !== undefined, 'after shutdown the port no longer accepts requests');
 
+  // 1b) PM2 on Windows: the 'shutdown' message over IPC (shutdown_with_message) does the same graceful stop
+  c = await startChild();
+  const slowM = get(c.port, '/slow'); await sleep(250); c.cp.send('shutdown');
+  check(((await slowM) as any).body === 'finished' && (await c.exited).code === 0 && /closed:1/.test(c.out), "PM2 'shutdown' message: the in-flight request completes, the database closer runs, exit code 0");
+
   // 2) new requests during shutdown are refused, SIGINT behaves the same
   c = await startChild();
   const slow2 = get(c.port, '/slow'); await sleep(250); c.cp.send({ cmd: 'sigint' }); await sleep(200);

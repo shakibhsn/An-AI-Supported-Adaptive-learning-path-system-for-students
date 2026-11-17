@@ -10,20 +10,25 @@ import { logEvent } from '../utils/logger';
 
 let ready = false;
 let checkedAt = 0;
+let probing: Promise<boolean> | null = null;
 const RECHECK_MS = 30_000;
 const cache = new Map<string, { v: number; at: number }>();
 const CACHE_MS = 5_000;     // a version bump through THIS process is visible at once (the cache entry is replaced); this only bounds how stale a read can be
 
 export async function revocationReady(): Promise<boolean> {
   if (ready) return true;
+  if (probing) return probing;                       // simultaneous first requests share ONE probe
   const t = Date.now();
   if (checkedAt !== 0 && t - checkedAt < RECHECK_MS) return false;
   checkedAt = t;
-  try {
-    const rows = await prisma.$queryRaw<{ ok: boolean }[]>`SELECT to_regclass('public."UserTokenVersion"') IS NOT NULL AS ok`;
-    ready = rows[0]?.ok === true;
-  } catch { ready = false; }
-  return ready;
+  probing = (async () => {
+    try {
+      const rows = await prisma.$queryRaw<{ ok: boolean }[]>`SELECT to_regclass('public."UserTokenVersion"') IS NOT NULL AS ok`;
+      ready = rows[0]?.ok === true;
+    } catch { ready = false; }
+    return ready;
+  })().finally(() => { probing = null; });
+  return probing;
 }
 
 /** The user's current token version (0 when the feature is off or the user has no row). */
@@ -57,4 +62,4 @@ export async function isTokenRevoked(userId: string, claimed: number | undefined
 }
 
 /** Test hook: forget the probe and the cache. */
-export function resetTokenRevocationCacheForTests(): void { ready = false; checkedAt = 0; cache.clear(); }
+export function resetTokenRevocationCacheForTests(): void { ready = false; checkedAt = 0; probing = null; cache.clear(); }

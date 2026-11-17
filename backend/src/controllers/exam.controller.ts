@@ -3,7 +3,7 @@ import { prisma } from '../prisma';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import { examInfrastructureReady } from '../services/examConfig.service';
 import {
-  getExamState, startExam, getAttemptView, applyExamSaves, recordVisibility, answerWarning, submitExam, resultFor, getReview, SaveItem,
+  getExamState, startExam, getAttemptView, applyExamSaves, recordVisibility, answerWarning, submitExam, resultFor, getReview, regradeExam, isRegradeState, SaveItem,
 } from '../services/exam.service';
 import { nowMs } from '../utils/clock';
 import { isAwaitingGrade } from '../services/finalTestResult.service';
@@ -106,9 +106,20 @@ export async function result(req: AuthenticatedRequest, res: Response) {
   if (!(await ready(res))) return;
   const a = await prisma.examAttempt.findUnique({ where: { id: req.params.attemptId } });
   if (!a || a.userId !== req.user.userId) return res.status(404).json({ error: 'Exam attempt not found.' });
-  if (a.status !== 'completed' && a.status !== 'expired' && !isAwaitingGrade(a)) return res.status(409).json({ code: 'RESULT_NOT_AVAILABLE', error: 'The result is available after you submit the exam.' });
+  if (a.status !== 'completed' && a.status !== 'expired' && !isAwaitingGrade(a) && !isRegradeState(a.status)) return res.status(409).json({ code: 'RESULT_NOT_AVAILABLE', error: 'The result is available after you submit the exam.' });
   res.setHeader('Cache-Control', 'no-store');
   return res.json(await resultFor(a));
+}
+
+// POST /api/exam-attempts/:attemptId/regrade
+// "Re-check marking" for an attempt saved as pending_regrade because the AI could not mark some written answers. Owner only; idempotent; never starts a new attempt.
+export async function regrade(req: AuthenticatedRequest, res: Response) {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  if (!(await ready(res))) return;
+  const out = await regradeExam(req.user.userId, req.params.attemptId);
+  if (!out.ok) return sendFail(res, out);
+  res.setHeader('Cache-Control', 'no-store');
+  return res.json(out.result);
 }
 
 // GET /api/exam-attempts/:attemptId/review

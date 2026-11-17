@@ -32,6 +32,8 @@
     "test:studyguard": "tsx tests/studyGuardIntegrity.test.ts",
     "test:lifecycle": "tsx tests/serverLifecycle.test.ts",
     "test:token-revocation": "tsx tests/tokenRevocation.test.ts",
+    "test:exam-regrade": "tsx tests/examRegrade.test.ts",
+    "test:onboarding": "tsx tests/onboarding.test.ts",
     "test:dev-exam": "tsx tests/devExam.test.ts",
     "test:dev-exam:ui": "tsx tests/devExamUi.test.ts",
     "test:dev-exam:e2e": "tsx tests/devExamE2e.test.ts",

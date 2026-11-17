@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import AppShell from '@/app/layouts/AppShell';
 import NotFoundPage from '@/app/NotFoundPage';
 import { RequireAuth, RoleGate, StaffGate } from '@/app/guards';
@@ -18,10 +18,8 @@ const CoursePage = page(() => import('@/features/courses/pages/CoursePage'));
 const CourseOverviewRedirect = page(() => import('@/features/courses/pages/CoursePage'), 'CourseOverviewRedirect');
 const ProgressPage = page(() => import('@/features/progress/pages/ProgressPage'));
 const ProfilePage = page(() => import('@/features/profile/pages/ProfilePage'));
-const WelcomePage = page(() => import('@/features/onboarding/pages/OnboardingPages'), 'WelcomePage');
-const ChooseCoursesPage = page(() => import('@/features/onboarding/pages/OnboardingPages'), 'ChooseCoursesPage');
+const OnboardingWizardPage = page(() => import('@/features/onboarding/pages/OnboardingWizardPage'));
 const OnboardingDiagnosticPage = page(() => import('@/features/onboarding/pages/OnboardingPages'), 'OnboardingDiagnosticPage');
-const OnboardingReadyPage = page(() => import('@/features/onboarding/pages/OnboardingPages'), 'OnboardingReadyPage');
 const DiagnosticPage = page(() => import('@/features/diagnostic/pages/DiagnosticPage'));
 const DiagnosticResultPage = page(() => import('@/features/diagnostic/pages/DiagnosticResultPage'));
 const GapsPage = page(() => import('@/features/learning-gaps/pages/GapsPage'));
@@ -57,10 +55,12 @@ export default function AppRoutes() {
         <Route path="course" element={student(<CourseOverviewRedirect />)} />
         <Route path="progress" element={student(<ProgressPage />)} />
         <Route path="profile" element={student(<ProfilePage />)} />
-        <Route path="welcome" element={student(<WelcomePage />)} />
-        <Route path="onboarding/courses" element={student(<ChooseCoursesPage />)} />
+        {/* First-time setup: one wizard (course, topics, path, start). No diagnostic is required. The old step URLs still work and lead into the wizard. */}
+        <Route path="onboarding" element={student(<OnboardingWizardPage />)} />
+        <Route path="welcome" element={<Navigate to="/onboarding" replace />} />
+        <Route path="onboarding/courses" element={<Navigate to="/onboarding" replace />} />
         <Route path="onboarding/diagnostic" element={student(<OnboardingDiagnosticPage />)} />
-        <Route path="onboarding/ready" element={student(<OnboardingReadyPage />)} />
+        <Route path="onboarding/ready" element={<Navigate to="/" replace />} />
         <Route path="diagnostic" element={student(<DiagnosticPage />)} />
         <Route path="diagnostic/:code" element={student(<DiagnosticPage />)} />
         <Route path="diagnostic/:code/result" element={student(<DiagnosticResultPage />)} />

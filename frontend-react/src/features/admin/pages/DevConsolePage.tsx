@@ -12,6 +12,7 @@ import { Config } from '@/features/admin/config/ConfigSection';
 import { Grading } from '@/features/admin/grading/GradingSection';
 import { FinalTestReview } from '@/features/admin/teacher-review/FinalTestReviewSection';
 import { Audit } from '@/features/admin/audit/AuditSection';
+import { OnboardingDev } from '@/features/admin/onboarding/OnboardingSection';
 import type { CourseExamState } from '@/features/admin/types';
 import type { SectionProps } from '@/features/admin/shared/sectionProps';
 import { DBTN, Field, INPUT, MsgCtx, VBTN, useSay } from '@/features/admin/shared/devUi';
@@ -19,7 +20,7 @@ import { api, dev, errOf } from '@/features/admin/services/adminApi';
 import { cn } from '@/lib/utils';
 import type { TopicRow } from '@/types/api';
 
-const DEVNAV: [string, string][] = [['overview', 'Overview'], ['readiness', 'Coverage and readiness'], ['bank', 'Question bank'], ['queue', 'Verification queue'], ['config', 'Courses, topics and exam'], ['grading', 'Grading and AI status'], ['ftreview', 'Final Test review'], ['practice', 'Practice run'], ['testing', 'Testing sessions'], ['audit', 'Audit logs']];
+const DEVNAV: [string, string][] = [['overview', 'Overview'], ['readiness', 'Coverage and readiness'], ['bank', 'Question bank'], ['queue', 'Verification queue'], ['config', 'Courses, topics and exam'], ['grading', 'Grading and AI status'], ['ftreview', 'Final Test review'], ['practice', 'Practice run'], ['testing', 'Testing sessions'], ['onboarding', 'Student onboarding'], ['audit', 'Audit logs']];
 
 /** Practice run: the Developer's OWN attempt of the course exam on the published and verified pool; never official, never a student's testing session. */
 function Practice({ code, state }: SectionProps) {
@@ -95,7 +96,8 @@ export default function DevConsolePage() {
           <Card className="min-w-0 space-y-3 p-4 md:p-5" id="devConsoleMain">
             <h2 className="text-base font-bold text-slate-900" id="devSectionTitle">{label}{code ? ` - ${code}` : ''}</h2>
             <div className="space-y-3" id="cxDevPane" key={`${section}-${code}-${nonce}`}>
-              {!course ? <p className="text-sm text-slate-700">No course is available.</p>
+              {section === 'onboarding' ? <OnboardingDev />   /* independent of the course-exam state: it only needs the signed-in Developer */
+                : !course ? <p className="text-sm text-slate-700">No course is available.</p>
                 : state.kind === 'loading' ? <LoadingState label="Loading…" />
                   : state.kind === 'error' ? <p className="text-sm text-red-700" role="alert">{state.message}</p>
                     : props && (

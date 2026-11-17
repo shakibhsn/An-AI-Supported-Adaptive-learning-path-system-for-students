@@ -141,21 +141,21 @@ async function main() {
       const { ctx, page } = await openApp(browser, { width: 1280, height: 900 });
       await go(page, '/login'); await page.waitForSelector('#loginEmail');
       await login(page, 'new.signup@bscse.uiu.ac.bd'); await page.fill('#loginPassword', PASSWORD).catch(() => undefined);
-      await waitFor(page, () => !!document.querySelector('#dashGreeting, [data-testid=welcome]'));
+      await waitFor(page, () => !!document.querySelector('[data-testid=onb-step-course] [data-course-code]'));
       await sleep(900);
       const here = await urlOf(page);
-      check(here === '/' || here === '/welcome', 'ENROLLMENT (browser): the new student lands on the dashboard or first-time setup', here);
-      await go(page, '/'); await waitFor(page, () => document.querySelectorAll('#dashCourseGrid [data-course-code]').length === 2);
+      check(here === '/onboarding', 'ENROLLMENT (browser): the new student lands on the first-time setup', here);
+      const chooser = await text(page, '[data-testid=onb-step-course]');
+      check(/ZQX/.test(chooser) && /Quantum Basics Zeta/.test(chooser) && /DSA/.test(chooser), 'ONBOARDING: "Choose Course" lists the real courses, including the unknown one');
+      const before = await counts(newId);
+      await page.click('[data-testid=onb-step-course] [data-course-code=zqx]'); await page.click('#onbContinue');
+      await waitFor(page, () => !!document.querySelector('[data-testid=onb-step-topics] [data-topic-name]')); await sleep(600);
+      check((await counts(newId)) === before, 'ONBOARDING: choosing a course before saving changes no server data (nothing enrolled, nothing deleted)');
+      await page.click('#onbSkip');
+      await waitFor(page, () => document.querySelectorAll('#dashCourseGrid [data-course-code]').length === 2);
       const grid = await text(page, '#dashCourseGrid');
       check(/ZQX/.test(grid) && /Quantum Basics Zeta/.test(grid) && /DSA/.test(grid) && (grid.match(/Not started/g) || []).length === 2, 'DASHBOARD: both courses are listed as "Not started"; the unknown course shows its real name');
-      check(!!(await page.$('#onboardingNotice')), 'DASHBOARD: a student with no diagnostic anywhere is invited to first-time setup');
-      const before = await counts(newId);
-      await go(page, '/onboarding/courses'); await page.waitForSelector('[data-testid=choose-courses]');
-      const chooser = await text(page, '[data-testid=choose-courses]');
-      check(/ZQX/.test(chooser) && /Quantum Basics Zeta/.test(chooser) && /DSA/.test(chooser), 'ONBOARDING: "Choose your courses" lists the real courses, including the unknown one');
-      await page.locator('[data-testid=choose-courses] input[type=checkbox]').first().check().catch(() => undefined);
-      await page.locator('[data-testid=choose-courses] button:has-text("Continue")').click().catch(() => undefined); await sleep(900);
-      check((await counts(newId)) === before, 'ONBOARDING: choosing courses changes no server data (nothing enrolled, nothing deleted)');
+      check(!!(await page.$('#onboardingNotice')), 'DASHBOARD: after "Skip for now" the dashboard keeps inviting the student to first-time setup');
       await go(page, '/courses'); await waitFor(page, () => document.querySelectorAll('#myCoursesGrid [data-course-code]').length === 2);
       check((await page.$$('#myCoursesGrid [data-course-code]')).length === 2 && !(await page.$('#availableCoursesGrid')), 'MY COURSES: every course is listed for a student who has not started any');
       await ctx.close();
@@ -229,7 +229,7 @@ async function main() {
     // ------------------------------------------------------------------------------------------ topic order without a learning path
     {
       const { ctx, page } = await openApp(browser, { width: 1280, height: 900 });
-      await go(page, '/login'); await login(page, fresh.email); await waitFor(page, () => !!document.querySelector('#dashGreeting, [data-testid=welcome]')); await sleep(600);
+      await go(page, '/login'); await login(page, fresh.email); await waitFor(page, () => !!document.querySelector('#dashGreeting, [data-testid=onb-step-course]')); await sleep(600);
       await go(page, '/materials?course=zqx'); await waitFor(page, () => document.querySelectorAll('[id^=mat-topic-]').length === 3); await sleep(400);
       const order = await page.evaluate(() => Array.from(document.querySelectorAll('[id^=mat-topic-]')).map((c: any) => c.querySelector('h2')?.textContent?.trim()));
       check(JSON.stringify(order) === JSON.stringify(alphaOrder), 'MATERIALS: with no learning path, the topics keep the backend order', `${order.join(',')} vs ${alphaOrder.join(',')}`);

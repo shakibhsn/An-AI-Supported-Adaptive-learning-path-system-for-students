@@ -97,7 +97,7 @@ export interface FollowUpResult { results: { topic: string; previousMastery: num
 
 // ---- Batch 5a: Topic Assessments (Easy / Medium / Hard). The backend keeps them untimed (assessmentTiming.timedAssessmentEnabled() is false). ----
 export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
-export interface TopicRow { id: string; name: string; courseId?: string }
+export interface TopicRow { id: string; name: string; courseId?: string; description?: string | null }
 export interface LevelState { unlocked: boolean; bestPercentage: number | null; passThreshold: number | null }
 /** GET /topics/:id/assessment/state */
 export interface AssessmentState {
@@ -105,6 +105,17 @@ export interface AssessmentState {
   activeAttempt: { id: string; difficulty: Difficulty; startedAt: string } | null; timed: boolean; timerUnavailable?: boolean; timerUnavailableMessage?: string;
 }
 export interface AssessmentQuestion { id: string; questionType: 'MCQ' | 'SHORT_ANSWER' | 'PROBLEM_SOLVING' | string; question: string; subtopic: string | null; options?: { letter: string; text: string }[]; maxScore: number }
+/** Onboarding (course -> self-reported weak topics -> initial path -> start). Self-reported weakness is the student's own statement, never assessed mastery. */
+export type OnboardingMode = 'specific' | 'not_sure' | 'basics' | 'whole_course';
+export interface OnboardingState {
+  available: boolean; completed: boolean; completedAt: string | null; needsOnboarding: boolean; enrolledCourseIds: string[];
+  selections: Record<string, { mode: OnboardingMode; topicIds: string[]; initialPathId: string | null; updatedAt: string }>;
+}
+export interface OnboardingPathItem { topicId: string; name: string; sequenceOrder: number; isRevision: boolean; estimatedMinutes: number; reason: 'self_reported' | 'prerequisite' | 'foundation' | 'course_structure' | string }
+export interface OnboardingPath {
+  mode: OnboardingMode; effectiveMode: OnboardingMode; fallbackReason: 'no_selection' | null; title: string; explanation: string; recommendedStartTopicId: string | null;
+  limitations: string[]; items: OnboardingPathItem[]; selfReportedTopics: { id: string; name: string }[]; usesExistingResults: boolean;
+}
 /** POST /topics/:id/assessment/start (the answers are never sent) */
 export interface AssessmentStart { attemptId: string; topicId: string; topicName: string; difficulty: Difficulty; resumed: boolean; questions: AssessmentQuestion[]; timed: boolean }
 /** POST /assessment-attempts/:id/submit */
@@ -143,7 +154,7 @@ export interface ExamState {
   rules: ExamRulesView; availability: { plannedDurationMinutes: number; plannedQuestions: number; requestedQuestions: number; notice: string | null } | null;
   attempts: { used: number; remaining: number; passed: boolean; bestPercentage: number | null; achievementTitle: string | null; availableAt: string | null };
   canStart: boolean; blocked: { code: string; message: string } | null;
-  activeAttempt: { id: string; deadlineAt: string; serverNow: string } | null; pendingResult: { attemptId: string; status: string } | null;
+  activeAttempt: { id: string; deadlineAt: string; serverNow: string } | null; pendingResult: { attemptId: string; status: string; canRegrade?: boolean } | null;
   lastAttempt: { id: string; percentage: number | null; passed: boolean | null; submittedAt: string | null } | null; devTools?: boolean;
 }
 export interface ExamQuestion { id: string; questionType: 'MCQ' | 'SHORT_ANSWER' | 'PROBLEM_SOLVING' | 'CODING' | string; question: string; subtopic: string | null; maxScore: number; options?: { letter: string; text: string }[] }
@@ -162,6 +173,8 @@ export interface ExamAnalysisItem {
 /** The result of a submitted Final Test (GET /exam-attempts/:id/result); while grading it is the provisional view (awaitingGrade). */
 export interface ExamResult {
   attemptId: string; topicId?: string; topicName?: string | null; status?: string; isDevTest?: boolean; testingSession?: boolean;
+  /** 'pending_regrade': the AI could not mark some written answers; saved, not official, no attempt used - `canRegrade` offers "Re-check marking". */
+  canRegrade?: boolean; gradingStatus?: string;
   awaitingGrade?: boolean; provisional?: boolean; outcome?: string; passed?: boolean | null; percentage?: number | null; score?: number | null; maxScore?: number | null; passPercentage?: number | null;
   correctCount?: number; incorrectCount?: number; unansweredCount?: number; submitReason?: string; tabSwitchCount?: number; notice?: string; shortage?: Record<string, unknown> | null;
   byType?: Record<string, { correct: number; total: number; percentage: number }> | null; subtopicBreakdown?: Record<string, { percentage: number }>; weakSubtopics?: string[];

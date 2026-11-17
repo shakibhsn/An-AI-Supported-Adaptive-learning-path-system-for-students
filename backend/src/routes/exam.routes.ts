@@ -18,6 +18,7 @@ router.post('/exam-attempts/:attemptId/visibility', requireAuth, asyncHandler(ex
 router.post('/exam-attempts/:attemptId/tab-warning', requireAuth, asyncHandler(exam.tabWarning));
 router.post('/exam-attempts/:attemptId/submit', requireAuth, asyncHandler(exam.submit));
 router.get('/exam-attempts/:attemptId/result', requireAuth, asyncHandler(exam.result));
+router.post('/exam-attempts/:attemptId/regrade', requireAuth, asyncHandler(exam.regrade));
 router.get('/exam-attempts/:attemptId/review', requireAuth, asyncHandler(exam.review));
 // Final Test answers that need a human (Developer / Admin only; role read from the database on every call, 404 for everyone else)
 router.get('/dev/final-test/reviews', requireAuth, requireContentRole, asyncHandler(ftReview.list));
